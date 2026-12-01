@@ -1,16 +1,24 @@
-# How to open .md files on Mac.
+# How to open a Markdown file.
 
 Black Friday: the one-time unlock is half price, USD 2.49 instead of USD 4.99, through 30 November. It returns to USD 4.99 on 1 December. <!-- sale-line -->
 
-Double-click it. If your Mac opens it in a text editor and you see `#` and `**` instead of headings and bold, the file is fine: a `.md` file is plain text, and that editor is showing the text as it is. Open it in an app that renders Markdown, such as MarsDawn, and make that app the default so every `.md` file opens there.
+Here is how to open a Markdown file. On a Mac, choose File ▸ Open… (⌘O) in MarsDawn, or double-click the `.md` file if MarsDawn is the app set for that type. On iPhone, open MarsDawn, tap Open, and pick the file. You read the rendered page. On iPhone, a locked MarsDawn does not show the file. A `.md` file is plain text, so a text editor shows the `#` and `**` marks instead of headings and bold.
 
-A `.md` file is plain text. The headings, bold words, tables and diagrams are written as marks: `#` for a heading, `**` around bold, pipes for a table, a `mermaid` code block for a diagram. Open it in a plain text editor and you read the marks. To read the page the way its author meant, something has to render it.
+## Open a Markdown file on a Mac
 
-## Open a .md file on your Mac
+1. **Open it in MarsDawn.** Choose File ▸ Open… (⌘O) and select the file. Or, in Finder, Control-click the file, choose Open With, then MarsDawn.
+2. **Make MarsDawn the app for this type.** In Finder, select the file, choose File ▸ Get Info (⌘I), set Open with to MarsDawn, and click Change All…. MarsDawn opens `.md`, `.markdown`, `.mdown`, `.mkd` and `.mkdn` files. It needs macOS 26 or later.
+3. **Preview it without opening a window.** In Finder, select the file and press Space. With MarsDawn installed, its Quick Look preview draws the page, diagrams included.
 
-1. **Double-click the file.** It opens in the app your Mac has set for `.md` files. With no Markdown app, that is often a plain text editor, which shows the marks instead of the page.
-2. **Pick the app yourself.** Control-click the file and choose Open With, then the app. Or choose File ▸ Get Info (⌘I), pick an app under "Open with:", and click "Change All…" so every file of this type opens there. MarsDawn opens `.md`, `.markdown`, `.mdown`, `.mkd` and `.mkdn` files.
-3. **Preview without opening it.** Select the file in Finder and press Space. With MarsDawn installed, Quick Look shows the rendered page, diagrams included.
+## Open a Markdown file on iPhone
+
+MarsDawn on iPhone and iPad reads the file. It does not edit it. The file has to already be somewhere the iPhone can open, such as iCloud Drive. MarsDawn does not keep its own copy. It needs iOS 26 or iPadOS 26 or later.
+
+1. Open MarsDawn. On the home screen, tap Open.
+2. Pick the `.md` file. MarsDawn shows the rendered page.
+3. The file is listed under Recents. Tap it to open it again. On iPhone, Open is not in the toolbar while a file is open. Go back to the home screen to open a different file.
+
+On iPad, Open stays in the toolbar while a file is open. If MarsDawn is locked, it does not show the file. The bundled sample is the exception.
 
 ## Read it in MarsDawn
 
@@ -61,6 +69,10 @@ Yes. In MarsDawn, choose File ▸ Export as PDF… (⌥⌘E) or File ▸ Print�
 ### Can I open the .md files my AI agent wrote?
 
 Yes, that is what MarsDawn is built for. Open the file and read the rendered page next to its source; when the agent revises it, open it again. An agent can also run `marsdawn open plan.md` to open the file in MarsDawn for you. See [Reading what your agent hands back](/reading-agent-output/).
+
+### How do I open a Markdown file?
+
+On a Mac, choose File ▸ Open… (⌘O) in MarsDawn, or double-click the `.md` file if MarsDawn is the app set for that type. On iPhone, open MarsDawn, tap Open, and pick the file. MarsDawn on iPhone reads the file and does not edit it.
 
 ## Next
 

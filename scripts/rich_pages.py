@@ -81,15 +81,22 @@ def open_md_page(copy: dict, listing_url: str, brew: str) -> dict:
     (the opening paragraph, "Read it in MarsDawn", the agent paragraph, the PDF section and the Next
     list) are the *_html entries, kept as they were; the rest is the approved copy."""
     mermaid_item = copy["read_mermaid"][2:]
+    opening_html = copy["opening_html"]
+    opening = f"<p>{opening_html}</p>\n" if opening_html else ""
+    iphone = ""
+    if copy.get("iphone_h2") and copy.get("iphone"):
+        iphone = (
+            f'<h2 id="open-a-markdown-file-on-iphone">{escape(copy["iphone_h2"])}</h2>\n'
+            f'{md_blocks(copy["iphone"])}\n'
+        )
     body = f"""
 <section class="intro">
   <h1>{escape(copy["h1"])}</h1>
   <p>{md_inline(copy["short"])}</p>
 </section>
-<p>{copy["opening_html"]}</p>
-<h2>{escape(copy["steps_h2"])}</h2>
+{opening}<h2>{escape(copy["steps_h2"])}</h2>
 {md_blocks(copy["steps"])}
-<h2>{copy["read_h2"]}</h2>
+{iphone}<h2>{copy["read_h2"]}</h2>
 <p>{copy["read_p1_html"]}</p>
 <p><a href="{listing_url}">{copy["download"]}</a></p>
 <p>{copy["read_mas_html"]}</p>
@@ -107,7 +114,7 @@ marsdawn export notes.md
 open notes.pdf</code></pre>
 <p>{copy["pdf_p2_html"]}</p>
 <h2>{escape(copy["faq_h2"])}</h2>
-{_faq(copy["faq"])}
+{_faq(copy["faq"] + copy.get("faq_extra", []))}
 <h2>{copy["next_h2"]}</h2>
 <ul>
 {chr(10).join(f"  <li>{item}</li>" for item in copy["next_items_html"])}
