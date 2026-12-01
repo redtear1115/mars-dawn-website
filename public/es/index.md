@@ -168,7 +168,7 @@ Más información: [MCP](/es/cli/mcp/)
 
 ### ¿Es seguro abrir un HTML que me enviaron?
 
-Por omisión se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si eliges «Visualización › Ejecutar este documento», ese documento se ejecuta y puede enviar datos por la red y leer imágenes, hojas de estilo, fuentes y archivos multimedia de su carpeta. Esa elección nunca se recuerda, así que la próxima vez vuelve a abrirse estático.
+Por omisión se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si eliges «Visualización › Ejecutar este documento», ese documento se ejecuta y puede descargar y ejecutar código de la web, enviar datos por la red y leer imágenes, hojas de estilo, fuentes y archivos multimedia de su carpeta. Esa elección nunca se recuerda, así que la próxima vez vuelve a abrirse estático.
 
 Más información: [Política de privacidad](/es/privacy/#when-marsdawn-uses-the-internet)
 
