@@ -174,7 +174,7 @@ More: [MCP](/cli/mcp/)
 
 ### Is it safe to open HTML someone sent me?
 
-By default it opens static: its code doesn't run and nothing loads from the web. If you choose View › Run This Document, that document runs, and it can send data over the network and read images, stylesheets, fonts and media in its folder. The choice is never remembered, so it opens static again next time.
+By default it opens static: its code doesn't run and nothing loads from the web. If you choose View › Run This Document, that document runs, and it can download and run code from the web, send data over the network and read images, stylesheets, fonts and media in its folder. The choice is never remembered, so it opens static again next time.
 
 More: [Privacy Policy](/privacy/#when-marsdawn-uses-the-internet)
 
@@ -775,7 +775,7 @@ From 26 October to 8 November 2026, MarsDawn runs a short survey on Google Forms
 MarsDawn works fully offline. It connects to the internet only **when you choose to**: for a document that refers to the web, or for the theme gallery. For documents:
 
 - **Markdown documents.** Web images are blocked by default. They load only after you click *Load Images* in the preview, or if you turn on *Load remote images automatically* in Settings. Nothing else a Markdown document refers to is loaded from the web.
-- **HTML documents.** An HTML document opens static: its code doesn't run and nothing is loaded from the web. If a document contains code that could run, you can choose *View › Run This Document* for that document. Its own code then runs until you stop it, the document reloads or you close the window. That choice is never remembered, and it isn't a setting. While it runs, the document can send data over the network, and read images, style sheets, fonts and media in its folder and the folders inside it. Code downloaded from the web never runs.
+- **HTML documents.** An HTML document opens static: its code doesn't run and nothing is loaded from the web. If a document contains code that could run, you can choose *View › Run This Document* for that document. Its code then runs until you stop it, the document reloads or you close the window. That choice is never remembered, and it isn't a setting. While it runs, the document can send data over the network, and read images, style sheets, fonts and media in its folder and the folders inside it. The code that runs can include code the document downloads from https sites. That code isn't in the file and can change at any time. Those sites see the request, as any website does. Code from plain http addresses doesn't run.
 
 MarsDawn loads web content over https only. A plain http address is never loaded, in any setting, and MarsDawn does not rewrite it to https. In a Markdown document, the preview shows a placeholder in its place.
 
@@ -4074,7 +4074,7 @@ MarsDawn 本身不傳送任何東西。skill 只是一份文字說明，marsdawn
 
 ### 打開別人傳給我的 HTML 安全嗎？
 
-預設開啟時是靜態的：程式碼不會執行，也不會從網路載入任何東西。若你選擇「顯示方式 › 執行這份文件」，這份文件就會執行，可以透過網路傳送資料，並讀取它所在資料夾裡的圖片、樣式表、字型與媒體檔案。這個選擇不會被記住，下次打開又是靜態的。
+預設開啟時是靜態的：程式碼不會執行，也不會從網路載入任何東西。若你選擇「顯示方式 › 執行這份文件」，這份文件就會執行，可以下載並執行網路上的程式碼、透過網路傳送資料，並讀取它所在資料夾裡的圖片、樣式表、字型與媒體檔案。這個選擇不會被記住，下次打開又是靜態的。
 
 詳見：[隱私權政策](/zh-hant/privacy/#when-marsdawn-uses-the-internet)
 
@@ -4675,7 +4675,7 @@ App 和這個網站是兩件事。App 不收集資料。會記下造訪的，只
 MarsDawn 可以完全離線使用，只有在**你自己選擇時**，才會為引用網路內容的文件或主題庫連網。文件方面：
 
 - **Markdown 文件**。網路圖片預設不載入，只有在你按下預覽中的「載入圖片」，或在設定中開啟「自動載入網路圖片」後才會載入。Markdown 文件引用的其他網路內容一律不載入。
-- **HTML 文件**。HTML 文件開啟時是靜態的：它的程式碼不會執行，也不會從網路載入任何東西。如果文件含有可以執行的程式碼，你可以針對這份文件選擇「顯示方式 › 執行這份文件」。之後它自己的程式碼會一直執行，直到你停止它、文件重新載入，或關閉視窗為止。這個選擇不會被記住，也不是一項設定。執行期間，這份文件可以透過網路傳送資料，並讀取它所在資料夾及其子資料夾中的圖片、樣式表、字型與媒體檔案。從網路下載的程式碼一律不會執行。
+- **HTML 文件**。HTML 文件開啟時是靜態的：它的程式碼不會執行，也不會從網路載入任何東西。如果文件含有可以執行的程式碼，你可以針對這份文件選擇「顯示方式 › 執行這份文件」。之後它的程式碼會一直執行，直到你停止它、文件重新載入，或關閉視窗為止。這個選擇不會被記住，也不是一項設定。執行期間，這份文件可以透過網路傳送資料，並讀取它所在資料夾及其子資料夾中的圖片、樣式表、字型與媒體檔案。執行的程式碼可能包含文件從 https 網站下載的部分，這些部分不在檔案裡，隨時可能改變。這些網站看得到下載要求，就像瀏覽任何網站一樣。來自 http 網址的程式碼不會執行。
 
 MarsDawn 只透過 https 載入網路內容。http 位址一律不會載入，任何設定都無法開啟，MarsDawn 也不會自動改寫成 https。在 Markdown 文件中，預覽會以佔位圖示代替。
 
@@ -8054,7 +8054,7 @@ MarsDawn 本身不发送任何东西。skill 只是一份文字说明，marsdawn
 
 ### 打开别人发来的 HTML 安全吗？
 
-默认打开时是静态的：代码不会运行，也不会从网络加载任何东西。如果你选择“显示 › 运行这份文稿”，这份文稿就会运行，可以通过网络发送数据，并读取它所在文件夹里的图片、样式表、字体与媒体文件。这个选择不会被记住，下次打开又是静态的。
+默认打开时是静态的：代码不会运行，也不会从网络加载任何东西。如果你选择“显示 › 运行这份文稿”，这份文稿就会运行，可以下载并运行网络上的代码、通过网络发送数据，并读取它所在文件夹里的图片、样式表、字体与媒体文件。这个选择不会被记住，下次打开又是静态的。
 
 详见：[隐私政策](/zh-hans/privacy/#when-marsdawn-uses-the-internet)
 
@@ -8655,7 +8655,7 @@ App 和这个网站是两件事。App 不收集数据。会记下访问的，只
 MarsDawn 可以完全离线使用，只有在**你自己选择时**，才会为引用网络内容的文稿或主题图库连网。文稿方面：
 
 - **Markdown 文稿**。网络图片默认不加载，只有在你按下预览中的“载入图像”，或在设置中打开“自动载入网络图像”后才会加载。Markdown 文稿引用的其他网络内容一律不加载。
-- **HTML 文稿**。HTML 文稿打开时是静态的：它的代码不会运行，也不会从网络加载任何东西。如果文稿含有可以运行的代码，你可以针对这份文稿选择“显示 › 运行这份文稿”。之后它自己的代码会一直运行，直到你停止它、文稿重新加载，或关闭窗口为止。这个选择不会被记住，也不是一项设置。运行期间，这份文稿可以通过网络发送数据，并读取它所在文件夹及其子文件夹中的图片、样式表、字体与媒体文件。从网络下载的代码一律不会运行。
+- **HTML 文稿**。HTML 文稿打开时是静态的：它的代码不会运行，也不会从网络加载任何东西。如果文稿含有可以运行的代码，你可以针对这份文稿选择“显示 › 运行这份文稿”。之后它的代码会一直运行，直到你停止它、文稿重新加载，或关闭窗口为止。这个选择不会被记住，也不是一项设置。运行期间，这份文稿可以通过网络发送数据，并读取它所在文件夹及其子文件夹中的图片、样式表、字体与媒体文件。运行的代码可能包含文稿从 https 网站下载的部分，这些部分不在文件里，随时可能改变。这些网站看得到下载请求，就像浏览任何网站一样。来自 http 地址的代码不会运行。
 
 MarsDawn 只通过 https 加载网络内容。http 地址一律不会加载，任何设置都无法打开，MarsDawn 也不会自动改写成 https。在 Markdown 文稿中，预览会以占位图标代替。
 
@@ -11973,7 +11973,7 @@ MarsDawn 自体は何も送りません。skill は指示を書いたテキス�
 
 ### 送られてきた HTML を開いても安全ですか？
 
-初期状態では静的に開き、コードは実行されず、Web からも何も読み込まれません。「表示 › この書類を実行」を選ぶと、その文書が実行され、ネットワーク経由でデータを送ったり、同じフォルダの画像、スタイルシート、フォント、メディアを読んだりできるようになります。この選択は記憶されないので、次に開くときはまた静的です。
+初期状態では静的に開き、コードは実行されず、Web からも何も読み込まれません。「表示 › この書類を実行」を選ぶと、その文書が実行され、Web からコードをダウンロードして実行したり、ネットワーク経由でデータを送ったり、同じフォルダの画像、スタイルシート、フォント、メディアを読んだりできるようになります。この選択は記憶されないので、次に開くときはまた静的です。
 
 詳しくは：[プライバシーポリシー](/ja/privacy/#when-marsdawn-uses-the-internet)
 
@@ -12574,7 +12574,7 @@ Mac、iPhone、iPad 向け Markdown アプリ、MarsDawn がどのようにあ�
 MarsDawn は完全にオフラインで動作します。インターネットに接続するのは**あなたが選んだときだけ**、ウェブを参照する文書、またはテーマギャラリーに対してです。文書については次のとおりです。
 
 - **Markdown 文書**。ウェブ画像はデフォルトでブロックされています。プレビューで*イメージを読み込む*をクリックするか、設定で*リモートイメージを自動的に読み込む*をオンにしたときだけ読み込まれます。Markdown 文書が参照するそれ以外のものは、ウェブから読み込まれません。
-- **HTML 文書**。HTML 文書は静的な状態で開きます。コードは実行されず、ウェブから何も読み込まれません。文書に実行され得るコードが含まれる場合、その文書について*表示 › この書類を実行*を選ぶことができます。すると、その文書自身のコードは、あなたが停止するか、文書が再読み込みされるか、ウインドウを閉じるまで実行され続けます。この選択が記憶されることはなく、設定項目でもありません。実行中、文書はネットワーク経由でデータを送信でき、自身のフォルダとその中のフォルダにある画像、スタイルシート、フォント、メディアを読み取れます。ウェブからダウンロードされたコードが実行されることはありません。
+- **HTML 文書**。HTML 文書は静的な状態で開きます。コードは実行されず、ウェブから何も読み込まれません。文書に実行され得るコードが含まれる場合、その文書について*表示 › この書類を実行*を選ぶことができます。すると、その文書のコードは、あなたが停止するか、文書が再読み込みされるか、ウインドウを閉じるまで実行され続けます。この選択が記憶されることはなく、設定項目でもありません。実行中、文書はネットワーク経由でデータを送信でき、自身のフォルダとその中のフォルダにある画像、スタイルシート、フォント、メディアを読み取れます。実行されるコードには、文書が https のサイトからダウンロードするものも含まれることがあります。そのコードはファイルには含まれておらず、いつでも変わる可能性があります。ダウンロード先のサイトには、ほかのウェブサイトと同じようにリクエストが届きます。http のアドレスからのコードは実行されません。
 
 MarsDawn は https 経由でのみウェブコンテンツを読み込みます。http のみのアドレスは、どの設定でも読み込まれることはなく、MarsDawn がそれを https に書き換えることもありません。Markdown 文書では、プレビューにその代わりのプレースホルダーが表示されます。
 
@@ -15891,7 +15891,7 @@ Mehr dazu: [MCP](/de/cli/mcp/)
 
 ### Ist es sicher, HTML zu öffnen, das mir jemand geschickt hat?
 
-Standardmäßig öffnet es sich statisch: Sein Code läuft nicht, und nichts wird aus dem Web geladen. Wählst du „Darstellung › Dieses Dokument ausführen“, läuft dieses Dokument und kann Daten über das Netzwerk senden sowie Bilder, Stylesheets, Schriften und Medien in seinem Ordner lesen. Die Wahl wird nie gespeichert, beim nächsten Öffnen ist es wieder statisch.
+Standardmäßig öffnet es sich statisch: Sein Code läuft nicht, und nichts wird aus dem Web geladen. Wählst du „Darstellung › Dieses Dokument ausführen“, läuft dieses Dokument und kann Code aus dem Web laden und ausführen, Daten über das Netzwerk senden sowie Bilder, Stylesheets, Schriften und Medien in seinem Ordner lesen. Die Wahl wird nie gespeichert, beim nächsten Öffnen ist es wieder statisch.
 
 Mehr dazu: [Datenschutzrichtlinie](/de/privacy/#when-marsdawn-uses-the-internet)
 
@@ -16492,7 +16492,7 @@ Vom 26. Oktober bis zum 8. November 2026 führt MarsDawn eine kurze Umfrage übe
 MarsDawn funktioniert vollständig offline. Es verbindet sich nur dann mit dem Internet, **wenn du dich dafür entscheidest**, und zwar für ein Dokument, das auf das Web verweist, oder für die Themengalerie. Für Dokumente gilt:
 
 - **Markdown-Dokumente.** Bilder aus dem Web sind standardmäßig blockiert. Sie werden erst geladen, wenn du in der Vorschau auf *Bilder laden* klickst oder in den Einstellungen *Bilder aus dem Web automatisch laden* aktivierst. Sonst wird nichts, worauf ein Markdown-Dokument verweist, aus dem Web geladen.
-- **HTML-Dokumente.** Ein HTML-Dokument öffnet sich statisch: Sein Code läuft nicht, und nichts wird aus dem Web geladen. Enthält ein Dokument Code, der laufen könnte, kannst du für dieses Dokument *Darstellung › Dieses Dokument ausführen* wählen. Sein eigener Code läuft dann, bis du ihn stoppst, das Dokument neu geladen wird oder du das Fenster schließt. Diese Wahl wird nie gespeichert, und sie ist keine Einstellung. Während der Code läuft, kann das Dokument Daten über das Netzwerk senden sowie Bilder, Stylesheets, Schriften und Medien in seinem Ordner und den darin enthaltenen Ordnern lesen. Code, der aus dem Web geladen wird, läuft nie.
+- **HTML-Dokumente.** Ein HTML-Dokument öffnet sich statisch: Sein Code läuft nicht, und nichts wird aus dem Web geladen. Enthält ein Dokument Code, der laufen könnte, kannst du für dieses Dokument *Darstellung › Dieses Dokument ausführen* wählen. Sein Code läuft dann, bis du ihn stoppst, das Dokument neu geladen wird oder du das Fenster schließt. Diese Wahl wird nie gespeichert, und sie ist keine Einstellung. Während der Code läuft, kann das Dokument Daten über das Netzwerk senden sowie Bilder, Stylesheets, Schriften und Medien in seinem Ordner und den darin enthaltenen Ordnern lesen. Der laufende Code kann auch Code umfassen, den das Dokument von https-Websites lädt. Dieser Code ist nicht in der Datei enthalten und kann sich jederzeit ändern. Diese Websites sehen die Anfrage, wie jede Website. Code von http-Adressen läuft nicht.
 
 MarsDawn lädt Webinhalte nur über https. Eine einfache http-Adresse wird nie geladen, bei keiner Einstellung, und MarsDawn schreibt sie auch nicht in https um. In einem Markdown-Dokument zeigt die Vorschau an ihrer Stelle einen Platzhalter.
 
@@ -19750,7 +19750,7 @@ En savoir plus : [MCP](/fr/cli/mcp/)
 
 ### Est-il sûr d’ouvrir un HTML qu’on m’a envoyé ?
 
-Par défaut, il s’ouvre de façon statique : son code ne s’exécute pas et rien n’est chargé depuis le web. Si vous choisissez « Présentation › Exécuter ce document », ce document s’exécute et peut envoyer des données sur le réseau et lire les images, feuilles de style, polices et médias de son dossier. Ce choix n’est jamais mémorisé : à la prochaine ouverture, il est de nouveau statique.
+Par défaut, il s’ouvre de façon statique : son code ne s’exécute pas et rien n’est chargé depuis le web. Si vous choisissez « Présentation › Exécuter ce document », ce document s’exécute et peut télécharger et exécuter du code depuis le web, envoyer des données sur le réseau et lire les images, feuilles de style, polices et médias de son dossier. Ce choix n’est jamais mémorisé : à la prochaine ouverture, il est de nouveau statique.
 
 En savoir plus : [Politique de confidentialité](/fr/privacy/#when-marsdawn-uses-the-internet)
 
@@ -20351,7 +20351,7 @@ Du 26 octobre au 8 novembre 2026, MarsDawn mène un court sondage sur Google For
 MarsDawn fonctionne entièrement hors ligne. L’app ne se connecte à Internet **que si vous le choisissez**, pour un document qui fait référence au web ou pour la galerie de thèmes. Pour les documents :
 
 - **Documents Markdown.** Les images web sont bloquées par défaut. Elles ne se chargent qu’après un clic sur *Charger les images* dans l’aperçu, ou si vous activez *Charger automatiquement les images distantes* dans les Réglages. Rien d’autre de ce à quoi un document Markdown fait référence n’est chargé depuis le web.
-- **Documents HTML.** Un document HTML s’ouvre de façon statique : son code ne s’exécute pas et rien n’est chargé depuis le web. Si un document contient du code exécutable, vous pouvez choisir *Présentation › Exécuter ce document* pour ce document. Son propre code s’exécute alors jusqu’à ce que vous l’arrêtiez, que le document se recharge ou que vous fermiez la fenêtre. Ce choix n’est jamais mémorisé, et ce n’est pas un réglage. Pendant l’exécution, le document peut envoyer des données sur le réseau, et lire les images, feuilles de style, polices et médias de son dossier et des dossiers qu’il contient. Le code téléchargé depuis le web ne s’exécute jamais.
+- **Documents HTML.** Un document HTML s’ouvre de façon statique : son code ne s’exécute pas et rien n’est chargé depuis le web. Si un document contient du code exécutable, vous pouvez choisir *Présentation › Exécuter ce document* pour ce document. Son code s’exécute alors jusqu’à ce que vous l’arrêtiez, que le document se recharge ou que vous fermiez la fenêtre. Ce choix n’est jamais mémorisé, et ce n’est pas un réglage. Pendant l’exécution, le document peut envoyer des données sur le réseau, et lire les images, feuilles de style, polices et médias de son dossier et des dossiers qu’il contient. Le code exécuté peut inclure du code que le document télécharge depuis des sites https. Ce code n’est pas dans le fichier et peut changer à tout moment. Ces sites voient la requête, comme tout site web. Le code provenant d’adresses http ne s’exécute pas.
 
 MarsDawn charge le contenu web uniquement en https. Une adresse en http simple n’est jamais chargée, quel que soit le réglage, et MarsDawn ne la réécrit pas en https. Dans un document Markdown, l’aperçu affiche un espace réservé à sa place.
 
@@ -23609,7 +23609,7 @@ Más información: [MCP](/es/cli/mcp/)
 
 ### ¿Es seguro abrir un HTML que me enviaron?
 
-Por omisión se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si eliges «Visualización › Ejecutar este documento», ese documento se ejecuta y puede enviar datos por la red y leer imágenes, hojas de estilo, fuentes y archivos multimedia de su carpeta. Esa elección nunca se recuerda, así que la próxima vez vuelve a abrirse estático.
+Por omisión se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si eliges «Visualización › Ejecutar este documento», ese documento se ejecuta y puede descargar y ejecutar código de la web, enviar datos por la red y leer imágenes, hojas de estilo, fuentes y archivos multimedia de su carpeta. Esa elección nunca se recuerda, así que la próxima vez vuelve a abrirse estático.
 
 Más información: [Política de privacidad](/es/privacy/#when-marsdawn-uses-the-internet)
 
@@ -24210,7 +24210,7 @@ Del 26 de octubre al 8 de noviembre de 2026, MarsDawn realiza una breve encuesta
 MarsDawn funciona totalmente sin conexión. Solo se conecta a internet **cuando tú lo eliges**, para un documento que hace referencia a la web o para la galería de temas. Para los documentos:
 
 - **Documentos Markdown.** Las imágenes web están bloqueadas por omisión. Solo se cargan después de que hagas clic en *Cargar imágenes* en la vista previa, o si activas *Cargar imágenes remotas automáticamente* en Ajustes. Nada más de lo que menciona un documento Markdown se carga desde la web.
-- **Documentos HTML.** Un documento HTML se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si un documento contiene código que podría ejecutarse, puedes elegir *Visualización › Ejecutar este documento* para ese documento. Su propio código se ejecuta entonces hasta que lo detengas, el documento se vuelva a cargar o cierres la ventana. Esa elección nunca se recuerda y no es un ajuste. Mientras se ejecuta, el documento puede enviar datos por la red y leer imágenes, hojas de estilo, tipos de letra y archivos multimedia de su carpeta y de las carpetas que contiene. El código descargado de la web nunca se ejecuta.
+- **Documentos HTML.** Un documento HTML se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si un documento contiene código que podría ejecutarse, puedes elegir *Visualización › Ejecutar este documento* para ese documento. Su código se ejecuta entonces hasta que lo detengas, el documento se vuelva a cargar o cierres la ventana. Esa elección nunca se recuerda y no es un ajuste. Mientras se ejecuta, el documento puede enviar datos por la red y leer imágenes, hojas de estilo, tipos de letra y archivos multimedia de su carpeta y de las carpetas que contiene. El código que se ejecuta puede incluir código que el documento descarga de sitios https. Ese código no está en el archivo y puede cambiar en cualquier momento. Esos sitios ven la solicitud, como cualquier sitio web. El código de direcciones http no se ejecuta.
 
 MarsDawn carga contenido web solo por https. Una dirección http simple nunca se carga, con ningún ajuste, y MarsDawn no la reescribe a https. En un documento Markdown, la vista previa muestra un marcador de posición en su lugar.
 
@@ -27468,7 +27468,7 @@ MarsDawn 자체는 아무것도 보내지 않습니다. 스킬은 지침을 적�
 
 ### 다른 사람이 보낸 HTML을 열어도 안전한가요?
 
-기본적으로 정적인 상태로 열려 코드가 실행되지 않고 웹에서 아무것도 불러오지 않습니다. ‘보기 › 이 문서 실행’을 선택하면 그 문서가 실행되어 네트워크로 데이터를 보내거나 같은 폴더의 이미지, 스타일시트, 글꼴, 미디어를 읽을 수 있습니다. 이 선택은 기억되지 않으므로 다음에 열 때는 다시 정적인 상태입니다.
+기본적으로 정적인 상태로 열려 코드가 실행되지 않고 웹에서 아무것도 불러오지 않습니다. ‘보기 › 이 문서 실행’을 선택하면 그 문서가 실행되어 웹에서 코드를 다운로드해 실행하거나 네트워크로 데이터를 보내거나 같은 폴더의 이미지, 스타일시트, 글꼴, 미디어를 읽을 수 있습니다. 이 선택은 기억되지 않으므로 다음에 열 때는 다시 정적인 상태입니다.
 
 자세히: [개인정보 처리방침](/ko/privacy/#when-marsdawn-uses-the-internet)
 
@@ -28069,7 +28069,7 @@ Mac, iPhone, iPad용 Markdown 앱 MarsDawn이 사용자의 정보를 어떻게 �
 MarsDawn은 완전히 오프라인으로 작동합니다. 웹을 참조하는 문서 또는 테마 갤러리에 대해 **사용자가 선택한 경우에만** 인터넷에 연결합니다. 문서의 경우는 다음과 같습니다.
 
 - **Markdown 문서.** 웹 이미지는 기본적으로 차단됩니다. 미리보기에서 *이미지 불러오기*를 클릭하거나 설정에서 *원격 이미지 자동으로 불러오기*를 켠 경우에만 불러옵니다. 그 외에 Markdown 문서가 참조하는 어떤 것도 웹에서 불러오지 않습니다.
-- **HTML 문서.** HTML 문서는 정적인 상태로 열립니다. 코드가 실행되지 않으며 웹에서 아무것도 불러오지 않습니다. 실행될 수 있는 코드가 문서에 포함되어 있으면, 해당 문서에 대해 *보기 › 이 문서 실행*을 선택할 수 있습니다. 그러면 사용자가 중단하거나, 문서가 다시 로드되거나, 윈도우를 닫을 때까지 문서 자체의 코드가 실행됩니다. 이 선택은 기억되지 않으며, 설정 항목도 아닙니다. 실행되는 동안 문서는 네트워크로 데이터를 보낼 수 있고, 문서가 있는 폴더와 그 하위 폴더의 이미지, 스타일시트, 서체 및 미디어를 읽을 수 있습니다. 웹에서 다운로드한 코드는 절대 실행되지 않습니다.
+- **HTML 문서.** HTML 문서는 정적인 상태로 열립니다. 코드가 실행되지 않으며 웹에서 아무것도 불러오지 않습니다. 실행될 수 있는 코드가 문서에 포함되어 있으면, 해당 문서에 대해 *보기 › 이 문서 실행*을 선택할 수 있습니다. 그러면 사용자가 중단하거나, 문서가 다시 로드되거나, 윈도우를 닫을 때까지 문서의 코드가 실행됩니다. 이 선택은 기억되지 않으며, 설정 항목도 아닙니다. 실행되는 동안 문서는 네트워크로 데이터를 보낼 수 있고, 문서가 있는 폴더와 그 하위 폴더의 이미지, 스타일시트, 서체 및 미디어를 읽을 수 있습니다. 실행되는 코드에는 문서가 https 사이트에서 다운로드하는 코드도 포함될 수 있습니다. 이 코드는 파일 안에 없으며 언제든 바뀔 수 있습니다. 해당 사이트는 다른 웹사이트와 마찬가지로 요청을 받습니다. http 주소의 코드는 실행되지 않습니다.
 
 MarsDawn은 https로만 웹 콘텐츠를 불러옵니다. 일반 http 주소는 어떤 설정에서도 불러오지 않으며, MarsDawn이 이를 https로 바꿔 쓰지도 않습니다. Markdown 문서에서는 미리보기가 그 자리에 자리 표시자를 보여줍니다.
 
