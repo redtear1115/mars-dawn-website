@@ -1162,8 +1162,8 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                           'P3': ['Is it safe to open HTML someone sent me?',
                                  "By default it opens static: its code doesn't run and nothing loads from the web. If you choose View › Run This "
                                  'Document, that document runs, and it can download and run code from the web, send data over the network and read '
-                                 'images, stylesheets, fonts and media '
-                                 'in its folder. The choice is never remembered, so it opens static again next time.',
+                                 'images, stylesheets, fonts and media in its folder. The choice is never remembered, so it opens static again next '
+                                 'time.',
                                  'More: <a href="/privacy/#when-marsdawn-uses-the-internet">Privacy Policy</a>'],
                           'P4': ["Is the site's analytics cookie related to the app?",
                                  'No. The app and this website are separate: the app collects nothing, and a visit can be recorded only on '
@@ -1192,8 +1192,7 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                                       '詳見：<a href="/zh-hant/cli/mcp/">MCP</a>'],
                                'P3': ['打開別人傳給我的 HTML 安全嗎？',
                                       '預設開啟時是靜態的：程式碼不會執行，也不會從網路載入任何東西。若你選擇「顯示方式 › '
-                                      '執行這份文件」，這份文件就會執行，可以下載並執行網路上的程式碼、透過網路傳送資料，並讀取它所在資料夾裡的圖片、樣式表、字型與媒體檔案。這個選擇不會被'
-                                      '記住，下次打開又是靜態的。',
+                                      '執行這份文件」，這份文件就會執行，可以下載並執行網路上的程式碼、透過網路傳送資料，並讀取它所在資料夾裡的圖片、樣式表、字型與媒體檔案。這個選擇不會被記住，下次打開又是靜態的。',
                                       '詳見：<a href="/zh-hant/privacy/#when-marsdawn-uses-the-internet">隱私權政策</a>'],
                                'P4': ['網站的分析 cookie 和 App 有關嗎？',
                                       '沒有關係。App 和這個網站是兩件事：App 不收集資料，會記下造訪的只有 marsdawn.southern-light.dev。網站的 Google Analytics '
@@ -1221,8 +1220,7 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                                       '详见：<a href="/zh-hans/cli/mcp/">MCP</a>'],
                                'P3': ['打开别人发来的 HTML 安全吗？',
                                       '默认打开时是静态的：代码不会运行，也不会从网络加载任何东西。如果你选择“显示 › '
-                                      '运行这份文稿”，这份文稿就会运行，可以下载并运行网络上的代码、通过网络发送数据，并读取它所在文件夹里的图片、样式表、字体与媒体文件。这个选择不会被记'
-                                      '住，下次打开又是静态的。',
+                                      '运行这份文稿”，这份文稿就会运行，可以下载并运行网络上的代码、通过网络发送数据，并读取它所在文件夹里的图片、样式表、字体与媒体文件。这个选择不会被记住，下次打开又是静态的。',
                                       '详见：<a href="/zh-hans/privacy/#when-marsdawn-uses-the-internet">隐私政策</a>'],
                                'P4': ['网站的分析 cookie 和 App 有关吗？',
                                       '没有关系。App 和这个网站是两回事：App 不收集数据，会记录访问的只有 marsdawn.southern-light.dev。网站的 Google Analytics '
@@ -1251,8 +1249,7 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                                  'はそれを管理せず、説明もしません。',
                                  '詳しくは：<a href="/ja/cli/mcp/">MCP</a>'],
                           'P3': ['送られてきた HTML を開いても安全ですか？',
-                                 '初期状態では静的に開き、コードは実行されず、Web からも何も読み込まれません。「表示 › '
-                                 'この書類を実行」を選ぶと、その文書が実行され、Web '
+                                 '初期状態では静的に開き、コードは実行されず、Web からも何も読み込まれません。「表示 › この書類を実行」を選ぶと、その文書が実行され、Web '
                                  'からコードをダウンロードして実行したり、ネットワーク経由でデータを送ったり、同じフォルダの画像、スタイルシート、フォント、メディアを読んだりできるようになります。この選択は記憶されないので、次に開くときはまた静的です。',
                                  '詳しくは：<a href="/ja/privacy/#when-marsdawn-uses-the-internet">プライバシーポリシー</a>'],
                           'P4': ['サイトの分析用クッキーはアプリと関係がありますか？',
@@ -1290,10 +1287,9 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                                  'Mehr dazu: <a href="/de/cli/mcp/">MCP</a>'],
                           'P3': ['Ist es sicher, HTML zu öffnen, das mir jemand geschickt hat?',
                                  'Standardmäßig öffnet es sich statisch: Sein Code läuft nicht, und nichts wird aus dem Web geladen. Wählst du '
-                                 '„Darstellung › Dieses Dokument ausführen“, läuft dieses Dokument und kann Code aus dem Web laden und ausführen,'
-                                 ' Daten über das Netzwerk senden sowie '
-                                 'Bilder, Stylesheets, Schriften und Medien in seinem Ordner lesen. Die Wahl wird nie gespeichert, beim nächsten '
-                                 'Öffnen ist es wieder statisch.',
+                                 '„Darstellung › Dieses Dokument ausführen“, läuft dieses Dokument und kann Code aus dem Web laden und ausführen, '
+                                 'Daten über das Netzwerk senden sowie Bilder, Stylesheets, Schriften und Medien in seinem Ordner lesen. Die Wahl '
+                                 'wird nie gespeichert, beim nächsten Öffnen ist es wieder statisch.',
                                  'Mehr dazu: <a href="/de/privacy/#when-marsdawn-uses-the-internet">Datenschutzrichtlinie</a>'],
                           'P4': ['Hat das Analyse-Cookie der Website mit der App zu tun?',
                                  'Nein. App und Website sind getrennt: Die App erfasst nichts, und ein Besuch kann nur auf '
@@ -1334,9 +1330,9 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                           'P3': ['Est-il sûr d’ouvrir un HTML qu’on m’a envoyé\xa0?',
                                  'Par défaut, il s’ouvre de façon statique\xa0: son code ne s’exécute pas et rien n’est chargé depuis le web. Si '
                                  'vous choisissez «\xa0Présentation › Exécuter ce document\xa0», ce document s’exécute et peut télécharger et '
-                                 'exécuter du code depuis le web, envoyer des données sur le réseau et lire les images, feuilles de style, '
-                                 'polices et médias de son dossier. Ce choix n’est jamais '
-                                 'mémorisé\xa0: à la prochaine ouverture, il est de nouveau statique.',
+                                 'exécuter du code depuis le web, envoyer des données sur le réseau et lire les images, feuilles de style, polices '
+                                 'et médias de son dossier. Ce choix n’est jamais mémorisé\xa0: à la prochaine ouverture, il est de nouveau '
+                                 'statique.',
                                  'En savoir plus\xa0: <a href="/fr/privacy/#when-marsdawn-uses-the-internet">Politique de confidentialité</a>'],
                           'P4': ['Le cookie de mesure d’audience du site a-t-il un lien avec l’app\xa0?',
                                  'Non. L’app et ce site sont distincts\xa0: l’app ne collecte rien, et une visite ne peut être enregistrée que sur '
@@ -1375,9 +1371,8 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                           'P3': ['¿Es seguro abrir un HTML que me enviaron?',
                                  'Por omisión se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si eliges '
                                  '«Visualización › Ejecutar este documento», ese documento se ejecuta y puede descargar y ejecutar código de la web, '
-                                 'enviar datos por la red y leer '
-                                 'imágenes, hojas de estilo, fuentes y archivos multimedia de su carpeta. Esa elección nunca se recuerda, así que la '
-                                 'próxima vez vuelve a abrirse estático.',
+                                 'enviar datos por la red y leer imágenes, hojas de estilo, fuentes y archivos multimedia de su carpeta. Esa '
+                                 'elección nunca se recuerda, así que la próxima vez vuelve a abrirse estático.',
                                  'Más información: <a href="/es/privacy/#when-marsdawn-uses-the-internet">Política de privacidad</a>'],
                           'P4': ['¿La cookie de analítica del sitio tiene que ver con la app?',
                                  'No. La app y este sitio son cosas distintas: la app no recopila nada y una visita solo puede registrarse en '
@@ -1408,9 +1403,8 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                                  '파일을 읽는 것은 사용자의 에이전트이며, 그 에이전트와 모델 제공자가 파일을 어떻게 다루는지는 해당 에이전트의 정책을 따릅니다. MarsDawn은 이를 관리하지도, 설명하지도 않습니다.',
                                  '자세히: <a href="/ko/cli/mcp/">MCP</a>'],
                           'P3': ['다른 사람이 보낸 HTML을 열어도 안전한가요?',
-                                 '기본적으로 정적인 상태로 열려 코드가 실행되지 않고 웹에서 아무것도 불러오지 않습니다. ‘보기 › 이 문서 실행’을 선택하면 그 문서가 실행되어 웹에서 코드를 다운로드해 실행하거나 네트워크로 '
-                                 '데이터를 보내거나 같은 폴더의 이미지, '
-                                 '스타일시트, 글꼴, 미디어를 읽을 수 있습니다. 이 선택은 기억되지 않으므로 다음에 열 때는 다시 정적인 상태입니다.',
+                                 '기본적으로 정적인 상태로 열려 코드가 실행되지 않고 웹에서 아무것도 불러오지 않습니다. ‘보기 › 이 문서 실행’을 선택하면 그 문서가 실행되어 웹에서 코드를 다운로드해 실행하거나 네트워크로 데이터를 '
+                                 '보내거나 같은 폴더의 이미지, 스타일시트, 글꼴, 미디어를 읽을 수 있습니다. 이 선택은 기억되지 않으므로 다음에 열 때는 다시 정적인 상태입니다.',
                                  '자세히: <a href="/ko/privacy/#when-marsdawn-uses-the-internet">개인정보 처리방침</a>'],
                           'P4': ['웹사이트의 분석 쿠키가 앱과 관련이 있나요?',
                                  '아니요. 앱과 이 웹사이트는 별개입니다. 앱은 아무것도 수집하지 않으며, 방문이 기록될 수 있는 곳은 marsdawn.southern-light.dev뿐입니다. 사이트의 Google Analytics는 '
