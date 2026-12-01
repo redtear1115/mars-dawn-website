@@ -4831,9 +4831,50 @@ OPEN_MD_KEPT = {'en': {'opening_html': 'A <code>.md</code> file is plain text. T
                                  'href="/zh-hant/vs/markdown-preview-tools/">比較一下</a>。',
                                  '放在 HackMD 的筆記：<a href="/zh-hant/from-hackmd/">從 HackMD 搬到 Mac</a>。']}}
 OPEN_MD = {loc: {**approved_copy.OPEN_MD[loc], **OPEN_MD_KEPT[loc]} for loc in OPEN_MD_KEPT}
+# Website #409: the owner-approved English rewrite, issue comment 7248473013 (title option A, comment
+# 7248503454), written here by a script from the comment's text, not retyped. English only: iphone_h2,
+# iphone and faq_extra are optional keys the other locales don't have; the old opening paragraph is dropped.
+OPEN_MD_409_EN = {
+    'title': 'How to open a Markdown file on Mac and iPhone · MarsDawn',
+    'description': 'How to open a Markdown file: on a Mac, choose File > Open... in MarsDawn, or '
+                   'double-click the .md file. On iPhone, tap Open and pick the file.',
+    'h1': 'How to open a Markdown file.',
+    'short': 'Here is how to open a Markdown file. On a Mac, choose File ▸ Open… (⌘O) in MarsDawn, or '
+             'double-click the `.md` file if MarsDawn is the app set for that type. On iPhone, open '
+             'MarsDawn, tap Open, and pick the file. You read the rendered page. On iPhone, a locked '
+             'MarsDawn does not show the file. A `.md` file is plain text, so a text editor shows the `#` '
+             'and `**` marks instead of headings and bold.',
+    'steps_h2': 'Open a Markdown file on a Mac',
+    'steps': '1. **Open it in MarsDawn.** Choose File ▸ Open… (⌘O) and select the file. Or, in Finder, '
+             'Control-click the file, choose Open With, then MarsDawn.\n'
+             '2. **Make MarsDawn the app for this type.** In Finder, select the file, choose File ▸ Get '
+             'Info (⌘I), set Open with to MarsDawn, and click Change All…. MarsDawn opens `.md`, '
+             '`.markdown`, `.mdown`, `.mkd` and `.mkdn` files. It needs macOS 26 or later.\n'
+             '3. **Preview it without opening a window.** In Finder, select the file and press Space. With '
+             'MarsDawn installed, its Quick Look preview draws the page, diagrams included.',
+    'iphone_h2': 'Open a Markdown file on iPhone',
+    'iphone': 'MarsDawn on iPhone and iPad reads the file. It does not edit it. The file has to already be '
+              'somewhere the iPhone can open, such as iCloud Drive. MarsDawn does not keep its own copy. '
+              'It needs iOS 26 or iPadOS 26 or later.\n'
+              '\n'
+              '1. Open MarsDawn. On the home screen, tap Open.\n'
+              '2. Pick the `.md` file. MarsDawn shows the rendered page.\n'
+              '3. The file is listed under Recents. Tap it to open it again. On iPhone, Open is not in the '
+              'toolbar while a file is open. Go back to the home screen to open a different file.\n'
+              '\n'
+              'On iPad, Open stays in the toolbar while a file is open. If MarsDawn is locked, it does not '
+              'show the file. The bundled sample is the exception.',
+    'opening_html': '',
+    'faq_extra': [   [   'How do I open a Markdown file?',
+                         'On a Mac, choose File ▸ Open… (⌘O) in MarsDawn, or double-click the `.md` file '
+                         'if MarsDawn is the app set for that type. On iPhone, open MarsDawn, tap Open, '
+                         'and pick the file. MarsDawn on iPhone reads the file and does not edit it.']],
+}
+OPEN_MD["en"].update(OPEN_MD_409_EN)
 MERMAID = approved_copy.MERMAID
 # The kept list of "Next" links is as long as a locale's old page had it; it is not part of the shape.
-_OPEN_MD_NOT_SHAPE = ("next_items_html",)
+# The iPhone section and extra FAQ are optional and currently English only.
+_OPEN_MD_NOT_SHAPE = ("next_items_html", "iphone_h2", "iphone", "faq_extra")
 
 
 def _without(copy: dict, keys: tuple) -> dict:
@@ -7644,6 +7685,11 @@ def add_toc(locale: str, slug: str, html: str) -> str:
     return html[:cut] + toc + html[cut:]
 
 
+# Keep published anchors when English headings are reworded so existing links still work.
+# Other locales use the same English anchors and keep their ids too (website #409).
+PUBLISHED_H2_IDS = {"Open a Markdown file on a Mac": "open-a-md-file-on-your-mac"}
+
+
 def add_h2_ids(locale: str, slug: str, page: dict, html: str) -> str:
     """Give each section of a page a stable anchor, named from the English heading so a link works
     in every language. Skipped where a locale's sections don't line up one for one with English."""
@@ -7651,7 +7697,9 @@ def add_h2_ids(locale: str, slug: str, page: dict, html: str) -> str:
     if len(re.findall(r"<h2>", page["body"])) != len(heads):
         return html
     for head in heads:
-        anchor = re.sub(r"[^a-z0-9]+", "-", re.sub(r"<[^>]+>", "", head).lower()).strip("-")
+        anchor = PUBLISHED_H2_IDS.get(head) or re.sub(
+            r"[^a-z0-9]+", "-", re.sub(r"<[^>]+>", "", head).lower()
+        ).strip("-")
         html = html.replace("<h2>", f'<h2 id="{anchor}">', 1)
     return html
 
@@ -8239,12 +8287,14 @@ def build_twin(pages: dict, locale: str, slug: str) -> str:
     lines = [body.rstrip(), "", f"## {UI[locale]['more']}", ""]
     for other in others:
         page = pages[(locale, other)]
-        lines.append(f"- [{UI[locale][SLUG_TO_UI_KEY[other]]}]({abs_url(md_path(locale, other))}): {page['description']}")
+        lines.append(f"- [{UI[locale][SLUG_TO_UI_KEY[other]]}]({abs_url(md_path(locale, other))}): "
+                     f"{html_unescape(page['description'])}")
     for other_locale in locales_with(slug):
         if other_locale == locale:
             continue
+        page = pages[(other_locale, slug)]
         lines.append(f"- [{LOCALES[other_locale]['label']}]({abs_url(md_path(other_locale, slug))}): "
-                     f"{pages[(other_locale, slug)]['description']}")
+                     f"{html_unescape(page['description'])}")
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -8265,7 +8315,7 @@ def build_llms_txt(pages: dict) -> str:
             page = pages[(locale, slug)]
             label = UI[locale][SLUG_TO_UI_KEY[slug]]
             url = abs_url(md_path(locale, slug))
-            lines.append(f"- [{label}]({url}): {page['description']}")
+            lines.append(f"- [{label}]({url}): {html_unescape(page['description'])}")
         lines.append("")
     lines.append(f"## {UI['en']['using_cli']}")
     lines.append(
