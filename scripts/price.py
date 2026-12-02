@@ -34,7 +34,7 @@ REGULAR = "4.99"
 SALE = "2.49"
 SALE_LAST_DAY = "2026-11-30"
 PHASES = ("regular", "sale")
-PHASE = "sale"
+PHASE = "regular"
 
 # One line per locale, shown only in the sale phase, on the home page and /pay-once/. Empty until
 # the copy is approved; a sale-phase build with any locale missing fails (sale_line_html).
