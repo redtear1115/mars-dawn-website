@@ -1,20 +1,26 @@
-# How to open .md files on Mac.
+# How to open a Markdown file.
 
-Black Friday: the one-time unlock is half price, USD 2.49 instead of USD 4.99, through 30 November. It returns to USD 4.99 on 1 December. <!-- sale-line -->
+Here is how to open a Markdown file. On a Mac, choose File ▸ Open… (⌘O) in MarsDawn, or double-click the `.md` file if MarsDawn is the app set for that type. On iPhone, open MarsDawn, tap Open, and pick the file. You read the rendered page. On iPhone, a locked MarsDawn does not show the file. A `.md` file is plain text, so a text editor shows the `#` and `**` marks instead of headings and bold.
 
-Double-click it. If your Mac opens it in a text editor and you see `#` and `**` instead of headings and bold, the file is fine: a `.md` file is plain text, and that editor is showing the text as it is. Open it in an app that renders Markdown, such as MarsDawn, and make that app the default so every `.md` file opens there.
+## Open a Markdown file on a Mac
 
-A `.md` file is plain text. The headings, bold words, tables and diagrams are written as marks: `#` for a heading, `**` around bold, pipes for a table, a `mermaid` code block for a diagram. Open it in a plain text editor and you read the marks. To read the page the way its author meant, something has to render it.
+1. **Open it in MarsDawn.** Choose File ▸ Open… (⌘O) and select the file. Or, in Finder, Control-click the file, choose Open With, then MarsDawn.
+2. **Make MarsDawn the app for this type.** In Finder, select the file, choose File ▸ Get Info (⌘I), set Open with to MarsDawn, and click Change All…. MarsDawn opens `.md`, `.markdown`, `.mdown`, `.mkd` and `.mkdn` files. It needs macOS 26 or later.
+3. **Preview it without opening a window.** In Finder, select the file and press Space. With MarsDawn installed, its Quick Look preview draws the page, diagrams included.
 
-## Open a .md file on your Mac
+## Open a Markdown file on iPhone
 
-1. **Double-click the file.** It opens in the app your Mac has set for `.md` files. With no Markdown app, that is often a plain text editor, which shows the marks instead of the page.
-2. **Pick the app yourself.** Control-click the file and choose Open With, then the app. Or choose File ▸ Get Info (⌘I), pick an app under "Open with:", and click "Change All…" so every file of this type opens there. MarsDawn opens `.md`, `.markdown`, `.mdown`, `.mkd` and `.mkdn` files.
-3. **Preview without opening it.** Select the file in Finder and press Space. With MarsDawn installed, Quick Look shows the rendered page, diagrams included.
+MarsDawn on iPhone and iPad reads the file. It does not edit it. The file has to already be somewhere the iPhone can open, such as iCloud Drive. MarsDawn does not keep its own copy. It needs iOS 26 or iPadOS 26 or later.
+
+1. Open MarsDawn. On the home screen, tap Open.
+2. Pick the `.md` file. MarsDawn shows the rendered page.
+3. The file is listed under Recents. Tap it to open it again. On iPhone, Open is not in the toolbar while a file is open. Go back to the home screen to open a different file.
+
+On iPad, Open stays in the toolbar while a file is open. If MarsDawn is locked, it does not show the file. The bundled sample is the exception.
 
 ## Read it in MarsDawn
 
-MarsDawn is a Markdown editor for the Mac. It is free to download from the Mac App Store: try everything for 14 days, then unlock it once for USD 2.49. No subscription, no account. It needs macOS 26 or later.
+MarsDawn is a Markdown editor for the Mac. It is free to download from the Mac App Store: try everything for 14 days, then unlock it once for USD 4.99. No subscription, no account. It needs macOS 26 or later.
 
 [Download MarsDawn free on the Mac App Store](https://apps.apple.com/app/id6812925073)
 
@@ -62,6 +68,10 @@ Yes. In MarsDawn, choose File ▸ Export as PDF… (⌥⌘E) or File ▸ Print�
 
 Yes, that is what MarsDawn is built for. Open the file and read the rendered page next to its source; when the agent revises it, open it again. An agent can also run `marsdawn open plan.md` to open the file in MarsDawn for you. See [Reading what your agent hands back](/reading-agent-output/).
 
+### How do I open a Markdown file?
+
+On a Mac, choose File ▸ Open… (⌘O) in MarsDawn, or double-click the `.md` file if MarsDawn is the app set for that type. On iPhone, open MarsDawn, tap Open, and pick the file. MarsDawn on iPhone reads the file and does not edit it.
+
 ## Next
 
 - Every option of the command-line tool: [Command Line](/cli/).
@@ -72,10 +82,10 @@ Yes, that is what MarsDawn is built for. Open the file and read the rendered pag
 
 ## More
 
-- [MarsDawn](https://marsdawn.southern-light.dev/index.md): Read and review your agent's Markdown, JSON and YAML natively on Mac: live preview, Mermaid, KaTeX, Quick Look, PDF export. Free to try, USD 2.49 once.
+- [MarsDawn](https://marsdawn.southern-light.dev/index.md): Read and review your agent's Markdown, JSON and YAML natively on Mac: live preview, Mermaid, KaTeX, Quick Look, PDF export. Free to try, USD 4.99 once.
 - [Features](https://marsdawn.southern-light.dev/features/index.md): A native Mac editor for Markdown, JSON and YAML: live preview, Mermaid and math, themes, plus clean PDF and print pages for meetings and records.
 - [Your writing stays on your Mac](https://marsdawn.southern-light.dev/yours/index.md): MarsDawn has no account, no sync and no cloud. Your Markdown documents stay on your Mac, in the files and folders you choose.
-- [Try free, pay once](https://marsdawn.southern-light.dev/pay-once/index.md): MarsDawn is free to download. Try everything for 14 days, then unlock it once for USD 2.49. No subscription, no account.
+- [Try free, pay once](https://marsdawn.southern-light.dev/pay-once/index.md): MarsDawn is free to download. Try everything for 14 days, then unlock it once for USD 4.99. No subscription, no account.
 - [Print & PDF](https://marsdawn.southern-light.dev/pdf/index.md): Preview your Markdown, then print it or save it as a PDF on your Mac, in Document, Handbook or Handout layout, with diagrams and code colors intact.
 - [A Mac app](https://marsdawn.southern-light.dev/native/index.md): A Markdown editor that is a real Mac app: native windows and tabs, autosave, version history, Quick Look in Finder and a text editor that behaves like a Mac.
 - [What MarsDawn doesn't do](https://marsdawn.southern-light.dev/limits/index.md): No sync, no editing on iPhone or iPad, no plugins, no accounts. Themes, but no custom CSS. Know before you buy.
@@ -87,7 +97,7 @@ Yes, that is what MarsDawn is built for. Open the file and read the rendered pag
 - [Move from HackMD to your Mac](https://marsdawn.southern-light.dev/from-hackmd/index.md): Download your HackMD notes as .md files and read them in MarsDawn on your Mac. How to download every note, use a GitHub repo, and keep your images working.
 - [Markdown to PDF](https://marsdawn.southern-light.dev/markdown-to-pdf/index.md): Convert Markdown to PDF on a Mac with the free marsdawn command-line tool. Install it with Homebrew and run one command: tables, math, Mermaid and code.
 - [MarsDawn compared: VS Code preview, Obsidian, QLMarkdown, LynxOffice](https://marsdawn.southern-light.dev/vs/index.md): For anyone choosing how to read and review Markdown on a Mac, often what an agent wrote. Every cell below comes from the vendor's own pages or our own check, all on 16 October 2026, except MarsDawn's PDF cell, updated on 7 November 2026; products change, so a cell can go stale. If you spot a mistake, write to the address on Support.
-- [MacMD Viewer vs. MarsDawn](https://marsdawn.southern-light.dev/vs/macmd-viewer/index.md): MacMD Viewer is a read-only Markdown viewer for USD 19.99. MarsDawn edits and previews side by side: free for 14 days, then USD 2.49 once.
+- [MacMD Viewer vs. MarsDawn](https://marsdawn.southern-light.dev/vs/macmd-viewer/index.md): MacMD Viewer is a read-only Markdown viewer for USD 19.99. MarsDawn edits and previews side by side: free for 14 days, then USD 4.99 once.
 - [Best Markdown viewer for Mac (2026)](https://marsdawn.southern-light.dev/best-markdown-viewer-mac/index.md): Eight Markdown viewers for Mac compared by price, Mermaid, math, PDF, live reload, Quick Look and native vs Electron, with who each one suits.
 - [Command Line](https://marsdawn.southern-light.dev/cli/index.md): The free marsdawn command-line tool for Mac: export Markdown to PDF from a shell, a script or an LLM agent, with JSON output. Install it with Homebrew.
 - [marsdawn for agents](https://marsdawn.southern-light.dev/cli/agents/index.md): A reference for AI agents and scripts that call marsdawn to turn Markdown into PDF: commands, JSON output, schemas, exit codes and requirements.
@@ -105,6 +115,7 @@ Yes, that is what MarsDawn is built for. Open the file and read the rendered pag
 - [Agent transparency](https://marsdawn.southern-light.dev/agent-transparency/index.md): Anthropic's guide to building agents asks for transparency: show the planning steps. What it says, what it doesn't, and why the steps usually end up as a Markdown file someone has to read.
 - [Reviewing an agent plan](https://marsdawn.southern-light.dev/reviewing-agent-plans/index.md): A six-step way to review the plan an AI agent hands you before it runs, in about five minutes and in any editor, with a worked example.
 - [Agent design patterns](https://marsdawn.southern-light.dev/agent-design-patterns/index.md): Reflection, tool use, planning and multi-agent collaboration, as Andrew Ng described them, and what each tends to hand back for you to read.
+- [How we test](https://marsdawn.southern-light.dev/how-we-test/index.md): A test passed on one Mac and failed on another. The product was fine; the test was reading the screen's colours. How we layer our tests, and four habits you can copy.
 - [Changelog](https://marsdawn.southern-light.dev/changelog/index.md): What changed in each version of the MarsDawn app and the free marsdawn CLI.
 - [Roadmap](https://marsdawn.southern-light.dev/roadmap/index.md): What's in progress and what's next for MarsDawn on Mac, iPhone and iPad, by version. No dates, and unscheduled ideas are marked.
 - [Editor's reading notes](https://marsdawn.southern-light.dev/reading-notes/index.md): Six short notes on what the people building AI agents actually argue — Anthropic, Chip Huyen, Lilian Weng, Harrison Chase, LangChain and Andrew Ng — and what each one means for the person who has to read what such an agent hands back.
