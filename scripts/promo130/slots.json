@@ -2371,6 +2371,262 @@
        ]
       }
      ]
+    },
+    {
+     "pr": 438,
+     "issue": 421,
+     "note": "Home FAQ P1 and P4 answers: the app collects no usage data by default; optional in-app usage statistics (mars-dawn#747). Final 8-locale text from the #421 phase-2 copy comment.",
+     "comments": [
+      {
+       "id": 7382972682,
+       "role": "final copy, 8 locales",
+       "updated_at": "2026-12-03T15:20:23Z",
+       "sha256": "615afdae673875888124a1560396229b933c9586de32547fc76d0427f511e3dd",
+       "chars": 38622
+      }
+     ],
+     "fields": [
+      {
+       "path": [
+        "stays",
+        "en",
+        "faq",
+        "P1",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "8cb57a4ba956bb45e21a039038fffd10dc9a3c9f3c5301c2c66867044e38b482",
+       "new_sha256": "10455f3fb4e134c755adb6b487ba798eb0873ac84d9e9d07bbffea651dd85a1c",
+       "comments": [
+        7382972682
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "en",
+        "faq",
+        "P4",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "fd3faa4dd09b04ac76da380337bf86fc27aee3c28281cfa4a8bb52435134bdf4",
+       "new_sha256": "998a642f1bd0669210ca4b2bb4b43578afc3c37b3500254473b377f2bdc9cd84",
+       "comments": [
+        7382972682
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "zh-hant",
+        "faq",
+        "P1",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "ca2091f3dda5fb7123473c77d5926f191294045820e799a19747c8ed9df2fc05",
+       "new_sha256": "b72ce70bed0bf990a682c136807591b66d66ac2904cb4a91a68a35cf3af64bd0",
+       "comments": [
+        7382972682
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "zh-hant",
+        "faq",
+        "P4",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "88c55520fd735341b906bad6da543498db3c5fb026eb52e64f852b8f914bcc67",
+       "new_sha256": "e87ab33fa719df801273bc369cdd2ad097d3a23e5fcd2bdea71a3425a5740890",
+       "comments": [
+        7382972682
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "zh-hans",
+        "faq",
+        "P1",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "6de6aef4470be0a467cc8885dbc8e01c493d419ede703c2e6a5214f84449a1ee",
+       "new_sha256": "2231c19a7155897281fdddf4821c187a665303b37d79f4ecb87e32ec2f778a25",
+       "comments": [
+        7382972682
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "zh-hans",
+        "faq",
+        "P4",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "0715feafa19abb9bca65268e11b9c968e5e805a70c5ae3d3925a41e029acb39e",
+       "new_sha256": "1436b717da496b01e3adda24fead0654fd932b0666cfa529189c80c881758260",
+       "comments": [
+        7382972682
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "ja",
+        "faq",
+        "P1",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "3edc41e0a83e854f81446c8e0cceadfb4fb41f98f4e0d2ab2838c1c8cd18e926",
+       "new_sha256": "e5cc36556fc9bd738e90976b8d68cd4a5614965d9e78ec6eb18aed2152108d17",
+       "comments": [
+        7382972682
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "ja",
+        "faq",
+        "P4",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "46a252248f73b6673d31e885bb80d5e9ba4ccc34d41e325c85c759341269f6c5",
+       "new_sha256": "fd9bf511aee34cb393c3727d23dc038dd1145f28a7dcd5a8330a9295e47c3460",
+       "comments": [
+        7382972682
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "ko",
+        "faq",
+        "P1",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "e9cca92ab1de944c40dfbf899632c9387ca81d445599c77facaf856a18ea3346",
+       "new_sha256": "e56ba4c99f8d7e9ab761f5c960ccda31fd99edde455107c28623baa2f91942e5",
+       "comments": [
+        7382972682
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "ko",
+        "faq",
+        "P4",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "c6b6a2dd77395b668b1a67b708dfa8ac25c55c2934e16e58dd7ce23bdd5cc485",
+       "new_sha256": "aeb27620c42c13cdfcbdd05235ec75a6568c6474a21852f50f87cc94e3a19760",
+       "comments": [
+        7382972682
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "de",
+        "faq",
+        "P1",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "7f941f6d2b7de8e79902efd13149c5ca23914c9508003d7f5ace3cc6026ffe66",
+       "new_sha256": "450084efd9d7d8f240e567ee0a18994984711f911d7625fc6e727b565f496be7",
+       "comments": [
+        7382972682
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "de",
+        "faq",
+        "P4",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "bd567602ea29f84fc6ab1536521c98d56a237f302918156c703180eab4c81edf",
+       "new_sha256": "9219b787051d4312c23a73a90ac1b02381231843cd1b8a6f5c931372092244f2",
+       "comments": [
+        7382972682
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "fr",
+        "faq",
+        "P1",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "954f9dd4c345c4ba51292559e9ed075ccb51d4bf4c12c6641114030873bd3bd2",
+       "new_sha256": "5d3a1335ec7bdbe38e7da5a6815fc8c7e9a1b223f0f600f4da507d26a351a1f1",
+       "comments": [
+        7382972682
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "fr",
+        "faq",
+        "P4",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "9ca521e0b22a911daef9f0b16290a66dc541bd7b667d22ebc71b6fb98ae52f6f",
+       "new_sha256": "fe93261d3fea772dc5dba04ae6bdd9c5986319121c664c6e7febc682eab7c047",
+       "comments": [
+        7382972682
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "es",
+        "faq",
+        "P1",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "2e98725ffd6f40958978c1fd48e8baa5bd0892a9e53fc26424dd124b3c73d5bf",
+       "new_sha256": "4ec426e30f7f7e4bd7208a9f46d5fe65e9037226c96169ae44dd01ebe7f5047a",
+       "comments": [
+        7382972682
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "es",
+        "faq",
+        "P4",
+        1
+       ],
+       "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+       "old_sha256": "9022d875c8507ca0145c6821e6e1f82353f1c3b4392e03e3f2e1d5c562a233d1",
+       "new_sha256": "53ebbb9225ef2296f29a088713ad8fb28a9a8860e4a725e42ae84adda0016a15",
+       "comments": [
+        7382972682
+       ]
+      }
+     ]
     }
    ]
   }
@@ -21753,7 +22009,12 @@
     "faq",
     "P1",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "en",
@@ -21948,7 +22209,12 @@
     "faq",
     "P4",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "en",
@@ -22217,7 +22483,12 @@
     "faq",
     "P1",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "zh-hant",
@@ -22442,7 +22713,12 @@
     "faq",
     "P4",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "zh-hant",
@@ -22697,7 +22973,12 @@
     "faq",
     "P1",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "zh-hans",
@@ -22873,7 +23154,12 @@
     "faq",
     "P4",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "zh-hans",
@@ -23142,7 +23428,12 @@
     "faq",
     "P1",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "ja",
@@ -23367,7 +23658,12 @@
     "faq",
     "P4",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "ja",
@@ -23622,7 +23918,12 @@
     "faq",
     "P1",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "de",
@@ -23798,7 +24099,12 @@
     "faq",
     "P4",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "de",
@@ -24053,7 +24359,12 @@
     "faq",
     "P1",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "fr",
@@ -24229,7 +24540,12 @@
     "faq",
     "P4",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "fr",
@@ -24484,7 +24800,12 @@
     "faq",
     "P1",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "es",
@@ -24660,7 +24981,12 @@
     "faq",
     "P4",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "es",
@@ -24915,7 +25241,12 @@
     "faq",
     "P1",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "ko",
@@ -25091,7 +25422,12 @@
     "faq",
     "P4",
     1
-   ]
+   ],
+   "later": {
+    "pr": 438,
+    "commit": "8f1c7b69917bffa869087e6d87b276967e78b0e0",
+    "kind": "comment"
+   }
   },
   {
    "locale": "ko",
