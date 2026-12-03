@@ -2,13 +2,13 @@
 
 Cómo trata tu información MarsDawn, la app de Markdown para Mac, iPhone y iPad.
 
-Última actualización: 2026-10-29
+Última actualización: 2026-12-04
 
-> **La app MarsDawn no recopila ningún dato sobre ti.** No hay cuenta, ni publicidad, ni seguimiento. Tus documentos y tus ajustes se quedan en tus dispositivos.
+> **Por omisión, la app MarsDawn no recopila ningún dato sobre ti.** No hay cuenta ni publicidad. Las estadísticas de uso opcionales permanecen desactivadas hasta que elijas *Compartir*, y tus documentos y tus ajustes se quedan en tus dispositivos.
 
 ## El sitio web
 
-La app y este sitio web son dos cosas distintas. La app no recopila nada. Una visita solo puede registrarse aquí, en marsdawn.southern-light.dev.
+La app y este sitio web son dos cosas distintas. La analítica del sitio web no se aplica a la app, y la app no recopila nada por omisión (las estadísticas de uso opcionales dentro de la app se describen más abajo). Una visita al sitio web solo puede registrarse aquí, en marsdawn.southern-light.dev.
 
 Este sitio usa **Google Analytics 4**, cargado mediante **Google Tag Manager**. Todos los visitantes empiezan con la analítica denegada: el modo de consentimiento (Consent Mode) de Google solo envía un ping sin cookies, sin cookie de analítica y sin identificador persistente, hasta que eliges *Aceptar* en el aviso. Si eliges *Rechazar*, o no eliges nada, todo sigue así; y si eliges *Rechazar* después de haber aceptado, la analítica se desactiva de inmediato y se eliminan las cookies que se indican abajo. Puedes cambiar tu elección en cualquier momento con el enlace «Ajustes de cookies» del pie de cada página. La elección en sí se guarda solo en el almacenamiento local de tu navegador, nunca en una cookie nuestra. Los miembros del equipo también pueden guardar un indicador interno en el almacenamiento local de su navegador mediante un parámetro de URL para que este sitio no cargue Google Tag Manager ni envíe solicitudes de analítica; los visitantes normales no tienen este indicador y no se ven afectados.
 
@@ -23,9 +23,25 @@ Una vez que aceptas, Google Analytics instala sus propias cookies (`_ga` y `_ga_
 - **Dónde se tratan.** Google Tag Manager y Google Analytics los opera Google; tus datos pueden tratarse en Estados Unidos y en otros países donde Google opera.
 - **El proveedor de alojamiento.** Cloudflare aloja el sitio y, como cualquier proveedor de alojamiento, ve tu dirección IP mientras responde a la solicitud. Ese registro pertenece al proveedor. No es la analítica descrita arriba.
 
+## Estadísticas de uso opcionales en la app
+
+Por omisión, la app MarsDawn no recopila ningún dato de uso. En las versiones que ofrecen **Estadísticas de uso** opcionales (introducidas en iOS 1.1.0), la recopilación permanece desactivada a menos que elijas *Compartir* en el aviso de consentimiento o actives *Compartir estadísticas de uso* en Ajustes. Elegir *No compartir*, cerrar el aviso o ignorarlo mantiene la recopilación desactivada y no afecta a ninguna función.
+
+Puedes cambiar tu elección en cualquier momento en Ajustes (*MarsDawn › Ajustes… › Privacidad* en Mac, o el botón Ajustes en la pantalla de inicio en iPhone y iPad). Desactivar *Compartir estadísticas de uso* detiene la recopilación de inmediato, restablece el identificador y los datos de analítica de la app en tu dispositivo y borra el historial de lectura local guardado para contar las reaperturas.
+
+Cuando *Compartir estadísticas de uso* está activado, MarsDawn usa **Google Analytics for Firebase** para registrar:
+
+- **Uso de funciones y tipos de documento.** Eventos generales como abrir o leer un documento (usando intervalos amplios de tiempo activo y profundidad de desplazamiento), usar el esquema, la búsqueda o los enlaces, las acciones de envío a IA (solo por categoría de acción), exportar, imprimir, compartir, pasos de prueba o compra y errores al abrir, junto con el tipo de documento (`md`, `pdf`, `html`, `json`, `yaml`, `txt`, `image` u `other`).
+- **Contexto de la app y del dispositivo.** La versión de la app, la plataforma (`mac` o `ios`), el modelo del dispositivo y la versión del sistema operativo.
+- **Identificador aleatorio de app.** Un identificador de instancia de app de Firebase generado aleatoriamente. No está vinculado a tu identidad ni a tu cuenta de Apple.
+- **Región aproximada.** Una región aproximada deducida de tu dirección IP. La recopilación de datos detallados de la ubicación y del dispositivo está desactivada en Google Analytics.
+- **Estado de compra y licencia.** Tu estado general de licencia (`trial`, `unlocked` o `expired`) y eventos de prueba, compra o restauración. Los datos de pago permanecen en Apple.
+- **Lo que nunca se recopila.** MarsDawn nunca recopila el contenido de los documentos, los nombres de archivo, las rutas de archivo, el texto del portapapeles ni nada de lo que escribes. No se usa para publicidad y no hay seguimiento entre apps. (Para detectar si volviste a abrir un archivo o si cambió en el disco, la app guarda localmente en tu dispositivo un hash SHA-256 con sal de las rutas de archivo abiertas, sus tamaños y fechas de modificación; esa sal, esos hashes y marcas de tiempo nunca salen de tu dispositivo.)
+- **Conservación y tratamiento.** Google conserva estos datos durante 14 meses y después los elimina. Google Analytics for Firebase lo opera Google; los datos pueden tratarse en Estados Unidos y en otros países donde Google opera.
+
 ## Encuesta de lanzamiento
 
-Del 26 de octubre al 8 de noviembre de 2026, MarsDawn realiza una breve encuesta en Formularios de Google. Rellenarla depende de ti, y la propia app sigue sin recopilar nada.
+Del 26 de octubre al 8 de noviembre de 2026, MarsDawn realizó una breve encuesta en Formularios de Google. Rellenarla dependía de ti, y durante la encuesta la propia app no recopiló nada.
 
 - **Qué se recopila.** Tus respuestas y la dirección de correo electrónico que escribas. Nada más.
 - **El correo electrónico.** Se usa para enviar un código a las primeras 500 personas que respondan. Si no marcas la casilla de avisos de novedades, se elimina en los 30 días siguientes al envío de los códigos. Si la marcas, se conserva solo para enviarte correos sobre nuevas versiones de MarsDawn, cada uno con un enlace para darte de baja con un clic, hasta que te des de baja.
@@ -45,7 +61,7 @@ Del 26 de octubre al 8 de noviembre de 2026, MarsDawn realiza una breve encuesta
 MarsDawn funciona totalmente sin conexión. Solo se conecta a internet **cuando tú lo eliges**, para un documento que hace referencia a la web o para la galería de temas. Para los documentos:
 
 - **Documentos Markdown.** Las imágenes web están bloqueadas por omisión. Solo se cargan después de que hagas clic en *Cargar imágenes* en la vista previa, o si activas *Cargar imágenes remotas automáticamente* en Ajustes. Nada más de lo que menciona un documento Markdown se carga desde la web.
-- **Documentos HTML.** Un documento HTML se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si un documento contiene código que podría ejecutarse, puedes elegir *Visualización › Ejecutar este documento* para ese documento. Su propio código se ejecuta entonces hasta que lo detengas, el documento se vuelva a cargar o cierres la ventana. Esa elección nunca se recuerda y no es un ajuste. Mientras se ejecuta, el documento puede enviar datos por la red y leer imágenes, hojas de estilo, tipos de letra y archivos multimedia de su carpeta y de las carpetas que contiene. El código descargado de la web nunca se ejecuta.
+- **Documentos HTML.** Un documento HTML se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si un documento contiene código que podría ejecutarse, puedes elegir *Visualización › Ejecutar este documento* para ese documento. Su código se ejecuta entonces hasta que lo detengas, el documento se vuelva a cargar o cierres la ventana. Esa elección nunca se recuerda y no es un ajuste. Mientras se ejecuta, el documento puede enviar datos por la red y leer imágenes, hojas de estilo, tipos de letra y archivos multimedia de su carpeta y de las carpetas que contiene. El código que se ejecuta puede incluir código que el documento descarga de sitios https. Ese código no está en el archivo y puede cambiar en cualquier momento. Esos sitios ven la solicitud, como cualquier sitio web. El código de direcciones http no se ejecuta.
 
 MarsDawn carga contenido web solo por https. Una dirección http simple nunca se carga, con ningún ajuste, y MarsDawn no la reescribe a https. En un documento Markdown, la vista previa muestra un marcador de posición en su lugar.
 
@@ -70,7 +86,7 @@ La herramienta de línea de comandos opcional `marsdawn`, que se distribuye por 
 
 ## Menores
 
-La app MarsDawn no recopila datos de nadie, menores incluidos. Una visita registrada en el sitio web no es una cuenta y no se usa para identificar a nadie.
+Por omisión, la app MarsDawn no recopila datos de nadie, menores incluidos. Incluso cuando las estadísticas de uso opcionales están activadas, la app no recopila cuenta, nombre ni perfil personal, y solo registra los datos de uso descritos arriba. Una visita registrada en el sitio web no es una cuenta y no se usa para identificar a nadie.
 
 ## Compras
 

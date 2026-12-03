@@ -156,7 +156,7 @@ Yes. The free marsdawn command-line tool has an open command that opens a Markdo
 
 ### Does MarsDawn upload my documents?
 
-No. The app never uploads your documents, collects no data about you and has no account; your documents and settings stay on your Mac. If a document refers to the web and you load that content, your Mac fetches it from the servers that host it, and MarsDawn's developer receives none of it.
+No. The app never uploads your documents, collects no usage data by default and has no account; your documents and settings stay on your Mac (optional usage statistics stay off unless you choose Share). If a document refers to the web and you load that content, your Mac fetches it from the servers that host it, and MarsDawn's developer receives none of it.
 
 More: [Privacy Policy](/privacy/#what-stays-on-your-mac)
 
@@ -168,13 +168,13 @@ More: [MCP](/cli/mcp/)
 
 ### Is it safe to open HTML someone sent me?
 
-By default it opens static: its code doesn't run and nothing loads from the web. If you choose View › Run This Document, that document runs, and it can send data over the network and read images, stylesheets, fonts and media in its folder. The choice is never remembered, so it opens static again next time.
+By default it opens static: its code doesn't run and nothing loads from the web. If you choose View › Run This Document, that document runs, and it can download and run code from the web, send data over the network and read images, stylesheets, fonts and media in its folder. The choice is never remembered, so it opens static again next time.
 
 More: [Privacy Policy](/privacy/#when-marsdawn-uses-the-internet)
 
 ### Is the site's analytics cookie related to the app?
 
-No. The app and this website are separate: the app collects nothing, and a visit can be recorded only on marsdawn.southern-light.dev. The site's Google Analytics starts denied and sets cookies only after you choose Accept; Cookie settings in the footer changes that. The app's requests for theme files under /themes/ are skipped.
+No. The app and this website are separate: the site's analytics do not apply to the app, the app collects nothing by default (optional in-app usage statistics are explained in the privacy policy), and a website visit can be recorded only on marsdawn.southern-light.dev. The site's Google Analytics starts denied and sets cookies only after you choose Accept; Cookie settings in the footer changes that. The app's requests for theme files under /themes/ are skipped.
 
 More: [Privacy Policy](/privacy/#the-website)
 
@@ -199,7 +199,7 @@ More: [Changelog](/changelog/) · [Roadmap](/roadmap/) · [mars-dawn-kit](https:
 - [A Mac app](https://marsdawn.southern-light.dev/native/index.md): A Markdown editor that is a real Mac app: native windows and tabs, autosave, version history, Quick Look in Finder and a text editor that behaves like a Mac.
 - [What MarsDawn doesn't do](https://marsdawn.southern-light.dev/limits/index.md): No sync, no editing on iPhone or iPad, no plugins, no accounts. Themes, but no custom CSS. Know before you buy.
 - [Support](https://marsdawn.southern-light.dev/support/index.md): Get help with MarsDawn, the Markdown editor for macOS.
-- [Privacy Policy](https://marsdawn.southern-light.dev/privacy/index.md): MarsDawn does not collect personal data. Your documents and settings stay on your Mac.
+- [Privacy Policy](https://marsdawn.southern-light.dev/privacy/index.md): MarsDawn collects no data by default. Optional usage statistics stay off until you consent, and your documents and settings stay on your devices.
 - [How to open .md files on Mac](https://marsdawn.southern-light.dev/view-markdown-on-mac/index.md): How to open a Markdown file: on a Mac, choose File > Open... in MarsDawn, or double-click the .md file. On iPhone, tap Open and pick the file.
 - [Mermaid preview on Mac](https://marsdawn.southern-light.dev/mermaid-preview-mac/index.md): See Mermaid diagrams drawn next to your Markdown on a Mac: live preview, Quick Look and PDF export. A broken diagram shows its error and the line.
 - [Quick Look for Markdown](https://marsdawn.southern-light.dev/quicklook/index.md): MarsDawn's Quick Look renders Markdown in Finder when you press Space, with Mermaid, KaTeX and highlighted code. It keeps working after the trial ends.

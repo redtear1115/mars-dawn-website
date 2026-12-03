@@ -156,7 +156,7 @@ MarsDawn은 에이전트가 쓴 Markdown을 읽고 검토하기 위한 Mac 네�
 
 ### MarsDawn이 내 문서를 업로드하나요?
 
-아니요. 앱은 문서를 업로드하지 않고, 사용자에 관한 데이터를 수집하지 않으며, 계정도 없습니다. 문서와 설정은 Mac에 남습니다. 문서가 웹을 참조하고 그 내용을 불러오기로 선택한 경우에만 Mac이 해당 내용을 호스팅하는 서버에서 직접 가져오며, MarsDawn 개발자는 이 정보를 전혀 받지 않습니다.
+아니요. 앱은 문서를 업로드하지 않고, 기본적으로 사용 데이터도 수집하지 않으며, 계정도 없습니다. 문서와 설정은 Mac에 남습니다(선택적 사용 통계는 ‘공유’를 선택하지 않는 한 꺼져 있습니다). 문서가 웹을 참조하고 그 내용을 불러오기로 선택한 경우에만 Mac이 해당 내용을 호스팅하는 서버에서 직접 가져오며, MarsDawn 개발자는 이 정보를 전혀 받지 않습니다.
 
 자세히: [개인정보 처리방침](/ko/privacy/#what-stays-on-your-mac)
 
@@ -168,13 +168,13 @@ MarsDawn 자체는 아무것도 보내지 않습니다. 스킬은 지침을 적�
 
 ### 다른 사람이 보낸 HTML을 열어도 안전한가요?
 
-기본적으로 정적인 상태로 열려 코드가 실행되지 않고 웹에서 아무것도 불러오지 않습니다. ‘보기 › 이 문서 실행’을 선택하면 그 문서가 실행되어 네트워크로 데이터를 보내거나 같은 폴더의 이미지, 스타일시트, 글꼴, 미디어를 읽을 수 있습니다. 이 선택은 기억되지 않으므로 다음에 열 때는 다시 정적인 상태입니다.
+기본적으로 정적인 상태로 열려 코드가 실행되지 않고 웹에서 아무것도 불러오지 않습니다. ‘보기 › 이 문서 실행’을 선택하면 그 문서가 실행되어 웹에서 코드를 다운로드해 실행하거나 네트워크로 데이터를 보내거나 같은 폴더의 이미지, 스타일시트, 글꼴, 미디어를 읽을 수 있습니다. 이 선택은 기억되지 않으므로 다음에 열 때는 다시 정적인 상태입니다.
 
 자세히: [개인정보 처리방침](/ko/privacy/#when-marsdawn-uses-the-internet)
 
 ### 웹사이트의 분석 쿠키가 앱과 관련이 있나요?
 
-아니요. 앱과 이 웹사이트는 별개입니다. 앱은 아무것도 수집하지 않으며, 방문이 기록될 수 있는 곳은 marsdawn.southern-light.dev뿐입니다. 사이트의 Google Analytics는 거부된 상태로 시작하고, 배너에서 ‘수락’을 선택한 뒤에만 쿠키를 설정하며, 하단의 ‘쿠키 설정’에서 언제든 바꿀 수 있습니다. 앱이 /themes/ 아래 테마 파일을 요청하는 것은 기록하지 않습니다.
+아니요. 앱과 이 웹사이트는 별개입니다. 웹사이트의 분석 설정은 앱에 적용되지 않으며, 앱은 기본적으로 아무것도 수집하지 않습니다(앱 내 선택적 사용 통계는 개인정보 처리방침에서 설명합니다). 웹사이트 방문이 기록될 수 있는 곳은 marsdawn.southern-light.dev뿐입니다. 사이트의 Google Analytics는 거부된 상태로 시작하고, 배너에서 ‘수락’을 선택한 뒤에만 쿠키를 설정하며, 하단의 ‘쿠키 설정’에서 언제든 바꿀 수 있습니다. 앱이 /themes/ 아래 테마 파일을 요청하는 것은 기록하지 않습니다.
 
 자세히: [개인정보 처리방침](/ko/privacy/#the-website)
 
@@ -199,7 +199,7 @@ MarsDawn 자체는 아무것도 보내지 않습니다. 스킬은 지침을 적�
 - [Mac 앱](https://marsdawn.southern-light.dev/ko/native/index.md): 진짜 Mac 앱인 Markdown 편집기. 네이티브 윈도우와 탭, 자동 저장, 버전 기록, Finder의 훑어보기, 그리고 Mac답게 동작하는 텍스트 편집기를 갖췄습니다.
 - [MarsDawn이 하지 않는 일](https://marsdawn.southern-light.dev/ko/limits/index.md): 동기화도, iPhone·iPad에서의 편집도, 플러그인도, 계정도 없습니다. 테마는 바꿀 수 있지만 사용자 지정 CSS는 없습니다. 구입 전에 알아 두세요.
 - [지원](https://marsdawn.southern-light.dev/ko/support/index.md): macOS용 Markdown 편집기 MarsDawn에 관한 도움말입니다.
-- [개인정보 처리방침](https://marsdawn.southern-light.dev/ko/privacy/index.md): MarsDawn은 개인정보를 수집하지 않습니다. 문서와 설정은 사용자의 Mac에 남습니다.
+- [개인정보 처리방침](https://marsdawn.southern-light.dev/ko/privacy/index.md): MarsDawn은 기본적으로 데이터를 수집하지 않습니다. 선택적 사용 통계는 동의하기 전까지 꺼져 있으며, 문서와 설정은 사용자의 기기에 남습니다.
 - [Mac에서 .md 파일 여는 방법](https://marsdawn.southern-light.dev/ko/view-markdown-on-mac/index.md): Mac에서 .md 파일을 여는 방법: 더블 클릭, 기본 앱 지정, Finder 훑어보기. AI 에이전트가 쓴 .md 파일은 MarsDawn에서 렌더링된 모습으로 읽으세요.
 - [Mac에서 Mermaid 미리보기](https://marsdawn.southern-light.dev/ko/mermaid-preview-mac/index.md): Mac에서 Mermaid 다이어그램을 Markdown 옆에 그려서 보세요: 실시간 미리보기, 훑어보기, PDF 내보내기. 다이어그램에 오류가 있으면 오류와 해당 줄이 표시됩니다.
 - [Markdown 훑어보기](https://marsdawn.southern-light.dev/ko/quicklook/index.md): MarsDawn의 훑어보기로 Finder에서 스페이스 바를 누르면 Markdown이 렌더링되어 보입니다. Mermaid, KaTeX, 강조된 코드도 표시됩니다. 체험이 끝난 뒤에도 계속 작동합니다.

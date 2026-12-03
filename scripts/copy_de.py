@@ -268,7 +268,9 @@ FEATURES = {'title': 'Funktionen: ein Markdown-Editor für den Mac, auf einer Se
                          {'h': 'Deine Dateien bleiben deine',
                           'p': 'Es gibt kein Konto, keine Synchronisierung und keine Cloud. '
                                'Dokumente bleiben dort, wo du sie sicherst, und MarsDawn erhebt '
-                               'keine Daten über dich.',
+                               'standardmäßig keine Daten über dich (optionale '
+                               'Nutzungsstatistiken bleiben deaktiviert, solange du sie nicht '
+                               'aktivierst).',
                           'links': ['yours']}]},
               {'id': 'agents',
                'h2': 'Für Agenten und Skripte',
@@ -674,7 +676,7 @@ def build(k) -> dict:
 <ul>
   <li>Es gibt kein Konto, für das du dich registrieren oder bei dem du dich anmelden musst.</li>
   <li>Nichts wird mit einer Cloud synchronisiert. Deine Dokumente bleiben dort, wo du sie sicherst.</li>
-  <li>Nichts wird getrackt. MarsDawn erhebt keinerlei Daten über dich, und das Datenschutzetikett im App Store lautet „Keine Daten erfasst“.</li>
+  <li>Es gibt kein appübergreifendes Tracking. Standardmäßig erhebt MarsDawn keinerlei Daten über dich; optionale Nutzungsstatistiken bleiben deaktiviert, solange du nicht „Teilen“ wählst.</li>
   <li>Bilder aus dem Web bleiben blockiert, bis du sie laden lässt. Wenn du ein Dokument öffnest, erfährt also kein Server, dass du es liest. Lädst du sie doch, dann nur über https.</li>
   <li>Lokale Bilder erscheinen in der Vorschau, sobald du Zugriff auf ihren Ordner erlaubst.</li>
 </ul>
@@ -2458,7 +2460,7 @@ einen Plan, der auf ein Go wartet, oder eine Übergabe zwischen Agenten, die die
 
     pages['privacy'] = {
         "title": 'Datenschutzrichtlinie · MarsDawn',
-        "description": 'MarsDawn erhebt keine personenbezogenen Daten. Deine Dokumente und Einstellungen bleiben auf deinem Mac.',
+        "description": 'MarsDawn erhebt standardmäßig keine Daten. Optionale Nutzungsstatistiken bleiben deaktiviert, bis du zustimmst, und deine Dokumente und Einstellungen bleiben auf deinen Geräten.',
         "body": k.render_legal_body("privacy", "de"),
     }
     pages['support'] = {
