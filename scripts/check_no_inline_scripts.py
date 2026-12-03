@@ -26,6 +26,7 @@
    returns before it creates the GTM <script> unless it runs on the production host (#310) and
    outside an automated browser (navigator.webdriver, #311). Without either guard, local previews
    or Playwright runs load GTM and show up in GA as real visitors.
+   The md-internal guard also skips GTM for flagged browsers (#430).
 
 Usage:
     python3 scripts/check_no_inline_scripts.py [--root public]
@@ -46,8 +47,9 @@ NON_EXECUTABLE_TYPES = {"application/ld+json", "application/json"}
 STYLE_ATTR = re.compile(r'\bstyle\s*=\s*"')
 GTM_LOADER_MARKER = "googletagmanager.com/gtm.js"
 # The guards build_pages.py's GTM_HEAD_SCRIPT checks before it creates the GTM <script>:
-# production host only (GTM_HOSTNAME, #310), and never in an automated browser (#311).
+# skip internal browsers (#430), require the production host (#310), and skip webdriver (#311).
 GTM_LOADER_GUARDS = (
+    "if (mdInternal || ",
     "location.hostname !== 'marsdawn.southern-light.dev'",
     "navigator.webdriver === true",
 )
@@ -187,12 +189,25 @@ def self_test() -> int:
             return 1
         target.write_text(text4, encoding="utf-8")
 
+        # Plant 5: a GTM loader without the md-internal guard.
+        text5 = target.read_text(encoding="utf-8")
+        assert "if (mdInternal || " in text5
+        target.write_text(text5.replace("if (mdInternal || ", "if (", 1), encoding="utf-8")
+        result = check(work)
+        guard_hits = [p for p in result if "GTM loader" in p]
+        if len(guard_hits) == 1 and "if (mdInternal || " in guard_hits[0] and "themes/new" in guard_hits[0]:
+            print("  caught: a planted GTM loader without the md-internal guard")
+        else:
+            print(f"  MISSED: a planted GTM loader without the md-internal guard: {result}", file=sys.stderr)
+            return 1
+        target.write_text(text5, encoding="utf-8")
+
     # Prove the restore worked: the real tree (never touched) is still clean.
     restored = check(ROOT / "public")
     if restored:
         print(f"  MISSED: the real tree is no longer clean: {restored}", file=sys.stderr)
         return 1
-    print("self-test: 4 plants, 0 missed")
+    print("self-test: 5 plants, 0 missed")
     return 0
 
 
@@ -212,7 +227,7 @@ def main() -> int:
         print(f"{len(problems)} problem(s). Move the script to an external file, or the style to a stylesheet -- the CSP allows neither inline. A GTM loader guard problem is fixed in build_pages.py's GTM_HEAD_SCRIPT.")
         return 1
     n = len(list(Path(args.root).rglob("*.html")))
-    print(f"{n} page(s) (plus public/assets/theme-sim/**/*.js) checked: no inline <script> outside the CSP's hashed pair, no style= attribute, GTM loader guarded (host + webdriver), 0 problems")
+    print(f"{n} page(s) (plus public/assets/theme-sim/**/*.js) checked: no inline <script> outside the CSP's hashed pair, no style= attribute, GTM loader guarded (md-internal + host + webdriver), 0 problems")
     return 0
 
 
