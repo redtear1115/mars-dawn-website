@@ -9,7 +9,8 @@ A planned locale is complete when scripts/copy_<l>.py says `COMPLETE = True` (se
 Then, and only then, the built site must have all of this, and each rule fails with its own tag:
 
 - parity:   every en page, its Markdown twin and the 404 page exist under /<l>/ with the same slug;
-            and the other way round, a complete locale has been built;
+            and the other way round, a complete locale has been built. The two English-only PDF
+            answers are exempt from localized file and sitemap parity when absent;
 - unlisted: a locale that is NOT complete leaves no trace: no /<l>/ folder, no hreflang for it, no
             link into it, nothing in the sitemap or llms.txt. This is what keeps English (or half a
             translation) from going live under a German URL;
@@ -39,6 +40,7 @@ BASE_URL = "https://marsdawn.southern-light.dev"
 # catch a mistake in it.
 BASE_PREFIXES = ("zh-hant", "zh-hans", "ja")
 PLANNED = ("de", "fr", "es", "ko")
+EN_ONLY_SLUGS = ("markdown-blank-pdf", "markdown-tables-code-pdf")
 CASES = ("spec", "flowchart", "meeting-notes")
 
 
@@ -85,6 +87,8 @@ def check(root: Path, public: Path) -> list:
             problems.append(f"parity: {locale} is complete (COMPLETE = True in scripts/copy_{locale}.py) but public/{locale}/ has no pages: run scripts/build_pages.py")
             continue
         for slug in slugs:
+            if slug in EN_ONLY_SLUGS and not (folder / slug / "index.html").is_file():
+                continue
             url = f"/{slug}/" if slug else "/"
             for name in ("index.html", "index.md"):
                 if not (folder / slug / name).is_file():

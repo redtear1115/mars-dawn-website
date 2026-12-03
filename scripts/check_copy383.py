@@ -65,6 +65,10 @@ PANEL_SRC = "/assets/screens/06-print-export-868.png"
 PANEL_CANDIDATES = ("/assets/screens/06-print-export-800.png 800w", f"{PANEL_SRC} 868w")
 IMG = {"doc": "layout-document.png", "hb": "layout-handbook-contents.png", "ho": "layout-handout.png"}
 TRAIT_PAGES = ["yours", "pay-once", "limits", "native"]
+PDF_ANSWER_PARAGRAPHS = [
+    'PDF came out blank? See what to check: <a href="/markdown-blank-pdf/">Markdown editor exports a blank PDF: what to check</a>.',
+    'Exporting Markdown with tables and code highlighting: <a href="/markdown-tables-code-pdf/">Exporting Markdown tables and highlighted code to PDF</a>.',
+]
 
 # Daphne's limits: (kind, limit) per column group. kind: "w" words, "c" chars. Columns: en, zh (Hant/Hans), ja, ko, latin (de/fr/es).
 _COL = {"en": 0, "zh-Hant": 1, "zh-Hans": 1, "ja": 2, "ko": 3, "de": 4, "fr": 4, "es": 4}
@@ -240,7 +244,7 @@ def collect(site: Site, locale: str) -> dict:
     out["close"] = (tags_off(ps[1]) if len(ps) > 1 else None, "html closing p")
     ln = re.search(r'<a href="([^"]*)">', ps[1]) if len(ps) > 1 else None
     out["close.href"] = (ln.group(1) if ln else None, "html closing link")
-    out["_np_after_ul"] = (len(ps), "html")
+    out["_paragraphs_after_ul"] = re.findall(r"<p\b[^>]*>(.*?)</p>", main.group(1)[ul.start(2):], re.S) if ul else []
     # the markdown twin
     lines = md.split("\n") if md is not None else None
     out["_md"] = lines
@@ -334,8 +338,17 @@ def run(site: Site, quiet: bool = False):
         want_href = f"/{PREFIX[locale]}cli/"
         emit(got["close.href"][0] == want_href, locale, "close.href", len(want_href), "html closing link",
              "", "" if got["close.href"][0] == want_href else f"got {got['close.href'][0]!r}")
-        nb, npa = got["_nbullets"][0], got["_np_after_ul"][0]
-        emit(nb == 4 and npa == 2, locale, "structure", 0, "html", "", f"{nb} list items (want 4), {npa} paragraphs after the list (want 2)" if not (nb == 4 and npa == 2) else "")
+        paragraphs = got["_paragraphs_after_ul"]
+        nb, npa = got["_nbullets"][0], len(paragraphs)
+        want_npa = 4 if locale == "en" else 2
+        structure_ok = nb == 4 and npa == want_npa
+        emit(structure_ok, locale, "structure", 0, "html", "",
+             "" if structure_ok else f"{nb} list items (want 4), {npa} paragraphs after the list (want {want_npa})")
+        if locale == "en":
+            for i, want in enumerate(PDF_ANSWER_PARAGRAPHS, 2):
+                actual = paragraphs[i] if i < npa else None
+                emit(actual == want, locale, f"pdf_answer.{i - 1}", len(want), "html p after ul",
+                     note="" if actual == want else first_diff(want, actual) if actual is not None else "paragraph not found")
         # og: tags equal the title / description
         emit(got["og_title"][0] == e["title"] + " · MarsDawn", locale, "og_title", len(e["title"]) + 11, "og:title", "", "")
         emit(got["og_desc"][0] == e["meta"], locale, "og_desc", len(e["meta"]), "og:description", "", "")
@@ -430,7 +443,11 @@ def self_test() -> int:
     def first(loc, key):
         return plain(e[loc][key])
 
+    answer = PDF_ANSWER_PARAGRAPHS[0]
     cases = [
+        ("an English PDF answer href changed", swap({pdf["en"]}, lambda t: (answer, answer.replace('href="/markdown-blank-pdf/"', 'href="/pdf/"')))),
+        ("an English PDF answer removed", swap({pdf["en"]}, lambda t: (f"<p>{answer}</p>", ""))),
+        ("an English PDF answer added to Japanese", swap({pdf["ja"]}, lambda t: ("</main>", f"<p>{answer}</p></main>"))),
         ("double space in a step", swap({pdf["en"]}, lambda t: (first("en", "step2")[:5], first("en", "step2")[:5] + " "))),
         ("NBSP turned into a space (fr)", swap({pdf["fr"]}, lambda t: ("\xa0", " "))),
         ("NBSP dropped (de)", swap({pdf["de"]}, lambda t: ("\xa0", ""))),

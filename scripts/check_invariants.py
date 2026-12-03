@@ -6,7 +6,7 @@ Usage:
 
 Two of these hold whatever day it is:
 
-- every locale has exactly the pages en has, so one locale can't quietly fall behind;
+- every locale has the pages en has, except the two English-only PDF answers;
 - every page carries the footer's Mac App Store line, in its own language.
 
 The rest depend on which side of launch the build is on, and the build says which side that is:
@@ -85,6 +85,7 @@ import chrome_parse  # noqa: E402  (reads the header's markup; does not import b
 BUILD_PAGES = ROOT / "scripts" / "build_pages.py"
 
 PREFIX = {"zh-hant/": "zh-hant", "zh-hans/": "zh-hans", "ja/": "ja", "de/": "de", "fr/": "fr", "es/": "es", "ko/": "ko"}
+EN_ONLY_SLUGS = ("markdown-blank-pdf", "markdown-tables-code-pdf")
 NEW_LOCALES = ("de", "fr", "es", "ko")  # served only once their copy is complete (scripts/locales.py)
 
 # The footer's Mac App Store line, per locale, in either phase: (before launch, after launch).
@@ -419,7 +420,7 @@ def main():
     for locale, slugs in by_locale.items():
         if locale == "en" or (locale in NEW_LOCALES and not slugs):
             continue  # de, fr, es and ko are either all there or not built; check_locales.py says which
-        for missing in sorted(by_locale["en"] - slugs):
+        for missing in sorted(by_locale["en"] - slugs - {f"{slug}/index.html" for slug in EN_ONLY_SLUGS}):
             problems.append(f"{locale} is missing {missing}, which en has")
         for extra in sorted(slugs - by_locale["en"]):
             problems.append(f"{locale} has {extra}, which en doesn't")

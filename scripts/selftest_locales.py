@@ -11,7 +11,8 @@ Steps, each printed:
      unship_planned) builds without any of them, and a second build changes nothing; check_hreflang,
      check_links and check_invariants pass on it, and its More group (the header's menu of de, fr, es
      and ko) is empty on every page, so none has details.lang-more or a narrow separator (#247);
-  2. with the fixture's COMPLETE = True it builds again, every en page exists under /de/, a second
+  2. with the fixture's COMPLETE = True it builds again, every translated en page exists under /de/
+     and has a Deutsch-only More group, the English-only pages have neither, a second
      build changes nothing, and check_hreflang, check_links, check_invariants, check_locales,
      check_offers, check_hero and check_legal_render pass on it;
   3. the build refuses a COMPLETE = True locale with a string empty, a key missing, a legal page,
@@ -27,6 +28,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+from check_locales import EN_ONLY_SLUGS
 
 REPO = Path(__file__).resolve().parent.parent
 LOCALE = "de"
@@ -212,8 +215,17 @@ def run() -> int:
         built = tree_hash(pub)
         en_pages = sorted(p.parent.relative_to(pub) for p in pub.rglob("index.html")
                           if p.relative_to(pub).parts[0] not in ("zh-hant", "zh-hans", "ja", "de", "assets"))
-        r.expect(all((pub / "de" / p / "index.html").is_file() for p in en_pages) and len(en_pages) == EXPECTED_PAGE_COUNT,
-                 f"all {len(en_pages)} en pages exist under /de/ with the same slugs")
+        translated_pages = [p for p in en_pages if p.as_posix() not in EN_ONLY_SLUGS]
+        r.expect(all((pub / "de" / p / "index.html").is_file() for p in translated_pages)
+                 and len(translated_pages) == EXPECTED_PAGE_COUNT,
+                 f"all {EXPECTED_PAGE_COUNT} translated pages exist under /de/ with the same slugs")
+        en_only_pages = {pub / slug / "index.html" for slug in EN_ONLY_SLUGS}
+        for slug in EN_ONLY_SLUGS:
+            page = pub / slug / "index.html"
+            r.expect(page.is_file() and not (pub / "de" / slug).exists(),
+                     f"{slug} exists in en and is absent under /de/")
+            r.expect(page.is_file() and all(t not in page.read_text(encoding="utf-8") for t in ("lang-more", "lang-sep")),
+                     f"{slug} has no More group or narrow separator")
         sh(scratch, "scripts/build_pages.py")
         r.expect(tree_hash(pub) == built, "a second build changes nothing")
         home = (pub / "de" / "index.html").read_text(encoding="utf-8")
@@ -230,7 +242,7 @@ def run() -> int:
         for check in checks:
             out = sh(scratch, "scripts/" + check[0], *check[1:])
             r.expect(out.returncode == 0, "passes on it: " + " ".join(check), out.stdout[-800:] + out.stderr[-800:])
-        pages = sorted(pub.rglob("index.html"))
+        pages = sorted(set(pub.rglob("index.html")) - en_only_pages)
         only_de = 0
         for q in pages:
             text = q.read_text(encoding="utf-8")
