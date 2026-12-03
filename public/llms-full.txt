@@ -744,7 +744,7 @@ Last updated 2026-10-29
 
 The app and this website are two different things. The app collects nothing. A visit can be recorded only here, on marsdawn.southern-light.dev.
 
-This site uses **Google Analytics 4**, loaded through **Google Tag Manager**. Every visitor starts with analytics denied: Google's Consent Mode sends only a cookieless ping with no analytics cookie and no persistent identifier, until you choose *Accept* in the banner. Choosing *Decline*, or making no choice at all, keeps it that way, and choosing *Decline* after a prior *Accept* turns analytics back off immediately and removes the cookies below. Change your choice at any time with the "Cookie settings" link in the footer of every page. The choice itself is stored only in your browser's local storage, never in a cookie of ours.
+This site uses **Google Analytics 4**, loaded through **Google Tag Manager**. Every visitor starts with analytics denied: Google's Consent Mode sends only a cookieless ping with no analytics cookie and no persistent identifier, until you choose *Accept* in the banner. Choosing *Decline*, or making no choice at all, keeps it that way, and choosing *Decline* after a prior *Accept* turns analytics back off immediately and removes the cookies below. Change your choice at any time with the "Cookie settings" link in the footer of every page. The choice itself is stored only in your browser's local storage, never in a cookie of ours. Team members can also store an internal flag in their browser's local storage via a URL parameter so this site does not load Google Tag Manager or send analytics requests; regular visitors do not have this flag and are unaffected.
 
 Once you accept, Google Analytics sets its own cookies (`_ga` and `_ga_<measurement id>`) and records:
 
@@ -4769,7 +4769,7 @@ Mac、iPhone 和 iPad 上的 Markdown App MarsDawn 如何處理你的資訊。
 
 App 和這個網站是兩件事。App 不收集資料。會記下造訪的，只有 marsdawn.southern-light.dev。
 
-這個網站使用透過**Google Tag Manager**載入的**Google Analytics 4**。每位訪客一開始的分析狀態都是拒絕：Google 的同意模式只會送出一個沒有 cookie、不含任何持續性識別碼的連線，直到你在橫幅中選擇「接受」為止。選擇「拒絕」，或是不做選擇，都會維持這個狀態；如果先前選過「接受」再改選「拒絕」，分析會立即關閉，下面提到的 cookie 也會被移除。你可以隨時用每一頁頁尾的「Cookie 設定」連結改變選擇；這個選擇只存在你瀏覽器的本機儲存空間裡，不是我們設下的 cookie。
+這個網站使用透過**Google Tag Manager**載入的**Google Analytics 4**。每位訪客一開始的分析狀態都是拒絕：Google 的同意模式只會送出一個沒有 cookie、不含任何持續性識別碼的連線，直到你在橫幅中選擇「接受」為止。選擇「拒絕」，或是不做選擇，都會維持這個狀態；如果先前選過「接受」再改選「拒絕」，分析會立即關閉，下面提到的 cookie 也會被移除。你可以隨時用每一頁頁尾的「Cookie 設定」連結改變選擇；這個選擇只存在你瀏覽器的本機儲存空間裡，不是我們設下的 cookie。團隊成員也可以透過網址參數，在自己瀏覽器的本機儲存空間存入內部旗標，讓網站不載入 Google Tag Manager，也不送出分析請求；一般訪客沒有這個旗標，不受影響。
 
 一旦你按下接受，Google Analytics 就會設定自己的 cookie（`_ga` 與 `_ga_<評估 ID>`），並記錄：
 
@@ -8749,7 +8749,7 @@ Mac、iPhone 和 iPad 上的 Markdown App MarsDawn 如何处理你的信息。
 
 App 和这个网站是两件事。App 不收集数据。会记下访问的，只有 marsdawn.southern-light.dev。
 
-这个网站使用通过**Google Tag Manager**载入的**Google Analytics 4**。每位访客一开始的分析状态都是拒绝：Google 的同意模式只会发送一个没有 cookie、不含任何持续性标识符的连接，直到你在横幅中选择“接受”为止。选择“拒绝”，或是不做选择，都会维持这个状态；如果先前选过“接受”后又改选“拒绝”，分析会立即关闭，下面提到的 cookie 也会被移除。你可以随时用每一页页脚的“Cookie 设置”链接改变选择；这个选择只存在你浏览器的本地存储里，不是我们设下的 cookie。
+这个网站使用通过**Google Tag Manager**载入的**Google Analytics 4**。每位访客一开始的分析状态都是拒绝：Google 的同意模式只会发送一个没有 cookie、不含任何持续性标识符的连接，直到你在横幅中选择“接受”为止。选择“拒绝”，或是不做选择，都会维持这个状态；如果先前选过“接受”后又改选“拒绝”，分析会立即关闭，下面提到的 cookie 也会被移除。你可以随时用每一页页脚的“Cookie 设置”链接改变选择；这个选择只存在你浏览器的本地存储里，不是我们设下的 cookie。团队成员也可以通过网址参数，在自己浏览器的本地存储中存入内部标记，让网站不载入 Google Tag Manager，也不发送分析请求；普通访客没有这个标记，不受影响。
 
 一旦你点击接受，Google Analytics 就会设置自己的 cookie（`_ga` 与 `_ga_<衡量 ID>`），并记录：
 
@@ -12668,7 +12668,7 @@ Mac、iPhone、iPad 向け Markdown アプリ、MarsDawn がどのようにあ�
 
 アプリとこのウェブサイトは別のものです。アプリはデータを収集しません。訪問が記録され得るのは、marsdawn.southern-light.dev だけです。
 
-このサイトは**Google タグマネージャー**経由で読み込まれる**Google アナリティクス 4**を使用しています。訪問者は最初、分析が拒否された状態で始まります。Google の同意モードは、バナーで「同意する」を選ぶまで、クッキーを使わず持続的な識別子も含まない通信だけを送ります。「同意しない」を選んだ場合、または何も選ばなかった場合も、この状態が続きます。以前に「同意する」を選んでいた場合でも、あとから「同意しない」に変更すると、分析はすぐに無効になり、下記のクッキーも削除されます。いつでもフッターの「Cookie 設定」リンクから選択を変更できます。この選択はブラウザのローカルストレージにのみ保存され、当サイト独自のクッキーではありません。
+このサイトは**Google タグマネージャー**経由で読み込まれる**Google アナリティクス 4**を使用しています。訪問者は最初、分析が拒否された状態で始まります。Google の同意モードは、バナーで「同意する」を選ぶまで、クッキーを使わず持続的な識別子も含まない通信だけを送ります。「同意しない」を選んだ場合、または何も選ばなかった場合も、この状態が続きます。以前に「同意する」を選んでいた場合でも、あとから「同意しない」に変更すると、分析はすぐに無効になり、下記のクッキーも削除されます。いつでもフッターの「Cookie 設定」リンクから選択を変更できます。この選択はブラウザのローカルストレージにのみ保存され、当サイト独自のクッキーではありません。また、チームメンバーは URL パラメータを使って自身のブラウザのローカルストレージに内部フラグを保存し、当サイトが Google タグマネージャーを読み込まず、分析リクエストも送信しないようにでき、一般の訪問者にはこのフラグがないため影響はありません。
 
 同意すると、Google アナリティクスは自身のクッキー（`_ga` と `_ga_<測定 ID>`）を設定し、次を記録します。
 
@@ -16586,7 +16586,7 @@ Zuletzt aktualisiert am 2026-10-29
 
 Die App und diese Website sind zwei verschiedene Dinge. Die App erhebt nichts. Ein Besuch kann nur hier erfasst werden, auf marsdawn.southern-light.dev.
 
-Diese Website verwendet **Google Analytics 4**, geladen über den **Google Tag Manager**. Für alle Besucher ist die Analyse zunächst abgelehnt: Der Einwilligungsmodus (Consent Mode) von Google sendet nur einen cookielosen Ping, ohne Analyse-Cookie und ohne dauerhafte Kennung, bis du im Banner *Akzeptieren* wählst. Wählst du *Ablehnen* oder triffst du gar keine Wahl, bleibt es dabei. Wählst du *Ablehnen*, nachdem du zuvor *Akzeptieren* gewählt hast, wird die Analyse sofort wieder abgeschaltet, und die unten genannten Cookies werden entfernt. Du kannst deine Wahl jederzeit über den Link „Cookie-Einstellungen“ in der Fußzeile jeder Seite ändern. Die Wahl selbst wird nur im lokalen Speicher deines Browsers abgelegt, nie in einem Cookie von uns.
+Diese Website verwendet **Google Analytics 4**, geladen über den **Google Tag Manager**. Für alle Besucher ist die Analyse zunächst abgelehnt: Der Einwilligungsmodus (Consent Mode) von Google sendet nur einen cookielosen Ping, ohne Analyse-Cookie und ohne dauerhafte Kennung, bis du im Banner *Akzeptieren* wählst. Wählst du *Ablehnen* oder triffst du gar keine Wahl, bleibt es dabei. Wählst du *Ablehnen*, nachdem du zuvor *Akzeptieren* gewählt hast, wird die Analyse sofort wieder abgeschaltet, und die unten genannten Cookies werden entfernt. Du kannst deine Wahl jederzeit über den Link „Cookie-Einstellungen“ in der Fußzeile jeder Seite ändern. Die Wahl selbst wird nur im lokalen Speicher deines Browsers abgelegt, nie in einem Cookie von uns. Teammitglieder können außerdem über einen URL-Parameter ein internes Flag im lokalen Speicher ihres Browsers ablegen, sodass diese Website den Google Tag Manager nicht lädt und keine Analyseanfragen sendet; reguläre Besucher haben dieses Flag nicht und sind davon nicht betroffen.
 
 Sobald du zustimmst, setzt Google Analytics eigene Cookies (`_ga` und `_ga_<measurement id>`) und erfasst:
 
@@ -20445,7 +20445,7 @@ Dernière mise à jour : 2026-10-29
 
 L’app et ce site web sont deux choses distinctes. L’app ne collecte rien. Une visite ne peut être enregistrée qu’ici, sur marsdawn.southern-light.dev.
 
-Ce site utilise **Google Analytics 4**, chargé via **Google Tag Manager**. Pour chaque visiteur, la mesure d’audience est d’abord refusée : le mode Consentement (Consent Mode) de Google n’envoie qu’un ping sans cookie, sans cookie de mesure et sans identifiant persistant, jusqu’à ce que vous choisissiez *Accepter* dans le bandeau. Si vous choisissez *Refuser*, ou si vous ne faites aucun choix, rien ne change. Choisir *Refuser* après avoir accepté désactive immédiatement la mesure d’audience et supprime les cookies ci-dessous. Vous pouvez modifier votre choix à tout moment avec le lien « Réglages des cookies » en pied de chaque page. Ce choix est enregistré uniquement dans le stockage local de votre navigateur, jamais dans un cookie de notre part.
+Ce site utilise **Google Analytics 4**, chargé via **Google Tag Manager**. Pour chaque visiteur, la mesure d’audience est d’abord refusée : le mode Consentement (Consent Mode) de Google n’envoie qu’un ping sans cookie, sans cookie de mesure et sans identifiant persistant, jusqu’à ce que vous choisissiez *Accepter* dans le bandeau. Si vous choisissez *Refuser*, ou si vous ne faites aucun choix, rien ne change. Choisir *Refuser* après avoir accepté désactive immédiatement la mesure d’audience et supprime les cookies ci-dessous. Vous pouvez modifier votre choix à tout moment avec le lien « Réglages des cookies » en pied de chaque page. Ce choix est enregistré uniquement dans le stockage local de votre navigateur, jamais dans un cookie de notre part. Les membres de l’équipe peuvent également enregistrer un indicateur interne dans le stockage local de leur navigateur via un paramètre d’URL afin que ce site ne charge pas Google Tag Manager et n’envoie pas de requêtes de mesure d’audience ; les visiteurs ordinaires ne disposent pas de cet indicateur et ne sont pas concernés.
 
 Une fois que vous avez accepté, Google Analytics dépose ses propres cookies (`_ga` et `_ga_<measurement id>`) et enregistre :
 
@@ -24304,7 +24304,7 @@ Cómo trata tu información MarsDawn, la app de Markdown para Mac, iPhone y iPad
 
 La app y este sitio web son dos cosas distintas. La app no recopila nada. Una visita solo puede registrarse aquí, en marsdawn.southern-light.dev.
 
-Este sitio usa **Google Analytics 4**, cargado mediante **Google Tag Manager**. Todos los visitantes empiezan con la analítica denegada: el modo de consentimiento (Consent Mode) de Google solo envía un ping sin cookies, sin cookie de analítica y sin identificador persistente, hasta que eliges *Aceptar* en el aviso. Si eliges *Rechazar*, o no eliges nada, todo sigue así; y si eliges *Rechazar* después de haber aceptado, la analítica se desactiva de inmediato y se eliminan las cookies que se indican abajo. Puedes cambiar tu elección en cualquier momento con el enlace «Ajustes de cookies» del pie de cada página. La elección en sí se guarda solo en el almacenamiento local de tu navegador, nunca en una cookie nuestra.
+Este sitio usa **Google Analytics 4**, cargado mediante **Google Tag Manager**. Todos los visitantes empiezan con la analítica denegada: el modo de consentimiento (Consent Mode) de Google solo envía un ping sin cookies, sin cookie de analítica y sin identificador persistente, hasta que eliges *Aceptar* en el aviso. Si eliges *Rechazar*, o no eliges nada, todo sigue así; y si eliges *Rechazar* después de haber aceptado, la analítica se desactiva de inmediato y se eliminan las cookies que se indican abajo. Puedes cambiar tu elección en cualquier momento con el enlace «Ajustes de cookies» del pie de cada página. La elección en sí se guarda solo en el almacenamiento local de tu navegador, nunca en una cookie nuestra. Los miembros del equipo también pueden guardar un indicador interno en el almacenamiento local de su navegador mediante un parámetro de URL para que este sitio no cargue Google Tag Manager ni envíe solicitudes de analítica; los visitantes normales no tienen este indicador y no se ven afectados.
 
 Una vez que aceptas, Google Analytics instala sus propias cookies (`_ga` y `_ga_<measurement id>`) y registra:
 
@@ -28163,7 +28163,7 @@ Mac, iPhone, iPad용 Markdown 앱 MarsDawn이 사용자의 정보를 어떻게 �
 
 앱과 이 웹사이트는 서로 다릅니다. 앱은 아무것도 수집하지 않습니다. 방문 기록이 남을 수 있는 곳은 이곳 marsdawn.southern-light.dev뿐입니다.
 
-이 사이트는 **Google Tag Manager**를 통해 불러오는 **Google Analytics 4**를 사용합니다. 모든 방문자는 분석이 거부된 상태로 시작합니다. 배너에서 *수락*을 선택하기 전까지 Google의 동의 모드(Consent Mode)는 분석 쿠키나 영구 식별자 없이 쿠키 없는 핑만 보냅니다. *거부*를 선택하거나 아무것도 선택하지 않으면 이 상태가 유지되며, 이전에 *수락*한 뒤 *거부*를 선택하면 분석이 즉시 다시 꺼지고 아래의 쿠키가 삭제됩니다. 선택은 모든 페이지 하단의 ‘쿠키 설정’ 링크에서 언제든지 바꿀 수 있습니다. 선택 자체는 브라우저의 로컬 저장소에만 저장되며, 저희 쿠키에는 절대 저장되지 않습니다.
+이 사이트는 **Google Tag Manager**를 통해 불러오는 **Google Analytics 4**를 사용합니다. 모든 방문자는 분석이 거부된 상태로 시작합니다. 배너에서 *수락*을 선택하기 전까지 Google의 동의 모드(Consent Mode)는 분석 쿠키나 영구 식별자 없이 쿠키 없는 핑만 보냅니다. *거부*를 선택하거나 아무것도 선택하지 않으면 이 상태가 유지되며, 이전에 *수락*한 뒤 *거부*를 선택하면 분석이 즉시 다시 꺼지고 아래의 쿠키가 삭제됩니다. 선택은 모든 페이지 하단의 ‘쿠키 설정’ 링크에서 언제든지 바꿀 수 있습니다. 선택 자체는 브라우저의 로컬 저장소에만 저장되며, 저희 쿠키에는 절대 저장되지 않습니다. 또한 팀 구성원은 URL 매개변수를 통해 자신의 브라우저 로컬 저장소에 내부 플래그를 저장하여 이 사이트가 Google Tag Manager를 불러오지 않고 분석 요청도 보내지 않도록 할 수 있으며, 일반 방문자에게는 이 플래그가 없어 영향을 받지 않습니다.
 
 수락하면 Google Analytics가 자체 쿠키(`_ga` 및 `_ga_<measurement id>`)를 설정하고 다음을 기록합니다.
 
