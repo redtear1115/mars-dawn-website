@@ -207,6 +207,9 @@ GTM_CONTAINER_ID = "GTM-KCC7FDWZ"
 # browsers (#311): Playwright's Firefox and WebKit report navigator.webdriver true, and their
 # runs were counted as new users in GA. Playwright MCP's Chromium reports false, but it blocks
 # the GA domains itself; blocking in the test tools (layer 2) is a separate matter.
+#
+# Under option B of #430, browsers flagged with md-internal skip GTM entirely.
+# Use an unflagged browser to verify tracking on production.
 GTM_HOSTNAME = "marsdawn.southern-light.dev"
 CONSENT_STORAGE_KEY = "md-consent"
 
@@ -230,7 +233,15 @@ try {{
 }} catch (e) {{}}"""
 
 GTM_HEAD_SCRIPT = f"""(function(w,d,s,l,i){{
-  if (w.location.hostname !== '{GTM_HOSTNAME}' || w.navigator.webdriver === true) return;
+  var mdInternal = false;
+  try {{
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  }} catch (e) {{}}
+  if (mdInternal || w.location.hostname !== '{GTM_HOSTNAME}' || w.navigator.webdriver === true) return;
   w[l] = w[l] || [];
   w[l].push({{'gtm.start': new Date().getTime(), event: 'gtm.js'}});
   var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';

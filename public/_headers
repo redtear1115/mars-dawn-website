@@ -4,14 +4,15 @@
 # forms, no frames. The only scripts are the site's own (script-src 'self', e.g. consent.js)
 # plus Google Tag Manager and the two small inline scripts in every page's <head> that run
 # before it (Consent Mode default, then the GTM loader) — each allowed by its own sha256
-# hash rather than 'unsafe-inline', so no other inline script can run silently. connect-src
+# hash rather than 'unsafe-inline', so no other inline script can run silently.
+# The GTM loader skips browsers flagged with md-internal (?md-internal=1, #430). connect-src
 # and img-src carry GTM's/GA4's own pings and hits; there is no frame-src because the site
 # never embeds the GTM noscript <iframe> (see README's Editing/analytics note): that iframe
 # would fire before the visitor has made any consent choice. Recompute the hashes (see
 # scripts/build_pages.py, consent_head_html) if either inline script's text ever changes.
 # GA4 also posts some hits to www.google.com/g/collect (issue #350).
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-ylEE22n2STTXrv3UyLAJppGxBgV21fP9wtwHyTalatg=' 'sha256-e2jUmcP+ZvrlClwFjlJ34ekYh0iogrdKjUL1ZZSG7G0='; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; media-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-ylEE22n2STTXrv3UyLAJppGxBgV21fP9wtwHyTalatg=' 'sha256-u5PInhsHD1pKWa0QoH1m3I2qqZw4tCMIpNzo3/f9nYY='; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; media-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY
