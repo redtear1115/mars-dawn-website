@@ -580,6 +580,10 @@ Every layout can be printed or saved as a PDF.
 On iPhone and iPad, version 1.0.2 and later can print a Markdown document.
 
 The free [marsdawn command-line tool](/cli/) uses the same exporter, so scripts and AI agents get the same PDF.
+
+PDF came out blank? See what to check: [Markdown editor exports a blank PDF: what to check](/markdown-blank-pdf/).
+
+Exporting Markdown with tables and code highlighting: [Exporting Markdown tables and highlighted code to PDF](/markdown-tables-code-pdf/).
 ---
 
 ## A Mac app
@@ -1257,6 +1261,131 @@ marsdawn export plan.md --theme classic --paper letter -o handout.pdf
 - To have a coding agent do this for you, run `marsdawn skill --install` to add [the marsdawn agent skill](/cli/skill/).
 - All four preview themes, and where PDF export is headed: [preview themes and PDF export](/themes/).
 - Handing the PDF to someone who doesn't use Markdown: [sharing a PDF](/sharing-exported-pdfs/).
+- PDF came out blank? See what to check: [Markdown editor exports a blank PDF: what to check](/markdown-blank-pdf/).
+- Exporting Markdown with tables and code highlighting: [Exporting Markdown tables and highlighted code to PDF](/markdown-tables-code-pdf/).
+
+---
+
+## Markdown editor exports a blank PDF: what to check
+
+Source: https://marsdawn.southern-light.dev/markdown-blank-pdf/
+
+# Markdown editor exports a blank PDF: what to check.
+
+A blank PDF often comes from one of these: pale text from a dark theme on white paper, a file that is empty or not saved, a text encoding the exporter cannot read, or images and diagrams that had not finished loading.
+
+Here is how to check, and what MarsDawn does when you export a PDF on a Mac.
+
+## Five things to check first
+
+1. **Check whether dark mode made the text white.** Some Markdown editors print your dark editor palette onto white paper, leaving white or pale text on a white page. Switch to a light theme and export again, or press Select All (`⌘A`) in your PDF viewer to see whether invisible text is there.
+2. **Make sure the file is saved and not empty.** An unsaved tab or an empty `.md` file can give you a blank export. Open the file in a plain text editor to check that your Markdown is saved on disk.
+3. **Check text encoding.** If the `.md` file uses UTF-16 or a legacy encoding instead of UTF-8, some converters fail silently or stop early. Save a UTF-8 copy and try exporting again.
+4. **Test without remote images or complex diagrams.** Exporters built on a web view sometimes snapshot the page before web images, math fonts, or Mermaid diagrams finish loading. Export a copy without remote image URLs to see if the rest of the document appears.
+5. **Open Print preview before saving.** If the editor shows a print preview sheet first, check whether pages appear there. Blank pages in the preview mean the issue happened before the PDF file was written, not in your PDF viewer.
+
+## What MarsDawn does when you export a PDF on a Mac
+
+MarsDawn is a native Markdown editor for macOS that previews and exports PDFs from the same layout engine.
+
+- **You preview the PDF before saving.** Both File ▸ Export as PDF… (⌥⌘E) and File ▸ Print… (⌘P) open the Print & Export sheet first, showing the rendered pages and page count before you save or print.
+- **Exports always use light colors on white paper.** Even when you edit in dark mode, MarsDawn renders print and PDF exports in your theme's light palette on white paper, so dark-mode text never vanishes into the page.
+- **The exporter waits for diagrams, math fonts and images.** MarsDawn waits up to 20 seconds for Mermaid diagrams, KaTeX math, fonts and images to settle before laying out pages, and reports an error if that wait times out. If a Mermaid diagram has a syntax error, MarsDawn prints the diagram's source code and flags a warning below the preview rather than dropping the rest of the document.
+- **An empty file gives you a blank page.** A file that is empty, or has only front matter or comments, still exports. In the default Document layout you get one blank page.
+- **Some files are read-only or refused.** The Mac app opens a text file that is not UTF-8 as read-only, with a Save As UTF-8… bar. The command-line tool stops with an error for it. Export as PDF… and Print… are turned off for plain-text, JSON and YAML files. A file over 16 MiB is refused with an error. If you do not unlock MarsDawn after the 14-day trial, you cannot read, edit, export or print documents in the app. The free `marsdawn` command-line tool still exports them.
+- **Web images are blocked unless you allow them.** Remote `https://` images show a placeholder instead of stalling export (pass `--allow-remote-images` in the CLI to include them). Plain `http://` images are never loaded.
+
+## Try it in the app or from the command line
+
+MarsDawn is free to download on the Mac App Store: try everything for 14 days, then unlock it once for USD 4.99. No subscription, no account. It needs macOS 26 or later.
+
+[Download MarsDawn free on the Mac App Store](https://apps.apple.com/app/id6812925073)
+
+Prefer Terminal, a script, or an agent check? Install the free `marsdawn` command-line tool (macOS 15 or later; needs no app installed):
+
+```
+brew install redtear1115/tap/marsdawn
+marsdawn export notes.md --json
+```
+
+With `--json`, `marsdawn export` returns `ok`, `output`, `pages` and `diagramErrors` on success. On failure it returns an `error` (such as `input_too_large` or `export_failed`) and a non-zero exit code. An empty file is not an error, so it still reports `ok`.
+
+## Next
+
+- Exporting Markdown with tables and code highlighting: [Exporting Markdown tables and highlighted code to PDF](/markdown-tables-code-pdf/).
+- Three PDF layouts (Document, Handbook and Handout): [Print & PDF](/pdf/).
+- Command-line export with tables, Mermaid diagrams and KaTeX math: [Markdown to PDF](/markdown-to-pdf/).
+- What MarsDawn does not do (including trial and file-type limits): [What MarsDawn doesn't do](/limits/).
+
+---
+
+## Exporting Markdown tables and highlighted code to PDF
+
+Source: https://marsdawn.southern-light.dev/markdown-tables-code-pdf/
+
+# Exporting Markdown tables and highlighted code to PDF.
+
+For a readable PDF, long code lines should wrap, syntax colors should still show on white paper, and big tables need a check before you share the file.
+
+Here is how to write your Markdown, what MarsDawn does with tables and code, and where its limits are today.
+
+## Write standard Markdown tables and fenced code blocks
+
+Use standard pipe tables with a header separator row (`|---|---|`), and fenced code blocks with a language tag (such as `swift` or `python`) so syntax highlighting knows which grammar to apply:
+
+````markdown
+| Step | Owner | Status |
+| :--- | :---: | ---: |
+| Review spec | Agent | Done |
+| Export PDF | Mac | Ready |
+
+```python
+def export_report(path: str) -> str:
+    return f"Exported {path}"
+```
+````
+
+## Why tables and code break in PDF exports
+
+1. **Long code lines get clipped at the margin.** On screen, a code block scrolls sideways. Paper has no scrollbar, so exporters that keep screen overflow rules cut off the right end of long lines.
+2. **Syntax colors disappear on paper.** Exporting a dark theme onto white paper, or omitting print color flags, leaves keywords, strings and comments faded or plain black.
+3. **Tables and code can split across pages.** Without print page-break rules, a short code snippet can be cut in half. Long tables are harder: rows can split, and the next page may have no header row.
+4. **Huge code blocks stall the export.** Running syntax highlighting over megabytes of minified code or raw logs can freeze a web-based exporter.
+
+## How MarsDawn exports tables and highlighted code
+
+MarsDawn renders Markdown with GitHub-style tables and `highlight.js` (11.12.0) syntax highlighting, and exports PDFs from the same renderer in both the Mac app and the `marsdawn` command-line tool.
+
+- **Syntax colors print in a light theme palette.** Print and PDF export always use your theme's light colors on white paper with background and text colors kept intact, so keywords, strings, comments, numbers, functions and types stay legible.
+- **Long code lines wrap instead of clipping.** In print and PDF mode, fenced code blocks wrap long lines cleanly onto the next line rather than cutting off past the page margin.
+- **Short code blocks stay together.** A short code block moves to the next page instead of being cut in half.
+- **Long and wide tables have limits today.** When a table runs over several pages, the header row does not repeat, and a row can be split between two pages. A very wide table can lose its right-hand columns in the Document and Handbook layouts. The Handout layout gives wide tables more room, but it may break words to fit them. Check the preview before you share the PDF.
+- **Very large code blocks print without color.** A block over 131,072 characters prints as plain monospaced text. So does any block that would take the document's highlighted code past 262,144 characters. The PDF still exports.
+- **Three PDF layouts for different documents.** Choose File ▸ Export as PDF… (⌥⌘E) or File ▸ Print… (⌘P) to preview pages in Document, Handbook (a table of contents with page numbers, each top-level heading on a new page, and a cover when the document has a title), or Handout (a notes column on the right). In Handout layout, narrow tables stay inside the body column. Wider tables can use the full printable width, and very wide ones wrap text inside cells, even in the middle of a word.
+
+On iPhone and iPad, MarsDawn is read-only; you can print or save a PDF of a Markdown file from the share sheet, though links inside a PDF saved there do not work.
+
+## Export from MarsDawn or the free command line
+
+MarsDawn is free to download on the Mac App Store: try everything for 14 days, then unlock it once for USD 4.99. No subscription, no account. It needs macOS 26 or later.
+
+[Download MarsDawn free on the Mac App Store](https://apps.apple.com/app/id6812925073)
+
+Or run the same export from Terminal with the free `marsdawn` command-line tool (macOS 15 or later; needs no app installed):
+
+```
+brew install redtear1115/tap/marsdawn
+marsdawn export notes.md --layout handbook
+```
+
+In the command-line tool, the Handbook cover needs a `title` in the front matter.
+
+## Next
+
+- PDF came out blank? See what to check: [Markdown editor exports a blank PDF: what to check](/markdown-blank-pdf/).
+- See screenshots of all three PDF layouts: [Print & PDF](/pdf/).
+- Command-line export with tables, Mermaid diagrams and KaTeX math: [Markdown to PDF](/markdown-to-pdf/).
+- Handing the exported PDF to colleagues: [Sharing exported PDFs](/sharing-exported-pdfs/).
 
 ---
 

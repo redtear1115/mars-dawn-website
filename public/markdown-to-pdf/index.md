@@ -85,6 +85,8 @@ marsdawn export plan.md --theme classic --paper letter -o handout.pdf
 - To have a coding agent do this for you, run `marsdawn skill --install` to add [the marsdawn agent skill](/cli/skill/).
 - All four preview themes, and where PDF export is headed: [preview themes and PDF export](/themes/).
 - Handing the PDF to someone who doesn't use Markdown: [sharing a PDF](/sharing-exported-pdfs/).
+- PDF came out blank? See what to check: [Markdown editor exports a blank PDF: what to check](/markdown-blank-pdf/).
+- Exporting Markdown with tables and code highlighting: [Exporting Markdown tables and highlighted code to PDF](/markdown-tables-code-pdf/).
 
 ## More
 
@@ -102,6 +104,8 @@ marsdawn export plan.md --theme classic --paper letter -o handout.pdf
 - [Quick Look for Markdown](https://marsdawn.southern-light.dev/quicklook/index.md): MarsDawn's Quick Look renders Markdown in Finder when you press Space, with Mermaid, KaTeX and highlighted code. It keeps working after the trial ends.
 - [Copy for AI](https://marsdawn.southern-light.dev/copy-for-ai/index.md): Copy selected text with its file path and line numbers, then paste it into Claude Code or any agent. MarsDawn does this on your Mac, with no IDE or plugin.
 - [Move from HackMD to your Mac](https://marsdawn.southern-light.dev/from-hackmd/index.md): Download your HackMD notes as .md files and read them in MarsDawn on your Mac. How to download every note, use a GitHub repo, and keep your images working.
+- [Markdown editor exports a blank PDF: what to check](https://marsdawn.southern-light.dev/markdown-blank-pdf/index.md): Why a Markdown editor can export a blank PDF and how to check it: pale dark-theme text, an empty file, the wrong text encoding, or images still loading.
+- [Exporting Markdown tables and highlighted code to PDF](https://marsdawn.southern-light.dev/markdown-tables-code-pdf/index.md): Export Markdown tables and highlighted code to PDF with MarsDawn or the free marsdawn command line: light syntax colors, wrapped long lines, and limits for big tables.
 - [MarsDawn compared: VS Code preview, Obsidian, QLMarkdown, LynxOffice](https://marsdawn.southern-light.dev/vs/index.md): For anyone choosing how to read and review Markdown on a Mac, often what an agent wrote. Every cell below comes from the vendor's own pages or our own check, all on 16 October 2026, except MarsDawn's PDF cell, updated on 7 November 2026; products change, so a cell can go stale. If you spot a mistake, write to the address on Support.
 - [MacMD Viewer vs. MarsDawn](https://marsdawn.southern-light.dev/vs/macmd-viewer/index.md): MacMD Viewer is a read-only Markdown viewer for USD 19.99. MarsDawn edits and previews side by side: free for 14 days, then USD 4.99 once.
 - [Best Markdown viewer for Mac (2026)](https://marsdawn.southern-light.dev/best-markdown-viewer-mac/index.md): Eight Markdown viewers for Mac compared by price, Mermaid, math, PDF, live reload, Quick Look and native vs Electron, with who each one suits.

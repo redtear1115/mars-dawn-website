@@ -18,7 +18,15 @@ try {
   }
 } catch (e) {}</script>
 <script>(function(w,d,s,l,i){
-  if (w.location.hostname !== 'marsdawn.southern-light.dev' || w.navigator.webdriver === true) return;
+  var mdInternal = false;
+  try {
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  } catch (e) {}
+  if (mdInternal || w.location.hostname !== 'marsdawn.southern-light.dev' || w.navigator.webdriver === true) return;
   w[l] = w[l] || [];
   w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
   var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
@@ -187,6 +195,8 @@ let pdf = try export("plan.md")
   <li>To have a coding agent do this for you, run <code>marsdawn skill --install</code> to add <a href="/cli/skill/">the marsdawn agent skill</a>.</li>
   <li>All four preview themes, and where PDF export is headed: <a href="/themes/">preview themes and PDF export</a>.</li>
   <li>Handing the PDF to someone who doesn't use Markdown: <a href="/sharing-exported-pdfs/">sharing a PDF</a>.</li>
+  <li>PDF came out blank? See what to check: <a href="/markdown-blank-pdf/">Markdown editor exports a blank PDF: what to check</a>.</li>
+  <li>Exporting Markdown with tables and code highlighting: <a href="/markdown-tables-code-pdf/">Exporting Markdown tables and highlighted code to PDF</a>.</li>
 </ul>
 </main>
 <footer class="footer">

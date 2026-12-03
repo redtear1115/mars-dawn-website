@@ -207,6 +207,9 @@ GTM_CONTAINER_ID = "GTM-KCC7FDWZ"
 # browsers (#311): Playwright's Firefox and WebKit report navigator.webdriver true, and their
 # runs were counted as new users in GA. Playwright MCP's Chromium reports false, but it blocks
 # the GA domains itself; blocking in the test tools (layer 2) is a separate matter.
+#
+# Under option B of #430, browsers flagged with md-internal skip GTM entirely.
+# Use an unflagged browser to verify tracking on production.
 GTM_HOSTNAME = "marsdawn.southern-light.dev"
 CONSENT_STORAGE_KEY = "md-consent"
 
@@ -230,7 +233,15 @@ try {{
 }} catch (e) {{}}"""
 
 GTM_HEAD_SCRIPT = f"""(function(w,d,s,l,i){{
-  if (w.location.hostname !== '{GTM_HOSTNAME}' || w.navigator.webdriver === true) return;
+  var mdInternal = false;
+  try {{
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  }} catch (e) {{}}
+  if (mdInternal || w.location.hostname !== '{GTM_HOSTNAME}' || w.navigator.webdriver === true) return;
   w[l] = w[l] || [];
   w[l].push({{'gtm.start': new Date().getTime(), event: 'gtm.js'}});
   var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
@@ -303,6 +314,8 @@ UI = {
         "home": "MarsDawn", "privacy": "Privacy Policy", "support": "Support", "cli": "Command Line",
         "agents": "marsdawn for agents", "using_cli": "Using the CLI",
         "markdown-to-pdf": "Markdown to PDF", "skill": "Agent skill",
+        "markdown-blank-pdf": "Markdown editor exports a blank PDF: what to check",
+        "markdown-tables-code-pdf": "Exporting Markdown tables and highlighted code to PDF",
         "view-markdown-on-mac": "How to open .md files on Mac",
         "mermaid-preview-mac": "Mermaid preview on Mac",
         "vs-macmd-viewer": "MacMD Viewer vs. MarsDawn",
@@ -2004,6 +2017,110 @@ _PLAN_HTML = {locale: xml_escape(text) for locale, text in EXAMPLE_PLAN.items()}
 _INSTALL = "brew install redtear1115/tap/marsdawn"
 _SKILL_URL = f"{BASE_URL}/cli/skill/SKILL.md"
 
+EN_ONLY_SLUGS = ("markdown-blank-pdf", "markdown-tables-code-pdf")
+
+# The store-link class keeps render() from replacing the approved link text with a badge.
+EN_ONLY_PAGES = {
+    ("en", "markdown-blank-pdf"): {
+        "title": "Markdown editor exports a blank PDF: causes and fixes · MarsDawn",
+        "description": "Why a Markdown editor can export a blank PDF and how to check it: pale dark-theme text, an empty file, the wrong text encoding, or images still loading.",
+        "body": f"""
+<section class="intro">
+  <h1>Markdown editor exports a blank PDF: what to check.</h1>
+  <p>A blank PDF often comes from one of these: pale text from a dark theme on white paper, a file that is empty or not saved, a text encoding the exporter cannot read, or images and diagrams that had not finished loading.</p>
+  <p>Here is how to check, and what MarsDawn does when you export a PDF on a Mac.</p>
+</section>
+<h2>Five things to check first</h2>
+<ol>
+  <li><strong>Check whether dark mode made the text white.</strong> Some Markdown editors print your dark editor palette onto white paper, leaving white or pale text on a white page. Switch to a light theme and export again, or press Select All (<code>⌘A</code>) in your PDF viewer to see whether invisible text is there.</li>
+  <li><strong>Make sure the file is saved and not empty.</strong> An unsaved tab or an empty <code>.md</code> file can give you a blank export. Open the file in a plain text editor to check that your Markdown is saved on disk.</li>
+  <li><strong>Check text encoding.</strong> If the <code>.md</code> file uses UTF-16 or a legacy encoding instead of UTF-8, some converters fail silently or stop early. Save a UTF-8 copy and try exporting again.</li>
+  <li><strong>Test without remote images or complex diagrams.</strong> Exporters built on a web view sometimes snapshot the page before web images, math fonts, or Mermaid diagrams finish loading. Export a copy without remote image URLs to see if the rest of the document appears.</li>
+  <li><strong>Open Print preview before saving.</strong> If the editor shows a print preview sheet first, check whether pages appear there. Blank pages in the preview mean the issue happened before the PDF file was written, not in your PDF viewer.</li>
+</ol>
+<h2>What MarsDawn does when you export a PDF on a Mac</h2>
+<p>MarsDawn is a native Markdown editor for macOS that previews and exports PDFs from the same layout engine.</p>
+<ul>
+  <li><strong>You preview the PDF before saving.</strong> Both File ▸ Export as PDF… (⌥⌘E) and File ▸ Print… (⌘P) open the Print &amp; Export sheet first, showing the rendered pages and page count before you save or print.</li>
+  <li><strong>Exports always use light colors on white paper.</strong> Even when you edit in dark mode, MarsDawn renders print and PDF exports in your theme's light palette on white paper, so dark-mode text never vanishes into the page.</li>
+  <li><strong>The exporter waits for diagrams, math fonts and images.</strong> MarsDawn waits up to 20 seconds for Mermaid diagrams, KaTeX math, fonts and images to settle before laying out pages, and reports an error if that wait times out. If a Mermaid diagram has a syntax error, MarsDawn prints the diagram's source code and flags a warning below the preview rather than dropping the rest of the document.</li>
+  <li><strong>An empty file gives you a blank page.</strong> A file that is empty, or has only front matter or comments, still exports. In the default Document layout you get one blank page.</li>
+  <li><strong>Some files are read-only or refused.</strong> The Mac app opens a text file that is not UTF-8 as read-only, with a Save As UTF-8… bar. The command-line tool stops with an error for it. Export as PDF… and Print… are turned off for plain-text, JSON and YAML files. A file over 16 MiB is refused with an error. If you do not unlock MarsDawn after the 14-day trial, you cannot read, edit, export or print documents in the app. The free <code>marsdawn</code> command-line tool still exports them.</li>
+  <li><strong>Web images are blocked unless you allow them.</strong> Remote <code>https://</code> images show a placeholder instead of stalling export (pass <code>--allow-remote-images</code> in the CLI to include them). Plain <code>http://</code> images are never loaded.</li>
+</ul>
+<h2>Try it in the app or from the command line</h2>
+<p>MarsDawn is free to download on the Mac App Store: try everything for 14 days, then unlock it once for USD 4.99. No subscription, no account. It needs macOS 26 or later.</p>
+<p class="store-link"><a href="{LISTING_URL}">Download MarsDawn free on the Mac App Store</a></p>
+<p>Prefer Terminal, a script, or an agent check? Install the free <code>marsdawn</code> command-line tool (macOS 15 or later; needs no app installed):</p>
+<pre><code>brew install redtear1115/tap/marsdawn
+marsdawn export notes.md --json</code></pre>
+<p>With <code>--json</code>, <code>marsdawn export</code> returns <code>ok</code>, <code>output</code>, <code>pages</code> and <code>diagramErrors</code> on success. On failure it returns an <code>error</code> (such as <code>input_too_large</code> or <code>export_failed</code>) and a non-zero exit code. An empty file is not an error, so it still reports <code>ok</code>.</p>
+<h2>Next</h2>
+<ul>
+  <li>Exporting Markdown with tables and code highlighting: <a href="/markdown-tables-code-pdf/">Exporting Markdown tables and highlighted code to PDF</a>.</li>
+  <li>Three PDF layouts (Document, Handbook and Handout): <a href="/pdf/">Print &amp; PDF</a>.</li>
+  <li>Command-line export with tables, Mermaid diagrams and KaTeX math: <a href="/markdown-to-pdf/">Markdown to PDF</a>.</li>
+  <li>What MarsDawn does not do (including trial and file-type limits): <a href="/limits/">What MarsDawn doesn't do</a>.</li>
+</ul>
+""",
+    },
+    ("en", "markdown-tables-code-pdf"): {
+        "title": "Markdown tables and code highlighting in PDF export · MarsDawn",
+        "description": "Export Markdown tables and highlighted code to PDF with MarsDawn or the free marsdawn command line: light syntax colors, wrapped long lines, and limits for big tables.",
+        "body": f"""
+<section class="intro">
+  <h1>Exporting Markdown tables and highlighted code to PDF.</h1>
+  <p>For a readable PDF, long code lines should wrap, syntax colors should still show on white paper, and big tables need a check before you share the file.</p>
+  <p>Here is how to write your Markdown, what MarsDawn does with tables and code, and where its limits are today.</p>
+</section>
+<h2>Write standard Markdown tables and fenced code blocks</h2>
+<p>Use standard pipe tables with a header separator row (<code>|---|---|</code>), and fenced code blocks with a language tag (such as <code>swift</code> or <code>python</code>) so syntax highlighting knows which grammar to apply:</p>
+<pre><code class="language-markdown">| Step | Owner | Status |
+| :--- | :---: | ---: |
+| Review spec | Agent | Done |
+| Export PDF | Mac | Ready |
+
+```python
+def export_report(path: str) -&gt; str:
+    return f"Exported {{path}}"
+```</code></pre>
+<h2>Why tables and code break in PDF exports</h2>
+<ol>
+  <li><strong>Long code lines get clipped at the margin.</strong> On screen, a code block scrolls sideways. Paper has no scrollbar, so exporters that keep screen overflow rules cut off the right end of long lines.</li>
+  <li><strong>Syntax colors disappear on paper.</strong> Exporting a dark theme onto white paper, or omitting print color flags, leaves keywords, strings and comments faded or plain black.</li>
+  <li><strong>Tables and code can split across pages.</strong> Without print page-break rules, a short code snippet can be cut in half. Long tables are harder: rows can split, and the next page may have no header row.</li>
+  <li><strong>Huge code blocks stall the export.</strong> Running syntax highlighting over megabytes of minified code or raw logs can freeze a web-based exporter.</li>
+</ol>
+<h2>How MarsDawn exports tables and highlighted code</h2>
+<p>MarsDawn renders Markdown with GitHub-style tables and <code>highlight.js</code> (11.12.0) syntax highlighting, and exports PDFs from the same renderer in both the Mac app and the <code>marsdawn</code> command-line tool.</p>
+<ul>
+  <li><strong>Syntax colors print in a light theme palette.</strong> Print and PDF export always use your theme's light colors on white paper with background and text colors kept intact, so keywords, strings, comments, numbers, functions and types stay legible.</li>
+  <li><strong>Long code lines wrap instead of clipping.</strong> In print and PDF mode, fenced code blocks wrap long lines cleanly onto the next line rather than cutting off past the page margin.</li>
+  <li><strong>Short code blocks stay together.</strong> A short code block moves to the next page instead of being cut in half.</li>
+  <li><strong>Long and wide tables have limits today.</strong> When a table runs over several pages, the header row does not repeat, and a row can be split between two pages. A very wide table can lose its right-hand columns in the Document and Handbook layouts. The Handout layout gives wide tables more room, but it may break words to fit them. Check the preview before you share the PDF.</li>
+  <li><strong>Very large code blocks print without color.</strong> A block over 131,072 characters prints as plain monospaced text. So does any block that would take the document's highlighted code past 262,144 characters. The PDF still exports.</li>
+  <li><strong>Three PDF layouts for different documents.</strong> Choose File ▸ Export as PDF… (⌥⌘E) or File ▸ Print… (⌘P) to preview pages in Document, Handbook (a table of contents with page numbers, each top-level heading on a new page, and a cover when the document has a title), or Handout (a notes column on the right). In Handout layout, narrow tables stay inside the body column. Wider tables can use the full printable width, and very wide ones wrap text inside cells, even in the middle of a word.</li>
+</ul>
+<p>On iPhone and iPad, MarsDawn is read-only; you can print or save a PDF of a Markdown file from the share sheet, though links inside a PDF saved there do not work.</p>
+<h2>Export from MarsDawn or the free command line</h2>
+<p>MarsDawn is free to download on the Mac App Store: try everything for 14 days, then unlock it once for USD 4.99. No subscription, no account. It needs macOS 26 or later.</p>
+<p class="store-link"><a href="{LISTING_URL}">Download MarsDawn free on the Mac App Store</a></p>
+<p>Or run the same export from Terminal with the free <code>marsdawn</code> command-line tool (macOS 15 or later; needs no app installed):</p>
+<pre><code>brew install redtear1115/tap/marsdawn
+marsdawn export notes.md --layout handbook</code></pre>
+<p>In the command-line tool, the Handbook cover needs a <code>title</code> in the front matter.</p>
+<h2>Next</h2>
+<ul>
+  <li>PDF came out blank? See what to check: <a href="/markdown-blank-pdf/">Markdown editor exports a blank PDF: what to check</a>.</li>
+  <li>See screenshots of all three PDF layouts: <a href="/pdf/">Print &amp; PDF</a>.</li>
+  <li>Command-line export with tables, Mermaid diagrams and KaTeX math: <a href="/markdown-to-pdf/">Markdown to PDF</a>.</li>
+  <li>Handing the exported PDF to colleagues: <a href="/sharing-exported-pdfs/">Sharing exported PDFs</a>.</li>
+</ul>
+""",
+    },
+}
+
+
 # DRAFT COPY for the owner: the two kit landing pages (see the app repo's docs/plan-kit-reach.md).
 START_PAGES = {
     ("en", "markdown-to-pdf"): {
@@ -2048,6 +2165,8 @@ marsdawn --version</code></pre>
   <!--skill-line:markdown-to-pdf-->
   <li>All four preview themes, and where PDF export is headed: <a href="/themes/">preview themes and PDF export</a>.</li>
   <li>Handing the PDF to someone who doesn't use Markdown: <a href="/sharing-exported-pdfs/">sharing a PDF</a>.</li>
+  <li>PDF came out blank? See what to check: <a href="/markdown-blank-pdf/">Markdown editor exports a blank PDF: what to check</a>.</li>
+  <li>Exporting Markdown with tables and code highlighting: <a href="/markdown-tables-code-pdf/">Exporting Markdown tables and highlighted code to PDF</a>.</li>
 </ul>
 """,
     },
@@ -4505,6 +4624,8 @@ TRAIT_PAGES = {
 </ul>
 <p>On iPhone and iPad, version 1.0.2 and later can print a Markdown document.</p>
 <p>The free <a href="/cli/">marsdawn command-line tool</a> uses the same exporter, so scripts and AI agents get the same PDF.</p>
+<p>PDF came out blank? See what to check: <a href="/markdown-blank-pdf/">Markdown editor exports a blank PDF: what to check</a>.</p>
+<p>Exporting Markdown with tables and code highlighting: <a href="/markdown-tables-code-pdf/">Exporting Markdown tables and highlighted code to PDF</a>.</p>
 """,
     ),
     ("zh-hant", "pdf"): _trait_page(
@@ -5450,7 +5571,7 @@ def _make_k(locale: str) -> SimpleNamespace:
 def _merge_locale(locale: str, module) -> None:
     t = module.build(_make_k(locale))
     t["ui"] = {**t["ui"], **templates_pages.UI_LABELS[locale]}
-    assert set(t["ui"]) == set(UI["en"]), f"{locale}: UI keys differ from en"
+    assert set(t["ui"]) == set(UI["en"]) - set(EN_ONLY_SLUGS), f"{locale}: UI keys differ from en"
     UI[locale] = t["ui"]
     STORE_CHIP[locale] = t["store_chip"]
     t["schema_notes"] = {**t["schema_notes"], **cli254_data.DATA[locale]["schema_notes"]}
@@ -5469,7 +5590,7 @@ def _merge_locale(locale: str, module) -> None:
         assert len(text["callouts"]) == len(fig["callouts"]), f"{locale}/{slug}: callout count differs"
         for (_, _, _, label), translated in zip(fig["callouts"], text["callouts"]):
             label[locale] = translated
-    assert t["pages"] and set(t["pages"]) <= set(PAGE_ORDER), f"{locale}: unknown pages"
+    assert t["pages"] and set(t["pages"]) <= set(PAGE_ORDER) - set(EN_ONLY_SLUGS), f"{locale}: unknown pages"
     for slug, page in t["pages"].items():
         assert ("intro" in page) == ("intro" in all_pages_en()[slug]), f"{locale}/{slug}: intro shape differs"
         EXTRA_PAGES[(locale, slug)] = page
@@ -6434,12 +6555,12 @@ def page_markdown(pages: dict, locale: str, slug: str) -> str:
         html_to_markdown(page["body"]).rstrip(),
     ])
 
-PAGE_ORDER = ["index", "features", "yours", "pay-once", "pdf", "native", "limits", "support", "privacy", "view-markdown-on-mac", "mermaid-preview-mac", "quicklook", "copy-for-ai", "from-hackmd", "markdown-to-pdf", "vs", "vs/macmd-viewer", "best-markdown-viewer-mac", "cli", "cli/agents", "cli/skill",
+PAGE_ORDER = ["index", "features", "yours", "pay-once", "pdf", "native", "limits", "support", "privacy", "view-markdown-on-mac", "mermaid-preview-mac", "quicklook", "copy-for-ai", "from-hackmd", "markdown-to-pdf", *EN_ONLY_SLUGS, "vs", "vs/macmd-viewer", "best-markdown-viewer-mac", "cli", "cli/agents", "cli/skill",
               "cli/mcp", "token-efficient-review", "vs/markdown-preview-tools", "themes", "themes/new", "themes/agents", "themes/gallery", "sharing-exported-pdfs", "reviewing-ai-output",
               "reading-agent-output", "agent-transparency", "reviewing-agent-plans", "agent-design-patterns", "how-we-test", "changelog", "roadmap",
               "reading-notes", "reading-notes/anthropic-building-effective-agents", "reading-notes/chip-huyen-agents", "reading-notes/lilian-weng-llm-agents", "reading-notes/harrison-chase-what-is-an-agent", "reading-notes/langchain-what-is-an-agent", "reading-notes/andrew-ng-design-patterns",
               *templates_pages.SLUGS]
-SLUG_TO_UI_KEY = {"index": "home", "features": "features", "support": "support", "privacy": "privacy", "cli": "cli", "cli/agents": "agents",
+SLUG_TO_UI_KEY = {**{slug: slug for slug in EN_ONLY_SLUGS}, "index": "home", "features": "features", "support": "support", "privacy": "privacy", "cli": "cli", "cli/agents": "agents",
                   "markdown-to-pdf": "markdown-to-pdf", "view-markdown-on-mac": "view-markdown-on-mac", "mermaid-preview-mac": "mermaid-preview-mac", "quicklook": "quicklook", "copy-for-ai": "copy-for-ai", "from-hackmd": "from-hackmd", "cli/skill": "skill",
                   "yours": "yours", "pay-once": "pay-once", "pdf": "pdf", "native": "native", "limits": "limits",
                   "vs": "vs", "vs/macmd-viewer": "vs-macmd-viewer", "best-markdown-viewer-mac": "best-markdown-viewer-mac",
@@ -6464,6 +6585,7 @@ def _base_pages() -> dict:
     merged.update(CLI_PAGES)
     merged.update(AGENT_PAGES)
     merged.update(START_PAGES)
+    merged.update(EN_ONLY_PAGES)
     merged.update(SKILL_PAGES)
     merged.update(TRAIT_PAGES)
     merged.update(features_pages())
@@ -7611,7 +7733,10 @@ def _render_block(node: _Node) -> str:
     if tag == "pre":
         text = _pre_text(node)
         fence = "`" * max(3, _longest_backtick_run(text) + 1)
-        return f"{fence}\n{text}\n{fence}\n\n"
+        language = next((child.attrs.get("class", "").removeprefix("language-")
+                         for child in node.children if isinstance(child, _Node) and child.tag == "code"
+                         and child.attrs.get("class", "").startswith("language-")), "")
+        return f"{fence}{language}\n{text}\n{fence}\n\n"
     if tag == "blockquote":
         inner = _render_children(node.children).rstrip("\n")
         return "\n".join(("> " + line) if line else ">" for line in inner.split("\n")) + "\n\n"
@@ -7746,7 +7871,7 @@ def _columns(line: str) -> int:
 
 def label_code_boxes(html: str) -> str:
     labels = {}  # the start of each box that scrolls: the id of the heading above it, or None
-    for m in re.finditer(r"<pre><code>(.*?)</code></pre>", html, re.S):
+    for m in re.finditer(r'<pre>(<code(?: class="language-[\w-]+")?>.*?</code>)</pre>', html, re.S):
         text = html_unescape(re.sub(r"<[^>]+>", "", m.group(1)))
         install = html.rfind('<section class="install"', 0, m.start())
         if install != -1 and html.find("</section>", install, m.start()) == -1:
@@ -7763,8 +7888,8 @@ def label_code_boxes(html: str) -> str:
             return m.group(0)
         label = labels[m.start()]
         attrs = f' tabindex="0" role="region" aria-labelledby="{label}"' if label and label not in shared else ' tabindex="0"'
-        return f"<pre{attrs}><code>{m.group(1)}</code></pre>"
-    return re.sub(r"<pre><code>(.*?)</code></pre>", box, html, flags=re.S)
+        return f"<pre{attrs}>{m.group(1)}</pre>"
+    return re.sub(r'<pre>(<code(?: class="language-[\w-]+")?>.*?</code>)</pre>', box, html, flags=re.S)
 
 
 # German compounds that are wider than a 320px phone line in a heading. Without a break opportunity,
@@ -8521,10 +8646,10 @@ def _merge_tables(locale: str, t: dict) -> None:
 def en_reference() -> dict:
     """What a copy module's build(k) returns, with en's words: the shape and the non-empty strings
     a complete locale must match."""
-    en_pages = {slug: page for slug, page in all_pages_en().items() if slug not in templates_pages.SLUGS}
+    en_pages = {slug: page for slug, page in all_pages_en().items() if slug not in (*templates_pages.SLUGS, *EN_ONLY_SLUGS)}
     return {
         # The templates' outline labels travel in tables["templates"]["ui_labels"], not in ui.
-        "ui": {key: value for key, value in UI["en"].items() if key not in templates_pages.UI_LABELS["en"] and key not in ("quicklook", "vs")},
+        "ui": {key: value for key, value in UI["en"].items() if key not in templates_pages.UI_LABELS["en"] and key not in ("quicklook", "vs", *EN_ONLY_SLUGS)},
         "store_chip": STORE_CHIP["en"], "schema_notes": SCHEMA_NOTES["en"], "example_plan": EXAMPLE_PLAN["en"],
         "trait_link": TRAIT_LINK["en"], "trait_nav_heading": TRAIT_NAV_HEADING["en"],
         "figure_list_label": FIGURE_LIST_LABEL["en"],
