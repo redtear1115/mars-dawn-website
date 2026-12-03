@@ -168,7 +168,7 @@ More: [MCP](/cli/mcp/)
 
 ### Is it safe to open HTML someone sent me?
 
-By default it opens static: its code doesn't run and nothing loads from the web. If you choose View › Run This Document, that document runs, and it can send data over the network and read images, stylesheets, fonts and media in its folder. The choice is never remembered, so it opens static again next time.
+By default it opens static: its code doesn't run and nothing loads from the web. If you choose View › Run This Document, that document runs, and it can download and run code from the web, send data over the network and read images, stylesheets, fonts and media in its folder. The choice is never remembered, so it opens static again next time.
 
 More: [Privacy Policy](/privacy/#when-marsdawn-uses-the-internet)
 

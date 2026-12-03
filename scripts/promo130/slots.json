@@ -2228,6 +2228,149 @@
        "new_sha256": "985d4db7fe328aa17df5874eb2d9c2cb10f2650453ee87070b1339c65daa3918"
       }
      ]
+    },
+    {
+     "pr": 427,
+     "issue": 365,
+     "note": "Home FAQ 'Is it safe to open HTML someone sent me?' answer: Run This Document can download and run code from the web (mars-dawn#658). Ray approved on 2026-11-07 (\"#365 文案 ok\").",
+     "comments": [
+      {
+       "id": 6703556956,
+       "role": "proposal, 8 locales",
+       "updated_at": "2026-11-07T06:48:53Z",
+       "sha256": "3e3abf03a31587d73f44c60216c0ae936facc580b4df076ada84268b93dbbd75",
+       "chars": 4627
+      },
+      {
+       "id": 6703569512,
+       "role": "Ray decision: 8-locale proposal approved",
+       "updated_at": "2026-11-07T06:50:19Z",
+       "sha256": "2a81b2d0ac45c01f0434317f3e15e93261b01a6a33f7056acb145ce462a340b1",
+       "chars": 223
+      }
+     ],
+     "fields": [
+      {
+       "path": [
+        "stays",
+        "en",
+        "faq",
+        "P3",
+        1
+       ],
+       "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+       "old_sha256": "f56e3276820c13dfabf3d655665fbe8cb562706e0cff1c9d858b28895437bd75",
+       "new_sha256": "9eec2fbcb0008143fab7feddcfb169fe53a9669ea5ac69bcab50462f1b8b3a96",
+       "comments": [
+        6703556956
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "zh-hant",
+        "faq",
+        "P3",
+        1
+       ],
+       "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+       "old_sha256": "4e43f899f0c4491df4f3aaa33ce89730acb239bf6d387e1b10f5fd9b881a6724",
+       "new_sha256": "b380b50f86aeb9217552c9447a39a84b12f098dcf2cdd3e4cad47609569e5cda",
+       "comments": [
+        6703556956
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "zh-hans",
+        "faq",
+        "P3",
+        1
+       ],
+       "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+       "old_sha256": "c41e399d74422b8a27705f18657cc2fdd6bde5ed9aeb363a9df2f40e322982a5",
+       "new_sha256": "fd375bb48d21f2c49081146ccb5fde37054fa4a8d3d0480a7613336ed4c1d0d6",
+       "comments": [
+        6703556956
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "ja",
+        "faq",
+        "P3",
+        1
+       ],
+       "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+       "old_sha256": "e06c02398eb7f176e9e5caa47706f4ea5343e759149f6beea90d32350aeeb682",
+       "new_sha256": "f01c58dec667379c266605412763daa008c8a30356f0e0e476228369ef9ca4ca",
+       "comments": [
+        6703556956
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "ko",
+        "faq",
+        "P3",
+        1
+       ],
+       "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+       "old_sha256": "747f9844a33add5bc0de643af057664364cbea4a987ea2f5918e89a1bcc21723",
+       "new_sha256": "f6bb00a2b4260705c02f9cca4143ec5dcb043925f60c8bea25eba6c53cc4b43c",
+       "comments": [
+        6703556956
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "de",
+        "faq",
+        "P3",
+        1
+       ],
+       "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+       "old_sha256": "e85e0e63ff4adb722d0e2d5cacd0bb19d3a64b0bf57ca219abd826c4b78a7615",
+       "new_sha256": "c97feb61f49283306e69aa74c8b4ec503bb34bf348a96e8e8214b95a1f6f36fa",
+       "comments": [
+        6703556956
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "fr",
+        "faq",
+        "P3",
+        1
+       ],
+       "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+       "old_sha256": "b5d9b0530ab9d97e74ea1a1ffa25d0dd307ac4e5a76be203971ae28c359f18b1",
+       "new_sha256": "44f1bb4eb0a9450cc016875211dda5e41bd15d4e4481bf30bc614664c1dc49e9",
+       "comments": [
+        6703556956
+       ]
+      },
+      {
+       "path": [
+        "stays",
+        "es",
+        "faq",
+        "P3",
+        1
+       ],
+       "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+       "old_sha256": "ddde30dc2085668c66211b3b79f0316e3f7152a8ba0acb978390a380a310c661",
+       "new_sha256": "6ccb5e73fcf00a335ea849bc90c774344f4a78b881cd0e21c5d5baeea3559619",
+       "comments": [
+        6703556956
+       ]
+      }
+     ]
     }
    ]
   }
@@ -21739,7 +21882,12 @@
     "faq",
     "P3",
     1
-   ]
+   ],
+   "later": {
+    "pr": 427,
+    "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+    "kind": "comment"
+   }
   },
   {
    "locale": "en",
@@ -22218,7 +22366,12 @@
     "faq",
     "P3",
     1
-   ]
+   ],
+   "later": {
+    "pr": 427,
+    "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+    "kind": "comment"
+   }
   },
   {
    "locale": "zh-hant",
@@ -22658,7 +22811,12 @@
     "faq",
     "P3",
     1
-   ]
+   ],
+   "later": {
+    "pr": 427,
+    "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+    "kind": "comment"
+   }
   },
   {
    "locale": "zh-hans",
@@ -23133,7 +23291,12 @@
     "faq",
     "P3",
     1
-   ]
+   ],
+   "later": {
+    "pr": 427,
+    "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+    "kind": "comment"
+   }
   },
   {
    "locale": "ja",
@@ -23573,7 +23736,12 @@
     "faq",
     "P3",
     1
-   ]
+   ],
+   "later": {
+    "pr": 427,
+    "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+    "kind": "comment"
+   }
   },
   {
    "locale": "de",
@@ -23999,7 +24167,12 @@
     "faq",
     "P3",
     1
-   ]
+   ],
+   "later": {
+    "pr": 427,
+    "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+    "kind": "comment"
+   }
   },
   {
    "locale": "fr",
@@ -24425,7 +24598,12 @@
     "faq",
     "P3",
     1
-   ]
+   ],
+   "later": {
+    "pr": 427,
+    "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+    "kind": "comment"
+   }
   },
   {
    "locale": "es",
@@ -24851,7 +25029,12 @@
     "faq",
     "P3",
     1
-   ]
+   ],
+   "later": {
+    "pr": 427,
+    "commit": "e63eb7bdf569d0d05cdf3c8b2f17c51bc4a9c26b",
+    "kind": "comment"
+   }
   },
   {
    "locale": "ko",
