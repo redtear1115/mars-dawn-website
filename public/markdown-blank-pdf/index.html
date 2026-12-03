@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6812925073">
+<script>window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+try {
+  if (localStorage.getItem('md-consent') === 'accepted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+  }
+} catch (e) {}</script>
+<script>(function(w,d,s,l,i){
+  var mdInternal = false;
+  try {
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  } catch (e) {}
+  if (mdInternal || w.location.hostname !== 'marsdawn.southern-light.dev' || w.navigator.webdriver === true) return;
+  w[l] = w[l] || [];
+  w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown editor exports a blank PDF: causes and fixes · MarsDawn</title>
+<meta name="description" content="Why a Markdown editor can export a blank PDF and how to check it: pale dark-theme text, an empty file, the wrong text encoding, or images still loading.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="en" href="https://marsdawn.southern-light.dev/markdown-blank-pdf/">
+<link rel="alternate" hreflang="x-default" href="https://marsdawn.southern-light.dev/markdown-blank-pdf/">
+<link rel="canonical" href="https://marsdawn.southern-light.dev/markdown-blank-pdf/">
+<link rel="alternate" type="text/markdown" href="/markdown-blank-pdf/index.md">
+<meta property="og:title" content="Markdown editor exports a blank PDF: causes and fixes · MarsDawn">
+<meta property="og:description" content="Why a Markdown editor can export a blank PDF and how to check it: pale dark-theme text, an empty file, the wrong text encoding, or images still loading.">
+<meta property="og:url" content="https://marsdawn.southern-light.dev/markdown-blank-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MarsDawn. Claim the map. Read the dawn. Markdown for humans who steer agentic work.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MarsDawn", "item": "https://marsdawn.southern-light.dev/"}, {"@type": "ListItem", "position": 2, "name": "Markdown editor exports a blank PDF: what to check", "item": "https://marsdawn.southern-light.dev/markdown-blank-pdf/"}]}</script>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="/" aria-label="MarsDawn home">
+    <img src="/assets/icon-192.png" alt="" width="40" height="40">
+    <strong>MarsDawn</strong>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul class="site-nav-wide">
+      <li><a href="/features/">Features</a></li>
+      <li><a href="/cli/">For agents</a></li>
+      <li><a href="/themes/">Themes</a></li>
+      <li><a href="/vs/">Compare</a></li>
+      <li><a href="/support/">Support</a></li>
+    </ul>
+    <details class="site-nav-narrow">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="/features/">Features</a></li>
+        <li><a href="/cli/">For agents</a></li>
+        <li><a href="/themes/">Themes</a></li>
+        <li><a href="/vs/">Compare</a></li>
+        <li><a href="/support/">Support</a></li>
+      </ul>
+    </details>
+  </nav>
+  <nav class="lang" aria-label="Language">
+  <div class="lang-wide">
+    <ul>
+      <li><a href="/markdown-blank-pdf/" hreflang="en" aria-current="true" lang="en">English</a></li>
+    </ul>
+  </div>
+  <details class="lang-narrow">
+    <summary>EN</summary>
+    <div class="lang-panel">
+      <ul>
+        <li><a href="/markdown-blank-pdf/" hreflang="en" aria-current="true" lang="en">English</a></li>
+      </ul>
+    </div>
+  </details>
+  </nav>
+</header>
+<main id="main">
+<section class="intro">
+  <h1>Markdown editor exports a blank PDF: what to check.</h1>
+  <p>A blank PDF often comes from one of these: pale text from a dark theme on white paper, a file that is empty or not saved, a text encoding the exporter cannot read, or images and diagrams that had not finished loading.</p>
+  <p>Here is how to check, and what MarsDawn does when you export a PDF on a Mac.</p>
+</section>
+<h2 id="five-things-to-check-first">Five things to check first</h2>
+<ol>
+  <li><strong>Check whether dark mode made the text white.</strong> Some Markdown editors print your dark editor palette onto white paper, leaving white or pale text on a white page. Switch to a light theme and export again, or press Select All (<code>⌘A</code>) in your PDF viewer to see whether invisible text is there.</li>
+  <li><strong>Make sure the file is saved and not empty.</strong> An unsaved tab or an empty <code>.md</code> file can give you a blank export. Open the file in a plain text editor to check that your Markdown is saved on disk.</li>
+  <li><strong>Check text encoding.</strong> If the <code>.md</code> file uses UTF-16 or a legacy encoding instead of UTF-8, some converters fail silently or stop early. Save a UTF-8 copy and try exporting again.</li>
+  <li><strong>Test without remote images or complex diagrams.</strong> Exporters built on a web view sometimes snapshot the page before web images, math fonts, or Mermaid diagrams finish loading. Export a copy without remote image URLs to see if the rest of the document appears.</li>
+  <li><strong>Open Print preview before saving.</strong> If the editor shows a print preview sheet first, check whether pages appear there. Blank pages in the preview mean the issue happened before the PDF file was written, not in your PDF viewer.</li>
+</ol>
+<h2 id="what-marsdawn-does-when-you-export-a-pdf-on-a-mac">What MarsDawn does when you export a PDF on a Mac</h2>
+<p>MarsDawn is a native Markdown editor for macOS that previews and exports PDFs from the same layout engine.</p>
+<ul>
+  <li><strong>You preview the PDF before saving.</strong> Both File ▸ Export as PDF… (⌥⌘E) and File ▸ Print… (⌘P) open the Print &amp; Export sheet first, showing the rendered pages and page count before you save or print.</li>
+  <li><strong>Exports always use light colors on white paper.</strong> Even when you edit in dark mode, MarsDawn renders print and PDF exports in your theme's light palette on white paper, so dark-mode text never vanishes into the page.</li>
+  <li><strong>The exporter waits for diagrams, math fonts and images.</strong> MarsDawn waits up to 20 seconds for Mermaid diagrams, KaTeX math, fonts and images to settle before laying out pages, and reports an error if that wait times out. If a Mermaid diagram has a syntax error, MarsDawn prints the diagram's source code and flags a warning below the preview rather than dropping the rest of the document.</li>
+  <li><strong>An empty file gives you a blank page.</strong> A file that is empty, or has only front matter or comments, still exports. In the default Document layout you get one blank page.</li>
+  <li><strong>Some files are read-only or refused.</strong> The Mac app opens a text file that is not UTF-8 as read-only, with a Save As UTF-8… bar. The command-line tool stops with an error for it. Export as PDF… and Print… are turned off for plain-text, JSON and YAML files. A file over 16 MiB is refused with an error. If you do not unlock MarsDawn after the 14-day trial, you cannot read, edit, export or print documents in the app. The free <code>marsdawn</code> command-line tool still exports them.</li>
+  <li><strong>Web images are blocked unless you allow them.</strong> Remote <code>https://</code> images show a placeholder instead of stalling export (pass <code>--allow-remote-images</code> in the CLI to include them). Plain <code>http://</code> images are never loaded.</li>
+</ul>
+<h2 id="try-it-in-the-app-or-from-the-command-line">Try it in the app or from the command line</h2>
+<p>MarsDawn is free to download on the Mac App Store: try everything for 14 days, then unlock it once for USD 4.99. No subscription, no account. It needs macOS 26 or later.</p>
+<p class="store-link"><a href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-markdown-blank-pdf&amp;mt=8">Download MarsDawn free on the Mac App Store</a></p>
+<p>Prefer Terminal, a script, or an agent check? Install the free <code>marsdawn</code> command-line tool (macOS 15 or later; needs no app installed):</p>
+<pre tabindex="0" role="region" aria-labelledby="try-it-in-the-app-or-from-the-command-line"><code>brew install redtear1115/tap/marsdawn
+marsdawn export notes.md --json</code></pre>
+<p>With <code>--json</code>, <code>marsdawn export</code> returns <code>ok</code>, <code>output</code>, <code>pages</code> and <code>diagramErrors</code> on success. On failure it returns an <code>error</code> (such as <code>input_too_large</code> or <code>export_failed</code>) and a non-zero exit code. An empty file is not an error, so it still reports <code>ok</code>.</p>
+<h2 id="next">Next</h2>
+<ul>
+  <li>Exporting Markdown with tables and code highlighting: <a href="/markdown-tables-code-pdf/">Exporting Markdown tables and highlighted code to PDF</a>.</li>
+  <li>Three PDF layouts (Document, Handbook and Handout): <a href="/pdf/">Print &amp; PDF</a>.</li>
+  <li>Command-line export with tables, Mermaid diagrams and KaTeX math: <a href="/markdown-to-pdf/">Markdown to PDF</a>.</li>
+  <li>What MarsDawn does not do (including trial and file-type limits): <a href="/limits/">What MarsDawn doesn't do</a>.</li>
+</ul>
+</main>
+<footer class="footer">
+  <nav class="footer-nav" aria-label="Site navigation">
+    <h2 class="footer-nav-title">Site navigation</h2>
+    <section aria-labelledby="footer-product">
+      <h3 id="footer-product">Product</h3>
+      <ul>
+        <li><a href="/features/">Features</a></li>
+        <li><a href="/quicklook/">Quick Look for Markdown</a></li>
+        <li><a href="/native/">A Mac app</a></li>
+        <li><a href="/pdf/">Print &amp; PDF</a></li>
+        <li><a href="/limits/">What MarsDawn doesn't do</a></li>
+        <li><a href="/pay-once/">Try free, pay once</a></li>
+        <li><a href="/yours/">Your writing stays on your Mac</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/roadmap/">Roadmap</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-agents">
+      <h3 id="footer-agents">For agents &amp; CLI</h3>
+      <ul>
+        <li><a href="/cli/">Command Line</a></li>
+        <li><a href="/cli/agents/">marsdawn for agents</a></li>
+        <li><a href="/cli/mcp/">MCP server</a></li>
+        <li><a href="/cli/skill/">Agent skill</a></li>
+        <li><a href="/agent-transparency/">Agent transparency</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-guides">
+      <h3 id="footer-guides">Guides</h3>
+      <ul>
+        <li><a href="/view-markdown-on-mac/">How to open .md files on Mac</a></li>
+        <li><a href="/markdown-to-pdf/">Markdown to PDF</a></li>
+        <li><a href="/mermaid-preview-mac/">Mermaid preview on Mac</a></li>
+        <li><a href="/reading-agent-output/">Reading what your agent hands back</a></li>
+        <li><a href="/reviewing-ai-output/">Why AI output still needs a human reader</a></li>
+        <li><a href="/reviewing-agent-plans/">Reviewing an agent plan</a></li>
+        <li><a href="/token-efficient-review/">Token-efficient review</a></li>
+        <li><a href="/sharing-exported-pdfs/">Sharing exported PDFs</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-compare">
+      <h3 id="footer-compare">Compare</h3>
+      <ul>
+        <li><a href="/vs/">MarsDawn compared: VS Code preview, Obsidian, QLMarkdown, LynxOffice</a></li>
+        <li><a href="/vs/macmd-viewer/">MacMD Viewer vs. MarsDawn</a></li>
+        <li><a href="/vs/markdown-preview-tools/">Viewing Markdown elsewhere vs. MarsDawn</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-themes">
+      <h3 id="footer-themes">Themes</h3>
+      <ul>
+        <li><a href="/themes/">Themes</a></li>
+        <li><a href="/themes/gallery/">Theme gallery</a></li>
+        <li><a href="/themes/new/">Build a theme</a></li>
+        <li><a href="/themes/agents/">Make a theme with your agent</a></li>
+        <li><a href="/templates/">Templates</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-support">
+      <h3 id="footer-support">Support &amp; legal</h3>
+      <ul>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><button type="button" id="consent-settings-link" class="footer-link-btn">Cookie settings</button></li>
+      </ul>
+    </section>
+  </nav>
+  <p class="footer-meta"><span>A new dawn for Markdown.</span> <span>MarsDawn is on the <a href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-markdown-blank-pdf&amp;mt=8">Mac App Store</a>.</span> <span class="footer-origin">© 2026 · MADE IN TAIWAN</span></p>
+  <p class="footer-legal">Apple, the Apple logo, Mac, iPhone, iPad and iCloud are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store and Mac App Store are service marks of Apple Inc.</p>
+</footer>
+</div>
+<div id="consent-banner" class="consent-banner" role="region" aria-label="Cookie consent" hidden>
+  <p>We use analytics cookies. They stay off unless you accept.</p>
+  <div class="consent-actions">
+    <button type="button" id="consent-decline" class="consent-btn">Decline</button>
+    <button type="button" id="consent-accept" class="consent-btn">Accept</button>
+  </div>
+</div>
+</body>
+</html>
