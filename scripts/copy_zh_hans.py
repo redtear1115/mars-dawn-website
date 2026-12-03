@@ -201,7 +201,7 @@ FEATURES = {'title': '功能一览：Mac 上的 Markdown 编辑器 · MarsDawn',
                           'p': 'MarsDawn 也能打开纯文本文件（.txt、.log、代码文件）和 PDF。UTF-8 纯文本文件打开就能直接编辑，只显示源代码。PDF 则在有页面缩略图、缩放和搜索的查看器中打开。在 Mac 上，JSON 和 YAML 文件可以作为文稿打开并编辑，旁边的树状预览会随输入实时更新。在“访达”中用“快速查看”也会显示同样的树状视图。在 iPhone 和 iPad 上，JSON 和 YAML 以只读方式打开，并有树状预览。',
                           'links': []},
                          {'h': '你的文件留在你手上',
-                          'p': '不需要账户，没有同步，也没有云端。文稿留在你存储的位置，MarsDawn 不收集任何关于你的数据。',
+                          'p': '不需要账户，没有同步，也没有云端。文稿留在你存储的位置，MarsDawn 默认也不收集任何关于你的数据（可选的使用统计除非你开启，否则一律关闭）。',
                           'links': ['yours']}]},
               {'id': 'agents',
                'h2': '给代理和脚本',
@@ -484,7 +484,7 @@ def build(k) -> dict:
     }
     pages['privacy'] = {
         "title": '隐私政策 · MarsDawn',
-        "description": 'MarsDawn 不收集任何个人数据，你的文稿与设置都留在你的 Mac 上。',
+        "description": 'MarsDawn 默认不收集任何数据。可选的使用统计在同意前保持关闭，你的文稿与设置都留在你的设备上。',
         "body": k.render_legal_body("privacy", "zh-hans"),
     }
     pages['index'] = {
@@ -1241,7 +1241,7 @@ marsdawn --version</code></pre>
 <ul>
   <li>不需要账户，不用注册，也不用登录。</li>
   <li>不会同步到云端，文稿存在哪里就留在哪里。</li>
-  <li>不追踪任何行为。MarsDawn 不收集任何关于你的数据，App Store 隐私标签为“未收集数据”。</li>
+  <li>不会跨 App 追踪。MarsDawn 默认不收集任何关于你的数据；可选的使用统计除非你选择“共享”，否则一律关闭。</li>
   <li>网络图片在你选择加载之前一律不加载，打开文稿不会让任何服务器知道你读了它。选择加载时，也只走 https。</li>
   <li>本地图片在你授权文件夹访问后，就会显示在预览中。</li>
 </ul>

@@ -36,7 +36,7 @@ try {
 })(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>隱私權政策 · MarsDawn</title>
-<meta name="description" content="MarsDawn 不收集任何個人資料，你的文件與設定都留在你的 Mac 上。">
+<meta name="description" content="MarsDawn 預設不收集任何資料。選用的使用統計在同意前保持關閉，你的文件與設定都留在你的裝置上。">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="/assets/favicon-64.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -54,7 +54,7 @@ try {
 <link rel="canonical" href="https://marsdawn.southern-light.dev/zh-hant/privacy/">
 <link rel="alternate" type="text/markdown" href="/zh-hant/privacy/index.md">
 <meta property="og:title" content="隱私權政策 · MarsDawn">
-<meta property="og:description" content="MarsDawn 不收集任何個人資料，你的文件與設定都留在你的 Mac 上。">
+<meta property="og:description" content="MarsDawn 預設不收集任何資料。選用的使用統計在同意前保持關閉，你的文件與設定都留在你的裝置上。">
 <meta property="og:url" content="https://marsdawn.southern-light.dev/zh-hant/privacy/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
@@ -135,14 +135,15 @@ try {
 <div class="markdown-body">
 <h1>隱私權政策</h1>
 <p>Mac、iPhone 和 iPad 上的 Markdown App MarsDawn 如何處理你的資訊。</p>
-<p>最後更新：2026-10-29</p>
+<p>最後更新：2026-12-04</p>
 <blockquote>
-<p><strong>MarsDawn app 不收集任何關於你的資料</strong>。沒有帳號、沒有廣告，也不追蹤。你的文件與設定都留在你的裝置上。</p>
+<p><strong>MarsDawn app 預設不收集任何關於你的資料</strong>。沒有帳號，也沒有廣告。選用的使用統計在預設情況下關閉，除非你選擇「分享」才會啟用；你的文件與設定都留在你的裝置上。</p>
 </blockquote>
 <nav class="toc" aria-label="本頁內容">
 <p>本頁內容</p>
 <ul>
   <li><a href="#the-website">這個網站</a></li>
+  <li><a href="#optional-usage-statistics-in-the-app">App 內選用的使用統計</a></li>
   <li><a href="#launch-survey">上市問卷</a></li>
   <li><a href="#what-stays-on-your-mac">留在你 Mac 上的東西</a></li>
   <li><a href="#when-marsdawn-uses-the-internet">MarsDawn 什麼時候會連上網路</a></li>
@@ -156,7 +157,7 @@ try {
 </ul>
 </nav>
 <h2 id="the-website">這個網站</h2>
-<p>App 和這個網站是兩件事。App 不收集資料。會記下造訪的，只有 marsdawn.southern-light.dev。</p>
+<p>App 和這個網站是兩件事。網站的分析設定不會套用到 App，App 預設不收集資料（App 內選用的使用統計說明見下方）。會記下網站造訪的，只有 marsdawn.southern-light.dev。</p>
 <p>這個網站使用透過<strong>Google Tag Manager</strong>載入的<strong>Google Analytics 4</strong>。每位訪客一開始的分析狀態都是拒絕：Google 的同意模式只會送出一個沒有 cookie、不含任何持續性識別碼的連線，直到你在橫幅中選擇「接受」為止。選擇「拒絕」，或是不做選擇，都會維持這個狀態；如果先前選過「接受」再改選「拒絕」，分析會立即關閉，下面提到的 cookie 也會被移除。你可以隨時用每一頁頁尾的「Cookie 設定」連結改變選擇；這個選擇只存在你瀏覽器的本機儲存空間裡，不是我們設下的 cookie。團隊成員也可以透過網址參數，在自己瀏覽器的本機儲存空間存入內部旗標，讓網站不載入 Google Tag Manager，也不送出分析請求；一般訪客沒有這個旗標，不受影響。</p>
 <p>一旦你按下接受，Google Analytics 就會設定自己的 cookie（<code>_ga</code> 與 <code>_ga_&lt;評估 ID&gt;</code>），並記錄：</p>
 <ul>
@@ -177,8 +178,28 @@ try {
 <li><strong>主機</strong>。網站放在 Cloudflare。和任何主機一樣，它在回應請求時會看到你的 IP 位址。那是主機自己的日誌，不是上面的分析。
 </li>
 </ul>
+<h2 id="optional-usage-statistics-in-the-app">App 內選用的使用統計</h2>
+<p>MarsDawn app 預設不收集任何使用資料。在提供選用「使用統計」的版本中（自 iOS 1.1.0 起），除非你在同意提示中選擇「分享」，或在設定中開啟「分享使用統計」，否則收集一律保持關閉。選擇「不分享」、關閉提示或略過提示，都不會收集任何資料，也不影響任何功能。</p>
+<p>你隨時可以在設定中更改選擇（Mac 為「MarsDawn › 設定⋯ › 隱私權」，iPhone 與 iPad 為首頁的「設定」按鈕）。關閉「分享使用統計」後會立即停止收集，重設裝置上的分析識別碼與相關資料，並清除裝置本機用來判斷是否重新開啟文件的閱讀紀錄。</p>
+<p>開啟「分享使用統計」後，MarsDawn 會透過 <strong>Google Analytics for Firebase</strong> 記錄：</p>
+<ul>
+<li><strong>功能使用與文件類型</strong>。高階事件，例如開啟或閱讀文件（以大略的使用時間與捲動深度區間計算）、使用大綱、尋找或連結、AI 交接操作（僅記錄操作類別）、輸出 PDF、列印、分享、試用或購買流程、開啟失敗，並記錄文件類型（<code>md</code>、<code>pdf</code>、<code>html</code>、<code>json</code>、<code>yaml</code>、<code>txt</code>、<code>image</code> 或 <code>other</code>）。
+</li>
+<li><strong>App 與裝置環境</strong>。App 版本、平台（<code>mac</code> 或 <code>ios</code>）、裝置型號與作業系統版本。
+</li>
+<li><strong>隨機 App 識別碼</strong>。由 Firebase 隨機產生的 App 執行個體識別碼，不會連結到你的身分或 Apple 帳號。
+</li>
+<li><strong>大概地區</strong>。由你的 IP 位址推算出的粗略地區。Google Analytics 後台的「精細位置和裝置資料收集」開關已關閉。
+</li>
+<li><strong>購買與授權狀態</strong>。大略的授權狀態（<code>trial</code>、<code>unlocked</code> 或 <code>expired</code>）以及試用、購買或回復購買事件；付款資訊只由 Apple 處理。
+</li>
+<li><strong>永遠不會收集的</strong>。MarsDawn 永遠不會收集文件內容、檔名、檔案路徑、剪貼簿文字，或你輸入的任何文字；不用於廣告，也不跨 App 追蹤。（為了判斷同一份文件是否重新開啟或曾在外部變更，App 只會在你的裝置本機保留加鹽的 SHA-256 路徑雜湊、檔案大小與修改時間；這組鹽值、雜湊與時間戳永遠不會離開你的裝置。）
+</li>
+<li><strong>保留期限與處理地點</strong>。Google 會保留這些資料 14 個月，之後刪除。Google Analytics for Firebase 由 Google 營運；資料可能會在美國及 Google 營運所在的其他國家處理。
+</li>
+</ul>
 <h2 id="launch-survey">上市問卷</h2>
-<p>2026 年 10 月 26 日到 11 月 8 日，MarsDawn 在 Google 表單上進行一份簡短問卷。要不要填由你決定，App 本身仍然不收集任何資料。</p>
+<p>2026 年 10 月 26 日到 11 月 8 日，MarsDawn 在 Google 表單上進行一份簡短問卷。當時要不要填由你決定，問卷期間 App 本身不收集任何資料。</p>
 <ul>
 <li><strong>收集什麼。</strong> 你的回答和你填寫的 Email，其他都不收集。
 </li>
@@ -221,7 +242,7 @@ try {
 <h2 id="the-marsdawn-command-line-tool">marsdawn 命令列工具</h2>
 <p>另外發佈、可自由選用的 <code>marsdawn</code> 命令列工具，同樣完全在你的 Mac 上執行：只讀取你指定的 Markdown 檔，並寫出你要求的 PDF。只有在加上 <code>--allow-remote-images</code> 時才會載入網路圖片。</p>
 <h2 id="children">兒童</h2>
-<p>MarsDawn app 不向任何人收集資料，包括兒童。網站上記下的造訪不是帳號，也不用來辨認任何人。</p>
+<p>MarsDawn app 預設不向任何人收集資料，包括兒童。即使開啟選用的使用統計，App 也不會收集帳號、姓名或個人檔案，只會記錄上述使用統計資料。網站上記下的造訪不是帳號，也不用來辨認任何人。</p>
 <h2 id="purchases">購買</h2>
 <p>MarsDawn 透過 App Store 販售（Mac、iPhone 和 iPad），付款由 Apple 依其條款處理，開發者不會取得你的付款資訊。</p>
 <h2 id="changes-to-this-policy">政策變更</h2>

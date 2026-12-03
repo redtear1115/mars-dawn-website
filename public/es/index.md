@@ -156,7 +156,7 @@ Sí. La herramienta de línea de comandos gratuita marsdawn tiene un comando ope
 
 ### ¿MarsDawn sube mis documentos?
 
-No. La app nunca sube tus documentos, no recopila datos sobre ti y no tiene cuentas; tus documentos y ajustes se quedan en tu Mac. Si un documento hace referencia a la web y cargas ese contenido, tu Mac lo obtiene directamente de los servidores que lo alojan, y el desarrollador de MarsDawn no recibe nada de ello.
+No. La app nunca sube tus documentos, no recopila datos de uso por omisión y no tiene cuentas; tus documentos y ajustes se quedan en tu Mac (las estadísticas de uso opcionales permanecen desactivadas a menos que elijas «Compartir»). Si un documento hace referencia a la web y cargas ese contenido, tu Mac lo obtiene directamente de los servidores que lo alojan, y el desarrollador de MarsDawn no recibe nada de ello.
 
 Más información: [Política de privacidad](/es/privacy/#what-stays-on-your-mac)
 
@@ -174,7 +174,7 @@ Más información: [Política de privacidad](/es/privacy/#when-marsdawn-uses-the
 
 ### ¿La cookie de analítica del sitio tiene que ver con la app?
 
-No. La app y este sitio son cosas distintas: la app no recopila nada y una visita solo puede registrarse en marsdawn.southern-light.dev. En el sitio, Google Analytics empieza denegado y solo pone cookies después de que elijas «Aceptar» en el banner; puedes cambiarlo en «Ajustes de cookies», en el pie de página. Las solicitudes de la app de archivos de tema en /themes/ no se registran.
+No. La app y este sitio son cosas distintas: la analítica del sitio no se aplica a la app, la app no recopila nada por omisión (las estadísticas de uso opcionales dentro de la app se explican en la política de privacidad) y una visita al sitio solo puede registrarse en marsdawn.southern-light.dev. En el sitio, Google Analytics empieza denegado y solo pone cookies después de que elijas «Aceptar» en el banner; puedes cambiarlo en «Ajustes de cookies», en el pie de página. Las solicitudes de la app de archivos de tema en /themes/ no se registran.
 
 Más información: [Política de privacidad](/es/privacy/#the-website)
 
@@ -199,7 +199,7 @@ Más información: [Historial de cambios](/es/changelog/) · [Hoja de ruta](/es/
 - [Una app para Mac](https://marsdawn.southern-light.dev/es/native/index.md): Un editor de Markdown que es una app de Mac de verdad: ventanas y pestañas nativas, guardado automático, historial de versiones, Vista Rápida en el Finder y un editor de texto que se comporta como en la Mac.
 - [Lo que MarsDawn no hace](https://marsdawn.southern-light.dev/es/limits/index.md): Sin sincronización, sin edición en iPhone o iPad, sin plugins, sin cuentas. Temas, pero sin CSS personalizado. Lo que conviene saber antes de comprar.
 - [Soporte](https://marsdawn.southern-light.dev/es/support/index.md): Ayuda con MarsDawn, el editor de Markdown para macOS.
-- [Política de privacidad](https://marsdawn.southern-light.dev/es/privacy/index.md): MarsDawn no recopila datos personales. Tus documentos y tus ajustes se quedan en tu Mac.
+- [Política de privacidad](https://marsdawn.southern-light.dev/es/privacy/index.md): MarsDawn no recopila datos por omisión. Las estadísticas de uso opcionales permanecen desactivadas hasta que des tu consentimiento, y tus documentos y tus ajustes se quedan en tus dispositivos.
 - [Cómo abrir archivos .md en Mac](https://marsdawn.southern-light.dev/es/view-markdown-on-mac/index.md): Cómo abrir un archivo .md en una Mac: doble clic, app predeterminada, Vista Rápida en el Finder. Lee en MarsDawn, ya renderizados, los .md de un agente de IA.
 - [Vista previa de Mermaid en Mac](https://marsdawn.southern-light.dev/es/mermaid-preview-mac/index.md): Diagramas Mermaid junto a tu Markdown en una Mac: vista previa en vivo, Vista Rápida y exportación a PDF. Un diagrama con errores muestra el error y la línea.
 - [Vista Rápida para Markdown](https://marsdawn.southern-light.dev/es/quicklook/index.md): Con MarsDawn, Vista Rápida renderiza Markdown en el Finder con la barra espaciadora: Mermaid, KaTeX y código resaltado. Sigue funcionando tras la prueba.

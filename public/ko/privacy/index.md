@@ -2,13 +2,13 @@
 
 Mac, iPhone, iPad용 Markdown 앱 MarsDawn이 사용자의 정보를 어떻게 다루는지 설명합니다.
 
-최종 업데이트: 2026-10-29
+최종 업데이트: 2026-12-04
 
-> **MarsDawn 앱은 사용자에 관한 데이터를 일절 수집하지 않습니다.** 계정도, 광고도, 추적도 없습니다. 문서와 설정은 사용자의 기기에 남습니다.
+> **MarsDawn 앱은 기본적으로 사용자에 관한 데이터를 수집하지 않습니다.** 계정도, 광고도 없습니다. 선택 사항인 사용 통계는 ‘공유’를 선택하기 전까지 꺼져 있으며, 문서와 설정은 사용자의 기기에 남습니다.
 
 ## 웹사이트
 
-앱과 이 웹사이트는 서로 다릅니다. 앱은 아무것도 수집하지 않습니다. 방문 기록이 남을 수 있는 곳은 이곳 marsdawn.southern-light.dev뿐입니다.
+앱과 이 웹사이트는 서로 다릅니다. 웹사이트의 분석 설정은 앱에 적용되지 않으며, 앱은 기본적으로 아무것도 수집하지 않습니다(앱 내 선택적 사용 통계는 아래에서 설명합니다). 웹사이트 방문 기록이 남을 수 있는 곳은 이곳 marsdawn.southern-light.dev뿐입니다.
 
 이 사이트는 **Google Tag Manager**를 통해 불러오는 **Google Analytics 4**를 사용합니다. 모든 방문자는 분석이 거부된 상태로 시작합니다. 배너에서 *수락*을 선택하기 전까지 Google의 동의 모드(Consent Mode)는 분석 쿠키나 영구 식별자 없이 쿠키 없는 핑만 보냅니다. *거부*를 선택하거나 아무것도 선택하지 않으면 이 상태가 유지되며, 이전에 *수락*한 뒤 *거부*를 선택하면 분석이 즉시 다시 꺼지고 아래의 쿠키가 삭제됩니다. 선택은 모든 페이지 하단의 ‘쿠키 설정’ 링크에서 언제든지 바꿀 수 있습니다. 선택 자체는 브라우저의 로컬 저장소에만 저장되며, 저희 쿠키에는 절대 저장되지 않습니다. 또한 팀 구성원은 URL 매개변수를 통해 자신의 브라우저 로컬 저장소에 내부 플래그를 저장하여 이 사이트가 Google Tag Manager를 불러오지 않고 분석 요청도 보내지 않도록 할 수 있으며, 일반 방문자에게는 이 플래그가 없어 영향을 받지 않습니다.
 
@@ -23,9 +23,25 @@ Mac, iPhone, iPad용 Markdown 앱 MarsDawn이 사용자의 정보를 어떻게 �
 - **처리 위치.** Google Tag Manager와 Google Analytics는 Google이 운영합니다. 데이터는 미국을 비롯해 Google이 사업을 운영하는 다른 국가에서 처리될 수 있습니다.
 - **호스팅 업체.** 이 사이트는 Cloudflare가 호스팅하며, 여느 호스팅 업체와 마찬가지로 요청에 응답하는 동안 IP 주소를 보게 됩니다. 그 로그는 호스팅 업체의 것이며, 위에서 설명한 분석과는 별개입니다.
 
+## 앱 내 선택적 사용 통계
+
+MarsDawn 앱은 기본적으로 어떤 사용 데이터도 수집하지 않습니다. 선택 사항인 ‘사용 통계’를 제공하는 버전(iOS 1.1.0부터 도입)에서는 동의 안내에서 ‘공유’를 선택하거나 설정에서 ‘사용 통계 공유’를 켜지 않는 한 수집이 꺼진 상태로 유지됩니다. ‘공유 안 함’을 선택하거나, 안내를 닫거나, 무시해도 아무것도 수집되지 않으며 어떤 기능에도 영향을 주지 않습니다.
+
+언제든지 설정에서 선택을 바꿀 수 있습니다(Mac에서는 *MarsDawn › 설정… › 개인정보 보호*, iPhone과 iPad에서는 홈 화면의 ‘설정’ 버튼). ‘사용 통계 공유’를 끄면 수집이 즉시 중단되고, 기기에 있는 앱의 분석 식별자와 데이터가 초기화되며, 다시 열기 횟수를 확인하기 위해 기기에 저장된 로컬 읽기 기록도 삭제됩니다.
+
+‘사용 통계 공유’가 켜져 있으면 MarsDawn은 **Google Analytics for Firebase**를 사용해 다음을 기록합니다.
+
+- **기능 사용 및 문서 유형.** 문서를 열거나 읽는 동작(대략적인 활성 시간 및 스크롤 깊이 구간만 사용), 개요·찾기·링크 사용, AI 전달 동작(동작 범주만 기록), 내보내기, 프린트, 공유, 체험 또는 구입 단계, 열기 오류와 같은 상위 수준 이벤트와 문서 유형(`md`, `pdf`, `html`, `json`, `yaml`, `txt`, `image` 또는 `other`).
+- **앱 및 기기 환경.** 앱 버전, 플랫폼(`mac` 또는 `ios`), 기기 모델 및 운영 체제 버전.
+- **무작위 앱 식별자.** 무작위로 생성된 Firebase 앱 인스턴스 식별자입니다. 사용자의 신원이나 Apple 계정과 연결되지 않습니다.
+- **대략적인 지역.** IP 주소에서 추정한 대략적인 지역입니다. Google Analytics에서는 ‘상세 위치 및 기기 데이터 수집’이 꺼져 있습니다.
+- **구입 및 라이선스 상태.** 일반적인 라이선스 상태(`trial`, `unlocked` 또는 `expired`)와 체험, 구입 또는 복원 이벤트. 결제 세부 정보는 Apple이 처리합니다.
+- **절대 수집하지 않는 것.** MarsDawn은 문서 내용, 파일 이름, 파일 경로, 클립보드 텍스트 또는 사용자가 입력한 어떤 내용도 수집하지 않습니다. 광고에 사용되지 않으며, 앱 간 추적도 없습니다. (파일을 다시 열었는지 또는 디스크에서 변경되었는지 확인하기 위해 앱은 연 파일의 경로, 크기, 수정 날짜에 대한 솔트(salt)가 적용된 SHA-256 해시를 기기 내부에만 보관하며, 이 솔트와 해시, 타임스탬프는 기기 밖으로 나가지 않습니다.)
+- **보관 기간 및 처리 위치.** Google은 이 데이터를 14개월 동안 보관한 뒤 삭제합니다. Google Analytics for Firebase는 Google이 운영하며, 데이터는 미국과 Google이 사업을 운영하는 다른 국가에서 처리될 수 있습니다.
+
 ## 출시 설문
 
-2026년 10월 26일부터 11월 8일까지 MarsDawn은 Google 설문지로 짧은 설문을 진행합니다. 참여 여부는 사용자가 정하며, 앱 자체는 여전히 아무것도 수집하지 않습니다.
+2026년 10월 26일부터 11월 8일까지 MarsDawn은 Google 설문지로 짧은 설문을 진행했습니다. 당시 참여 여부는 사용자가 정했으며, 설문 기간 동안 앱 자체는 아무것도 수집하지 않았습니다.
 
 - **수집하는 정보.** 사용자의 응답과 입력한 이메일 주소만 수집하며, 그 밖의 정보는 수집하지 않습니다.
 - **이메일 주소.** 선착순 500명에게 코드를 보내는 데 사용합니다. 업데이트 알림 체크란을 선택하지 않으면 코드 발송 후 30일 이내에 삭제합니다. 선택하면 MarsDawn 새 버전 안내 메일을 보내는 용도로만 보관하며, 모든 메일에는 클릭 한 번으로 수신을 거부할 수 있는 링크가 들어 있습니다. 수신을 거부할 때까지 보관합니다.
@@ -69,7 +85,7 @@ PDF 내보내기와 프린트는 Mac에서 이루어집니다. PDF는 사용자�
 
 ## 아동
 
-MarsDawn 앱은 아동을 포함해 누구의 데이터도 수집하지 않습니다. 웹사이트에 기록된 방문은 계정이 아니며, 누군가를 식별하는 데 사용되지 않습니다.
+MarsDawn 앱은 기본적으로 아동을 포함해 누구의 데이터도 수집하지 않습니다. 선택 사항인 사용 통계를 켠 경우에도 앱은 계정, 이름 또는 개인 프로필을 수집하지 않으며, 위에서 설명한 사용 데이터만 기록합니다. 웹사이트에 기록된 방문은 계정이 아니며, 누군가를 식별하는 데 사용되지 않습니다.
 
 ## 구입
 
@@ -132,10 +148,10 @@ MarsDawn이 데이터를 다르게 처리하게 되는 경우, 해당 버전이 
 - [명세서 템플릿](https://marsdawn.southern-light.dev/ko/templates/spec/index.md): 요구 사항, Mermaid 흐름도, 인수 기준이 들어 있는 Markdown 명세서 템플릿입니다. 에이전트가 채우고, 여러분은 MarsDawn에서 검토하세요.
 - [순서도 템플릿](https://marsdawn.southern-light.dev/ko/templates/flowchart/index.md): Markdown으로 쓰는 Mermaid 순서도 템플릿으로, 다이어그램 아래에 단계를 풀어 씁니다. Mac에서 미리 보고 PDF로 내보내세요.
 - [회의록 템플릿](https://marsdawn.southern-light.dev/ko/templates/meeting-notes/index.md): 결정 사항과 담당자가 정해진 실행 항목을 정리하는 Markdown 회의록 템플릿입니다. 에이전트가 쓰고, 여러분은 MarsDawn에서 확인하세요.
-- [English](https://marsdawn.southern-light.dev/privacy/index.md): MarsDawn does not collect personal data. Your documents and settings stay on your Mac.
-- [繁體中文](https://marsdawn.southern-light.dev/zh-hant/privacy/index.md): MarsDawn 不收集任何個人資料，你的文件與設定都留在你的 Mac 上。
-- [简体中文](https://marsdawn.southern-light.dev/zh-hans/privacy/index.md): MarsDawn 不收集任何个人数据，你的文稿与设置都留在你的 Mac 上。
-- [日本語](https://marsdawn.southern-light.dev/ja/privacy/index.md): MarsDawn は個人データを収集しません。文書と設定はあなたの Mac 上に残ります。
-- [Deutsch](https://marsdawn.southern-light.dev/de/privacy/index.md): MarsDawn erhebt keine personenbezogenen Daten. Deine Dokumente und Einstellungen bleiben auf deinem Mac.
-- [Français](https://marsdawn.southern-light.dev/fr/privacy/index.md): MarsDawn ne collecte aucune donnée personnelle. Vos documents et vos réglages restent sur votre Mac.
-- [Español](https://marsdawn.southern-light.dev/es/privacy/index.md): MarsDawn no recopila datos personales. Tus documentos y tus ajustes se quedan en tu Mac.
+- [English](https://marsdawn.southern-light.dev/privacy/index.md): MarsDawn collects no data by default. Optional usage statistics stay off until you consent, and your documents and settings stay on your devices.
+- [繁體中文](https://marsdawn.southern-light.dev/zh-hant/privacy/index.md): MarsDawn 預設不收集任何資料。選用的使用統計在同意前保持關閉，你的文件與設定都留在你的裝置上。
+- [简体中文](https://marsdawn.southern-light.dev/zh-hans/privacy/index.md): MarsDawn 默认不收集任何数据。可选的使用统计在同意前保持关闭，你的文稿与设置都留在你的设备上。
+- [日本語](https://marsdawn.southern-light.dev/ja/privacy/index.md): MarsDawn はデフォルトでデータを収集しません。オプションの利用統計は同意するまでオフのままで、文書と設定はあなたのデバイス上に残ります。
+- [Deutsch](https://marsdawn.southern-light.dev/de/privacy/index.md): MarsDawn erhebt standardmäßig keine Daten. Optionale Nutzungsstatistiken bleiben deaktiviert, bis du zustimmst, und deine Dokumente und Einstellungen bleiben auf deinen Geräten.
+- [Français](https://marsdawn.southern-light.dev/fr/privacy/index.md): MarsDawn ne collecte aucune donnée par défaut. Les statistiques d’utilisation facultatives restent désactivées tant que vous n’y consentez pas, et vos documents et vos réglages restent sur vos appareils.
+- [Español](https://marsdawn.southern-light.dev/es/privacy/index.md): MarsDawn no recopila datos por omisión. Las estadísticas de uso opcionales permanecen desactivadas hasta que des tu consentimiento, y tus documentos y tus ajustes se quedan en tus dispositivos.

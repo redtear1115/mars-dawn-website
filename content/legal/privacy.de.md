@@ -2,13 +2,13 @@
 
 Wie MarsDawn, die Markdown-App für Mac, iPhone und iPad, mit deinen Daten umgeht.
 
-Zuletzt aktualisiert am 2026-10-29
+Zuletzt aktualisiert am 2026-12-04
 
-> **Die App MarsDawn erhebt keinerlei Daten über dich.** Es gibt kein Konto, keine Werbung und kein Tracking. Deine Dokumente und Einstellungen bleiben auf deinen Geräten.
+> **Standardmäßig erhebt die App MarsDawn keinerlei Daten über dich.** Es gibt kein Konto und keine Werbung. Optionale Nutzungsstatistiken bleiben deaktiviert, bis du *Teilen* wählst, und deine Dokumente und Einstellungen bleiben auf deinen Geräten.
 
 ## Die Website
 
-Die App und diese Website sind zwei verschiedene Dinge. Die App erhebt nichts. Ein Besuch kann nur hier erfasst werden, auf marsdawn.southern-light.dev.
+Die App und diese Website sind zwei verschiedene Dinge. Die Analyse-Einstellungen der Website gelten nicht für die App, und die App erhebt standardmäßig nichts (optionale Nutzungsstatistiken in der App werden unten beschrieben). Ein Website-Besuch kann nur hier erfasst werden, auf marsdawn.southern-light.dev.
 
 Diese Website verwendet **Google Analytics 4**, geladen über den **Google Tag Manager**. Für alle Besucher ist die Analyse zunächst abgelehnt: Der Einwilligungsmodus (Consent Mode) von Google sendet nur einen cookielosen Ping, ohne Analyse-Cookie und ohne dauerhafte Kennung, bis du im Banner *Akzeptieren* wählst. Wählst du *Ablehnen* oder triffst du gar keine Wahl, bleibt es dabei. Wählst du *Ablehnen*, nachdem du zuvor *Akzeptieren* gewählt hast, wird die Analyse sofort wieder abgeschaltet, und die unten genannten Cookies werden entfernt. Du kannst deine Wahl jederzeit über den Link „Cookie-Einstellungen“ in der Fußzeile jeder Seite ändern. Die Wahl selbst wird nur im lokalen Speicher deines Browsers abgelegt, nie in einem Cookie von uns. Teammitglieder können außerdem über einen URL-Parameter ein internes Flag im lokalen Speicher ihres Browsers ablegen, sodass diese Website den Google Tag Manager nicht lädt und keine Analyseanfragen sendet; reguläre Besucher haben dieses Flag nicht und sind davon nicht betroffen.
 
@@ -23,9 +23,25 @@ Sobald du zustimmst, setzt Google Analytics eigene Cookies (`_ga` und `_ga_<meas
 - **Wo die Daten verarbeitet werden.** Google Tag Manager und Google Analytics werden von Google betrieben. Deine Daten können in den Vereinigten Staaten sowie in anderen Ländern verarbeitet werden, in denen Google tätig ist.
 - **Der Hoster.** Cloudflare hostet die Website und sieht, wie jeder Hoster, deine IP-Adresse, während die Anfrage beantwortet wird. Dieses Protokoll gehört dem Hoster. Es ist nicht die oben beschriebene Analyse.
 
+## Optionale Nutzungsstatistiken in der App
+
+Standardmäßig erhebt die App MarsDawn keinerlei Nutzungsdaten. In Versionen, die optionale **Nutzungsstatistiken** anbieten (eingeführt in iOS 1.1.0), bleibt die Erfassung deaktiviert, solange du im Zustimmungsdialog nicht *Teilen* wählst oder in den Einstellungen *Nutzungsstatistiken teilen* aktivierst. Wenn du *Nicht teilen* wählst, den Hinweis schließt oder ihn ignorierst, bleibt die Erfassung ausgeschaltet und keine Funktion wird beeinträchtigt.
+
+Du kannst deine Wahl jederzeit in den Einstellungen ändern (*MarsDawn › Einstellungen … › Datenschutz* auf dem Mac oder die Taste „Einstellungen“ auf dem Startbildschirm auf iPhone und iPad). Wenn du *Nutzungsstatistiken teilen* deaktivierst, endet die Erfassung sofort, die Analyse-Kennung und Daten der App auf deinem Gerät werden zurückgesetzt und der lokale Leseverlauf für Zählungen erneut geöffneter Dateien wird gelöscht.
+
+Wenn *Nutzungsstatistiken teilen* aktiviert ist, verwendet MarsDawn **Google Analytics for Firebase**, um Folgendes zu erfassen:
+
+- **Funktionsnutzung und Dokumenttypen.** Übergeordnete Ereignisse wie das Öffnen oder Lesen eines Dokuments (anhand grober Bereiche für aktive Zeit und Scrolltiefe), die Nutzung von Gliederung, Suche oder Links, KI-Übergabeaktionen (nur nach Aktionskategorie), Exportieren, Drucken, Teilen, Test- oder Kaufschritte sowie Fehler beim Öffnen, zusammen mit dem Dokumenttyp (`md`, `pdf`, `html`, `json`, `yaml`, `txt`, `image` oder `other`).
+- **App- und Gerätekontext.** Die App-Version, Plattform (`mac` oder `ios`), Gerätemodell und Betriebssystemversion.
+- **Zufällige App-Kennung.** Eine zufällig erzeugte Firebase-App-Instanz-Kennung. Sie ist nicht mit deiner Identität oder deinem Apple Account verknüpft.
+- **Ungefähre Region.** Eine grobe, aus deiner IP-Adresse abgeleitete Region. Die Funktion „Detaillierte Standort- und Gerätedatenerfassung“ ist in Google Analytics deaktiviert.
+- **Kauf- und Lizenzstatus.** Dein allgemeiner Lizenzstatus (`trial`, `unlocked` oder `expired`) sowie Test-, Kauf- oder Wiederherstellungsereignisse. Zahlungsdaten verbleiben bei Apple.
+- **Was nie erhoben wird.** MarsDawn erhebt niemals Dokumentinhalte, Dateinamen, Dateipfade, Text aus der Zwischenablage oder irgendetwas, das du eingibst. Die Daten werden nicht für Werbung genutzt, und es findet kein appübergreifendes Tracking statt. (Um zu erkennen, ob du eine Datei erneut geöffnet hast oder ob sie auf dem Datenträger geändert wurde, speichert die App einen mit Salt versehenen SHA-256-Hash geöffneter Dateipfade, Größen und Änderungsdaten lokal auf deinem Gerät; dieses Salt, diese Hashes und Zeitstempel verlassen dein Gerät nie.)
+- **Aufbewahrung und Verarbeitung.** Google bewahrt diese Daten 14 Monate lang auf und löscht sie dann. Google Analytics for Firebase wird von Google betrieben; Daten können in den Vereinigten Staaten und in anderen Ländern verarbeitet werden, in denen Google tätig ist.
+
 ## Umfrage zum Launch
 
-Vom 26. Oktober bis zum 8. November 2026 führt MarsDawn eine kurze Umfrage über Google Formulare durch. Ob du mitmachst, entscheidest du selbst, und die App selbst erhebt weiterhin nichts.
+Vom 26. Oktober bis zum 8. November 2026 führte MarsDawn eine kurze Umfrage über Google Formulare durch. Ob du mitmachst, lag bei dir, und während der Umfrage erhob die App selbst nichts.
 
 - **Was erhoben wird.** Deine Antworten und die E-Mail-Adresse, die du eingibst. Sonst nichts.
 - **Die E-Mail-Adresse.** Sie wird verwendet, um den ersten 500 Teilnehmenden einen Code zu schicken. Wenn du das Kästchen für Update-Hinweise nicht anklickst, wird sie innerhalb von 30 Tagen nach dem Versand der Codes gelöscht. Wenn du es anklickst, wird sie nur aufbewahrt, um dir E-Mails zu neuen MarsDawn-Versionen zu schicken, jeweils mit Abmeldung per Klick, bis du dich abmeldest.
@@ -70,7 +86,7 @@ Das optionale Befehlszeilenprogramm `marsdawn`, das separat vertrieben wird, lä
 
 ## Kinder
 
-Die App MarsDawn erhebt von niemandem Daten, auch nicht von Kindern. Ein auf der Website erfasster Besuch ist kein Konto und wird nicht verwendet, um jemanden zu identifizieren.
+Standardmäßig erhebt die App MarsDawn von niemandem Daten, auch nicht von Kindern. Selbst wenn optionale Nutzungsstatistiken aktiviert sind, erhebt die App kein Konto, keinen Namen und kein persönliches Profil, sondern erfasst nur die oben beschriebenen Nutzungsdaten. Ein auf der Website erfasster Besuch ist kein Konto und wird nicht verwendet, um jemanden zu identifizieren.
 
 ## Käufe
 

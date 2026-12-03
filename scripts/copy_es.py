@@ -260,9 +260,10 @@ FEATURES = {'title': 'Funciones: un editor de Markdown para Mac, en una sola pá
                           'p': 'MarsDawn también abre archivos de texto sin formato (.txt, .log, código fuente) y PDF. El texto UTF-8 se abre listo para editar, solo como código. Los PDF se abren en un visor con miniaturas de página, zoom y búsqueda. En el Mac, abre archivos JSON y YAML como documentos editables, con una vista previa en árbol que se actualiza mientras escribes. Vista Rápida en el Finder muestra el mismo árbol. En el iPhone y el iPad, JSON y YAML se abren en modo de solo lectura, con vista previa en árbol.',
                           'links': []},
                          {'h': 'Tus archivos siguen siendo tuyos',
-                          'p': 'No hay cuenta, ni sincronización, ni nube. Los documentos se '
-                               'quedan donde los guardas, y MarsDawn no recopila ningún dato sobre '
-                               'ti.',
+                          'p': 'No hay cuenta, ni sincronización, ni nube. Los documentos se quedan'
+                               ' donde los guardas, y MarsDawn no recopila ningún dato sobre ti por'
+                               ' omisión (las estadísticas de uso opcionales permanecen '
+                               'desactivadas a menos que las actives).',
                           'links': ['yours']}]},
               {'id': 'agents',
                'h2': 'Para agentes y scripts',
@@ -668,7 +669,7 @@ def build(k) -> dict:
 <ul>
   <li>No hay ninguna cuenta que crear ni en la que iniciar sesión.</li>
   <li>Nada se sincroniza con una nube. Tus documentos se quedan donde los guardas.</li>
-  <li>No se rastrea nada. MarsDawn no recopila ningún dato sobre ti, y su etiqueta de privacidad en el App Store dice «Datos no recopilados».</li>
+  <li>No hay seguimiento entre apps. Por omisión, MarsDawn no recopila ningún dato sobre ti; las estadísticas de uso opcionales permanecen desactivadas a menos que elijas «Compartir».</li>
   <li>Las imágenes web siguen bloqueadas hasta que decides cargarlas, así que abrir un documento nunca le avisa a un servidor de que lo estás leyendo. Cuando sí las cargas, se cargan solo por https.</li>
   <li>Las imágenes locales aparecen en la vista previa en cuanto das acceso a su carpeta.</li>
 </ul>
@@ -2452,7 +2453,7 @@ un plan que espera el visto bueno, o un traspaso entre agentes que la ejecución
 
     pages['privacy'] = {
         "title": 'Política de privacidad · MarsDawn',
-        "description": 'MarsDawn no recopila datos personales. Tus documentos y tus ajustes se quedan en tu Mac.',
+        "description": 'MarsDawn no recopila datos por omisión. Las estadísticas de uso opcionales permanecen desactivadas hasta que des tu consentimiento, y tus documentos y tus ajustes se quedan en tus dispositivos.',
         "body": k.render_legal_body("privacy", "es"),
     }
     pages['support'] = {
