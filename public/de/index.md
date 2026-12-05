@@ -156,7 +156,7 @@ Ja. Das kostenlose Befehlszeilenprogramm marsdawn hat einen Befehl open, der ein
 
 ### Lädt MarsDawn meine Dokumente hoch?
 
-Nein. Die App lädt deine Dokumente nie hoch, erfasst keine Daten über dich und hat kein Konto; Dokumente und Einstellungen bleiben auf deinem Mac. Verweist ein Dokument auf das Web und du lädst diese Inhalte, holt dein Mac sie direkt von den Servern, auf denen sie liegen; der Entwickler von MarsDawn erhält davon nichts.
+Nein. Die App lädt deine Dokumente nie hoch, erfasst standardmäßig keine Nutzungsdaten und hat kein Konto; Dokumente und Einstellungen bleiben auf deinem Mac (optionale Nutzungsstatistiken bleiben deaktiviert, solange du nicht „Teilen“ wählst). Verweist ein Dokument auf das Web und du lädst diese Inhalte, holt dein Mac sie direkt von den Servern, auf denen sie liegen; der Entwickler von MarsDawn erhält davon nichts.
 
 Mehr dazu: [Datenschutzrichtlinie](/de/privacy/#what-stays-on-your-mac)
 
@@ -168,13 +168,13 @@ Mehr dazu: [MCP](/de/cli/mcp/)
 
 ### Ist es sicher, HTML zu öffnen, das mir jemand geschickt hat?
 
-Standardmäßig öffnet es sich statisch: Sein Code läuft nicht, und nichts wird aus dem Web geladen. Wählst du „Darstellung › Dieses Dokument ausführen“, läuft dieses Dokument und kann Daten über das Netzwerk senden sowie Bilder, Stylesheets, Schriften und Medien in seinem Ordner lesen. Die Wahl wird nie gespeichert, beim nächsten Öffnen ist es wieder statisch.
+Standardmäßig öffnet es sich statisch: Sein Code läuft nicht, und nichts wird aus dem Web geladen. Wählst du „Darstellung › Dieses Dokument ausführen“, läuft dieses Dokument und kann Code aus dem Web laden und ausführen, Daten über das Netzwerk senden sowie Bilder, Stylesheets, Schriften und Medien in seinem Ordner lesen. Die Wahl wird nie gespeichert, beim nächsten Öffnen ist es wieder statisch.
 
 Mehr dazu: [Datenschutzrichtlinie](/de/privacy/#when-marsdawn-uses-the-internet)
 
 ### Hat das Analyse-Cookie der Website mit der App zu tun?
 
-Nein. App und Website sind getrennt: Die App erfasst nichts, und ein Besuch kann nur auf marsdawn.southern-light.dev erfasst werden. Google Analytics startet auf der Website abgelehnt und setzt Cookies erst, wenn du im Banner „Akzeptieren“ wählst; über „Cookie-Einstellungen“ in der Fußzeile änderst du das. Anfragen der App nach Theme-Dateien unter /themes/ werden nicht erfasst.
+Nein. App und Website sind getrennt: Die Analyse-Einstellungen der Website gelten nicht für die App, die App erfasst standardmäßig nichts (optionale Nutzungsstatistiken in der App werden in der Datenschutzrichtlinie erklärt), und ein Website-Besuch kann nur auf marsdawn.southern-light.dev erfasst werden. Google Analytics startet auf der Website abgelehnt und setzt Cookies erst, wenn du im Banner „Akzeptieren“ wählst; über „Cookie-Einstellungen“ in der Fußzeile änderst du das. Anfragen der App nach Theme-Dateien unter /themes/ werden nicht erfasst.
 
 Mehr dazu: [Datenschutzrichtlinie](/de/privacy/#the-website)
 
@@ -199,7 +199,7 @@ Mehr dazu: [Änderungsprotokoll](/de/changelog/) · [Roadmap](/de/roadmap/) · [
 - [Eine Mac-App](https://marsdawn.southern-light.dev/de/native/index.md): Ein Markdown-Editor, der eine echte Mac-App ist: native Fenster und Tabs, automatisches Sichern, Versionsverlauf, Übersicht im Finder und ein Texteditor, der sich wie ein Mac verhält.
 - [Was MarsDawn nicht kann](https://marsdawn.southern-light.dev/de/limits/index.md): Keine Synchronisierung, kein Bearbeiten auf iPhone oder iPad, keine Plug-ins, keine Konten. Themen, aber kein eigenes CSS. Vor dem Kauf gut zu wissen.
 - [Support](https://marsdawn.southern-light.dev/de/support/index.md): Hilfe zu MarsDawn, dem Markdown-Editor für macOS.
-- [Datenschutzrichtlinie](https://marsdawn.southern-light.dev/de/privacy/index.md): MarsDawn erhebt keine personenbezogenen Daten. Deine Dokumente und Einstellungen bleiben auf deinem Mac.
+- [Datenschutzrichtlinie](https://marsdawn.southern-light.dev/de/privacy/index.md): MarsDawn erhebt standardmäßig keine Daten. Optionale Nutzungsstatistiken bleiben deaktiviert, bis du zustimmst, und deine Dokumente und Einstellungen bleiben auf deinen Geräten.
 - [So öffnest du .md-Dateien auf dem Mac](https://marsdawn.southern-light.dev/de/view-markdown-on-mac/index.md): So öffnest du eine .md-Datei auf dem Mac: Doppelklick, Standard-App, Übersicht im Finder. Von einem KI-Agenten geschriebene .md liest du gerendert in MarsDawn.
 - [Mermaid-Vorschau auf dem Mac](https://marsdawn.southern-light.dev/de/mermaid-preview-mac/index.md): Mermaid-Diagramme auf dem Mac neben deinem Markdown: Live-Vorschau, Übersicht und PDF-Export. Ein fehlerhaftes Diagramm zeigt den Fehler und die Zeile.
 - [Übersicht für Markdown](https://marsdawn.southern-light.dev/de/quicklook/index.md): Mit MarsDawn zeigt die Übersicht Markdown im Finder per Leertaste gerendert: Mermaid, KaTeX, hervorgehobener Code. Sie funktioniert auch nach dem Test weiter.

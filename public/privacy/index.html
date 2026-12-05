@@ -36,7 +36,7 @@ try {
 })(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · MarsDawn</title>
-<meta name="description" content="MarsDawn does not collect personal data. Your documents and settings stay on your Mac.">
+<meta name="description" content="MarsDawn collects no data by default. Optional usage statistics stay off until you consent, and your documents and settings stay on your devices.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="/assets/favicon-64.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -54,7 +54,7 @@ try {
 <link rel="canonical" href="https://marsdawn.southern-light.dev/privacy/">
 <link rel="alternate" type="text/markdown" href="/privacy/index.md">
 <meta property="og:title" content="Privacy Policy · MarsDawn">
-<meta property="og:description" content="MarsDawn does not collect personal data. Your documents and settings stay on your Mac.">
+<meta property="og:description" content="MarsDawn collects no data by default. Optional usage statistics stay off until you consent, and your documents and settings stay on your devices.">
 <meta property="og:url" content="https://marsdawn.southern-light.dev/privacy/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
@@ -135,14 +135,15 @@ try {
 <div class="markdown-body">
 <h1>Privacy Policy</h1>
 <p>How MarsDawn, the Markdown app for Mac, iPhone and iPad, handles your information.</p>
-<p>Last updated 2026-10-29</p>
+<p>Last updated 2026-12-04</p>
 <blockquote>
-<p><strong>The MarsDawn app does not collect any data about you.</strong> There is no account, no advertising and no tracking. Your documents and settings stay on your devices.</p>
+<p><strong>By default, the MarsDawn app collects no data about you.</strong> There is no account and no advertising. Optional usage statistics stay off until you choose <em>Share</em>, and your documents and settings stay on your devices.</p>
 </blockquote>
 <nav class="toc" aria-label="On this page">
 <p>On this page</p>
 <ul>
   <li><a href="#the-website">The website</a></li>
+  <li><a href="#optional-usage-statistics-in-the-app">Optional usage statistics in the app</a></li>
   <li><a href="#launch-survey">Launch survey</a></li>
   <li><a href="#what-stays-on-your-mac">What stays on your Mac</a></li>
   <li><a href="#when-marsdawn-uses-the-internet">When MarsDawn uses the internet</a></li>
@@ -156,7 +157,7 @@ try {
 </ul>
 </nav>
 <h2 id="the-website">The website</h2>
-<p>The app and this website are two different things. The app collects nothing. A visit can be recorded only here, on marsdawn.southern-light.dev.</p>
+<p>The app and this website are two different things. The website's analytics do not apply to the app, and the app collects nothing by default (optional in-app usage statistics are described below). A website visit can be recorded only here, on marsdawn.southern-light.dev.</p>
 <p>This site uses <strong>Google Analytics 4</strong>, loaded through <strong>Google Tag Manager</strong>. Every visitor starts with analytics denied: Google's Consent Mode sends only a cookieless ping with no analytics cookie and no persistent identifier, until you choose <em>Accept</em> in the banner. Choosing <em>Decline</em>, or making no choice at all, keeps it that way, and choosing <em>Decline</em> after a prior <em>Accept</em> turns analytics back off immediately and removes the cookies below. Change your choice at any time with the "Cookie settings" link in the footer of every page. The choice itself is stored only in your browser's local storage, never in a cookie of ours. Team members can also store an internal flag in their browser's local storage via a URL parameter so this site does not load Google Tag Manager or send analytics requests; regular visitors do not have this flag and are unaffected.</p>
 <p>Once you accept, Google Analytics sets its own cookies (<code>_ga</code> and <code>_ga_&lt;measurement id&gt;</code>) and records:</p>
 <ul>
@@ -177,8 +178,28 @@ try {
 <li><strong>The host.</strong> Cloudflare hosts the site and, like any host, sees your IP address while it answers the request. That log belongs to the host. It is not the analytics above.
 </li>
 </ul>
+<h2 id="optional-usage-statistics-in-the-app">Optional usage statistics in the app</h2>
+<p>By default, the MarsDawn app does not collect any usage data. In versions that offer optional <strong>Usage Statistics</strong> (introduced in iOS 1.1.0), collection stays off unless you choose <em>Share</em> on the consent prompt or turn on <em>Share usage statistics</em> in Settings. Choosing <em>Don't Share</em>, closing the prompt, or ignoring it leaves collection off and does not affect any feature.</p>
+<p>You can change your choice at any time in Settings (<em>MarsDawn › Settings › Privacy</em> on Mac, or the Settings button on the home screen on iPhone and iPad). Turning <em>Share usage statistics</em> off stops collection immediately, resets the app's analytics identifier and data on your device, and clears the local reading history stored for reopen counts.</p>
+<p>When <em>Share usage statistics</em> is on, MarsDawn uses <strong>Google Analytics for Firebase</strong> to record:</p>
+<ul>
+<li><strong>Feature usage and document types.</strong> High-level events such as opening or reading a document (using broad active-time and scroll-depth ranges), using the outline, search or links, AI handoff actions (by action category only), exporting, printing, sharing, trial or purchase steps, and open errors, together with the document type (<code>md</code>, <code>pdf</code>, <code>html</code>, <code>json</code>, <code>yaml</code>, <code>txt</code>, <code>image</code> or <code>other</code>).
+</li>
+<li><strong>App and device context.</strong> The app version, platform (<code>mac</code> or <code>ios</code>), device model and operating system version.
+</li>
+<li><strong>Random app identifier.</strong> A randomly generated Firebase app-instance identifier. It is not linked to your identity or Apple Account.
+</li>
+<li><strong>Approximate region.</strong> A coarse region inferred from your IP address. Granular location and device data collection is turned off in Google Analytics.
+</li>
+<li><strong>Purchase and license status.</strong> Your general license state (<code>trial</code>, <code>unlocked</code> or <code>expired</code>) and trial, purchase or restore events. Payment details stay with Apple.
+</li>
+<li><strong>What is never collected.</strong> MarsDawn never collects document contents, file names, file paths, clipboard text, or anything you type. It is not used for advertising, and there is no cross-app tracking. (To detect whether you reopened a file or whether it changed on disk, the app keeps a salted SHA-256 hash of opened file paths, sizes and modification dates locally on your device; that salt, those hashes and timestamps never leave your device.)
+</li>
+<li><strong>Retention and processing.</strong> Google keeps this data for 14 months, then deletes it. Google Analytics for Firebase is operated by Google; data may be processed in the United States and other countries where Google operates.
+</li>
+</ul>
 <h2 id="launch-survey">Launch survey</h2>
-<p>From 26 October to 8 November 2026, MarsDawn runs a short survey on Google Forms. Filling it in is up to you, and the app itself still collects nothing.</p>
+<p>From 26 October to 8 November 2026, MarsDawn ran a short survey on Google Forms. Filling it in was up to you, and during the survey the app itself collected nothing.</p>
 <ul>
 <li><strong>What it collects.</strong> Your answers and the email address you type. Nothing else.
 </li>
@@ -207,7 +228,7 @@ try {
 <ul>
 <li><strong>Markdown documents.</strong> Web images are blocked by default. They load only after you click <em>Load Images</em> in the preview, or if you turn on <em>Load remote images automatically</em> in Settings. Nothing else a Markdown document refers to is loaded from the web.
 </li>
-<li><strong>HTML documents.</strong> An HTML document opens static: its code doesn't run and nothing is loaded from the web. If a document contains code that could run, you can choose <em>View › Run This Document</em> for that document. Its own code then runs until you stop it, the document reloads or you close the window. That choice is never remembered, and it isn't a setting. While it runs, the document can send data over the network, and read images, style sheets, fonts and media in its folder and the folders inside it. Code downloaded from the web never runs.
+<li><strong>HTML documents.</strong> An HTML document opens static: its code doesn't run and nothing is loaded from the web. If a document contains code that could run, you can choose <em>View › Run This Document</em> for that document. Its code then runs until you stop it, the document reloads or you close the window. That choice is never remembered, and it isn't a setting. While it runs, the document can send data over the network, and read images, style sheets, fonts and media in its folder and the folders inside it. The code that runs can include code the document downloads from https sites. That code isn't in the file and can change at any time. Those sites see the request, as any website does. Code from plain http addresses doesn't run.
 </li>
 </ul>
 <p>MarsDawn loads web content over https only. A plain http address is never loaded, in any setting, and MarsDawn does not rewrite it to https. In a Markdown document, the preview shows a placeholder in its place.</p>
@@ -221,7 +242,7 @@ try {
 <h2 id="the-marsdawn-command-line-tool">The marsdawn command-line tool</h2>
 <p>The optional <code>marsdawn</code> command-line tool, distributed separately, also runs entirely on your Mac. It reads the Markdown file you name and writes the PDF you ask for. It loads web images only when you pass <code>--allow-remote-images</code>.</p>
 <h2 id="children">Children</h2>
-<p>The MarsDawn app does not collect data from anyone, including children. A visit recorded on the website is not an account, and it is not used to identify anyone.</p>
+<p>By default, the MarsDawn app does not collect data from anyone, including children. Even when optional usage statistics are turned on, the app collects no account, name or personal profile, and only records the usage data described above. A visit recorded on the website is not an account, and it is not used to identify anyone.</p>
 <h2 id="purchases">Purchases</h2>
 <p>MarsDawn is sold through the App Store, for Mac, iPhone and iPad. Apple processes the purchase under its own terms, and the developer never receives your payment details.</p>
 <h2 id="changes-to-this-policy">Changes to this policy</h2>

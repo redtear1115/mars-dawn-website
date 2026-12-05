@@ -514,12 +514,12 @@ PAGES = {
     # policy says about data is unchanged.
     ("en", "privacy"): {
         "title": "Privacy Policy · MarsDawn",
-        "description": "MarsDawn does not collect personal data. Your documents and settings stay on your Mac.",
+        "description": "MarsDawn collects no data by default. Optional usage statistics stay off until you consent, and your documents and settings stay on your devices.",
         "body": render_legal_body("privacy", "en"),
     },
     ("zh-hant", "privacy"): {
         "title": "隱私權政策 · MarsDawn",
-        "description": "MarsDawn 不收集任何個人資料，你的文件與設定都留在你的 Mac 上。",
+        "description": "MarsDawn 預設不收集任何資料。選用的使用統計在同意前保持關閉，你的文件與設定都留在你的裝置上。",
         "body": render_legal_body("privacy", "zh-hant"),
     },
     ("en", "support"): {
@@ -4488,7 +4488,7 @@ TRAIT_PAGES = {
 <ul>
   <li>There is no account to sign up for or sign in to.</li>
   <li>Nothing syncs to a cloud. Your documents stay where you save them.</li>
-  <li>Nothing is tracked. MarsDawn does not collect any data about you, and its App Store privacy label is "Data Not Collected".</li>
+  <li>There is no cross-app tracking. By default, MarsDawn collects no data about you; optional usage statistics stay off unless you choose Share.</li>
   <li>Web images stay blocked until you choose to load them, so opening a document never tells a server you read it. When you do load them, they load over https only.</li>
   <li>Local images show in the preview once you grant access to their folder.</li>
 </ul>
@@ -4509,7 +4509,7 @@ TRAIT_PAGES = {
 <ul>
   <li>不需要帳號，不用註冊，也不用登入。</li>
   <li>不會同步到雲端，文件存在哪裡就留在哪裡。</li>
-  <li>不追蹤任何行為。MarsDawn 不收集任何關於你的資料，App Store 隱私權標示為「未收集資料」。</li>
+  <li>不會跨 App 追蹤。MarsDawn 預設不收集任何關於你的資料；選用的使用統計除非你選擇「分享」，否則一律關閉。</li>
   <li>網路圖片在你選擇載入之前一律不載入，打開文件不會讓任何伺服器知道你讀了它。選擇載入時，也只走 https。</li>
   <li>本機圖片在你授權資料夾存取後，就會顯示在預覽中。</li>
 </ul>
@@ -5206,7 +5206,8 @@ FEATURES_COPY = {
                               'links': []},
                              {'h': 'Your files stay yours',
                               'p': 'There is no account, no sync and no cloud. Documents stay where '
-                                   'you save them, and MarsDawn collects no data about you.',
+                                   'you save them, and MarsDawn collects no data by default '
+                                   '(optional usage statistics stay off unless you turn them on).',
                               'links': ['yours']}]},
                   {'id': 'agents',
                    'h2': 'For agents and scripts',
@@ -5365,7 +5366,7 @@ FEATURES_COPY = {
                               'p': 'MarsDawn 也能打開純文字檔（.txt、.log、程式碼檔）和 PDF。UTF-8 純文字檔打開就能直接編輯，只顯示原始碼。PDF 則在有頁面縮圖、縮放和搜尋的檢視器中開啟。在 Mac 上，JSON 和 YAML 檔可以當成文件打開來編輯，旁邊的樹狀預覽會隨著打字更新。在 Finder 用「快速查看」也會看到同樣的樹狀檢視。在 iPhone 和 iPad 上，JSON 和 YAML 以唯讀方式打開，並有樹狀預覽。',
                               'links': []},
                              {'h': '你的檔案留在你手上',
-                              'p': '不需要帳號，沒有同步，也沒有雲端。文件留在你儲存的位置，MarsDawn 不收集任何關於你的資料。',
+                              'p': '不需要帳號，沒有同步，也沒有雲端。文件留在你儲存的位置，MarsDawn 預設也不收集任何關於你的資料（選用的使用統計除非你開啟，否則一律關閉）。',
                               'links': ['yours']}]},
                   {'id': 'agents',
                    'h2': '給 agent 和腳本',
