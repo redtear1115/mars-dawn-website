@@ -265,7 +265,8 @@ FEATURES = {'title': 'Fonctionnalités\xa0: un éditeur Markdown pour Mac, sur u
                          {'h': 'Vos fichiers restent les vôtres',
                           'p': 'Il n’y a ni compte, ni synchronisation, ni cloud. Les documents '
                                'restent là où vous les enregistrez, et MarsDawn ne collecte aucune '
-                               'donnée sur vous.',
+                               'donnée sur vous par défaut (les statistiques d’utilisation '
+                               'facultatives restent désactivées tant que vous ne les activez pas).',
                           'links': ['yours']}]},
               {'id': 'agents',
                'h2': 'Pour les agents et les scripts',
@@ -684,7 +685,7 @@ def build(k) -> dict:
 <ul>
   <li>Il n’y a aucun compte à créer ni aucune connexion.</li>
   <li>Rien n’est synchronisé dans un cloud. Vos documents restent là où vous les enregistrez.</li>
-  <li>Rien n’est suivi. MarsDawn ne collecte aucune donnée vous concernant, et son étiquette de confidentialité sur l’App Store indique « Aucune donnée collectée ».</li>
+  <li>Il n’y a aucun suivi inter-apps. Par défaut, MarsDawn ne collecte aucune donnée vous concernant ; les statistiques d’utilisation facultatives restent désactivées sauf si vous choisissez « Partager ».</li>
   <li>Les images web restent bloquées jusqu’à ce que vous choisissiez de les charger : ouvrir un document n’indique donc jamais à un serveur que vous le lisez. Quand vous les chargez, c’est uniquement en https.</li>
   <li>Les images locales s’affichent dans l’aperçu dès que vous autorisez l’accès à leur dossier.</li>
 </ul>
@@ -2468,7 +2469,7 @@ un plan qui attend un feu vert, ou une passation entre agents que l’exécution
 
     pages['privacy'] = {
         "title": 'Politique de confidentialité · MarsDawn',
-        "description": 'MarsDawn ne collecte aucune donnée personnelle. Vos documents et vos réglages restent sur votre Mac.',
+        "description": 'MarsDawn ne collecte aucune donnée par défaut. Les statistiques d’utilisation facultatives restent désactivées tant que vous n’y consentez pas, et vos documents et vos réglages restent sur vos appareils.',
         "body": k.render_legal_body("privacy", "fr"),
     }
     pages['support'] = {

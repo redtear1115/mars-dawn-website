@@ -162,7 +162,7 @@ Yes. The free marsdawn command-line tool has an open command that opens a Markdo
 
 ### Does MarsDawn upload my documents?
 
-No. The app never uploads your documents, collects no data about you and has no account; your documents and settings stay on your Mac. If a document refers to the web and you load that content, your Mac fetches it from the servers that host it, and MarsDawn's developer receives none of it.
+No. The app never uploads your documents, collects no usage data by default and has no account; your documents and settings stay on your Mac (optional usage statistics stay off unless you choose Share). If a document refers to the web and you load that content, your Mac fetches it from the servers that host it, and MarsDawn's developer receives none of it.
 
 More: [Privacy Policy](/privacy/#what-stays-on-your-mac)
 
@@ -174,13 +174,13 @@ More: [MCP](/cli/mcp/)
 
 ### Is it safe to open HTML someone sent me?
 
-By default it opens static: its code doesn't run and nothing loads from the web. If you choose View › Run This Document, that document runs, and it can send data over the network and read images, stylesheets, fonts and media in its folder. The choice is never remembered, so it opens static again next time.
+By default it opens static: its code doesn't run and nothing loads from the web. If you choose View › Run This Document, that document runs, and it can download and run code from the web, send data over the network and read images, stylesheets, fonts and media in its folder. The choice is never remembered, so it opens static again next time.
 
 More: [Privacy Policy](/privacy/#when-marsdawn-uses-the-internet)
 
 ### Is the site's analytics cookie related to the app?
 
-No. The app and this website are separate: the app collects nothing, and a visit can be recorded only on marsdawn.southern-light.dev. The site's Google Analytics starts denied and sets cookies only after you choose Accept; Cookie settings in the footer changes that. The app's requests for theme files under /themes/ are skipped.
+No. The app and this website are separate: the site's analytics do not apply to the app, the app collects nothing by default (optional in-app usage statistics are explained in the privacy policy), and a website visit can be recorded only on marsdawn.southern-light.dev. The site's Google Analytics starts denied and sets cookies only after you choose Accept; Cookie settings in the footer changes that. The app's requests for theme files under /themes/ are skipped.
 
 More: [Privacy Policy](/privacy/#the-website)
 
@@ -377,7 +377,7 @@ MarsDawn also opens plain text files (`.txt`, `.log`, source code) and PDFs. UTF
 
 ### Your files stay yours
 
-There is no account, no sync and no cloud. Documents stay where you save them, and MarsDawn collects no data about you.
+There is no account, no sync and no cloud. Documents stay where you save them, and MarsDawn collects no data by default (optional usage statistics stay off unless you turn them on).
 
 [Your writing stays on your Mac](/yours/)
 
@@ -451,7 +451,7 @@ In this screenshot:
 
 - There is no account to sign up for or sign in to.
 - Nothing syncs to a cloud. Your documents stay where you save them.
-- Nothing is tracked. MarsDawn does not collect any data about you, and its App Store privacy label is "Data Not Collected".
+- There is no cross-app tracking. By default, MarsDawn collects no data about you; optional usage statistics stay off unless you choose Share.
 - Web images stay blocked until you choose to load them, so opening a document never tells a server you read it. When you do load them, they load over https only.
 - Local images show in the preview once you grant access to their folder.
 
@@ -736,13 +736,13 @@ Source: https://marsdawn.southern-light.dev/privacy/
 
 How MarsDawn, the Markdown app for Mac, iPhone and iPad, handles your information.
 
-Last updated 2026-10-29
+Last updated 2026-12-04
 
-> **The MarsDawn app does not collect any data about you.** There is no account, no advertising and no tracking. Your documents and settings stay on your devices.
+> **By default, the MarsDawn app collects no data about you.** There is no account and no advertising. Optional usage statistics stay off until you choose *Share*, and your documents and settings stay on your devices.
 
 ## The website
 
-The app and this website are two different things. The app collects nothing. A visit can be recorded only here, on marsdawn.southern-light.dev.
+The app and this website are two different things. The website's analytics do not apply to the app, and the app collects nothing by default (optional in-app usage statistics are described below). A website visit can be recorded only here, on marsdawn.southern-light.dev.
 
 This site uses **Google Analytics 4**, loaded through **Google Tag Manager**. Every visitor starts with analytics denied: Google's Consent Mode sends only a cookieless ping with no analytics cookie and no persistent identifier, until you choose *Accept* in the banner. Choosing *Decline*, or making no choice at all, keeps it that way, and choosing *Decline* after a prior *Accept* turns analytics back off immediately and removes the cookies below. Change your choice at any time with the "Cookie settings" link in the footer of every page. The choice itself is stored only in your browser's local storage, never in a cookie of ours. Team members can also store an internal flag in their browser's local storage via a URL parameter so this site does not load Google Tag Manager or send analytics requests; regular visitors do not have this flag and are unaffected.
 
@@ -757,9 +757,25 @@ Once you accept, Google Analytics sets its own cookies (`_ga` and `_ga_<measurem
 - **Where it's processed.** Google Tag Manager and Google Analytics are operated by Google; your data may be processed in the United States as well as other countries where Google operates.
 - **The host.** Cloudflare hosts the site and, like any host, sees your IP address while it answers the request. That log belongs to the host. It is not the analytics above.
 
+## Optional usage statistics in the app
+
+By default, the MarsDawn app does not collect any usage data. In versions that offer optional **Usage Statistics** (introduced in iOS 1.1.0), collection stays off unless you choose *Share* on the consent prompt or turn on *Share usage statistics* in Settings. Choosing *Don't Share*, closing the prompt, or ignoring it leaves collection off and does not affect any feature.
+
+You can change your choice at any time in Settings (*MarsDawn › Settings › Privacy* on Mac, or the Settings button on the home screen on iPhone and iPad). Turning *Share usage statistics* off stops collection immediately, resets the app's analytics identifier and data on your device, and clears the local reading history stored for reopen counts.
+
+When *Share usage statistics* is on, MarsDawn uses **Google Analytics for Firebase** to record:
+
+- **Feature usage and document types.** High-level events such as opening or reading a document (using broad active-time and scroll-depth ranges), using the outline, search or links, AI handoff actions (by action category only), exporting, printing, sharing, trial or purchase steps, and open errors, together with the document type (`md`, `pdf`, `html`, `json`, `yaml`, `txt`, `image` or `other`).
+- **App and device context.** The app version, platform (`mac` or `ios`), device model and operating system version.
+- **Random app identifier.** A randomly generated Firebase app-instance identifier. It is not linked to your identity or Apple Account.
+- **Approximate region.** A coarse region inferred from your IP address. Granular location and device data collection is turned off in Google Analytics.
+- **Purchase and license status.** Your general license state (`trial`, `unlocked` or `expired`) and trial, purchase or restore events. Payment details stay with Apple.
+- **What is never collected.** MarsDawn never collects document contents, file names, file paths, clipboard text, or anything you type. It is not used for advertising, and there is no cross-app tracking. (To detect whether you reopened a file or whether it changed on disk, the app keeps a salted SHA-256 hash of opened file paths, sizes and modification dates locally on your device; that salt, those hashes and timestamps never leave your device.)
+- **Retention and processing.** Google keeps this data for 14 months, then deletes it. Google Analytics for Firebase is operated by Google; data may be processed in the United States and other countries where Google operates.
+
 ## Launch survey
 
-From 26 October to 8 November 2026, MarsDawn runs a short survey on Google Forms. Filling it in is up to you, and the app itself still collects nothing.
+From 26 October to 8 November 2026, MarsDawn ran a short survey on Google Forms. Filling it in was up to you, and during the survey the app itself collected nothing.
 
 - **What it collects.** Your answers and the email address you type. Nothing else.
 - **The email.** It's used to send a code to the first 500 respondents. If you don't tick the update box, it's deleted within 30 days after the codes are sent. If you tick it, it's kept only to send MarsDawn version-update emails, each with a one-click unsubscribe, until you unsubscribe.
@@ -779,7 +795,7 @@ From 26 October to 8 November 2026, MarsDawn runs a short survey on Google Forms
 MarsDawn works fully offline. It connects to the internet only **when you choose to**: for a document that refers to the web, or for the theme gallery. For documents:
 
 - **Markdown documents.** Web images are blocked by default. They load only after you click *Load Images* in the preview, or if you turn on *Load remote images automatically* in Settings. Nothing else a Markdown document refers to is loaded from the web.
-- **HTML documents.** An HTML document opens static: its code doesn't run and nothing is loaded from the web. If a document contains code that could run, you can choose *View › Run This Document* for that document. Its own code then runs until you stop it, the document reloads or you close the window. That choice is never remembered, and it isn't a setting. While it runs, the document can send data over the network, and read images, style sheets, fonts and media in its folder and the folders inside it. Code downloaded from the web never runs.
+- **HTML documents.** An HTML document opens static: its code doesn't run and nothing is loaded from the web. If a document contains code that could run, you can choose *View › Run This Document* for that document. Its code then runs until you stop it, the document reloads or you close the window. That choice is never remembered, and it isn't a setting. While it runs, the document can send data over the network, and read images, style sheets, fonts and media in its folder and the folders inside it. The code that runs can include code the document downloads from https sites. That code isn't in the file and can change at any time. Those sites see the request, as any website does. Code from plain http addresses doesn't run.
 
 MarsDawn loads web content over https only. A plain http address is never loaded, in any setting, and MarsDawn does not rewrite it to https. In a Markdown document, the preview shows a placeholder in its place.
 
@@ -803,7 +819,7 @@ The optional `marsdawn` command-line tool, distributed separately, also runs ent
 
 ## Children
 
-The MarsDawn app does not collect data from anyone, including children. A visit recorded on the website is not an account, and it is not used to identify anyone.
+By default, the MarsDawn app does not collect data from anyone, including children. Even when optional usage statistics are turned on, the app collects no account, name or personal profile, and only records the usage data described above. A visit recorded on the website is not an account, and it is not used to identify anyone.
 
 ## Purchases
 
@@ -4191,7 +4207,7 @@ MarsDawn 是 Mac 原生 app，用來讀懂、檢查 agent 寫的 Markdown：原�
 
 ### MarsDawn 會上傳我的文件嗎？
 
-不會。App 不會上傳你的文件，不收集任何關於你的資料，也沒有帳號；文件和設定都留在你的 Mac 上。只有文件引用網路內容、而你選擇載入時，你的 Mac 才會向放置那些內容的伺服器取用，MarsDawn 的開發者收不到這些資訊。
+不會。App 不會上傳你的文件，預設也不收集任何使用資料，也沒有帳號；文件和設定都留在你的 Mac 上（選用的使用統計除非你選擇「分享」，否則一律關閉）。只有文件引用網路內容、而你選擇載入時，你的 Mac 才會向放置那些內容的伺服器取用，MarsDawn 的開發者收不到這些資訊。
 
 詳見：[隱私權政策](/zh-hant/privacy/#what-stays-on-your-mac)
 
@@ -4203,13 +4219,13 @@ MarsDawn 本身不傳送任何東西。skill 只是一份文字說明，marsdawn
 
 ### 打開別人傳給我的 HTML 安全嗎？
 
-預設開啟時是靜態的：程式碼不會執行，也不會從網路載入任何東西。若你選擇「顯示方式 › 執行這份文件」，這份文件就會執行，可以透過網路傳送資料，並讀取它所在資料夾裡的圖片、樣式表、字型與媒體檔案。這個選擇不會被記住，下次打開又是靜態的。
+預設開啟時是靜態的：程式碼不會執行，也不會從網路載入任何東西。若你選擇「顯示方式 › 執行這份文件」，這份文件就會執行，可以下載並執行網路上的程式碼、透過網路傳送資料，並讀取它所在資料夾裡的圖片、樣式表、字型與媒體檔案。這個選擇不會被記住，下次打開又是靜態的。
 
 詳見：[隱私權政策](/zh-hant/privacy/#when-marsdawn-uses-the-internet)
 
 ### 網站的分析 cookie 和 App 有關嗎？
 
-沒有關係。App 和這個網站是兩件事：App 不收集資料，會記下造訪的只有 marsdawn.southern-light.dev。網站的 Google Analytics 一開始是拒絕狀態，你在橫幅中選擇「接受」之後才會設定 cookie，頁尾的「Cookie 設定」可以隨時改。App 下載 /themes/ 底下主題檔的請求不會被記錄。
+沒有關係。App 和這個網站是兩件事：網站的分析設定不會套用到 App，App 預設不收集資料（App 內選用的使用統計請見隱私權政策），會記下網站造訪的只有 marsdawn.southern-light.dev。網站的 Google Analytics 一開始是拒絕狀態，你在橫幅中選擇「接受」之後才會設定 cookie，頁尾的「Cookie 設定」可以隨時改。App 下載 /themes/ 底下主題檔的請求不會被記錄。
 
 詳見：[隱私權政策](/zh-hant/privacy/#the-website)
 
@@ -4406,7 +4422,7 @@ MarsDawn 也能打開純文字檔（`.txt`、`.log`、程式碼檔）和 PDF。U
 
 ### 你的檔案留在你手上
 
-不需要帳號，沒有同步，也沒有雲端。文件留在你儲存的位置，MarsDawn 不收集任何關於你的資料。
+不需要帳號，沒有同步，也沒有雲端。文件留在你儲存的位置，MarsDawn 預設也不收集任何關於你的資料（選用的使用統計除非你開啟，否則一律關閉）。
 
 [你寫的內容留在你的 Mac 上](/zh-hant/yours/)
 
@@ -4480,7 +4496,7 @@ MarsDawn 不需要帳號，沒有同步，也沒有雲端。它打開檔案、�
 
 - 不需要帳號，不用註冊，也不用登入。
 - 不會同步到雲端，文件存在哪裡就留在哪裡。
-- 不追蹤任何行為。MarsDawn 不收集任何關於你的資料，App Store 隱私權標示為「未收集資料」。
+- 不會跨 App 追蹤。MarsDawn 預設不收集任何關於你的資料；選用的使用統計除非你選擇「分享」，否則一律關閉。
 - 網路圖片在你選擇載入之前一律不載入，打開文件不會讓任何伺服器知道你讀了它。選擇載入時，也只走 https。
 - 本機圖片在你授權資料夾存取後，就會顯示在預覽中。
 
@@ -4761,13 +4777,13 @@ Source: https://marsdawn.southern-light.dev/zh-hant/privacy/
 
 Mac、iPhone 和 iPad 上的 Markdown App MarsDawn 如何處理你的資訊。
 
-最後更新：2026-10-29
+最後更新：2026-12-04
 
-> **MarsDawn app 不收集任何關於你的資料**。沒有帳號、沒有廣告，也不追蹤。你的文件與設定都留在你的裝置上。
+> **MarsDawn app 預設不收集任何關於你的資料**。沒有帳號，也沒有廣告。選用的使用統計在預設情況下關閉，除非你選擇「分享」才會啟用；你的文件與設定都留在你的裝置上。
 
 ## 這個網站
 
-App 和這個網站是兩件事。App 不收集資料。會記下造訪的，只有 marsdawn.southern-light.dev。
+App 和這個網站是兩件事。網站的分析設定不會套用到 App，App 預設不收集資料（App 內選用的使用統計說明見下方）。會記下網站造訪的，只有 marsdawn.southern-light.dev。
 
 這個網站使用透過**Google Tag Manager**載入的**Google Analytics 4**。每位訪客一開始的分析狀態都是拒絕：Google 的同意模式只會送出一個沒有 cookie、不含任何持續性識別碼的連線，直到你在橫幅中選擇「接受」為止。選擇「拒絕」，或是不做選擇，都會維持這個狀態；如果先前選過「接受」再改選「拒絕」，分析會立即關閉，下面提到的 cookie 也會被移除。你可以隨時用每一頁頁尾的「Cookie 設定」連結改變選擇；這個選擇只存在你瀏覽器的本機儲存空間裡，不是我們設下的 cookie。團隊成員也可以透過網址參數，在自己瀏覽器的本機儲存空間存入內部旗標，讓網站不載入 Google Tag Manager，也不送出分析請求；一般訪客沒有這個旗標，不受影響。
 
@@ -4782,9 +4798,25 @@ App 和這個網站是兩件事。App 不收集資料。會記下造訪的，只
 - **資料處理地點**。Google Tag Manager 與 Google Analytics 由 Google 營運；你的資料可能會在美國及 Google 營運所在的其他國家處理。
 - **主機**。網站放在 Cloudflare。和任何主機一樣，它在回應請求時會看到你的 IP 位址。那是主機自己的日誌，不是上面的分析。
 
+## App 內選用的使用統計
+
+MarsDawn app 預設不收集任何使用資料。在提供選用「使用統計」的版本中（自 iOS 1.1.0 起），除非你在同意提示中選擇「分享」，或在設定中開啟「分享使用統計」，否則收集一律保持關閉。選擇「不分享」、關閉提示或略過提示，都不會收集任何資料，也不影響任何功能。
+
+你隨時可以在設定中更改選擇（Mac 為「MarsDawn › 設定⋯ › 隱私權」，iPhone 與 iPad 為首頁的「設定」按鈕）。關閉「分享使用統計」後會立即停止收集，重設裝置上的分析識別碼與相關資料，並清除裝置本機用來判斷是否重新開啟文件的閱讀紀錄。
+
+開啟「分享使用統計」後，MarsDawn 會透過 **Google Analytics for Firebase** 記錄：
+
+- **功能使用與文件類型**。高階事件，例如開啟或閱讀文件（以大略的使用時間與捲動深度區間計算）、使用大綱、尋找或連結、AI 交接操作（僅記錄操作類別）、輸出 PDF、列印、分享、試用或購買流程、開啟失敗，並記錄文件類型（`md`、`pdf`、`html`、`json`、`yaml`、`txt`、`image` 或 `other`）。
+- **App 與裝置環境**。App 版本、平台（`mac` 或 `ios`）、裝置型號與作業系統版本。
+- **隨機 App 識別碼**。由 Firebase 隨機產生的 App 執行個體識別碼，不會連結到你的身分或 Apple 帳號。
+- **大概地區**。由你的 IP 位址推算出的粗略地區。Google Analytics 後台的「精細位置和裝置資料收集」開關已關閉。
+- **購買與授權狀態**。大略的授權狀態（`trial`、`unlocked` 或 `expired`）以及試用、購買或回復購買事件；付款資訊只由 Apple 處理。
+- **永遠不會收集的**。MarsDawn 永遠不會收集文件內容、檔名、檔案路徑、剪貼簿文字，或你輸入的任何文字；不用於廣告，也不跨 App 追蹤。（為了判斷同一份文件是否重新開啟或曾在外部變更，App 只會在你的裝置本機保留加鹽的 SHA-256 路徑雜湊、檔案大小與修改時間；這組鹽值、雜湊與時間戳永遠不會離開你的裝置。）
+- **保留期限與處理地點**。Google 會保留這些資料 14 個月，之後刪除。Google Analytics for Firebase 由 Google 營運；資料可能會在美國及 Google 營運所在的其他國家處理。
+
 ## 上市問卷
 
-2026 年 10 月 26 日到 11 月 8 日，MarsDawn 在 Google 表單上進行一份簡短問卷。要不要填由你決定，App 本身仍然不收集任何資料。
+2026 年 10 月 26 日到 11 月 8 日，MarsDawn 在 Google 表單上進行一份簡短問卷。當時要不要填由你決定，問卷期間 App 本身不收集任何資料。
 
 - **收集什麼。** 你的回答和你填寫的 Email，其他都不收集。
 - **Email。** 用來寄送兌換碼給前 500 位填寫者。如果沒有勾選新版通知，會在兌換碼寄出後 30 天內刪除；如果有勾選，只會用來寄 MarsDawn 的新版通知，每封都能一鍵退訂，保留到你退訂為止。
@@ -4804,7 +4836,7 @@ App 和這個網站是兩件事。App 不收集資料。會記下造訪的，只
 MarsDawn 可以完全離線使用，只有在**你自己選擇時**，才會為引用網路內容的文件或主題庫連網。文件方面：
 
 - **Markdown 文件**。網路圖片預設不載入，只有在你按下預覽中的「載入圖片」，或在設定中開啟「自動載入網路圖片」後才會載入。Markdown 文件引用的其他網路內容一律不載入。
-- **HTML 文件**。HTML 文件開啟時是靜態的：它的程式碼不會執行，也不會從網路載入任何東西。如果文件含有可以執行的程式碼，你可以針對這份文件選擇「顯示方式 › 執行這份文件」。之後它自己的程式碼會一直執行，直到你停止它、文件重新載入，或關閉視窗為止。這個選擇不會被記住，也不是一項設定。執行期間，這份文件可以透過網路傳送資料，並讀取它所在資料夾及其子資料夾中的圖片、樣式表、字型與媒體檔案。從網路下載的程式碼一律不會執行。
+- **HTML 文件**。HTML 文件開啟時是靜態的：它的程式碼不會執行，也不會從網路載入任何東西。如果文件含有可以執行的程式碼，你可以針對這份文件選擇「顯示方式 › 執行這份文件」。之後它的程式碼會一直執行，直到你停止它、文件重新載入，或關閉視窗為止。這個選擇不會被記住，也不是一項設定。執行期間，這份文件可以透過網路傳送資料，並讀取它所在資料夾及其子資料夾中的圖片、樣式表、字型與媒體檔案。執行的程式碼可能包含文件從 https 網站下載的部分，這些部分不在檔案裡，隨時可能改變。這些網站看得到下載要求，就像瀏覽任何網站一樣。來自 http 網址的程式碼不會執行。
 
 MarsDawn 只透過 https 載入網路內容。http 位址一律不會載入，任何設定都無法開啟，MarsDawn 也不會自動改寫成 https。在 Markdown 文件中，預覽會以佔位圖示代替。
 
@@ -4828,7 +4860,7 @@ MarsDawn 提供 Siri、捷徑 App 和 Spotlight 可用的動作，例如新增�
 
 ## 兒童
 
-MarsDawn app 不向任何人收集資料，包括兒童。網站上記下的造訪不是帳號，也不用來辨認任何人。
+MarsDawn app 預設不向任何人收集資料，包括兒童。即使開啟選用的使用統計，App 也不會收集帳號、姓名或個人檔案，只會記錄上述使用統計資料。網站上記下的造訪不是帳號，也不用來辨認任何人。
 
 ## 購買
 
@@ -8171,7 +8203,7 @@ MarsDawn 是 Mac 原生 app，用来读懂、检查代理写的 Markdown：源�
 
 ### MarsDawn 会上传我的文稿吗？
 
-不会。App 不会上传你的文稿，不收集任何关于你的数据，也没有账户；文稿和设置都留在你的 Mac 上。只有文稿引用网络内容、而你选择加载时，你的 Mac 才会向托管这些内容的服务器获取，MarsDawn 的开发者收不到这些信息。
+不会。App 不会上传你的文稿，默认也不收集任何使用数据，也没有账户；文稿和设置都留在你的 Mac 上（可选的使用统计除非你选择“共享”，否则一律关闭）。只有文稿引用网络内容、而你选择加载时，你的 Mac 才会向托管这些内容的服务器获取，MarsDawn 的开发者收不到这些信息。
 
 详见：[隐私政策](/zh-hans/privacy/#what-stays-on-your-mac)
 
@@ -8183,13 +8215,13 @@ MarsDawn 本身不发送任何东西。skill 只是一份文字说明，marsdawn
 
 ### 打开别人发来的 HTML 安全吗？
 
-默认打开时是静态的：代码不会运行，也不会从网络加载任何东西。如果你选择“显示 › 运行这份文稿”，这份文稿就会运行，可以通过网络发送数据，并读取它所在文件夹里的图片、样式表、字体与媒体文件。这个选择不会被记住，下次打开又是静态的。
+默认打开时是静态的：代码不会运行，也不会从网络加载任何东西。如果你选择“显示 › 运行这份文稿”，这份文稿就会运行，可以下载并运行网络上的代码、通过网络发送数据，并读取它所在文件夹里的图片、样式表、字体与媒体文件。这个选择不会被记住，下次打开又是静态的。
 
 详见：[隐私政策](/zh-hans/privacy/#when-marsdawn-uses-the-internet)
 
 ### 网站的分析 cookie 和 App 有关吗？
 
-没有关系。App 和这个网站是两回事：App 不收集数据，会记录访问的只有 marsdawn.southern-light.dev。网站的 Google Analytics 一开始是拒绝状态，你在横幅中选择“接受”后才会设置 cookie，页脚的“Cookie 设置”可以随时更改。App 请求 /themes/ 下主题文件的请求不会被记录。
+没有关系。App 和这个网站是两件事：网站的分析设置不会套用到 App，App 默认不收集数据（App 内可选的使用统计请见隐私政策），会记录网站访问的只有 marsdawn.southern-light.dev。网站的 Google Analytics 一开始是拒绝状态，你在横幅中选择“接受”后才会设置 cookie，页脚的“Cookie 设置”可以随时更改。App 请求 /themes/ 下主题文件的请求不会被记录。
 
 详见：[隐私政策](/zh-hans/privacy/#the-website)
 
@@ -8386,7 +8418,7 @@ MarsDawn 也能打开纯文本文件（`.txt`、`.log`、代码文件）和 PDF�
 
 ### 你的文件留在你手上
 
-不需要账户，没有同步，也没有云端。文稿留在你存储的位置，MarsDawn 不收集任何关于你的数据。
+不需要账户，没有同步，也没有云端。文稿留在你存储的位置，MarsDawn 默认也不收集任何关于你的数据（可选的使用统计除非你开启，否则一律关闭）。
 
 [你写的内容留在你的 Mac 上](/zh-hans/yours/)
 
@@ -8460,7 +8492,7 @@ MarsDawn 不需要账户，没有同步，也没有云端。它打开文件、�
 
 - 不需要账户，不用注册，也不用登录。
 - 不会同步到云端，文稿存在哪里就留在哪里。
-- 不追踪任何行为。MarsDawn 不收集任何关于你的数据，App Store 隐私标签为“未收集数据”。
+- 不会跨 App 追踪。MarsDawn 默认不收集任何关于你的数据；可选的使用统计除非你选择“共享”，否则一律关闭。
 - 网络图片在你选择加载之前一律不加载，打开文稿不会让任何服务器知道你读了它。选择加载时，也只走 https。
 - 本地图片在你授权文件夹访问后，就会显示在预览中。
 
@@ -8741,13 +8773,13 @@ Source: https://marsdawn.southern-light.dev/zh-hans/privacy/
 
 Mac、iPhone 和 iPad 上的 Markdown App MarsDawn 如何处理你的信息。
 
-最后更新：2026-10-29
+最后更新：2026-12-04
 
-> **MarsDawn app 不收集任何关于你的数据**。没有账户、没有广告，也不追踪。你的文稿与设置都留在你的设备上。
+> **MarsDawn app 默认不收集任何关于你的数据**。没有账户，也没有广告。可选的使用统计默认关闭，除非你选择“共享”才会开启；你的文稿与设置都留在你的设备上。
 
 ## 这个网站
 
-App 和这个网站是两件事。App 不收集数据。会记下访问的，只有 marsdawn.southern-light.dev。
+App 和这个网站是两件事。网站的分析设置不会套用到 App，App 默认不收集数据（App 内可选的使用统计说明见下文）。会记下网站访问的，只有 marsdawn.southern-light.dev。
 
 这个网站使用通过**Google Tag Manager**载入的**Google Analytics 4**。每位访客一开始的分析状态都是拒绝：Google 的同意模式只会发送一个没有 cookie、不含任何持续性标识符的连接，直到你在横幅中选择“接受”为止。选择“拒绝”，或是不做选择，都会维持这个状态；如果先前选过“接受”后又改选“拒绝”，分析会立即关闭，下面提到的 cookie 也会被移除。你可以随时用每一页页脚的“Cookie 设置”链接改变选择；这个选择只存在你浏览器的本地存储里，不是我们设下的 cookie。团队成员也可以通过网址参数，在自己浏览器的本地存储中存入内部标记，让网站不载入 Google Tag Manager，也不发送分析请求；普通访客没有这个标记，不受影响。
 
@@ -8762,9 +8794,25 @@ App 和这个网站是两件事。App 不收集数据。会记下访问的，只
 - **数据处理地点**。Google Tag Manager 与 Google Analytics 由 Google 运营；你的数据可能会在美国及 Google 运营所在的其他国家处理。
 - **主机**。网站放在 Cloudflare 上。和任何主机一样，它在响应请求时会看到你的 IP 地址。那是主机自己的日志，不是上面的分析。
 
+## App 内可选的使用统计
+
+MarsDawn app 默认不收集任何使用数据。在提供可选“使用统计”的版本中（自 iOS 1.1.0 起），除非你在同意提示中选择“共享”，或在设置中开启“共享使用统计”，否则收集一律保持关闭。选择“不共享”、关闭提示或忽略提示，都不会收集任何数据，也不影响任何功能。
+
+你随时可以在设置中更改选择（Mac 为“MarsDawn › 设置… › 隐私”，iPhone 与 iPad 为首页的“设置”按钮）。关闭“共享使用统计”后会立即停止收集，重置设备上的分析标识符与相关数据，并清除设备本地用来判断是否重新打开文稿的阅读记录。
+
+开启“共享使用统计”后，MarsDawn 会通过 **Google Analytics for Firebase** 记录：
+
+- **功能使用与文稿类型**。高层级事件，例如打开或阅读文稿（以大致的使用时间与滚动深度区间计算）、使用大纲、查找或链接、AI 交接操作（仅记录操作类别）、导出 PDF、打印、共享、试用或购买流程、打开失败，并记录文稿类型（`md`、`pdf`、`html`、`json`、`yaml`、`txt`、`image` 或 `other`）。
+- **App 与设备环境**。App 版本、平台（`mac` 或 `ios`）、设备型号与操作系统版本。
+- **随机 App 标识符**。由 Firebase 随机生成的 App 实例标识符，不会关联到你的身份或 Apple 账户。
+- **大致地区**。由你的 IP 地址推算出的粗略地区。Google Analytics 后台的“精细位置和设备数据收集”开关已关闭。
+- **购买与授权状态**。大致的授权状态（`trial`、`unlocked` 或 `expired`）以及试用、购买或恢复购买事件；付款信息只由 Apple 处理。
+- **永远不会收集的**。MarsDawn 永远不会收集文稿内容、文件名、文件路径、剪贴板文本，或你输入的任何文字；不用于广告，也不跨 App 追踪。（为了判断同一份文稿是否重新打开或曾在外部更改，App 只会在你的设备本地保留加盐的 SHA-256 路径哈希、文件大小与修改时间；这组盐值、哈希与时间戳永远不会离开你的设备。）
+- **保留期限与处理地点**。Google 会保留这些数据 14 个月，之后删除。Google Analytics for Firebase 由 Google 运营；数据可能会在美国及 Google 运营所在的其他国家处理。
+
 ## 上市问卷
 
-2026 年 10 月 26 日到 11 月 8 日，MarsDawn 在 Google 表单上进行一份简短问卷。是否填写由你决定，App 本身依然不收集任何数据。
+2026 年 10 月 26 日到 11 月 8 日，MarsDawn 在 Google 表单上进行一份简短问卷。当时是否填写由你决定，问卷期间 App 本身不收集任何数据。
 
 - **收集什么。** 你的回答和你填写的电子邮件地址，其他都不收集。
 - **电子邮件。** 用来向最先填写的 500 位发送兑换码。如果没有勾选新版本通知，会在兑换码发出后 30 天内删除；如果勾选了，只会用来发送 MarsDawn 的新版本通知，每封邮件都可以一键退订，保留到你退订为止。
@@ -8784,7 +8832,7 @@ App 和这个网站是两件事。App 不收集数据。会记下访问的，只
 MarsDawn 可以完全离线使用，只有在**你自己选择时**，才会为引用网络内容的文稿或主题图库连网。文稿方面：
 
 - **Markdown 文稿**。网络图片默认不加载，只有在你按下预览中的“载入图像”，或在设置中打开“自动载入网络图像”后才会加载。Markdown 文稿引用的其他网络内容一律不加载。
-- **HTML 文稿**。HTML 文稿打开时是静态的：它的代码不会运行，也不会从网络加载任何东西。如果文稿含有可以运行的代码，你可以针对这份文稿选择“显示 › 运行这份文稿”。之后它自己的代码会一直运行，直到你停止它、文稿重新加载，或关闭窗口为止。这个选择不会被记住，也不是一项设置。运行期间，这份文稿可以通过网络发送数据，并读取它所在文件夹及其子文件夹中的图片、样式表、字体与媒体文件。从网络下载的代码一律不会运行。
+- **HTML 文稿**。HTML 文稿打开时是静态的：它的代码不会运行，也不会从网络加载任何东西。如果文稿含有可以运行的代码，你可以针对这份文稿选择“显示 › 运行这份文稿”。之后它的代码会一直运行，直到你停止它、文稿重新加载，或关闭窗口为止。这个选择不会被记住，也不是一项设置。运行期间，这份文稿可以通过网络发送数据，并读取它所在文件夹及其子文件夹中的图片、样式表、字体与媒体文件。运行的代码可能包含文稿从 https 网站下载的部分，这些部分不在文件里，随时可能改变。这些网站看得到下载请求，就像浏览任何网站一样。来自 http 地址的代码不会运行。
 
 MarsDawn 只通过 https 加载网络内容。http 地址一律不会加载，任何设置都无法打开，MarsDawn 也不会自动改写成 https。在 Markdown 文稿中，预览会以占位图标代替。
 
@@ -8808,7 +8856,7 @@ MarsDawn 提供 Siri、快捷指令 App 和 Spotlight 可用的动作，例如�
 
 ## 儿童
 
-MarsDawn app 不向任何人收集数据，包括儿童。网站上记下的访问不是账户，也不用来辨认任何人。
+MarsDawn app 默认不向任何人收集数据，包括儿童。即使开启可选的使用统计，App 也不会收集账户、姓名或个人资料，只会记录上述使用统计数据。网站上记下的访问不是账户，也不用来辨认任何人。
 
 ## 购买
 
@@ -12090,7 +12138,7 @@ MarsDawn は、エージェントが書いた Markdown を読んで確かめる�
 
 ### MarsDawn は文書をアップロードしますか？
 
-いいえ。アプリが文書をアップロードすることはなく、あなたに関するデータも集めず、アカウントもありません。文書と設定は Mac に残ります。文書が Web を参照していて、それを読み込むと選んだときだけ、Mac がその内容をホストしているサーバから直接取得します。MarsDawn の開発者はその情報を一切受け取りません。
+いいえ。アプリが文書をアップロードすることはなく、デフォルトでは利用データも集めず、アカウントもありません。文書と設定は Mac に残ります（オプションの利用統計は「共有する」を選ばない限りオフのままです）。文書が Web を参照していて、それを読み込むと選んだときだけ、Mac がその内容をホストしているサーバから直接取得します。MarsDawn の開発者はその情報を一切受け取りません。
 
 詳しくは：[プライバシーポリシー](/ja/privacy/#what-stays-on-your-mac)
 
@@ -12102,13 +12150,13 @@ MarsDawn 自体は何も送りません。skill は指示を書いたテキス�
 
 ### 送られてきた HTML を開いても安全ですか？
 
-初期状態では静的に開き、コードは実行されず、Web からも何も読み込まれません。「表示 › この書類を実行」を選ぶと、その文書が実行され、ネットワーク経由でデータを送ったり、同じフォルダの画像、スタイルシート、フォント、メディアを読んだりできるようになります。この選択は記憶されないので、次に開くときはまた静的です。
+初期状態では静的に開き、コードは実行されず、Web からも何も読み込まれません。「表示 › この書類を実行」を選ぶと、その文書が実行され、Web からコードをダウンロードして実行したり、ネットワーク経由でデータを送ったり、同じフォルダの画像、スタイルシート、フォント、メディアを読んだりできるようになります。この選択は記憶されないので、次に開くときはまた静的です。
 
 詳しくは：[プライバシーポリシー](/ja/privacy/#when-marsdawn-uses-the-internet)
 
 ### サイトの分析用クッキーはアプリと関係がありますか？
 
-関係ありません。アプリとこのウェブサイトは別のものです。アプリはデータを収集せず、訪問が記録され得るのは marsdawn.southern-light.dev だけです。サイトの Google Analytics は最初は拒否の状態で、バナーで「同意する」を選んだあとにだけクッキーを設定し、フッターの「Cookie 設定」でいつでも変えられます。アプリが /themes/ のテーマファイルを取りに行くリクエストは記録されません。
+関係ありません。アプリとこのウェブサイトは別のものです。ウェブサイトのアナリティクス設定はアプリには適用されず、アプリはデフォルトでデータを収集しません（アプリ内のオプションの利用統計についてはプライバシーポリシーをご覧ください）。ウェブサイトの訪問が記録され得るのは marsdawn.southern-light.dev だけです。サイトの Google Analytics は最初は拒否の状態で、バナーで「同意する」を選んだあとにだけクッキーを設定し、フッターの「Cookie 設定」でいつでも変えられます。アプリが /themes/ のテーマファイルを取りに行くリクエストは記録されません。
 
 詳しくは：[プライバシーポリシー](/ja/privacy/#the-website)
 
@@ -12305,7 +12353,7 @@ MarsDawn では、テキストファイル（`.txt`、`.log`、ソースコー�
 
 ### ファイルはあなたのもの
 
-アカウントも、同期も、クラウドもありません。書類は保存した場所に残り、MarsDawn があなたに関するデータを収集することはありません。
+アカウントも、同期も、クラウドもありません。書類は保存した場所に残り、MarsDawn がデフォルトであなたに関するデータを収集することはありません（オプションの利用統計はオンにしない限りオフのままです）。
 
 [あなたの文章は Mac に残ります](/ja/yours/)
 
@@ -12379,7 +12427,7 @@ MarsDawn にはアカウントも同期もクラウドもありません。フ�
 
 - 登録もサインインも必要なアカウントはありません。
 - 何もクラウドに同期されません。文書は保存した場所にそのまま残ります。
-- 何も追跡されません。MarsDawn はあなたに関するデータを一切収集せず、App Store のプライバシーラベルは「データの収集なし」です。
+- アプリをまたいだトラッキングはありません。MarsDawn はデフォルトであなたに関するデータを収集せず、オプションの利用統計は「共有する」を選ばない限りオフのままです。
 - ウェブ画像は読み込むまでブロックされたままなので、文書を開いただけでサーバーに読んだことが伝わることはありません。読み込む場合も https でのみ読み込まれます。
 - ローカル画像は、フォルダへのアクセスを許可するとプレビューに表示されます。
 
@@ -12660,13 +12708,13 @@ Source: https://marsdawn.southern-light.dev/ja/privacy/
 
 Mac、iPhone、iPad 向け Markdown アプリ、MarsDawn がどのようにあなたの情報を扱うか。
 
-最終更新日：2026-10-29
+最終更新日：2026-12-04
 
-> **MarsDawn アプリは、あなたに関するデータを一切収集しません**。アカウントも、広告も、トラッキングもありません。文書と設定はあなたのデバイス上に残ります。
+> **MarsDawn アプリは、デフォルトであなたに関するデータを収集しません**。アカウントも、広告もありません。オプションの利用統計はデフォルトでオフになっており、「共有する」を選ばない限り有効になりません。文書と設定はあなたのデバイス上に残ります。
 
 ## このウェブサイト
 
-アプリとこのウェブサイトは別のものです。アプリはデータを収集しません。訪問が記録され得るのは、marsdawn.southern-light.dev だけです。
+アプリとこのウェブサイトは別のものです。ウェブサイトのアナリティクス設定はアプリには適用されず、アプリはデフォルトでデータを収集しません（アプリ内のオプションの利用統計については下で説明します）。ウェブサイトの訪問が記録され得るのは、marsdawn.southern-light.dev だけです。
 
 このサイトは**Google タグマネージャー**経由で読み込まれる**Google アナリティクス 4**を使用しています。訪問者は最初、分析が拒否された状態で始まります。Google の同意モードは、バナーで「同意する」を選ぶまで、クッキーを使わず持続的な識別子も含まない通信だけを送ります。「同意しない」を選んだ場合、または何も選ばなかった場合も、この状態が続きます。以前に「同意する」を選んでいた場合でも、あとから「同意しない」に変更すると、分析はすぐに無効になり、下記のクッキーも削除されます。いつでもフッターの「Cookie 設定」リンクから選択を変更できます。この選択はブラウザのローカルストレージにのみ保存され、当サイト独自のクッキーではありません。また、チームメンバーは URL パラメータを使って自身のブラウザのローカルストレージに内部フラグを保存し、当サイトが Google タグマネージャーを読み込まず、分析リクエストも送信しないようにでき、一般の訪問者にはこのフラグがないため影響はありません。
 
@@ -12681,9 +12729,25 @@ Mac、iPhone、iPad 向け Markdown アプリ、MarsDawn がどのようにあ�
 - **データの処理場所**。Google タグマネージャーと Google アナリティクスは Google が運営しており、データは米国および Google が事業を行うその他の国で処理される場合があります。
 - **ホスティング**。サイトは Cloudflare 上にあります。どのホストとも同じく、リクエストに応答する間は IP アドレスを見ます。それはホスト自身のログであり、上のアナリティクスではありません。
 
+## アプリ内のオプションの利用統計
+
+MarsDawn アプリは、デフォルトでは利用データを一切収集しません。オプションの「利用統計」を提供するバージョン（iOS 1.1.0 以降）では、同意画面で「共有する」を選ぶか、設定で「利用統計を共有」をオンにしない限り、収集はオフのままです。「共有しない」を選ぶ、画面を閉じる、またはそのままにしても、データは収集されず、どの機能にも影響しません。
+
+選択はいつでも設定から変更できます（Mac では「MarsDawn › 設定… › プライバシー」、iPhone と iPad ではホーム画面の「設定」ボタン）。「利用統計を共有」をオフにすると、収集はただちに停止し、デバイス上の分析識別子と関連データがリセットされ、再オープン回数の判定のためにデバイス内に保存されていたローカルの閲覧履歴も消去されます。
+
+「利用統計を共有」がオンのとき、MarsDawn は **Google Analytics for Firebase** を使って次を記録します。
+
+- **機能の利用状況と書類の種類**。書類を開く・読む（大まかなアクティブ時間とスクロール深度の区分で記録）、アウトライン・検索・リンクの使用、AI 引き継ぎ操作（操作カテゴリのみ）、書き出し、プリント、共有、トライアルや購入の手順、読み込みエラーなどの高レベルなイベントと、書類の種類（`md`、`pdf`、`html`、`json`、`yaml`、`txt`、`image`、`other`）。
+- **アプリとデバイスの環境**。App のバージョン、プラットフォーム（`mac` または `ios`）、デバイスのモデル、OS のバージョン。
+- **ランダムな App 識別子**。Firebase がランダムに生成するアプリインスタンス識別子。あなたの身元や Apple Account には結び付きません。
+- **おおよその地域**。IP アドレスから推定される大まかな地域。Google アナリティクス側で「地域とデバイスに関する詳細なデータの収集」はオフになっています。
+- **購入とライセンスの状況**。大まかなライセンス状態（`trial`、`unlocked`、`expired`）と、トライアル、購入、復元のイベント。支払い情報は Apple 側にとどまります。
+- **決して収集しないもの**。MarsDawn は、書類の内容、ファイル名、ファイルパス、クリップボードのテキスト、あなたが入力した内容を一切収集しません。広告には使わず、他社アプリをまたいだトラッキングも行いません。（同じファイルを開き直したか、または外部で変更されたかを判定するため、アプリは開いたファイルのパス、サイズ、更新日時のソルト付き SHA-256 ハッシュをデバイス内だけに保持します。このソルト、ハッシュ、タイムスタンプがデバイスの外に出ることはありません。）
+- **保持期間と処理場所**。Google はこのデータを14か月保持したあと削除します。Google Analytics for Firebase は Google が運営しており、データは米国および Google が事業を行うその他の国で処理される場合があります。
+
 ## ローンチアンケート
 
-2026年10月26日から11月8日まで、MarsDawn は Google フォームで短いアンケートを実施します。回答するかどうかはあなた次第で、アプリ自体は引き続き何も収集しません。
+2026年10月26日から11月8日まで、MarsDawn は Google フォームで短いアンケートを実施しました。回答するかどうかはあなた次第で、アンケート期間中、アプリ自体はデータを収集しませんでした。
 
 - **収集する内容。** あなたの回答と、入力したメールアドレスだけです。それ以外は収集しません。
 - **メールアドレス。** 先着500名の方にコードをお送りするために使います。アップデート通知にチェックを入れなかった場合は、コードの送信後30日以内に削除します。チェックを入れた場合は、MarsDawn のバージョンアップのお知らせを送るためだけに保管し、メールにはワンクリックで配信を停止できるリンクが付きます。配信を停止するまで保管します。
@@ -12703,7 +12767,7 @@ Mac、iPhone、iPad 向け Markdown アプリ、MarsDawn がどのようにあ�
 MarsDawn は完全にオフラインで動作します。インターネットに接続するのは**あなたが選んだときだけ**、ウェブを参照する文書、またはテーマギャラリーに対してです。文書については次のとおりです。
 
 - **Markdown 文書**。ウェブ画像はデフォルトでブロックされています。プレビューで*イメージを読み込む*をクリックするか、設定で*リモートイメージを自動的に読み込む*をオンにしたときだけ読み込まれます。Markdown 文書が参照するそれ以外のものは、ウェブから読み込まれません。
-- **HTML 文書**。HTML 文書は静的な状態で開きます。コードは実行されず、ウェブから何も読み込まれません。文書に実行され得るコードが含まれる場合、その文書について*表示 › この書類を実行*を選ぶことができます。すると、その文書自身のコードは、あなたが停止するか、文書が再読み込みされるか、ウインドウを閉じるまで実行され続けます。この選択が記憶されることはなく、設定項目でもありません。実行中、文書はネットワーク経由でデータを送信でき、自身のフォルダとその中のフォルダにある画像、スタイルシート、フォント、メディアを読み取れます。ウェブからダウンロードされたコードが実行されることはありません。
+- **HTML 文書**。HTML 文書は静的な状態で開きます。コードは実行されず、ウェブから何も読み込まれません。文書に実行され得るコードが含まれる場合、その文書について*表示 › この書類を実行*を選ぶことができます。すると、その文書のコードは、あなたが停止するか、文書が再読み込みされるか、ウインドウを閉じるまで実行され続けます。この選択が記憶されることはなく、設定項目でもありません。実行中、文書はネットワーク経由でデータを送信でき、自身のフォルダとその中のフォルダにある画像、スタイルシート、フォント、メディアを読み取れます。実行されるコードには、文書が https のサイトからダウンロードするものも含まれることがあります。そのコードはファイルには含まれておらず、いつでも変わる可能性があります。ダウンロード先のサイトには、ほかのウェブサイトと同じようにリクエストが届きます。http のアドレスからのコードは実行されません。
 
 MarsDawn は https 経由でのみウェブコンテンツを読み込みます。http のみのアドレスは、どの設定でも読み込まれることはなく、MarsDawn がそれを https に書き換えることもありません。Markdown 文書では、プレビューにその代わりのプレースホルダーが表示されます。
 
@@ -12727,7 +12791,7 @@ PDF の書き出しとプリントは、あなたの Mac 上で行われます�
 
 ## 子ども
 
-MarsDawn アプリは、子どもを含め、誰からもデータを収集しません。ウェブサイトに記録される訪問はアカウントではなく、誰かを識別するためにも使いません。
+MarsDawn アプリは、子どもを含め、誰からもデフォルトではデータを収集しません。オプションの利用統計をオンにした場合でも、アプリはアカウント、氏名、個人プロファイルを収集せず、上記で説明した利用データだけを記録します。ウェブサイトに記録される訪問はアカウントではなく、誰かを識別するためにも使いません。
 
 ## 購入
 
@@ -16008,7 +16072,7 @@ Ja. Das kostenlose Befehlszeilenprogramm marsdawn hat einen Befehl open, der ein
 
 ### Lädt MarsDawn meine Dokumente hoch?
 
-Nein. Die App lädt deine Dokumente nie hoch, erfasst keine Daten über dich und hat kein Konto; Dokumente und Einstellungen bleiben auf deinem Mac. Verweist ein Dokument auf das Web und du lädst diese Inhalte, holt dein Mac sie direkt von den Servern, auf denen sie liegen; der Entwickler von MarsDawn erhält davon nichts.
+Nein. Die App lädt deine Dokumente nie hoch, erfasst standardmäßig keine Nutzungsdaten und hat kein Konto; Dokumente und Einstellungen bleiben auf deinem Mac (optionale Nutzungsstatistiken bleiben deaktiviert, solange du nicht „Teilen“ wählst). Verweist ein Dokument auf das Web und du lädst diese Inhalte, holt dein Mac sie direkt von den Servern, auf denen sie liegen; der Entwickler von MarsDawn erhält davon nichts.
 
 Mehr dazu: [Datenschutzrichtlinie](/de/privacy/#what-stays-on-your-mac)
 
@@ -16020,13 +16084,13 @@ Mehr dazu: [MCP](/de/cli/mcp/)
 
 ### Ist es sicher, HTML zu öffnen, das mir jemand geschickt hat?
 
-Standardmäßig öffnet es sich statisch: Sein Code läuft nicht, und nichts wird aus dem Web geladen. Wählst du „Darstellung › Dieses Dokument ausführen“, läuft dieses Dokument und kann Daten über das Netzwerk senden sowie Bilder, Stylesheets, Schriften und Medien in seinem Ordner lesen. Die Wahl wird nie gespeichert, beim nächsten Öffnen ist es wieder statisch.
+Standardmäßig öffnet es sich statisch: Sein Code läuft nicht, und nichts wird aus dem Web geladen. Wählst du „Darstellung › Dieses Dokument ausführen“, läuft dieses Dokument und kann Code aus dem Web laden und ausführen, Daten über das Netzwerk senden sowie Bilder, Stylesheets, Schriften und Medien in seinem Ordner lesen. Die Wahl wird nie gespeichert, beim nächsten Öffnen ist es wieder statisch.
 
 Mehr dazu: [Datenschutzrichtlinie](/de/privacy/#when-marsdawn-uses-the-internet)
 
 ### Hat das Analyse-Cookie der Website mit der App zu tun?
 
-Nein. App und Website sind getrennt: Die App erfasst nichts, und ein Besuch kann nur auf marsdawn.southern-light.dev erfasst werden. Google Analytics startet auf der Website abgelehnt und setzt Cookies erst, wenn du im Banner „Akzeptieren“ wählst; über „Cookie-Einstellungen“ in der Fußzeile änderst du das. Anfragen der App nach Theme-Dateien unter /themes/ werden nicht erfasst.
+Nein. App und Website sind getrennt: Die Analyse-Einstellungen der Website gelten nicht für die App, die App erfasst standardmäßig nichts (optionale Nutzungsstatistiken in der App werden in der Datenschutzrichtlinie erklärt), und ein Website-Besuch kann nur auf marsdawn.southern-light.dev erfasst werden. Google Analytics startet auf der Website abgelehnt und setzt Cookies erst, wenn du im Banner „Akzeptieren“ wählst; über „Cookie-Einstellungen“ in der Fußzeile änderst du das. Anfragen der App nach Theme-Dateien unter /themes/ werden nicht erfasst.
 
 Mehr dazu: [Datenschutzrichtlinie](/de/privacy/#the-website)
 
@@ -16223,7 +16287,7 @@ MarsDawn öffnet auch reine Textdateien (`.txt`, `.log`, Quellcode) und PDFs. UT
 
 ### Deine Dateien bleiben deine
 
-Es gibt kein Konto, keine Synchronisierung und keine Cloud. Dokumente bleiben dort, wo du sie sicherst, und MarsDawn erhebt keine Daten über dich.
+Es gibt kein Konto, keine Synchronisierung und keine Cloud. Dokumente bleiben dort, wo du sie sicherst, und MarsDawn erhebt standardmäßig keine Daten über dich (optionale Nutzungsstatistiken bleiben deaktiviert, solange du sie nicht aktivierst).
 
 [Deine Texte bleiben auf deinem Mac](/de/yours/)
 
@@ -16297,7 +16361,7 @@ Auf diesem Bildschirmfoto:
 
 - Es gibt kein Konto, für das du dich registrieren oder bei dem du dich anmelden musst.
 - Nichts wird mit einer Cloud synchronisiert. Deine Dokumente bleiben dort, wo du sie sicherst.
-- Nichts wird getrackt. MarsDawn erhebt keinerlei Daten über dich, und das Datenschutzetikett im App Store lautet „Keine Daten erfasst“.
+- Es gibt kein appübergreifendes Tracking. Standardmäßig erhebt MarsDawn keinerlei Daten über dich; optionale Nutzungsstatistiken bleiben deaktiviert, solange du nicht „Teilen“ wählst.
 - Bilder aus dem Web bleiben blockiert, bis du sie laden lässt. Wenn du ein Dokument öffnest, erfährt also kein Server, dass du es liest. Lädst du sie doch, dann nur über https.
 - Lokale Bilder erscheinen in der Vorschau, sobald du Zugriff auf ihren Ordner erlaubst.
 
@@ -16578,13 +16642,13 @@ Source: https://marsdawn.southern-light.dev/de/privacy/
 
 Wie MarsDawn, die Markdown-App für Mac, iPhone und iPad, mit deinen Daten umgeht.
 
-Zuletzt aktualisiert am 2026-10-29
+Zuletzt aktualisiert am 2026-12-04
 
-> **Die App MarsDawn erhebt keinerlei Daten über dich.** Es gibt kein Konto, keine Werbung und kein Tracking. Deine Dokumente und Einstellungen bleiben auf deinen Geräten.
+> **Standardmäßig erhebt die App MarsDawn keinerlei Daten über dich.** Es gibt kein Konto und keine Werbung. Optionale Nutzungsstatistiken bleiben deaktiviert, bis du *Teilen* wählst, und deine Dokumente und Einstellungen bleiben auf deinen Geräten.
 
 ## Die Website
 
-Die App und diese Website sind zwei verschiedene Dinge. Die App erhebt nichts. Ein Besuch kann nur hier erfasst werden, auf marsdawn.southern-light.dev.
+Die App und diese Website sind zwei verschiedene Dinge. Die Analyse-Einstellungen der Website gelten nicht für die App, und die App erhebt standardmäßig nichts (optionale Nutzungsstatistiken in der App werden unten beschrieben). Ein Website-Besuch kann nur hier erfasst werden, auf marsdawn.southern-light.dev.
 
 Diese Website verwendet **Google Analytics 4**, geladen über den **Google Tag Manager**. Für alle Besucher ist die Analyse zunächst abgelehnt: Der Einwilligungsmodus (Consent Mode) von Google sendet nur einen cookielosen Ping, ohne Analyse-Cookie und ohne dauerhafte Kennung, bis du im Banner *Akzeptieren* wählst. Wählst du *Ablehnen* oder triffst du gar keine Wahl, bleibt es dabei. Wählst du *Ablehnen*, nachdem du zuvor *Akzeptieren* gewählt hast, wird die Analyse sofort wieder abgeschaltet, und die unten genannten Cookies werden entfernt. Du kannst deine Wahl jederzeit über den Link „Cookie-Einstellungen“ in der Fußzeile jeder Seite ändern. Die Wahl selbst wird nur im lokalen Speicher deines Browsers abgelegt, nie in einem Cookie von uns. Teammitglieder können außerdem über einen URL-Parameter ein internes Flag im lokalen Speicher ihres Browsers ablegen, sodass diese Website den Google Tag Manager nicht lädt und keine Analyseanfragen sendet; reguläre Besucher haben dieses Flag nicht und sind davon nicht betroffen.
 
@@ -16599,9 +16663,25 @@ Sobald du zustimmst, setzt Google Analytics eigene Cookies (`_ga` und `_ga_<meas
 - **Wo die Daten verarbeitet werden.** Google Tag Manager und Google Analytics werden von Google betrieben. Deine Daten können in den Vereinigten Staaten sowie in anderen Ländern verarbeitet werden, in denen Google tätig ist.
 - **Der Hoster.** Cloudflare hostet die Website und sieht, wie jeder Hoster, deine IP-Adresse, während die Anfrage beantwortet wird. Dieses Protokoll gehört dem Hoster. Es ist nicht die oben beschriebene Analyse.
 
+## Optionale Nutzungsstatistiken in der App
+
+Standardmäßig erhebt die App MarsDawn keinerlei Nutzungsdaten. In Versionen, die optionale **Nutzungsstatistiken** anbieten (eingeführt in iOS 1.1.0), bleibt die Erfassung deaktiviert, solange du im Zustimmungsdialog nicht *Teilen* wählst oder in den Einstellungen *Nutzungsstatistiken teilen* aktivierst. Wenn du *Nicht teilen* wählst, den Hinweis schließt oder ihn ignorierst, bleibt die Erfassung ausgeschaltet und keine Funktion wird beeinträchtigt.
+
+Du kannst deine Wahl jederzeit in den Einstellungen ändern (*MarsDawn › Einstellungen … › Datenschutz* auf dem Mac oder die Taste „Einstellungen“ auf dem Startbildschirm auf iPhone und iPad). Wenn du *Nutzungsstatistiken teilen* deaktivierst, endet die Erfassung sofort, die Analyse-Kennung und Daten der App auf deinem Gerät werden zurückgesetzt und der lokale Leseverlauf für Zählungen erneut geöffneter Dateien wird gelöscht.
+
+Wenn *Nutzungsstatistiken teilen* aktiviert ist, verwendet MarsDawn **Google Analytics for Firebase**, um Folgendes zu erfassen:
+
+- **Funktionsnutzung und Dokumenttypen.** Übergeordnete Ereignisse wie das Öffnen oder Lesen eines Dokuments (anhand grober Bereiche für aktive Zeit und Scrolltiefe), die Nutzung von Gliederung, Suche oder Links, KI-Übergabeaktionen (nur nach Aktionskategorie), Exportieren, Drucken, Teilen, Test- oder Kaufschritte sowie Fehler beim Öffnen, zusammen mit dem Dokumenttyp (`md`, `pdf`, `html`, `json`, `yaml`, `txt`, `image` oder `other`).
+- **App- und Gerätekontext.** Die App-Version, Plattform (`mac` oder `ios`), Gerätemodell und Betriebssystemversion.
+- **Zufällige App-Kennung.** Eine zufällig erzeugte Firebase-App-Instanz-Kennung. Sie ist nicht mit deiner Identität oder deinem Apple Account verknüpft.
+- **Ungefähre Region.** Eine grobe, aus deiner IP-Adresse abgeleitete Region. Die Funktion „Detaillierte Standort- und Gerätedatenerfassung“ ist in Google Analytics deaktiviert.
+- **Kauf- und Lizenzstatus.** Dein allgemeiner Lizenzstatus (`trial`, `unlocked` oder `expired`) sowie Test-, Kauf- oder Wiederherstellungsereignisse. Zahlungsdaten verbleiben bei Apple.
+- **Was nie erhoben wird.** MarsDawn erhebt niemals Dokumentinhalte, Dateinamen, Dateipfade, Text aus der Zwischenablage oder irgendetwas, das du eingibst. Die Daten werden nicht für Werbung genutzt, und es findet kein appübergreifendes Tracking statt. (Um zu erkennen, ob du eine Datei erneut geöffnet hast oder ob sie auf dem Datenträger geändert wurde, speichert die App einen mit Salt versehenen SHA-256-Hash geöffneter Dateipfade, Größen und Änderungsdaten lokal auf deinem Gerät; dieses Salt, diese Hashes und Zeitstempel verlassen dein Gerät nie.)
+- **Aufbewahrung und Verarbeitung.** Google bewahrt diese Daten 14 Monate lang auf und löscht sie dann. Google Analytics for Firebase wird von Google betrieben; Daten können in den Vereinigten Staaten und in anderen Ländern verarbeitet werden, in denen Google tätig ist.
+
 ## Umfrage zum Launch
 
-Vom 26. Oktober bis zum 8. November 2026 führt MarsDawn eine kurze Umfrage über Google Formulare durch. Ob du mitmachst, entscheidest du selbst, und die App selbst erhebt weiterhin nichts.
+Vom 26. Oktober bis zum 8. November 2026 führte MarsDawn eine kurze Umfrage über Google Formulare durch. Ob du mitmachst, lag bei dir, und während der Umfrage erhob die App selbst nichts.
 
 - **Was erhoben wird.** Deine Antworten und die E-Mail-Adresse, die du eingibst. Sonst nichts.
 - **Die E-Mail-Adresse.** Sie wird verwendet, um den ersten 500 Teilnehmenden einen Code zu schicken. Wenn du das Kästchen für Update-Hinweise nicht anklickst, wird sie innerhalb von 30 Tagen nach dem Versand der Codes gelöscht. Wenn du es anklickst, wird sie nur aufbewahrt, um dir E-Mails zu neuen MarsDawn-Versionen zu schicken, jeweils mit Abmeldung per Klick, bis du dich abmeldest.
@@ -16621,7 +16701,7 @@ Vom 26. Oktober bis zum 8. November 2026 führt MarsDawn eine kurze Umfrage übe
 MarsDawn funktioniert vollständig offline. Es verbindet sich nur dann mit dem Internet, **wenn du dich dafür entscheidest**, und zwar für ein Dokument, das auf das Web verweist, oder für die Themengalerie. Für Dokumente gilt:
 
 - **Markdown-Dokumente.** Bilder aus dem Web sind standardmäßig blockiert. Sie werden erst geladen, wenn du in der Vorschau auf *Bilder laden* klickst oder in den Einstellungen *Bilder aus dem Web automatisch laden* aktivierst. Sonst wird nichts, worauf ein Markdown-Dokument verweist, aus dem Web geladen.
-- **HTML-Dokumente.** Ein HTML-Dokument öffnet sich statisch: Sein Code läuft nicht, und nichts wird aus dem Web geladen. Enthält ein Dokument Code, der laufen könnte, kannst du für dieses Dokument *Darstellung › Dieses Dokument ausführen* wählen. Sein eigener Code läuft dann, bis du ihn stoppst, das Dokument neu geladen wird oder du das Fenster schließt. Diese Wahl wird nie gespeichert, und sie ist keine Einstellung. Während der Code läuft, kann das Dokument Daten über das Netzwerk senden sowie Bilder, Stylesheets, Schriften und Medien in seinem Ordner und den darin enthaltenen Ordnern lesen. Code, der aus dem Web geladen wird, läuft nie.
+- **HTML-Dokumente.** Ein HTML-Dokument öffnet sich statisch: Sein Code läuft nicht, und nichts wird aus dem Web geladen. Enthält ein Dokument Code, der laufen könnte, kannst du für dieses Dokument *Darstellung › Dieses Dokument ausführen* wählen. Sein Code läuft dann, bis du ihn stoppst, das Dokument neu geladen wird oder du das Fenster schließt. Diese Wahl wird nie gespeichert, und sie ist keine Einstellung. Während der Code läuft, kann das Dokument Daten über das Netzwerk senden sowie Bilder, Stylesheets, Schriften und Medien in seinem Ordner und den darin enthaltenen Ordnern lesen. Der laufende Code kann auch Code umfassen, den das Dokument von https-Websites lädt. Dieser Code ist nicht in der Datei enthalten und kann sich jederzeit ändern. Diese Websites sehen die Anfrage, wie jede Website. Code von http-Adressen läuft nicht.
 
 MarsDawn lädt Webinhalte nur über https. Eine einfache http-Adresse wird nie geladen, bei keiner Einstellung, und MarsDawn schreibt sie auch nicht in https um. In einem Markdown-Dokument zeigt die Vorschau an ihrer Stelle einen Platzhalter.
 
@@ -16645,7 +16725,7 @@ Das optionale Befehlszeilenprogramm `marsdawn`, das separat vertrieben wird, lä
 
 ## Kinder
 
-Die App MarsDawn erhebt von niemandem Daten, auch nicht von Kindern. Ein auf der Website erfasster Besuch ist kein Konto und wird nicht verwendet, um jemanden zu identifizieren.
+Standardmäßig erhebt die App MarsDawn von niemandem Daten, auch nicht von Kindern. Selbst wenn optionale Nutzungsstatistiken aktiviert sind, erhebt die App kein Konto, keinen Namen und kein persönliches Profil, sondern erfasst nur die oben beschriebenen Nutzungsdaten. Ein auf der Website erfasster Besuch ist kein Konto und wird nicht verwendet, um jemanden zu identifizieren.
 
 ## Käufe
 
@@ -19867,7 +19947,7 @@ Oui. L’outil en ligne de commande gratuit marsdawn a une commande open qui ouv
 
 ### MarsDawn envoie-t-il mes documents en ligne ?
 
-Non. L’app n’envoie jamais vos documents, ne collecte aucune donnée sur vous et n’a pas de compte ; vos documents et réglages restent sur votre Mac. Si un document fait référence au web et que vous chargez ce contenu, votre Mac le récupère directement auprès des serveurs qui l’hébergent, et le développeur de MarsDawn n’en reçoit rien.
+Non. L’app n’envoie jamais vos documents, ne collecte aucune donnée d’utilisation par défaut et n’a pas de compte ; vos documents et réglages restent sur votre Mac (les statistiques d’utilisation facultatives restent désactivées sauf si vous choisissez « Partager »). Si un document fait référence au web et que vous chargez ce contenu, votre Mac le récupère directement auprès des serveurs qui l’hébergent, et le développeur de MarsDawn n’en reçoit rien.
 
 En savoir plus : [Politique de confidentialité](/fr/privacy/#what-stays-on-your-mac)
 
@@ -19879,13 +19959,13 @@ En savoir plus : [MCP](/fr/cli/mcp/)
 
 ### Est-il sûr d’ouvrir un HTML qu’on m’a envoyé ?
 
-Par défaut, il s’ouvre de façon statique : son code ne s’exécute pas et rien n’est chargé depuis le web. Si vous choisissez « Présentation › Exécuter ce document », ce document s’exécute et peut envoyer des données sur le réseau et lire les images, feuilles de style, polices et médias de son dossier. Ce choix n’est jamais mémorisé : à la prochaine ouverture, il est de nouveau statique.
+Par défaut, il s’ouvre de façon statique : son code ne s’exécute pas et rien n’est chargé depuis le web. Si vous choisissez « Présentation › Exécuter ce document », ce document s’exécute et peut télécharger et exécuter du code depuis le web, envoyer des données sur le réseau et lire les images, feuilles de style, polices et médias de son dossier. Ce choix n’est jamais mémorisé : à la prochaine ouverture, il est de nouveau statique.
 
 En savoir plus : [Politique de confidentialité](/fr/privacy/#when-marsdawn-uses-the-internet)
 
 ### Le cookie de mesure d’audience du site a-t-il un lien avec l’app ?
 
-Non. L’app et ce site sont distincts : l’app ne collecte rien, et une visite ne peut être enregistrée que sur marsdawn.southern-light.dev. Sur le site, Google Analytics démarre refusé et ne pose de cookies qu’après « Accepter » dans le bandeau ; « Réglages des cookies » en pied de page permet de changer ce choix. Les requêtes de l’app pour les fichiers de thème sous /themes/ ne sont pas enregistrées.
+Non. L’app et ce site sont distincts : la mesure d’audience du site ne s’applique pas à l’app, l’app ne collecte rien par défaut (les statistiques d’utilisation facultatives dans l’app sont expliquées dans la politique de confidentialité), et une visite du site ne peut être enregistrée que sur marsdawn.southern-light.dev. Sur le site, Google Analytics démarre refusé et ne pose de cookies qu’après « Accepter » dans le bandeau ; « Réglages des cookies » en pied de page permet de changer ce choix. Les requêtes de l’app pour les fichiers de thème sous /themes/ ne sont pas enregistrées.
 
 En savoir plus : [Politique de confidentialité](/fr/privacy/#the-website)
 
@@ -20082,7 +20162,7 @@ MarsDawn ouvre aussi les fichiers texte brut (`.txt`, `.log`, code source) et le
 
 ### Vos fichiers restent les vôtres
 
-Il n’y a ni compte, ni synchronisation, ni cloud. Les documents restent là où vous les enregistrez, et MarsDawn ne collecte aucune donnée sur vous.
+Il n’y a ni compte, ni synchronisation, ni cloud. Les documents restent là où vous les enregistrez, et MarsDawn ne collecte aucune donnée sur vous par défaut (les statistiques d’utilisation facultatives restent désactivées tant que vous ne les activez pas).
 
 [Vos textes restent sur votre Mac](/fr/yours/)
 
@@ -20156,7 +20236,7 @@ Sur cette capture d’écran :
 
 - Il n’y a aucun compte à créer ni aucune connexion.
 - Rien n’est synchronisé dans un cloud. Vos documents restent là où vous les enregistrez.
-- Rien n’est suivi. MarsDawn ne collecte aucune donnée vous concernant, et son étiquette de confidentialité sur l’App Store indique « Aucune donnée collectée ».
+- Il n’y a aucun suivi inter-apps. Par défaut, MarsDawn ne collecte aucune donnée vous concernant ; les statistiques d’utilisation facultatives restent désactivées sauf si vous choisissez « Partager ».
 - Les images web restent bloquées jusqu’à ce que vous choisissiez de les charger : ouvrir un document n’indique donc jamais à un serveur que vous le lisez. Quand vous les chargez, c’est uniquement en https.
 - Les images locales s’affichent dans l’aperçu dès que vous autorisez l’accès à leur dossier.
 
@@ -20437,13 +20517,13 @@ Source: https://marsdawn.southern-light.dev/fr/privacy/
 
 Comment MarsDawn, l’app Markdown pour Mac, iPhone et iPad, traite vos informations.
 
-Dernière mise à jour : 2026-10-29
+Dernière mise à jour : 2026-12-04
 
-> **L’app MarsDawn ne collecte aucune donnée vous concernant.** Il n’y a ni compte, ni publicité, ni suivi. Vos documents et vos réglages restent sur vos appareils.
+> **Par défaut, l’app MarsDawn ne collecte aucune donnée vous concernant.** Il n’y a ni compte, ni publicité. Les statistiques d’utilisation facultatives restent désactivées tant que vous ne choisissez pas *Partager*, et vos documents et vos réglages restent sur vos appareils.
 
 ## Le site web
 
-L’app et ce site web sont deux choses distinctes. L’app ne collecte rien. Une visite ne peut être enregistrée qu’ici, sur marsdawn.southern-light.dev.
+L’app et ce site web sont deux choses distinctes. La mesure d’audience du site web ne s’applique pas à l’app, et l’app ne collecte rien par défaut (les statistiques d’utilisation facultatives dans l’app sont décrites ci-dessous). Une visite du site web ne peut être enregistrée qu’ici, sur marsdawn.southern-light.dev.
 
 Ce site utilise **Google Analytics 4**, chargé via **Google Tag Manager**. Pour chaque visiteur, la mesure d’audience est d’abord refusée : le mode Consentement (Consent Mode) de Google n’envoie qu’un ping sans cookie, sans cookie de mesure et sans identifiant persistant, jusqu’à ce que vous choisissiez *Accepter* dans le bandeau. Si vous choisissez *Refuser*, ou si vous ne faites aucun choix, rien ne change. Choisir *Refuser* après avoir accepté désactive immédiatement la mesure d’audience et supprime les cookies ci-dessous. Vous pouvez modifier votre choix à tout moment avec le lien « Réglages des cookies » en pied de chaque page. Ce choix est enregistré uniquement dans le stockage local de votre navigateur, jamais dans un cookie de notre part. Les membres de l’équipe peuvent également enregistrer un indicateur interne dans le stockage local de leur navigateur via un paramètre d’URL afin que ce site ne charge pas Google Tag Manager et n’envoie pas de requêtes de mesure d’audience ; les visiteurs ordinaires ne disposent pas de cet indicateur et ne sont pas concernés.
 
@@ -20458,9 +20538,25 @@ Une fois que vous avez accepté, Google Analytics dépose ses propres cookies (`
 - **Lieu de traitement.** Google Tag Manager et Google Analytics sont exploités par Google ; vos données peuvent être traitées aux États-Unis ainsi que dans d’autres pays où Google exerce ses activités.
 - **L’hébergeur.** Cloudflare héberge le site et, comme tout hébergeur, voit votre adresse IP pendant qu’il répond à la requête. Ce journal appartient à l’hébergeur. Il ne s’agit pas de la mesure d’audience décrite ci-dessus.
 
+## Statistiques d’utilisation facultatives dans l’app
+
+Par défaut, l’app MarsDawn ne collecte aucune donnée d’utilisation. Dans les versions qui proposent des **Statistiques d’utilisation** facultatives (introduites dans iOS 1.1.0), la collecte reste désactivée tant que vous ne choisissez pas *Partager* sur l’invite de consentement ou que vous n’activez pas *Partager des statistiques d’utilisation* dans Réglages. Choisir *Ne pas partager*, fermer l’invite ou l’ignorer laisse la collecte désactivée et n’affecte aucune fonctionnalité.
+
+Vous pouvez modifier votre choix à tout moment dans Réglages (*MarsDawn › Réglages… › Confidentialité* sur Mac, ou le bouton Réglages sur l’écran d’accueil sur iPhone et iPad). Désactiver *Partager des statistiques d’utilisation* arrête immédiatement la collecte, réinitialise l’identifiant et les données d’analyse de l’app sur votre appareil, et efface l’historique de lecture local conservé pour le décompte des réouvertures.
+
+Lorsque *Partager des statistiques d’utilisation* est activé, MarsDawn utilise **Google Analytics for Firebase** pour enregistrer :
+
+- **Utilisation des fonctionnalités et types de documents.** Des événements généraux tels que l’ouverture ou la lecture d’un document (à l’aide de larges plages de durée active et de profondeur de défilement), l’utilisation du plan, de la recherche ou des liens, les actions de transmission à l’IA (par catégorie d’action uniquement), l’export, l’impression, le partage, les étapes d’essai ou d’achat, et les erreurs d’ouverture, ainsi que le type de document (`md`, `pdf`, `html`, `json`, `yaml`, `txt`, `image` ou `other`).
+- **Contexte de l’app et de l’appareil.** La version de l’app, la plateforme (`mac` ou `ios`), le modèle de l’appareil et la version du système d’exploitation.
+- **Identifiant d’app aléatoire.** Un identifiant d’instance d’app Firebase généré aléatoirement. Il n’est pas lié à votre identité ni à votre compte Apple.
+- **Région approximative.** Une région grossière déduite de votre adresse IP. La collecte de données précises sur l’appareil et la zone géographique est désactivée dans Google Analytics.
+- **État de l’achat et de la licence.** Votre état de licence général (`trial`, `unlocked` ou `expired`) ainsi que les événements d’essai, d’achat ou de restauration. Les informations de paiement restent chez Apple.
+- **Ce qui n’est jamais collecté.** MarsDawn ne collecte jamais le contenu des documents, les noms de fichiers, les chemins de fichiers, le texte du presse-papiers ni rien de ce que vous saisissez. Ces données ne sont pas utilisées pour la publicité, et il n’y a aucun suivi inter-apps. (Pour détecter si vous avez rouvert un fichier ou s’il a été modifié sur le disque, l’app conserve localement sur votre appareil un hachage SHA-256 salé des chemins de fichiers ouverts, des tailles et des dates de modification ; ce sel, ces hachages et ces horodatages ne quittent jamais votre appareil.)
+- **Conservation et traitement.** Google conserve ces données pendant 14 mois, puis les supprime. Google Analytics for Firebase est exploité par Google ; les données peuvent être traitées aux États-Unis et dans d’autres pays où Google exerce ses activités.
+
 ## Sondage de lancement
 
-Du 26 octobre au 8 novembre 2026, MarsDawn mène un court sondage sur Google Forms. Vous êtes libre d’y répondre, et l’app elle-même ne collecte toujours rien.
+Du 26 octobre au 8 novembre 2026, MarsDawn a mené un court sondage sur Google Forms. Vous étiez libre d’y répondre, et pendant le sondage l’app elle-même ne collectait rien.
 
 - **Ce qui est collecté.** Vos réponses et l’adresse e-mail que vous saisissez. Rien d’autre.
 - **L’adresse e-mail.** Elle sert à envoyer un code aux 500 premiers répondants. Si vous ne cochez pas la case des mises à jour, elle est supprimée dans les 30 jours qui suivent l’envoi des codes. Si vous la cochez, elle n’est conservée que pour vous envoyer les e-mails de nouvelles versions de MarsDawn, chacun avec un lien de désabonnement en un clic, jusqu’à ce que vous vous désabonniez.
@@ -20480,7 +20576,7 @@ Du 26 octobre au 8 novembre 2026, MarsDawn mène un court sondage sur Google For
 MarsDawn fonctionne entièrement hors ligne. L’app ne se connecte à Internet **que si vous le choisissez**, pour un document qui fait référence au web ou pour la galerie de thèmes. Pour les documents :
 
 - **Documents Markdown.** Les images web sont bloquées par défaut. Elles ne se chargent qu’après un clic sur *Charger les images* dans l’aperçu, ou si vous activez *Charger automatiquement les images distantes* dans les Réglages. Rien d’autre de ce à quoi un document Markdown fait référence n’est chargé depuis le web.
-- **Documents HTML.** Un document HTML s’ouvre de façon statique : son code ne s’exécute pas et rien n’est chargé depuis le web. Si un document contient du code exécutable, vous pouvez choisir *Présentation › Exécuter ce document* pour ce document. Son propre code s’exécute alors jusqu’à ce que vous l’arrêtiez, que le document se recharge ou que vous fermiez la fenêtre. Ce choix n’est jamais mémorisé, et ce n’est pas un réglage. Pendant l’exécution, le document peut envoyer des données sur le réseau, et lire les images, feuilles de style, polices et médias de son dossier et des dossiers qu’il contient. Le code téléchargé depuis le web ne s’exécute jamais.
+- **Documents HTML.** Un document HTML s’ouvre de façon statique : son code ne s’exécute pas et rien n’est chargé depuis le web. Si un document contient du code exécutable, vous pouvez choisir *Présentation › Exécuter ce document* pour ce document. Son code s’exécute alors jusqu’à ce que vous l’arrêtiez, que le document se recharge ou que vous fermiez la fenêtre. Ce choix n’est jamais mémorisé, et ce n’est pas un réglage. Pendant l’exécution, le document peut envoyer des données sur le réseau, et lire les images, feuilles de style, polices et médias de son dossier et des dossiers qu’il contient. Le code exécuté peut inclure du code que le document télécharge depuis des sites https. Ce code n’est pas dans le fichier et peut changer à tout moment. Ces sites voient la requête, comme tout site web. Le code provenant d’adresses http ne s’exécute pas.
 
 MarsDawn charge le contenu web uniquement en https. Une adresse en http simple n’est jamais chargée, quel que soit le réglage, et MarsDawn ne la réécrit pas en https. Dans un document Markdown, l’aperçu affiche un espace réservé à sa place.
 
@@ -20504,7 +20600,7 @@ L’outil en ligne de commande facultatif `marsdawn`, distribué séparément, s
 
 ## Enfants
 
-L’app MarsDawn ne collecte de données auprès de personne, y compris les enfants. Une visite enregistrée sur le site web n’est pas un compte, et elle ne sert pas à identifier qui que ce soit.
+Par défaut, l’app MarsDawn ne collecte de données auprès de personne, y compris les enfants. Même lorsque les statistiques d’utilisation facultatives sont activées, l’app ne collecte ni compte, ni nom, ni profil personnel, et n’enregistre que les données d’utilisation décrites ci-dessus. Une visite enregistrée sur le site web n’est pas un compte, et elle ne sert pas à identifier qui que ce soit.
 
 ## Achats
 
@@ -23726,7 +23822,7 @@ Sí. La herramienta de línea de comandos gratuita marsdawn tiene un comando ope
 
 ### ¿MarsDawn sube mis documentos?
 
-No. La app nunca sube tus documentos, no recopila datos sobre ti y no tiene cuentas; tus documentos y ajustes se quedan en tu Mac. Si un documento hace referencia a la web y cargas ese contenido, tu Mac lo obtiene directamente de los servidores que lo alojan, y el desarrollador de MarsDawn no recibe nada de ello.
+No. La app nunca sube tus documentos, no recopila datos de uso por omisión y no tiene cuentas; tus documentos y ajustes se quedan en tu Mac (las estadísticas de uso opcionales permanecen desactivadas a menos que elijas «Compartir»). Si un documento hace referencia a la web y cargas ese contenido, tu Mac lo obtiene directamente de los servidores que lo alojan, y el desarrollador de MarsDawn no recibe nada de ello.
 
 Más información: [Política de privacidad](/es/privacy/#what-stays-on-your-mac)
 
@@ -23738,13 +23834,13 @@ Más información: [MCP](/es/cli/mcp/)
 
 ### ¿Es seguro abrir un HTML que me enviaron?
 
-Por omisión se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si eliges «Visualización › Ejecutar este documento», ese documento se ejecuta y puede enviar datos por la red y leer imágenes, hojas de estilo, fuentes y archivos multimedia de su carpeta. Esa elección nunca se recuerda, así que la próxima vez vuelve a abrirse estático.
+Por omisión se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si eliges «Visualización › Ejecutar este documento», ese documento se ejecuta y puede descargar y ejecutar código de la web, enviar datos por la red y leer imágenes, hojas de estilo, fuentes y archivos multimedia de su carpeta. Esa elección nunca se recuerda, así que la próxima vez vuelve a abrirse estático.
 
 Más información: [Política de privacidad](/es/privacy/#when-marsdawn-uses-the-internet)
 
 ### ¿La cookie de analítica del sitio tiene que ver con la app?
 
-No. La app y este sitio son cosas distintas: la app no recopila nada y una visita solo puede registrarse en marsdawn.southern-light.dev. En el sitio, Google Analytics empieza denegado y solo pone cookies después de que elijas «Aceptar» en el banner; puedes cambiarlo en «Ajustes de cookies», en el pie de página. Las solicitudes de la app de archivos de tema en /themes/ no se registran.
+No. La app y este sitio son cosas distintas: la analítica del sitio no se aplica a la app, la app no recopila nada por omisión (las estadísticas de uso opcionales dentro de la app se explican en la política de privacidad) y una visita al sitio solo puede registrarse en marsdawn.southern-light.dev. En el sitio, Google Analytics empieza denegado y solo pone cookies después de que elijas «Aceptar» en el banner; puedes cambiarlo en «Ajustes de cookies», en el pie de página. Las solicitudes de la app de archivos de tema en /themes/ no se registran.
 
 Más información: [Política de privacidad](/es/privacy/#the-website)
 
@@ -23941,7 +24037,7 @@ MarsDawn también abre archivos de texto sin formato (`.txt`, `.log`, código fu
 
 ### Tus archivos siguen siendo tuyos
 
-No hay cuenta, ni sincronización, ni nube. Los documentos se quedan donde los guardas, y MarsDawn no recopila ningún dato sobre ti.
+No hay cuenta, ni sincronización, ni nube. Los documentos se quedan donde los guardas, y MarsDawn no recopila ningún dato sobre ti por omisión (las estadísticas de uso opcionales permanecen desactivadas a menos que las actives).
 
 [Lo que escribes se queda en tu Mac](/es/yours/)
 
@@ -24015,7 +24111,7 @@ En esta captura de pantalla:
 
 - No hay ninguna cuenta que crear ni en la que iniciar sesión.
 - Nada se sincroniza con una nube. Tus documentos se quedan donde los guardas.
-- No se rastrea nada. MarsDawn no recopila ningún dato sobre ti, y su etiqueta de privacidad en el App Store dice «Datos no recopilados».
+- No hay seguimiento entre apps. Por omisión, MarsDawn no recopila ningún dato sobre ti; las estadísticas de uso opcionales permanecen desactivadas a menos que elijas «Compartir».
 - Las imágenes web siguen bloqueadas hasta que decides cargarlas, así que abrir un documento nunca le avisa a un servidor de que lo estás leyendo. Cuando sí las cargas, se cargan solo por https.
 - Las imágenes locales aparecen en la vista previa en cuanto das acceso a su carpeta.
 
@@ -24296,13 +24392,13 @@ Source: https://marsdawn.southern-light.dev/es/privacy/
 
 Cómo trata tu información MarsDawn, la app de Markdown para Mac, iPhone y iPad.
 
-Última actualización: 2026-10-29
+Última actualización: 2026-12-04
 
-> **La app MarsDawn no recopila ningún dato sobre ti.** No hay cuenta, ni publicidad, ni seguimiento. Tus documentos y tus ajustes se quedan en tus dispositivos.
+> **Por omisión, la app MarsDawn no recopila ningún dato sobre ti.** No hay cuenta ni publicidad. Las estadísticas de uso opcionales permanecen desactivadas hasta que elijas *Compartir*, y tus documentos y tus ajustes se quedan en tus dispositivos.
 
 ## El sitio web
 
-La app y este sitio web son dos cosas distintas. La app no recopila nada. Una visita solo puede registrarse aquí, en marsdawn.southern-light.dev.
+La app y este sitio web son dos cosas distintas. La analítica del sitio web no se aplica a la app, y la app no recopila nada por omisión (las estadísticas de uso opcionales dentro de la app se describen más abajo). Una visita al sitio web solo puede registrarse aquí, en marsdawn.southern-light.dev.
 
 Este sitio usa **Google Analytics 4**, cargado mediante **Google Tag Manager**. Todos los visitantes empiezan con la analítica denegada: el modo de consentimiento (Consent Mode) de Google solo envía un ping sin cookies, sin cookie de analítica y sin identificador persistente, hasta que eliges *Aceptar* en el aviso. Si eliges *Rechazar*, o no eliges nada, todo sigue así; y si eliges *Rechazar* después de haber aceptado, la analítica se desactiva de inmediato y se eliminan las cookies que se indican abajo. Puedes cambiar tu elección en cualquier momento con el enlace «Ajustes de cookies» del pie de cada página. La elección en sí se guarda solo en el almacenamiento local de tu navegador, nunca en una cookie nuestra. Los miembros del equipo también pueden guardar un indicador interno en el almacenamiento local de su navegador mediante un parámetro de URL para que este sitio no cargue Google Tag Manager ni envíe solicitudes de analítica; los visitantes normales no tienen este indicador y no se ven afectados.
 
@@ -24317,9 +24413,25 @@ Una vez que aceptas, Google Analytics instala sus propias cookies (`_ga` y `_ga_
 - **Dónde se tratan.** Google Tag Manager y Google Analytics los opera Google; tus datos pueden tratarse en Estados Unidos y en otros países donde Google opera.
 - **El proveedor de alojamiento.** Cloudflare aloja el sitio y, como cualquier proveedor de alojamiento, ve tu dirección IP mientras responde a la solicitud. Ese registro pertenece al proveedor. No es la analítica descrita arriba.
 
+## Estadísticas de uso opcionales en la app
+
+Por omisión, la app MarsDawn no recopila ningún dato de uso. En las versiones que ofrecen **Estadísticas de uso** opcionales (introducidas en iOS 1.1.0), la recopilación permanece desactivada a menos que elijas *Compartir* en el aviso de consentimiento o actives *Compartir estadísticas de uso* en Ajustes. Elegir *No compartir*, cerrar el aviso o ignorarlo mantiene la recopilación desactivada y no afecta a ninguna función.
+
+Puedes cambiar tu elección en cualquier momento en Ajustes (*MarsDawn › Ajustes… › Privacidad* en Mac, o el botón Ajustes en la pantalla de inicio en iPhone y iPad). Desactivar *Compartir estadísticas de uso* detiene la recopilación de inmediato, restablece el identificador y los datos de analítica de la app en tu dispositivo y borra el historial de lectura local guardado para contar las reaperturas.
+
+Cuando *Compartir estadísticas de uso* está activado, MarsDawn usa **Google Analytics for Firebase** para registrar:
+
+- **Uso de funciones y tipos de documento.** Eventos generales como abrir o leer un documento (usando intervalos amplios de tiempo activo y profundidad de desplazamiento), usar el esquema, la búsqueda o los enlaces, las acciones de envío a IA (solo por categoría de acción), exportar, imprimir, compartir, pasos de prueba o compra y errores al abrir, junto con el tipo de documento (`md`, `pdf`, `html`, `json`, `yaml`, `txt`, `image` u `other`).
+- **Contexto de la app y del dispositivo.** La versión de la app, la plataforma (`mac` o `ios`), el modelo del dispositivo y la versión del sistema operativo.
+- **Identificador aleatorio de app.** Un identificador de instancia de app de Firebase generado aleatoriamente. No está vinculado a tu identidad ni a tu cuenta de Apple.
+- **Región aproximada.** Una región aproximada deducida de tu dirección IP. La recopilación de datos detallados de la ubicación y del dispositivo está desactivada en Google Analytics.
+- **Estado de compra y licencia.** Tu estado general de licencia (`trial`, `unlocked` o `expired`) y eventos de prueba, compra o restauración. Los datos de pago permanecen en Apple.
+- **Lo que nunca se recopila.** MarsDawn nunca recopila el contenido de los documentos, los nombres de archivo, las rutas de archivo, el texto del portapapeles ni nada de lo que escribes. No se usa para publicidad y no hay seguimiento entre apps. (Para detectar si volviste a abrir un archivo o si cambió en el disco, la app guarda localmente en tu dispositivo un hash SHA-256 con sal de las rutas de archivo abiertas, sus tamaños y fechas de modificación; esa sal, esos hashes y marcas de tiempo nunca salen de tu dispositivo.)
+- **Conservación y tratamiento.** Google conserva estos datos durante 14 meses y después los elimina. Google Analytics for Firebase lo opera Google; los datos pueden tratarse en Estados Unidos y en otros países donde Google opera.
+
 ## Encuesta de lanzamiento
 
-Del 26 de octubre al 8 de noviembre de 2026, MarsDawn realiza una breve encuesta en Formularios de Google. Rellenarla depende de ti, y la propia app sigue sin recopilar nada.
+Del 26 de octubre al 8 de noviembre de 2026, MarsDawn realizó una breve encuesta en Formularios de Google. Rellenarla dependía de ti, y durante la encuesta la propia app no recopiló nada.
 
 - **Qué se recopila.** Tus respuestas y la dirección de correo electrónico que escribas. Nada más.
 - **El correo electrónico.** Se usa para enviar un código a las primeras 500 personas que respondan. Si no marcas la casilla de avisos de novedades, se elimina en los 30 días siguientes al envío de los códigos. Si la marcas, se conserva solo para enviarte correos sobre nuevas versiones de MarsDawn, cada uno con un enlace para darte de baja con un clic, hasta que te des de baja.
@@ -24339,7 +24451,7 @@ Del 26 de octubre al 8 de noviembre de 2026, MarsDawn realiza una breve encuesta
 MarsDawn funciona totalmente sin conexión. Solo se conecta a internet **cuando tú lo eliges**, para un documento que hace referencia a la web o para la galería de temas. Para los documentos:
 
 - **Documentos Markdown.** Las imágenes web están bloqueadas por omisión. Solo se cargan después de que hagas clic en *Cargar imágenes* en la vista previa, o si activas *Cargar imágenes remotas automáticamente* en Ajustes. Nada más de lo que menciona un documento Markdown se carga desde la web.
-- **Documentos HTML.** Un documento HTML se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si un documento contiene código que podría ejecutarse, puedes elegir *Visualización › Ejecutar este documento* para ese documento. Su propio código se ejecuta entonces hasta que lo detengas, el documento se vuelva a cargar o cierres la ventana. Esa elección nunca se recuerda y no es un ajuste. Mientras se ejecuta, el documento puede enviar datos por la red y leer imágenes, hojas de estilo, tipos de letra y archivos multimedia de su carpeta y de las carpetas que contiene. El código descargado de la web nunca se ejecuta.
+- **Documentos HTML.** Un documento HTML se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si un documento contiene código que podría ejecutarse, puedes elegir *Visualización › Ejecutar este documento* para ese documento. Su código se ejecuta entonces hasta que lo detengas, el documento se vuelva a cargar o cierres la ventana. Esa elección nunca se recuerda y no es un ajuste. Mientras se ejecuta, el documento puede enviar datos por la red y leer imágenes, hojas de estilo, tipos de letra y archivos multimedia de su carpeta y de las carpetas que contiene. El código que se ejecuta puede incluir código que el documento descarga de sitios https. Ese código no está en el archivo y puede cambiar en cualquier momento. Esos sitios ven la solicitud, como cualquier sitio web. El código de direcciones http no se ejecuta.
 
 MarsDawn carga contenido web solo por https. Una dirección http simple nunca se carga, con ningún ajuste, y MarsDawn no la reescribe a https. En un documento Markdown, la vista previa muestra un marcador de posición en su lugar.
 
@@ -24363,7 +24475,7 @@ La herramienta de línea de comandos opcional `marsdawn`, que se distribuye por 
 
 ## Menores
 
-La app MarsDawn no recopila datos de nadie, menores incluidos. Una visita registrada en el sitio web no es una cuenta y no se usa para identificar a nadie.
+Por omisión, la app MarsDawn no recopila datos de nadie, menores incluidos. Incluso cuando las estadísticas de uso opcionales están activadas, la app no recopila cuenta, nombre ni perfil personal, y solo registra los datos de uso descritos arriba. Una visita registrada en el sitio web no es una cuenta y no se usa para identificar a nadie.
 
 ## Compras
 
@@ -27585,7 +27697,7 @@ MarsDawn은 에이전트가 쓴 Markdown을 읽고 검토하기 위한 Mac 네�
 
 ### MarsDawn이 내 문서를 업로드하나요?
 
-아니요. 앱은 문서를 업로드하지 않고, 사용자에 관한 데이터를 수집하지 않으며, 계정도 없습니다. 문서와 설정은 Mac에 남습니다. 문서가 웹을 참조하고 그 내용을 불러오기로 선택한 경우에만 Mac이 해당 내용을 호스팅하는 서버에서 직접 가져오며, MarsDawn 개발자는 이 정보를 전혀 받지 않습니다.
+아니요. 앱은 문서를 업로드하지 않고, 기본적으로 사용 데이터도 수집하지 않으며, 계정도 없습니다. 문서와 설정은 Mac에 남습니다(선택적 사용 통계는 ‘공유’를 선택하지 않는 한 꺼져 있습니다). 문서가 웹을 참조하고 그 내용을 불러오기로 선택한 경우에만 Mac이 해당 내용을 호스팅하는 서버에서 직접 가져오며, MarsDawn 개발자는 이 정보를 전혀 받지 않습니다.
 
 자세히: [개인정보 처리방침](/ko/privacy/#what-stays-on-your-mac)
 
@@ -27597,13 +27709,13 @@ MarsDawn 자체는 아무것도 보내지 않습니다. 스킬은 지침을 적�
 
 ### 다른 사람이 보낸 HTML을 열어도 안전한가요?
 
-기본적으로 정적인 상태로 열려 코드가 실행되지 않고 웹에서 아무것도 불러오지 않습니다. ‘보기 › 이 문서 실행’을 선택하면 그 문서가 실행되어 네트워크로 데이터를 보내거나 같은 폴더의 이미지, 스타일시트, 글꼴, 미디어를 읽을 수 있습니다. 이 선택은 기억되지 않으므로 다음에 열 때는 다시 정적인 상태입니다.
+기본적으로 정적인 상태로 열려 코드가 실행되지 않고 웹에서 아무것도 불러오지 않습니다. ‘보기 › 이 문서 실행’을 선택하면 그 문서가 실행되어 웹에서 코드를 다운로드해 실행하거나 네트워크로 데이터를 보내거나 같은 폴더의 이미지, 스타일시트, 글꼴, 미디어를 읽을 수 있습니다. 이 선택은 기억되지 않으므로 다음에 열 때는 다시 정적인 상태입니다.
 
 자세히: [개인정보 처리방침](/ko/privacy/#when-marsdawn-uses-the-internet)
 
 ### 웹사이트의 분석 쿠키가 앱과 관련이 있나요?
 
-아니요. 앱과 이 웹사이트는 별개입니다. 앱은 아무것도 수집하지 않으며, 방문이 기록될 수 있는 곳은 marsdawn.southern-light.dev뿐입니다. 사이트의 Google Analytics는 거부된 상태로 시작하고, 배너에서 ‘수락’을 선택한 뒤에만 쿠키를 설정하며, 하단의 ‘쿠키 설정’에서 언제든 바꿀 수 있습니다. 앱이 /themes/ 아래 테마 파일을 요청하는 것은 기록하지 않습니다.
+아니요. 앱과 이 웹사이트는 별개입니다. 웹사이트의 분석 설정은 앱에 적용되지 않으며, 앱은 기본적으로 아무것도 수집하지 않습니다(앱 내 선택적 사용 통계는 개인정보 처리방침에서 설명합니다). 웹사이트 방문이 기록될 수 있는 곳은 marsdawn.southern-light.dev뿐입니다. 사이트의 Google Analytics는 거부된 상태로 시작하고, 배너에서 ‘수락’을 선택한 뒤에만 쿠키를 설정하며, 하단의 ‘쿠키 설정’에서 언제든 바꿀 수 있습니다. 앱이 /themes/ 아래 테마 파일을 요청하는 것은 기록하지 않습니다.
 
 자세히: [개인정보 처리방침](/ko/privacy/#the-website)
 
@@ -27800,7 +27912,7 @@ MarsDawn은 일반 텍스트 파일(`.txt`, `.log`, 소스 코드)과 PDF도 열
 
 ### 내 파일은 내 것
 
-계정도, 동기화도, 클라우드도 없습니다. 문서는 저장한 곳에 그대로 있고, MarsDawn은 나에 대한 어떤 데이터도 수집하지 않습니다.
+계정도, 동기화도, 클라우드도 없습니다. 문서는 저장한 곳에 그대로 있고, MarsDawn은 기본적으로 사용자에 관한 어떤 데이터도 수집하지 않습니다(선택적 사용 통계는 켜지 않는 한 꺼져 있습니다).
 
 [내 글은 내 Mac에](/ko/yours/)
 
@@ -27874,7 +27986,7 @@ MarsDawn에는 계정도, 동기화도, 클라우드도 없습니다. 파일을 
 
 - 가입하거나 로그인할 계정이 없습니다.
 - 클라우드로 동기화되는 것이 없습니다. 문서는 저장한 곳에 그대로 있습니다.
-- 추적하지 않습니다. MarsDawn은 사용자에 관한 데이터를 일절 수집하지 않으며, App Store 개인정보 보호 라벨도 ‘데이터가 수집되지 않음’입니다.
+- 앱 간 추적은 없습니다. MarsDawn은 기본적으로 사용자에 관한 데이터를 수집하지 않으며, 선택 사항인 사용 통계는 ‘공유’를 선택하지 않는 한 꺼져 있습니다.
 - 웹 이미지는 불러오기로 선택할 때까지 차단되므로, 문서를 연다고 해서 어떤 서버도 내가 그 문서를 읽는다는 사실을 알 수 없습니다. 불러올 때도 https로만 불러옵니다.
 - 로컬 이미지는 해당 폴더에 대한 접근을 허용하면 미리보기에 표시됩니다.
 
@@ -28155,13 +28267,13 @@ Source: https://marsdawn.southern-light.dev/ko/privacy/
 
 Mac, iPhone, iPad용 Markdown 앱 MarsDawn이 사용자의 정보를 어떻게 다루는지 설명합니다.
 
-최종 업데이트: 2026-10-29
+최종 업데이트: 2026-12-04
 
-> **MarsDawn 앱은 사용자에 관한 데이터를 일절 수집하지 않습니다.** 계정도, 광고도, 추적도 없습니다. 문서와 설정은 사용자의 기기에 남습니다.
+> **MarsDawn 앱은 기본적으로 사용자에 관한 데이터를 수집하지 않습니다.** 계정도, 광고도 없습니다. 선택 사항인 사용 통계는 ‘공유’를 선택하기 전까지 꺼져 있으며, 문서와 설정은 사용자의 기기에 남습니다.
 
 ## 웹사이트
 
-앱과 이 웹사이트는 서로 다릅니다. 앱은 아무것도 수집하지 않습니다. 방문 기록이 남을 수 있는 곳은 이곳 marsdawn.southern-light.dev뿐입니다.
+앱과 이 웹사이트는 서로 다릅니다. 웹사이트의 분석 설정은 앱에 적용되지 않으며, 앱은 기본적으로 아무것도 수집하지 않습니다(앱 내 선택적 사용 통계는 아래에서 설명합니다). 웹사이트 방문 기록이 남을 수 있는 곳은 이곳 marsdawn.southern-light.dev뿐입니다.
 
 이 사이트는 **Google Tag Manager**를 통해 불러오는 **Google Analytics 4**를 사용합니다. 모든 방문자는 분석이 거부된 상태로 시작합니다. 배너에서 *수락*을 선택하기 전까지 Google의 동의 모드(Consent Mode)는 분석 쿠키나 영구 식별자 없이 쿠키 없는 핑만 보냅니다. *거부*를 선택하거나 아무것도 선택하지 않으면 이 상태가 유지되며, 이전에 *수락*한 뒤 *거부*를 선택하면 분석이 즉시 다시 꺼지고 아래의 쿠키가 삭제됩니다. 선택은 모든 페이지 하단의 ‘쿠키 설정’ 링크에서 언제든지 바꿀 수 있습니다. 선택 자체는 브라우저의 로컬 저장소에만 저장되며, 저희 쿠키에는 절대 저장되지 않습니다. 또한 팀 구성원은 URL 매개변수를 통해 자신의 브라우저 로컬 저장소에 내부 플래그를 저장하여 이 사이트가 Google Tag Manager를 불러오지 않고 분석 요청도 보내지 않도록 할 수 있으며, 일반 방문자에게는 이 플래그가 없어 영향을 받지 않습니다.
 
@@ -28176,9 +28288,25 @@ Mac, iPhone, iPad용 Markdown 앱 MarsDawn이 사용자의 정보를 어떻게 �
 - **처리 위치.** Google Tag Manager와 Google Analytics는 Google이 운영합니다. 데이터는 미국을 비롯해 Google이 사업을 운영하는 다른 국가에서 처리될 수 있습니다.
 - **호스팅 업체.** 이 사이트는 Cloudflare가 호스팅하며, 여느 호스팅 업체와 마찬가지로 요청에 응답하는 동안 IP 주소를 보게 됩니다. 그 로그는 호스팅 업체의 것이며, 위에서 설명한 분석과는 별개입니다.
 
+## 앱 내 선택적 사용 통계
+
+MarsDawn 앱은 기본적으로 어떤 사용 데이터도 수집하지 않습니다. 선택 사항인 ‘사용 통계’를 제공하는 버전(iOS 1.1.0부터 도입)에서는 동의 안내에서 ‘공유’를 선택하거나 설정에서 ‘사용 통계 공유’를 켜지 않는 한 수집이 꺼진 상태로 유지됩니다. ‘공유 안 함’을 선택하거나, 안내를 닫거나, 무시해도 아무것도 수집되지 않으며 어떤 기능에도 영향을 주지 않습니다.
+
+언제든지 설정에서 선택을 바꿀 수 있습니다(Mac에서는 *MarsDawn › 설정… › 개인정보 보호*, iPhone과 iPad에서는 홈 화면의 ‘설정’ 버튼). ‘사용 통계 공유’를 끄면 수집이 즉시 중단되고, 기기에 있는 앱의 분석 식별자와 데이터가 초기화되며, 다시 열기 횟수를 확인하기 위해 기기에 저장된 로컬 읽기 기록도 삭제됩니다.
+
+‘사용 통계 공유’가 켜져 있으면 MarsDawn은 **Google Analytics for Firebase**를 사용해 다음을 기록합니다.
+
+- **기능 사용 및 문서 유형.** 문서를 열거나 읽는 동작(대략적인 활성 시간 및 스크롤 깊이 구간만 사용), 개요·찾기·링크 사용, AI 전달 동작(동작 범주만 기록), 내보내기, 프린트, 공유, 체험 또는 구입 단계, 열기 오류와 같은 상위 수준 이벤트와 문서 유형(`md`, `pdf`, `html`, `json`, `yaml`, `txt`, `image` 또는 `other`).
+- **앱 및 기기 환경.** 앱 버전, 플랫폼(`mac` 또는 `ios`), 기기 모델 및 운영 체제 버전.
+- **무작위 앱 식별자.** 무작위로 생성된 Firebase 앱 인스턴스 식별자입니다. 사용자의 신원이나 Apple 계정과 연결되지 않습니다.
+- **대략적인 지역.** IP 주소에서 추정한 대략적인 지역입니다. Google Analytics에서는 ‘상세 위치 및 기기 데이터 수집’이 꺼져 있습니다.
+- **구입 및 라이선스 상태.** 일반적인 라이선스 상태(`trial`, `unlocked` 또는 `expired`)와 체험, 구입 또는 복원 이벤트. 결제 세부 정보는 Apple이 처리합니다.
+- **절대 수집하지 않는 것.** MarsDawn은 문서 내용, 파일 이름, 파일 경로, 클립보드 텍스트 또는 사용자가 입력한 어떤 내용도 수집하지 않습니다. 광고에 사용되지 않으며, 앱 간 추적도 없습니다. (파일을 다시 열었는지 또는 디스크에서 변경되었는지 확인하기 위해 앱은 연 파일의 경로, 크기, 수정 날짜에 대한 솔트(salt)가 적용된 SHA-256 해시를 기기 내부에만 보관하며, 이 솔트와 해시, 타임스탬프는 기기 밖으로 나가지 않습니다.)
+- **보관 기간 및 처리 위치.** Google은 이 데이터를 14개월 동안 보관한 뒤 삭제합니다. Google Analytics for Firebase는 Google이 운영하며, 데이터는 미국과 Google이 사업을 운영하는 다른 국가에서 처리될 수 있습니다.
+
 ## 출시 설문
 
-2026년 10월 26일부터 11월 8일까지 MarsDawn은 Google 설문지로 짧은 설문을 진행합니다. 참여 여부는 사용자가 정하며, 앱 자체는 여전히 아무것도 수집하지 않습니다.
+2026년 10월 26일부터 11월 8일까지 MarsDawn은 Google 설문지로 짧은 설문을 진행했습니다. 당시 참여 여부는 사용자가 정했으며, 설문 기간 동안 앱 자체는 아무것도 수집하지 않았습니다.
 
 - **수집하는 정보.** 사용자의 응답과 입력한 이메일 주소만 수집하며, 그 밖의 정보는 수집하지 않습니다.
 - **이메일 주소.** 선착순 500명에게 코드를 보내는 데 사용합니다. 업데이트 알림 체크란을 선택하지 않으면 코드 발송 후 30일 이내에 삭제합니다. 선택하면 MarsDawn 새 버전 안내 메일을 보내는 용도로만 보관하며, 모든 메일에는 클릭 한 번으로 수신을 거부할 수 있는 링크가 들어 있습니다. 수신을 거부할 때까지 보관합니다.
@@ -28198,7 +28326,7 @@ Mac, iPhone, iPad용 Markdown 앱 MarsDawn이 사용자의 정보를 어떻게 �
 MarsDawn은 완전히 오프라인으로 작동합니다. 웹을 참조하는 문서 또는 테마 갤러리에 대해 **사용자가 선택한 경우에만** 인터넷에 연결합니다. 문서의 경우는 다음과 같습니다.
 
 - **Markdown 문서.** 웹 이미지는 기본적으로 차단됩니다. 미리보기에서 *이미지 불러오기*를 클릭하거나 설정에서 *원격 이미지 자동으로 불러오기*를 켠 경우에만 불러옵니다. 그 외에 Markdown 문서가 참조하는 어떤 것도 웹에서 불러오지 않습니다.
-- **HTML 문서.** HTML 문서는 정적인 상태로 열립니다. 코드가 실행되지 않으며 웹에서 아무것도 불러오지 않습니다. 실행될 수 있는 코드가 문서에 포함되어 있으면, 해당 문서에 대해 *보기 › 이 문서 실행*을 선택할 수 있습니다. 그러면 사용자가 중단하거나, 문서가 다시 로드되거나, 윈도우를 닫을 때까지 문서 자체의 코드가 실행됩니다. 이 선택은 기억되지 않으며, 설정 항목도 아닙니다. 실행되는 동안 문서는 네트워크로 데이터를 보낼 수 있고, 문서가 있는 폴더와 그 하위 폴더의 이미지, 스타일시트, 서체 및 미디어를 읽을 수 있습니다. 웹에서 다운로드한 코드는 절대 실행되지 않습니다.
+- **HTML 문서.** HTML 문서는 정적인 상태로 열립니다. 코드가 실행되지 않으며 웹에서 아무것도 불러오지 않습니다. 실행될 수 있는 코드가 문서에 포함되어 있으면, 해당 문서에 대해 *보기 › 이 문서 실행*을 선택할 수 있습니다. 그러면 사용자가 중단하거나, 문서가 다시 로드되거나, 윈도우를 닫을 때까지 문서의 코드가 실행됩니다. 이 선택은 기억되지 않으며, 설정 항목도 아닙니다. 실행되는 동안 문서는 네트워크로 데이터를 보낼 수 있고, 문서가 있는 폴더와 그 하위 폴더의 이미지, 스타일시트, 서체 및 미디어를 읽을 수 있습니다. 실행되는 코드에는 문서가 https 사이트에서 다운로드하는 코드도 포함될 수 있습니다. 이 코드는 파일 안에 없으며 언제든 바뀔 수 있습니다. 해당 사이트는 다른 웹사이트와 마찬가지로 요청을 받습니다. http 주소의 코드는 실행되지 않습니다.
 
 MarsDawn은 https로만 웹 콘텐츠를 불러옵니다. 일반 http 주소는 어떤 설정에서도 불러오지 않으며, MarsDawn이 이를 https로 바꿔 쓰지도 않습니다. Markdown 문서에서는 미리보기가 그 자리에 자리 표시자를 보여줍니다.
 
@@ -28222,7 +28350,7 @@ PDF 내보내기와 프린트는 Mac에서 이루어집니다. PDF는 사용자�
 
 ## 아동
 
-MarsDawn 앱은 아동을 포함해 누구의 데이터도 수집하지 않습니다. 웹사이트에 기록된 방문은 계정이 아니며, 누군가를 식별하는 데 사용되지 않습니다.
+MarsDawn 앱은 기본적으로 아동을 포함해 누구의 데이터도 수집하지 않습니다. 선택 사항인 사용 통계를 켠 경우에도 앱은 계정, 이름 또는 개인 프로필을 수집하지 않으며, 위에서 설명한 사용 데이터만 기록합니다. 웹사이트에 기록된 방문은 계정이 아니며, 누군가를 식별하는 데 사용되지 않습니다.
 
 ## 구입
 
