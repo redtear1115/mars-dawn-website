@@ -162,7 +162,7 @@ try {
 <p>另外兩件事也和這個循環有關：agent 可以執行 <code>marsdawn open plan.md:42</code>，在 MarsDawn 裡幫你打開檔案，直接停在第 42 行，也就是它想先讓你看的那一行；審完的檔案可以從 app 輸出 PDF，也可以用免費的 <code>marsdawn export</code> 指令。</p>
 <p>MarsDawn 裡沒有 AI 模型。它不會幫你摘要計畫、打分數，也不會告訴你哪裡錯了。讀的人是你，它負責讓又長又會變的檔案保持好讀，讓你能準確指出是哪一行。</p>
 
-<h2 id="the-agent-changed-the-file-but-the-viewer-didn-8217-t-update">agent 改了檔案，檢視器沒更新</h2>
+<h2 id="the-agent-changed-the-file-but-the-viewer-didnt-update">agent 改了檔案，檢視器沒更新</h2>
 <p>Markdown 檔已經開著。你請 Claude Code 或其他 agent 改它。如果檔案是被直接覆寫，或先寫暫存檔、再改名取代原檔，在 Mac 上 MarsDawn 會自己重新載入，不用手動重新整理，大約半秒內完成。</p>
 <p>原始碼和預覽並排時，兩邊都會換成新的內容。開檔之後你自己沒有改過內容的話，不會跳出對話框，也不會出現橫幅。</p>
 <p>你有未儲存的修改時，不會跳出對話框。畫面換成磁碟上的版本。畫面上方出現一條橫幅：「另一個 App/Agent 更改了這個檔案。先前的內容已保留。」就算先按了 &#8984;S，再按 &#8984;Z，你剛才的文字仍會回到畫面上，包含原本沒儲存的那一行。</p>

@@ -1632,7 +1632,7 @@ swift build -c release --product marsdawn
 <ul>
   <li><strong>Fichiers longs :</strong> l’onglet Plan de la barre latérale (&#8963;&#8984;S) liste les titres. Cliquez sur l’un d’eux et les deux volets y sautent.</li>
   <li><strong>Diagrammes et maths :</strong> Mermaid et KaTeX sont dessinés dans l’aperçu à côté de la source (&#8984;2), et les deux volets défilent ensemble.</li>
-  <li><strong>Réécrit pendant que vous lisez&nbsp;:</strong> quand l&#8217;agent réécrit le fichier, MarsDawn le recharge et garde votre position, tant que vous n&#8217;avez pas de modifications non enregistrées. Consultez la section suivante.</li>
+  <li><strong>Réécrit pendant que vous lisez&nbsp;:</strong> quand l&#8217;agent réécrit le fichier, MarsDawn le recharge et garde votre position, tant que vous n&#8217;avez pas de modifications non enregistrées. Si vous avez des modifications non enregistrées, consultez la section suivante.</li>
   <li><strong>Plusieurs fichiers :</strong> ouvrez le dossier de l’agent avec Fichier &#9656; Ouvrir un dossier&#8230; (&#8679;&#8984;O). Les nouveaux fichiers apparaissent dans l’onglet Fichiers en une seconde environ, et pour un checkout git, l’en-tête indique la branche ou le worktree.</li>
   <li><strong>Un retour précis :</strong> Édition &#9656; Copier la référence (&#8997;&#8984;C) copie votre position sous la forme <code>docs/plan.md:42</code>. Copier pour l’IA (&#8963;&#8997;&#8984;C) ajoute le texte sélectionné en dessous. Collez l’un ou l’autre dans la conversation avec l’agent.</li>
 </ul>

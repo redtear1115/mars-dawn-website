@@ -7823,7 +7823,11 @@ def add_toc(locale: str, slug: str, html: str) -> str:
 
 # Keep published anchors when English headings are reworded so existing links still work.
 # Other locales use the same English anchors and keep their ids too (website #409).
-PUBLISHED_H2_IDS = {"Open a Markdown file on a Mac": "open-a-md-file-on-your-mac"}
+# Use explicit ids when an automatic id would include an HTML entity number.
+PUBLISHED_H2_IDS = {
+    "Open a Markdown file on a Mac": "open-a-md-file-on-your-mac",
+    "The agent changed the file, but the viewer didn&#8217;t update": "the-agent-changed-the-file-but-the-viewer-didnt-update",
+}
 
 
 def add_h2_ids(locale: str, slug: str, page: dict, html: str) -> str:
