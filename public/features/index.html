@@ -137,6 +137,10 @@ try {
   <p>MarsDawn is a Markdown editor for the Mac. You write on one side and read the rendered page on the other, with diagrams, math and code drawn in. It has no AI model of its own: it is built for reading what an agent wrote, and for writing your own. And when the work moves to a table, a meeting or a filing cabinet, it prints and exports clean pages.</p>
   <p>Each section below says what the app does and links to the page that goes deeper.</p>
 </section>
+<div class="feature-cards-grid">
+<div class="feature-card"><p><strong><a href="/claude-code-markdown-viewer/">Agent skill</a></strong></p><p>When the agent writes Markdown, it opens it for you, on the line it changed.</p></div>
+<div class="feature-card"><p><strong><a href="/markdown-folder-viewer-mac/">Files sidebar</a></strong></p><p>Keep the agent's working folder beside you. Click a file to read it.</p></div>
+</div>
 <figure class="shot">
   <div class="shot-frame"><div class="shot-canvas">
     <img src="/assets/screens/01-split-1180.png" srcset="/assets/screens/01-split-800.png 800w, /assets/screens/01-split-1180.png 1180w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)" width="1180" height="844" alt="MarsDawn in split view: the Markdown source on the left, the rendered page on the right.">
@@ -153,7 +157,7 @@ try {
 <p>Open a Markdown file and read the rendered page next to its source (⌘2), or switch to source only (⌘1) or preview only (⌘3). The two panes scroll together, and the page updates as you type.</p>
 <p class="more"><a href="/native/">A Mac app</a></p>
 <h3>Outline and Files sidebar</h3>
-<p>The sidebar's Outline tab lists a document's headings; click one to jump there. Open a folder and the Files tab lists what is in it, and new files appear on their own while an agent is writing into it. If the folder is a git checkout, the header names the branch or worktree.</p>
+<p>The sidebar's Outline tab lists a document's headings; click one to jump there. Open a folder and the Files tab lists what is in it, and new files appear on their own while an agent is writing into it. If the folder is a git checkout, the header names the branch or worktree. <a href="/markdown-folder-viewer-mac/">See the Files sidebar.</a></p>
 <p class="more"><a href="/reading-agent-output/">Reading what your agent hands back</a></p>
 <h3>Fold a long document</h3>
 <p>In the preview, View ▸ Collapse All to Heading 2 folds a long plan or spec down to its level 2 headings, and View ▸ Expand All opens it again. Format ▸ Collapsible Section inserts a block that folds.</p>
@@ -250,7 +254,7 @@ try {
 <p>Add <code>--json</code> and both commands return a result an agent or script can parse.</p>
 <p class="more"><a href="/cli/agents/">marsdawn for agents</a></p>
 <h3>Skill and MCP server</h3>
-<p>An agent skill file teaches a coding agent to open what it wrote in MarsDawn for your review. For clients without a shell, a separate MCP server runs the same export.</p>
+<p>An agent skill file teaches a coding agent to open what it wrote in MarsDawn for your review. For clients without a shell, a separate MCP server runs the same export. See <a href="/claude-code-markdown-viewer/">Let the agent open what it wrote</a>.</p>
 <p class="more"><a href="/cli/skill/">Agent skill</a> &#183; <a href="/cli/mcp/">MCP server</a></p>
 <h3>No AI inside</h3>
 <p>MarsDawn has no AI model of its own. It won't summarize or grade what an agent wrote; it keeps a long, changing file readable so you can do the reading.</p>

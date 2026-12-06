@@ -34,6 +34,7 @@ docs/plan.md:42-43
 
 ## 接下來
 
+- [讓 agent 寫完，直接打開給你看](/zh-hant/claude-code-markdown-viewer/)
 - [五分鐘審完一份 agent 計畫](/zh-hant/reviewing-agent-plans/)
 - [所有功能](/zh-hant/features/)
 

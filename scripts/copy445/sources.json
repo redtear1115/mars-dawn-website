@@ -1,0 +1,52 @@
+{
+  "aria_final": {
+    "id": 7451905808,
+    "issue": 445,
+    "what": "Six locales, menus, existing-page links, and en/zh-Hant llms",
+    "created_at": "2026-12-06T04:58:56Z",
+    "updated_at": "2026-12-06T05:00:09Z",
+    "sha256": "b5e38b7be48e822a4fe48504d79fc61e6550cb478f8c1fe45351c849caeafc77",
+    "chars": 34149,
+    "author": "redtear1115"
+  },
+  "en_zhhant_body": {
+    "id": 7451100803,
+    "issue": 445,
+    "what": "en/zh-Hant bodies, cards, and alt",
+    "created_at": "2026-12-06T03:56:02Z",
+    "updated_at": "2026-12-06T03:56:02Z",
+    "sha256": "8c49d3dfb1193327db464d6b74f40c105a284c10d80475b8cc28c1f18635de2c",
+    "chars": 12243,
+    "author": "redtear1115"
+  },
+  "en_zhhant_fix": {
+    "id": 7451117556,
+    "issue": 445,
+    "what": "Canonical href replacements and en/zh-Hant metadata",
+    "created_at": "2026-12-06T03:57:27Z",
+    "updated_at": "2026-12-06T03:57:27Z",
+    "sha256": "f0d94469b27c00e26e5df64a8c822e75c77657fb43cab0c132b215b0e0db8f57",
+    "chars": 1931,
+    "author": "redtear1115"
+  },
+  "daphne_alias": {
+    "id": 7450960182,
+    "issue": 445,
+    "what": "Alias destinations",
+    "created_at": "2026-12-06T03:45:30Z",
+    "updated_at": "2026-12-06T03:45:30Z",
+    "sha256": "4aede9426f0a2f9016d88924202167a0b43145a451aa5a6df7d826a5f5b56556",
+    "chars": 1530,
+    "author": "redtear1115"
+  },
+  "ray_ok": {
+    "id": 7451420783,
+    "issue": 445,
+    "what": "Approval",
+    "created_at": "2026-12-06T04:20:58Z",
+    "updated_at": "2026-12-06T04:20:58Z",
+    "sha256": "3c57430a9b974e17929a1fa9deec670026a3c33201b800537c52f0c98d994afa",
+    "chars": 280,
+    "author": "redtear1115"
+  }
+}

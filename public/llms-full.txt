@@ -207,6 +207,14 @@ MarsDawn is a Markdown editor for the Mac. You write on one side and read the re
 
 Each section below says what the app does and links to the page that goes deeper.
 
+**[Agent skill](/claude-code-markdown-viewer/)**
+
+When the agent writes Markdown, it opens it for you, on the line it changed.
+
+**[Files sidebar](/markdown-folder-viewer-mac/)**
+
+Keep the agent's working folder beside you. Click a file to read it.
+
 ![MarsDawn in split view: the Markdown source on the left, the rendered page on the right.](https://marsdawn.southern-light.dev/assets/screens/01-split-1180.png)
 
 In this screenshot:
@@ -226,7 +234,7 @@ Open a Markdown file and read the rendered page next to its source (⌘2), or sw
 
 ### Outline and Files sidebar
 
-The sidebar's Outline tab lists a document's headings; click one to jump there. Open a folder and the Files tab lists what is in it, and new files appear on their own while an agent is writing into it. If the folder is a git checkout, the header names the branch or worktree.
+The sidebar's Outline tab lists a document's headings; click one to jump there. Open a folder and the Files tab lists what is in it, and new files appear on their own while an agent is writing into it. If the folder is a git checkout, the header names the branch or worktree. [See the Files sidebar.](/markdown-folder-viewer-mac/)
 
 [Reading what your agent hands back](/reading-agent-output/)
 
@@ -397,7 +405,7 @@ Add `--json` and both commands return a result an agent or script can parse.
 
 ### Skill and MCP server
 
-An agent skill file teaches a coding agent to open what it wrote in MarsDawn for your review. For clients without a shell, a separate MCP server runs the same export.
+An agent skill file teaches a coding agent to open what it wrote in MarsDawn for your review. For clients without a shell, a separate MCP server runs the same export. See [Let the agent open what it wrote](/claude-code-markdown-viewer/).
 
 [Agent skill](/cli/skill/) · [MCP server](/cli/mcp/)
 
@@ -1078,6 +1086,7 @@ In a Git checkout MarsDawn can access, or a sidebar folder, the path is relative
 
 ## Next
 
+- [Let the agent open what it wrote](/claude-code-markdown-viewer/)
 - [Reviewing an agent plan in five minutes](/reviewing-agent-plans/)
 - [All features](/features/)
 
@@ -2067,6 +2076,8 @@ Source: https://marsdawn.southern-light.dev/cli/skill/
 
 # Let your agent show you what it wrote, and make the PDF.
 
+Want to know what it is for first? See [Let the agent open what it wrote](/claude-code-markdown-viewer/).
+
 This skill is one Markdown file. It teaches a coding agent to open a document it wrote in MarsDawn for you to review, and to install `marsdawn`, check that it works, export a document to PDF and read the result.
 
 **One Markdown file, at `~/.claude/skills/marsdawn/SKILL.md`.** With it your agent installs `marsdawn`, exports to PDF and reads the JSON result, and it still asks before it runs anything.
@@ -2942,7 +2953,7 @@ Here that finds “✅ done” and “All tests pass.” Which tests? Do any of 
 
 **4. Read the diagrams rendered, and check each arrow against the text.** A flowchart that says “copy → verify → delete” while the steps say otherwise is a finding. This plan has no diagram, so skip it today. When there is one, look at the picture, not the Mermaid source: many editors have a preview, and [How to view a Markdown file on a Mac](/view-markdown-on-mac/) and [Viewing Markdown elsewhere](/vs/markdown-preview-tools/) cover the options. In MarsDawn the rendered diagram sits beside its source (⌘2), and a broken diagram shows its source with the error underneath, which is worth a comment of its own.
 
-**5. List the files and systems the plan touches, and ask about anything you didn't request.** *(steps 4 and 5 together, about a minute)* Here: the storage config, the templates, a folder on the server, a bucket. Who can read the bucket? You didn't say it should be public. If you opened the agent's working folder in MarsDawn (File ▸ Open Folder…, ⇧⌘O), new files it writes show up in the Files tab within about a second, and the header names the git branch or worktree, so you know which checkout you're reviewing.
+**5. List the files and systems the plan touches, and ask about anything you didn't request.** *(steps 4 and 5 together, about a minute)* Here: the storage config, the templates, a folder on the server, a bucket. Who can read the bucket? You didn't say it should be public. If you [opened the agent's working folder](/markdown-folder-viewer-mac/) in MarsDawn (File ▸ Open Folder…, ⇧⌘O), new files it writes show up in the Files tab within about a second, and the header names the git branch or worktree, so you know which checkout you're reviewing.
 
 **6. Write feedback as place, problem, fix, one problem per line.** *(the last minute)*
 
@@ -4055,6 +4066,96 @@ Yes, that's the point of the loop: change one, and ask it to update the rest. Ma
 
 ---
 
+## Let the agent open what it wrote
+
+Source: https://marsdawn.southern-light.dev/claude-code-markdown-viewer/
+
+# Let the agent open what it wrote, on the line it changed.
+
+When the agent writes or edits Markdown, MarsDawn opens it on the line that changed.
+
+![A terminal running marsdawn open plan.md:42, beside a MarsDawn window open on line 42 of plan.md.](https://marsdawn.southern-light.dev/assets/screens/feature-s1-en-2880.png)
+
+## What it has the agent do
+
+- Open it for your review: land on the first change, and open that file only once.
+- Export a PDF with `export --json`, and read the result.
+
+## One line to set it up
+
+Choose Help ▸ Install the CLI and Agent Skill…, copy the instructions to your agent, or paste the line below yourself. This window does not install anything. For the full steps, upgrades and `--force`, see [Install and flags](/cli/skill/).
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![The Install the CLI and Agent Skill window, with the command and the two copy buttons.](https://marsdawn.southern-light.dev/assets/screens/feature-s2-en-2880.png)
+
+## While you review
+
+After you have read it, use Edit ▸ Copy for AI (⌃⌥⌘C) to hand the path and line back to the agent. How: [Copy for AI](/copy-for-ai/). If the file is a plan: [Reviewing an agent plan in five minutes](/reviewing-agent-plans/).
+
+## What it doesn't do
+
+- It does not grant itself permission. It tells the agent to ask you before running a command.
+- It does not send your documents anywhere.
+- `open` needs the app. `export` does not.
+
+## Next
+
+- [Install and flags](/cli/skill/)
+- [Files sidebar](/markdown-folder-viewer-mac/)
+- [All features](/features/)
+
+---
+
+## Files sidebar
+
+Source: https://marsdawn.southern-light.dev/markdown-folder-viewer-mac/
+
+# Keep the agent's working folder beside you.
+
+On a Mac, open a folder and read its Markdown, plans, PDFs and JSON from the sidebar. Click a file to open it.
+
+![The Files sidebar listing Markdown, PDF and JSON, with the branch name above and the preview beside it.](https://marsdawn.southern-light.dev/assets/screens/feature-f1-en-2880.png)
+
+## Open a folder
+
+Choose File ▸ Open Folder… (⇧⌘O). The files are listed on the sidebar's Files tab. The other tab is Outline. View ▸ Show Sidebar (⌃⌘S) shows or hides the sidebar. You can keep up to 10 folders, including ones that are temporarily unavailable. Manage them in Settings ▸ Folders.
+
+## New files show up on their own
+
+While an agent is writing, new files appear on their own, with no refresh. If the folder is a git checkout, the header names the branch, or marks it as a worktree.
+
+![The branch or worktree label above the file list.](https://marsdawn.southern-light.dev/assets/screens/feature-f2-en-660.png)
+
+## See only the files you want
+
+Use Sort By to order by Name or Date Modified. Set Show Only Files MarsDawn Can Open on each folder: Markdown, txt, PDF, HTML, JSON and YAML.
+
+![The Sort By menu, with Name and Date Modified.](https://marsdawn.southern-light.dev/assets/screens/feature-f3-en-2880.png)
+
+## Claude Code plans
+
+Choose File ▸ Add Claude Code Plans… to add the folder where Claude Code saves its plans. The newest is at the top. How to review one: [Reviewing an agent plan in five minutes](/reviewing-agent-plans/).
+
+## Between this and Finder
+
+Drag a file to Finder to copy it. Control-click to Reveal in Finder or Copy Path. A Markdown link in the preview opens that file. If it is outside your sidebar folders, MarsDawn asks you to add the folder. Then click the link again.
+
+## What it doesn't do
+
+- You can't add, rename or delete a file from the sidebar. Use Finder.
+- It does not upload the folder.
+
+## Next
+
+- [Reviewing an agent plan in five minutes](/reviewing-agent-plans/)
+- [Agent skill](/claude-code-markdown-viewer/)
+- [All features](/features/)
+
+---
+
 ## MarsDawn
 
 Source: https://marsdawn.southern-light.dev/zh-hant/
@@ -4260,6 +4361,14 @@ MarsDawn 是為 Mac 做的 Markdown 編輯器。一邊寫，一邊讀排版後�
 
 下面每一節說明 app 做了什麼，並連到講得更細的頁面。
 
+**[agent skill](/zh-hant/claude-code-markdown-viewer/)**
+
+agent 寫好 Markdown，就打開給你看，停在它改的那一行。
+
+**[「檔案」側邊欄](/zh-hant/markdown-folder-viewer-mac/)**
+
+把 agent 的工作資料夾放在手邊，點一下就讀。
+
 ![MarsDawn 的並排版面：左邊是 Markdown 原始碼，右邊是排版後的頁面。](https://marsdawn.southern-light.dev/assets/screens/01-split-1180.png)
 
 這張截圖裡：
@@ -4279,7 +4388,7 @@ MarsDawn 是為 Mac 做的 Markdown 編輯器。一邊寫，一邊讀排版後�
 
 ### 大綱和檔案側邊欄
 
-側邊欄的「大綱」列出文件的標題，點一下就跳到該處。打開資料夾後，「檔案」分頁列出裡面的檔案；agent 正在寫入時，新檔案會自動出現。如果資料夾是 git 檢出，上方標題會寫出是哪個分支或工作樹。
+側邊欄的「大綱」列出文件的標題，點一下就跳到該處。打開資料夾後，「檔案」分頁列出裡面的檔案；agent 正在寫入時，新檔案會自動出現。如果資料夾是 git 檢出，上方標題會寫出是哪個分支或工作樹。詳見[「檔案」側邊欄](/zh-hant/markdown-folder-viewer-mac/)。
 
 [讀懂 agent 交回來的 Markdown](/zh-hant/reading-agent-output/)
 
@@ -4450,7 +4559,7 @@ MarsDawn 也能打開純文字檔（`.txt`、`.log`、程式碼檔）和 PDF。U
 
 ### Skill 和 MCP 伺服器
 
-一個 agent skill 檔案，教寫程式的 agent 把自己寫的東西在 MarsDawn 裡打開給你審閱。沒有 shell 的用戶端，則可以用另外的 MCP 伺服器執行同一個 export。
+一個 agent skill 檔案，教寫程式的 agent 把自己寫的東西在 MarsDawn 裡打開給你審閱。沒有 shell 的用戶端，則可以用另外的 MCP 伺服器執行同一個 export。詳見[讓 agent 寫完，直接打開給你看](/zh-hant/claude-code-markdown-viewer/)。
 
 [給 agent 的 skill](/zh-hant/cli/skill/) · [MCP 伺服器](/zh-hant/cli/mcp/)
 
@@ -5115,6 +5224,7 @@ docs/plan.md:42-43
 
 ## 接下來
 
+- [讓 agent 寫完，直接打開給你看](/zh-hant/claude-code-markdown-viewer/)
 - [五分鐘審完一份 agent 計畫](/zh-hant/reviewing-agent-plans/)
 - [所有功能](/zh-hant/features/)
 
@@ -6032,6 +6142,8 @@ Source: https://marsdawn.southern-light.dev/zh-hant/cli/skill/
 
 # 讓 agent 把寫好的文件拿給你看，也幫你做出 PDF。
 
+想先知道它有什麼用？看[讓 agent 寫完，直接打開給你看](/zh-hant/claude-code-markdown-viewer/)。
+
 這個 skill 是一個 Markdown 檔案。它教寫程式的 agent 把自己寫的文件在 MarsDawn 裡打開給你審閱，也教它安裝 `marsdawn`、確認它能用、把文件輸出成 PDF 並讀懂結果。
 
 **一個 Markdown 檔案，放在 `~/.claude/skills/marsdawn/SKILL.md`。**有了它，你的 agent 會安裝 `marsdawn`、輸出 PDF 並讀懂 JSON 結果；執行任何指令之前，它還是會先問你。
@@ -6909,7 +7021,7 @@ grep -n -E '完成|通過|驗證|✅' plan.md
 
 **4. 圖表要看畫出來的樣子，逐一對照每個箭頭和文字說的是不是同一回事。**流程圖畫著「複製 → 檢查 → 刪除」，步驟卻不是這個順序，這本身就是一個發現。這份計畫沒有圖，今天可以跳過。有圖的時候，請看畫出來的圖，不要看 Mermaid 原始碼：很多編輯器都有預覽，〈[在 Mac 上怎麼看 Markdown 檔案](/zh-hant/view-markdown-on-mac/)〉和〈[在別處看 Markdown，對比 MarsDawn](/zh-hant/vs/markdown-preview-tools/)〉整理了各種做法。在 MarsDawn 裡，畫好的圖就在原始碼旁邊（⌘2）；圖表寫錯時，預覽會顯示原始碼、下方附上錯誤訊息，這也值得單獨寫一條意見。
 
-**5. 列出計畫會動到的檔案和系統，你沒要求的部分，先問清楚。**（第 4、5 步合起來大約一分鐘）這份會動到：儲存設定、模板、伺服器上的一個資料夾、一個 bucket。這個 bucket 誰讀得到？你沒說它要公開。如果你用 MarsDawn 打開 agent 工作的資料夾（「檔案 ▸ 打開資料夾⋯」，⇧⌘O），它新寫的檔案大約一秒內就會出現在「檔案」分頁，清單上方也會標出 git 分支或工作樹，你就知道自己審的是哪一份檢出。
+**5. 列出計畫會動到的檔案和系統，你沒要求的部分，先問清楚。**（第 4、5 步合起來大約一分鐘）這份會動到：儲存設定、模板、伺服器上的一個資料夾、一個 bucket。這個 bucket 誰讀得到？你沒說它要公開。如果你用 MarsDawn [打開 agent 工作的資料夾](/zh-hant/markdown-folder-viewer-mac/)（「檔案 ▸ 打開資料夾⋯」，⇧⌘O），它新寫的檔案大約一秒內就會出現在「檔案」分頁，清單上方也會標出 git 分支或工作樹，你就知道自己審的是哪一份檢出。
 
 **6. 回饋寫成「位置、問題、改法」，一行只講一個問題。**（最後一分鐘）
 
@@ -8056,6 +8168,96 @@ MarsDawn 不會錄音或轉逐字稿，也不會追蹤行動項目。它只把�
 - [規格文件（PRD）](/zh-hant/templates/spec/)：問題、目標、需求、流程圖和驗收條件。
 - [流程圖](/zh-hant/templates/flowchart/)：一張 Mermaid 圖，下方把每個步驟寫出來。
 - [Markdown 範本](/zh-hant/templates/)
+
+---
+
+## 讓 agent 寫完，直接打開給你看
+
+Source: https://marsdawn.southern-light.dev/zh-hant/claude-code-markdown-viewer/
+
+# 讓 agent 寫完，直接打開給你看。
+
+agent 寫好或改好 Markdown，就在 MarsDawn 打開，停在它改的那一行。
+
+![終端機執行 marsdawn open plan.md:42，旁邊的 MarsDawn 停在 plan.md 第 42 行。](https://marsdawn.southern-light.dev/assets/screens/feature-s1-zh-hant-2880.png)
+
+## 它讓 agent 做哪兩件事
+
+- 打開給你審閱：停在第一處修改，同一份只開一次。
+- 用 `export --json` 輸出 PDF，並讀懂回傳的結果。
+
+## 一行設定
+
+選「輔助說明 ▸ 安裝命令列工具與 agent skill⋯」，把說明拷貝給 agent，或自己貼上下面這一行。這個視窗不會安裝任何東西。完整步驟、升級和 `--force` 見[安裝與旗標](/zh-hant/cli/skill/)。
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![「安裝命令列工具與 agent skill」視窗，裡面有一行指令和兩顆拷貝按鈕。](https://marsdawn.southern-light.dev/assets/screens/feature-s2-zh-hant-2880.png)
+
+## 審閱時接著做什麼
+
+看完後，用「編輯 ▸ 拷貝給 AI」（⌃⌥⌘C）把路徑和行號交回 agent。做法見[拷貝給 AI](/zh-hant/copy-for-ai/)。如果這份是計畫，審法見[五分鐘審完一份 agent 計畫](/zh-hant/reviewing-agent-plans/)。
+
+## 它不會做的事
+
+- 不會自己取得權限。它要求 agent 執行前先問你。
+- 不會把文件傳到任何地方。
+- `open` 需要已安裝 App，`export` 不需要。
+
+## 接下來
+
+- [安裝與旗標](/zh-hant/cli/skill/)
+- [「檔案」側邊欄](/zh-hant/markdown-folder-viewer-mac/)
+- [所有功能](/zh-hant/features/)
+
+---
+
+## 「檔案」側邊欄
+
+Source: https://marsdawn.southern-light.dev/zh-hant/markdown-folder-viewer-mac/
+
+# 把 agent 的工作資料夾放在手邊。
+
+在 Mac 上打開資料夾，Markdown、計畫、PDF 和 JSON 列在側邊欄，點一下就讀。
+
+![「檔案」側邊欄列出 Markdown、PDF 和 JSON，上方是分支名，右邊是預覽。](https://marsdawn.southern-light.dev/assets/screens/feature-f1-zh-hant-2880.png)
+
+## 打開資料夾
+
+選「檔案 ▸ 打開資料夾⋯」（⇧⌘O），資料夾裡的檔案就列在側邊欄的「檔案」分頁。另一個分頁是「大綱」。「顯示方式 ▸ 顯示側邊欄」（⌃⌘S）可顯示或隱藏。最多 10 個，包含暫時無法使用的，在「設定 ▸ 資料夾」管理。
+
+## 新檔案自己出現
+
+agent 寫入時，新檔案會自己出現，不用重新整理。資料夾是 git 檢出時，清單上方會顯示分支，或標出這是工作樹。
+
+![檔案清單上方的分支或工作樹標示。](https://marsdawn.southern-light.dev/assets/screens/feature-f2-zh-hant-640.png)
+
+## 只看你要的檔案
+
+用「排序方式」依「名稱」或「修改日期」排列。每個資料夾可以分開設定「只顯示 MarsDawn 能打開的檔案」：Markdown、txt、PDF、HTML、JSON 和 YAML。
+
+![「排序方式」選單，有「名稱」和「修改日期」。](https://marsdawn.southern-light.dev/assets/screens/feature-f3-zh-hant-2880.png)
+
+## Claude Code 計畫
+
+選「檔案 ▸ 加入 Claude Code 計畫⋯」，把 Claude Code 存計畫的資料夾加進側邊欄，最新的在最上面。審法另見[五分鐘審完一份 agent 計畫](/zh-hant/reviewing-agent-plans/)。
+
+## 和 Finder 之間
+
+把檔案拖到 Finder 就是拷貝。右鍵可「在 Finder 中顯示」或「拷貝路徑」。點預覽裡的 Markdown 連結會打開那個檔案。它不在側邊欄的資料夾裡時，MarsDawn 會先請你加入，然後再點一次。
+
+## 它不做的事
+
+- 不能在側邊欄新增、改名或刪除檔案。請用 Finder。
+- 不會上傳這個資料夾。
+
+## 接下來
+
+- [五分鐘審完一份 agent 計畫](/zh-hant/reviewing-agent-plans/)
+- [agent skill](/zh-hant/claude-code-markdown-viewer/)
+- [所有功能](/zh-hant/features/)
 
 ---
 
@@ -12002,6 +12204,96 @@ MarsDawn 不会录音或转成逐字稿，也不会跟踪行动项。它只把�
 
 ---
 
+## 让代理写完，直接打开给你看。
+
+Source: https://marsdawn.southern-light.dev/zh-hans/claude-code-markdown-viewer/
+
+# 让代理写完，直接打开给你看。
+
+代理写好或改好 Markdown，就在 MarsDawn 打开，停在它改的那一行。
+
+![终端执行 marsdawn open plan.md:42，旁边的 MarsDawn 窗口停在 plan.md 第 42 行。](https://marsdawn.southern-light.dev/assets/screens/feature-s1-en-2880.png)
+
+## 它让代理做哪两件事
+
+- 打开给你审阅：停在第一处修改，同一份只开一次。
+- 用 `export --json` 导出 PDF，并读懂返回的结果。
+
+## 一行设置
+
+选取“帮助 ▸ 安装命令行工具与代理技能…”，把说明拷贝给代理，或自己贴上下面这一行。这个窗口不会安装任何东西。完整步骤、升级和 `--force` 见[安装与选项](/zh-hans/cli/skill/)。
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![“安装命令行工具与代理技能”窗口，里面有一行命令和两个拷贝按钮。](https://marsdawn.southern-light.dev/assets/screens/feature-s2-en-2880.png)
+
+## 审阅时接着做什么
+
+看完后，用“编辑 ▸ 拷贝给 AI”（⌃⌥⌘C）把路径和行号交回代理。做法见[拷贝给 AI](/zh-hans/copy-for-ai/)。如果这份是计划，审法见[五分钟审完一份代理计划](/zh-hans/reviewing-agent-plans/)。
+
+## 它不会做的事
+
+- 不会自己取得权限。它要求代理执行前先问你。
+- 不会把文稿传到任何地方。
+- `open` 需要已安装 App，`export` 不需要。
+
+## 接下来
+
+- [安装与选项](/zh-hans/cli/skill/)
+- [“文件”边栏](/zh-hans/markdown-folder-viewer-mac/)
+- [所有功能](/zh-hans/features/)
+
+---
+
+## “文件”边栏
+
+Source: https://marsdawn.southern-light.dev/zh-hans/markdown-folder-viewer-mac/
+
+# 把代理的工作文件夹放在手边。
+
+在 Mac 上打开文件夹，Markdown、计划、PDF 和 JSON 列在边栏，点按一下就读。
+
+![“文件”边栏列出 Markdown、PDF 和 JSON，上方是分支名，右边是预览。](https://marsdawn.southern-light.dev/assets/screens/feature-f1-en-2880.png)
+
+## 打开文件夹
+
+选取“文件 ▸ 打开文件夹…”（⇧⌘O），文件夹里的文件就列在边栏的“文件”标签。另一个标签是“大纲”。“显示 ▸ 显示边栏”（⌃⌘S）可显示或隐藏。最多 10 个，包含暂时无法使用的，在“设置 ▸ 文件夹”管理。
+
+## 新文件自己出现
+
+代理写入时，新文件会自己出现，不用重新载入。文件夹是 git 检出时，清单上方会显示分支，或标出这是工作树。
+
+![文件清单上方的分支或工作树标示。](https://marsdawn.southern-light.dev/assets/screens/feature-f2-en-660.png)
+
+## 只看你要的文件
+
+用“排序方式”按“名称”或“修改日期”排列。每个文件夹可以分开设置“仅显示 MarsDawn 能打开的文件”：Markdown、txt、PDF、HTML、JSON 和 YAML。
+
+![“排序方式”菜单，有“名称”和“修改日期”。](https://marsdawn.southern-light.dev/assets/screens/feature-f3-en-2880.png)
+
+## Claude Code 计划
+
+选取“文件 ▸ 添加 Claude Code 计划…”，把 Claude Code 存计划的文件夹加进边栏，最新的在最上面。审法另见[五分钟审完一份代理计划](/zh-hans/reviewing-agent-plans/)。
+
+## 和访达之间
+
+把文件拖到访达就是拷贝。辅助点按可“在访达中显示”或“拷贝路径”。点按预览里的 Markdown 链接会打开那个文件。它不在边栏的文件夹里时，MarsDawn 会先请你加入，然后再点按一次。
+
+## 它不做的事
+
+- 不能在边栏新增、改名或删除文件。请用访达。
+- 不会上传这个文件夹。
+
+## 接下来
+
+- [五分钟审完一份代理计划](/zh-hans/reviewing-agent-plans/)
+- [代理技能](/zh-hans/claude-code-markdown-viewer/)
+- [所有功能](/zh-hans/features/)
+
+---
+
 ## MarsDawn
 
 Source: https://marsdawn.southern-light.dev/ja/
@@ -15944,6 +16236,96 @@ MarsDawn は会議を録音も文字起こしもせず、アクションアイ�
 
 ---
 
+## エージェントが書いたものを、変わった行で開く。
+
+Source: https://marsdawn.southern-light.dev/ja/claude-code-markdown-viewer/
+
+# エージェントが書いたものを、変わった行で開く。
+
+エージェントが Markdown を書くか修正すると、MarsDawn は変わった行でそれを開きます。
+
+![ターミナルで marsdawn open plan.md:42 を実行し、隣の MarsDawn ウインドウは plan.md の 42 行目で開いている。](https://marsdawn.southern-light.dev/assets/screens/feature-s1-en-2880.png)
+
+## エージェントにさせる二つのこと
+
+- 確認のために開く：最初の変更で止まり、同じファイルは一度だけ開きます。
+- `export --json` で PDF を書き出し、返ってきた結果を読みます。
+
+## 設定は 1 行
+
+「ヘルプ ▸ コマンドラインツールとエージェントスキルをインストール…」を選び、説明をエージェントにコピーするか、下の 1 行を自分で貼り付けます。このウインドウは何もインストールしません。手順の全体、アップグレード、`--force` は[インストールとオプション](/ja/cli/skill/)を見てください。
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![「コマンドラインツールとエージェントスキルをインストール」ウインドウ。コマンドと、コピーのボタンが二つある。](https://marsdawn.southern-light.dev/assets/screens/feature-s2-en-2880.png)
+
+## 確認しているあいだに
+
+読み終えたら、「編集 ▸ AI 用にコピー」（⌃⌥⌘C）でパスと行番号をエージェントに戻します。やり方は[AI 用にコピー](/ja/copy-for-ai/)。ファイルが計画なら、確認のしかたは[エージェントの計画を 5 分でレビューする](/ja/reviewing-agent-plans/)。
+
+## しないこと
+
+- 自分で権限は取りません。コマンドを実行する前に確認するよう、エージェントへ伝えます。
+- 書類をどこにも送りません。
+- `open` は App が必要です。`export` は不要です。
+
+## 次に読む
+
+- [インストールとオプション](/ja/cli/skill/)
+- [「ファイル」サイドバー](/ja/markdown-folder-viewer-mac/)
+- [すべての機能](/ja/features/)
+
+---
+
+## 「ファイル」サイドバー
+
+Source: https://marsdawn.southern-light.dev/ja/markdown-folder-viewer-mac/
+
+# エージェントの作業フォルダを手元に置く。
+
+Mac でフォルダを開くと、Markdown、計画、PDF、JSON がサイドバーに並び、ファイルをクリックすれば読めます。
+
+![「ファイル」サイドバーに Markdown、PDF、JSON が並び、上にブランチ名、横にプレビュー。](https://marsdawn.southern-light.dev/assets/screens/feature-f1-en-2880.png)
+
+## フォルダを開く
+
+「ファイル ▸ フォルダを開く…」（⇧⌘O）を選ぶと、フォルダ内のファイルがサイドバーの「ファイル」タブに並びます。もう一つのタブは「アウトライン」です。「表示 ▸ サイドバーを表示」（⌃⌘S）で表示または非表示にします。一時的に使えないものを含めて 10 個までです。「設定 ▸ フォルダ」で管理します。
+
+## 新しいファイルは自分で現れる
+
+エージェントが書き込んでいるあいだ、新しいファイルは再読み込みなしで現れます。フォルダが git のチェックアウトなら、見出しにブランチ名が出るか、そのフォルダがワークツリーだと示されます。
+
+![ファイル一覧の上にある、ブランチまたはワークツリーの表示。](https://marsdawn.southern-light.dev/assets/screens/feature-f2-en-660.png)
+
+## 見たいファイルだけ
+
+「並べ替え」で「名前」または「変更日」に並べます。フォルダごとに「MarsDawn で開けるファイルのみ表示」を設定できます：Markdown、txt、PDF、HTML、JSON、YAML。
+
+![「並べ替え」メニュー。「名前」と「変更日」。](https://marsdawn.southern-light.dev/assets/screens/feature-f3-en-2880.png)
+
+## Claude Code の計画
+
+「ファイル ▸ Claude Code の計画を追加…」で、Claude Code が計画を保存するフォルダをサイドバーに加えます。新しいものが一番上です。確認のしかたは[エージェントの計画を 5 分でレビューする](/ja/reviewing-agent-plans/)。
+
+## Finder とのあいだ
+
+ファイルを Finder にドラッグするとコピーになります。副ボタンでクリックすると「Finder に表示」または「パスをコピー」を選べます。プレビュー内の Markdown リンクは、そのファイルを開きます。サイドバーのフォルダの外なら、MarsDawn は先にフォルダの追加を求めます。そのあと、リンクをもう一度クリックします。
+
+## しないこと
+
+- サイドバーからファイルの追加、名前の変更、削除はできません。Finder を使ってください。
+- このフォルダをアップロードしません。
+
+## 次に読む
+
+- [エージェントの計画を 5 分でレビューする](/ja/reviewing-agent-plans/)
+- [エージェントスキル](/ja/claude-code-markdown-viewer/)
+- [すべての機能](/ja/features/)
+
+---
+
 ## MarsDawn
 
 Source: https://marsdawn.southern-light.dev/de/
@@ -19824,6 +20206,96 @@ Ja, genau darum geht es in der Schleife: Ändere das eine und bitte ihn, den Res
 - [Spezifikation (PRD)](/de/templates/spec/): Problem, Ziele, Anforderungen, ein Ablaufdiagramm und Akzeptanzkriterien.
 - [Flussdiagramm](/de/templates/flowchart/): ein Mermaid-Diagramm, darunter die Schritte ausgeschrieben.
 - [Markdown-Vorlagen](/de/templates/)
+
+---
+
+## Lass den Agenten öffnen, was er geschrieben hat, auf der geänderten Zeile.
+
+Source: https://marsdawn.southern-light.dev/de/claude-code-markdown-viewer/
+
+# Lass den Agenten öffnen, was er geschrieben hat, auf der geänderten Zeile.
+
+Wenn der Agent Markdown schreibt oder ändert, öffnet MarsDawn es auf der Zeile, die sich geändert hat.
+
+![Ein Terminal führt marsdawn open plan.md:42 aus, daneben ein MarsDawn-Fenster auf Zeile 42 von plan.md.](https://marsdawn.southern-light.dev/assets/screens/feature-s1-en-2880.png)
+
+## Was es den Agenten tun lässt
+
+- Zum Prüfen öffnen: an der ersten Änderung landen und diese Datei nur einmal öffnen.
+- Mit `export --json` ein PDF exportieren und das Ergebnis lesen.
+
+## Eine Zeile zum Einrichten
+
+Wähle Hilfe ▸ Befehlszeilentool und Agent-Skill installieren …, kopiere die Anleitung an deinen Agenten oder füge die Zeile unten selbst ein. Dieses Fenster installiert nichts. Die ganzen Schritte, Upgrades und `--force`: [Installation und Optionen](/de/cli/skill/).
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![Das Fenster „Befehlszeilentool und Agent-Skill installieren“, mit dem Befehl und den zwei Tasten zum Kopieren.](https://marsdawn.southern-light.dev/assets/screens/feature-s2-en-2880.png)
+
+## Während du prüfst
+
+Wenn du es gelesen hast, gib Pfad und Zeile mit Bearbeiten ▸ Für KI kopieren (⌃⌥⌘C) an den Agenten zurück. So geht es: [Für KI kopieren](/de/copy-for-ai/). Wenn die Datei ein Plan ist: [Einen Agentenplan in fünf Minuten prüfen](/de/reviewing-agent-plans/).
+
+## Was es nicht tut
+
+- Es erteilt sich keine Berechtigung. Es sagt dem Agenten, dich zu fragen, bevor er einen Befehl ausführt.
+- Es sendet deine Dokumente nirgendwohin.
+- `open` braucht die App. `export` nicht.
+
+## Weiter
+
+- [Installation und Optionen](/de/cli/skill/)
+- [Dateien-Seitenleiste](/de/markdown-folder-viewer-mac/)
+- [Alle Funktionen](/de/features/)
+
+---
+
+## Dateien-Seitenleiste
+
+Source: https://marsdawn.southern-light.dev/de/markdown-folder-viewer-mac/
+
+# Den Arbeitsordner des Agenten neben dir behalten.
+
+Öffne auf dem Mac einen Ordner und lies Markdown, Pläne, PDFs und JSON aus der Seitenleiste. Klicke eine Datei an, um sie zu öffnen.
+
+![Die Dateien-Seitenleiste listet Markdown, PDF und JSON, oben der Branch-Name, daneben die Vorschau.](https://marsdawn.southern-light.dev/assets/screens/feature-f1-en-2880.png)
+
+## Einen Ordner öffnen
+
+Wähle Ablage ▸ Ordner öffnen … (⇧⌘O). Die Dateien stehen im Tab „Dateien“ der Seitenleiste. Der andere Tab ist „Gliederung“. Darstellung ▸ Seitenleiste einblenden (⌃⌘S) blendet sie ein oder aus. Du kannst bis zu 10 Ordner behalten, auch solche, die vorübergehend nicht verfügbar sind. Verwalte sie in Einstellungen ▸ Ordner.
+
+## Neue Dateien erscheinen von selbst
+
+Während ein Agent schreibt, erscheinen neue Dateien von selbst, ohne Aktualisieren. Ist der Ordner ein Git-Checkout, nennt die Kopfzeile den Branch oder kennzeichnet den Ordner als Worktree.
+
+![Die Branch- oder Worktree-Angabe über der Dateiliste.](https://marsdawn.southern-light.dev/assets/screens/feature-f2-en-660.png)
+
+## Nur die Dateien, die du willst
+
+Mit „Sortieren nach“ ordnest du nach „Name“ oder „Änderungsdatum“. Stelle „Nur Dateien anzeigen, die MarsDawn öffnen kann“ je Ordner ein: Markdown, txt, PDF, HTML, JSON und YAML.
+
+![Das Menü „Sortieren nach“, mit Name und Änderungsdatum.](https://marsdawn.southern-light.dev/assets/screens/feature-f3-en-2880.png)
+
+## Claude-Code-Pläne
+
+Wähle Ablage ▸ Claude-Code-Pläne hinzufügen …, um den Ordner hinzuzufügen, in dem Claude Code seine Pläne speichert. Der neueste steht oben. So prüfst du einen: [Einen Agentenplan in fünf Minuten prüfen](/de/reviewing-agent-plans/).
+
+## Zwischen hier und dem Finder
+
+Ziehe eine Datei in den Finder, um sie zu kopieren. Klicke bei gedrückter Control-Taste, um „Im Finder zeigen“ oder „Pfad kopieren“ zu wählen. Ein Markdown-Link in der Vorschau öffnet diese Datei. Liegt sie außerhalb deiner Seitenleisten-Ordner, bittet MarsDawn dich, den Ordner hinzuzufügen. Klicke den Link danach erneut.
+
+## Was es nicht tut
+
+- Du kannst in der Seitenleiste keine Datei hinzufügen, umbenennen oder löschen. Verwende den Finder.
+- Es lädt den Ordner nicht hoch.
+
+## Weiter
+
+- [Einen Agentenplan in fünf Minuten prüfen](/de/reviewing-agent-plans/)
+- [Agent-Skill](/de/claude-code-markdown-viewer/)
+- [Alle Funktionen](/de/features/)
 
 ---
 
@@ -23710,6 +24182,96 @@ Oui, c’est tout l’intérêt de la boucle : modifiez l’un, et demandez-lui
 
 ---
 
+## Laissez l’agent ouvrir ce qu’il a écrit, sur la ligne qu’il a changée.
+
+Source: https://marsdawn.southern-light.dev/fr/claude-code-markdown-viewer/
+
+# Laissez l’agent ouvrir ce qu’il a écrit, sur la ligne qu’il a changée.
+
+Quand l’agent écrit ou modifie du Markdown, MarsDawn l’ouvre sur la ligne qui a changé.
+
+![Un terminal exécute marsdawn open plan.md:42, à côté d’une fenêtre MarsDawn ouverte à la ligne 42 de plan.md.](https://marsdawn.southern-light.dev/assets/screens/feature-s1-en-2880.png)
+
+## Ce qu’il fait faire à l’agent
+
+- L’ouvrir pour votre relecture : arriver sur le premier changement, et n’ouvrir ce fichier qu’une fois.
+- Exporter un PDF avec `export --json` et lire le résultat.
+
+## Une ligne pour le mettre en place
+
+Choisissez Aide ▸ Installer l’outil en ligne de commande et le skill d’agent…, copiez les instructions pour votre agent, ou collez vous-même la ligne ci-dessous. Cette fenêtre n’installe rien. Pour toutes les étapes, les mises à jour et `--force`, voir [Installation et options](/fr/cli/skill/).
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![La fenêtre « Installer l’outil en ligne de commande et le skill d’agent », avec la commande et les deux boutons de copie.](https://marsdawn.southern-light.dev/assets/screens/feature-s2-en-2880.png)
+
+## Pendant la relecture
+
+Après l’avoir lu, utilisez Édition ▸ Copier pour l’IA (⌃⌥⌘C) pour renvoyer le chemin et la ligne à l’agent. Comment : [Copier pour l’IA](/fr/copy-for-ai/). Si le fichier est un plan : [Relire le plan d’un agent en cinq minutes](/fr/reviewing-agent-plans/).
+
+## Ce qu’il ne fait pas
+
+- Il ne s’accorde pas de permission. Il dit à l’agent de vous demander avant d’exécuter une commande.
+- Il n’envoie vos documents nulle part.
+- `open` a besoin de l’app. `export` non.
+
+## Pour aller plus loin
+
+- [Installation et options](/fr/cli/skill/)
+- [Barre latérale Fichiers](/fr/markdown-folder-viewer-mac/)
+- [Toutes les fonctionnalités](/fr/features/)
+
+---
+
+## Barre latérale Fichiers
+
+Source: https://marsdawn.southern-light.dev/fr/markdown-folder-viewer-mac/
+
+# Gardez le dossier de travail de l’agent à côté de vous.
+
+Sur un Mac, ouvrez un dossier et lisez son Markdown, ses plans, ses PDF et son JSON depuis la barre latérale. Cliquez sur un fichier pour l’ouvrir.
+
+![La barre latérale Fichiers liste Markdown, PDF et JSON, avec le nom de la branche au-dessus et l’aperçu à côté.](https://marsdawn.southern-light.dev/assets/screens/feature-f1-en-2880.png)
+
+## Ouvrir un dossier
+
+Choisissez Fichier ▸ Ouvrir un dossier… (⇧⌘O). Les fichiers sont listés dans l’onglet Fichiers de la barre latérale. L’autre onglet est « Plan ». Présentation ▸ Afficher la barre latérale (⌃⌘S) l’affiche ou la masque. Vous pouvez en garder jusqu’à 10, y compris ceux qui sont temporairement indisponibles. Gérez-les dans Réglages ▸ Dossiers.
+
+## Les nouveaux fichiers apparaissent seuls
+
+Pendant qu’un agent écrit, les nouveaux fichiers apparaissent seuls, sans avoir à actualiser. Si le dossier est un checkout git, l’en-tête nomme la branche, ou marque le dossier comme worktree.
+
+![L’indication de branche ou de worktree au-dessus de la liste des fichiers.](https://marsdawn.southern-light.dev/assets/screens/feature-f2-en-660.png)
+
+## Voir seulement les fichiers voulus
+
+Utilisez Trier par pour ordonner par Nom ou Date de modification. Réglez « Afficher uniquement les fichiers que MarsDawn peut ouvrir » pour chaque dossier : Markdown, txt, PDF, HTML, JSON et YAML.
+
+![Le menu Trier par, avec Nom et Date de modification.](https://marsdawn.southern-light.dev/assets/screens/feature-f3-en-2880.png)
+
+## Plans Claude Code
+
+Choisissez Fichier ▸ Ajouter les plans Claude Code… pour ajouter le dossier où Claude Code enregistre ses plans. Le plus récent est en haut. Comment en relire un : [Relire le plan d’un agent en cinq minutes](/fr/reviewing-agent-plans/).
+
+## Entre ceci et le Finder
+
+Faites glisser un fichier vers le Finder pour le copier. Un clic secondaire permet « Afficher dans le Finder » ou « Copier le chemin ». Un lien Markdown dans l’aperçu ouvre ce fichier. S’il est hors des dossiers de la barre latérale, MarsDawn vous demande d’ajouter le dossier. Cliquez ensuite de nouveau sur le lien.
+
+## Ce qu’il ne fait pas
+
+- Vous ne pouvez pas ajouter, renommer ou supprimer un fichier depuis la barre latérale. Utilisez le Finder.
+- Il ne téléverse pas le dossier.
+
+## Pour aller plus loin
+
+- [Relire le plan d’un agent en cinq minutes](/fr/reviewing-agent-plans/)
+- [Skill d’agent](/fr/claude-code-markdown-viewer/)
+- [Toutes les fonctionnalités](/fr/features/)
+
+---
+
 ## MarsDawn
 
 Source: https://marsdawn.southern-light.dev/es/
@@ -27593,6 +28155,96 @@ Sí, ese es el sentido del ciclo: cambia una cosa y pídele que actualice el res
 
 ---
 
+## Deja que el agente abra lo que escribió, en la línea que cambió.
+
+Source: https://marsdawn.southern-light.dev/es/claude-code-markdown-viewer/
+
+# Deja que el agente abra lo que escribió, en la línea que cambió.
+
+Cuando el agente escribe o edita Markdown, MarsDawn lo abre en la línea que cambió.
+
+![Una terminal ejecuta marsdawn open plan.md:42, junto a una ventana de MarsDawn abierta en la línea 42 de plan.md.](https://marsdawn.southern-light.dev/assets/screens/feature-s1-en-2880.png)
+
+## Qué hace hacer al agente
+
+- Abrirlo para tu revisión: llegar al primer cambio y abrir ese archivo solo una vez.
+- Exportar un PDF con `export --json` y leer el resultado.
+
+## Una línea para dejarlo listo
+
+Elige Ayuda ▸ Instalar la herramienta de línea de comandos y la skill de agente…, copia las instrucciones para tu agente o pega tú la línea de abajo. Esta ventana no instala nada. Los pasos completos, las actualizaciones y `--force`: [Instalación y opciones](/es/cli/skill/).
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![La ventana «Instalar la herramienta de línea de comandos y la skill de agente», con el comando y los dos botones de copiar.](https://marsdawn.southern-light.dev/assets/screens/feature-s2-en-2880.png)
+
+## Mientras revisas
+
+Cuando lo hayas leído, usa Edición ▸ Copiar para IA (⌃⌥⌘C) para devolver la ruta y la línea al agente. Cómo: [Copiar para IA](/es/copy-for-ai/). Si el archivo es un plan: [Revisar el plan de un agente en cinco minutos](/es/reviewing-agent-plans/).
+
+## Qué no hace
+
+- No se concede permiso a sí mismo. Le dice al agente que te pregunte antes de ejecutar un comando.
+- No envía tus documentos a ningún sitio.
+- `open` necesita la app. `export` no.
+
+## Siguiente
+
+- [Instalación y opciones](/es/cli/skill/)
+- [Barra lateral Archivos](/es/markdown-folder-viewer-mac/)
+- [Todas las funciones](/es/features/)
+
+---
+
+## Barra lateral Archivos
+
+Source: https://marsdawn.southern-light.dev/es/markdown-folder-viewer-mac/
+
+# Ten la carpeta de trabajo del agente a tu lado.
+
+En un Mac, abre una carpeta y lee su Markdown, sus planes, sus PDF y su JSON desde la barra lateral. Haz clic en un archivo para abrirlo.
+
+![La barra lateral Archivos lista Markdown, PDF y JSON, con el nombre de la rama arriba y la vista previa al lado.](https://marsdawn.southern-light.dev/assets/screens/feature-f1-en-2880.png)
+
+## Abrir una carpeta
+
+Elige Archivo ▸ Abrir carpeta… (⇧⌘O). Los archivos se listan en la pestaña Archivos de la barra lateral. La otra pestaña es Esquema. Visualización ▸ Mostrar barra lateral (⌃⌘S) la muestra o la oculta. Puedes guardar hasta 10 carpetas, incluidas las que no están disponibles temporalmente. Gestiónalas en Ajustes ▸ Carpetas.
+
+## Los archivos nuevos aparecen solos
+
+Mientras un agente escribe, los archivos nuevos aparecen solos, sin tener que actualizar. Si la carpeta es un checkout de git, el encabezado nombra la rama, o marca la carpeta como worktree.
+
+![La indicación de rama o worktree sobre la lista de archivos.](https://marsdawn.southern-light.dev/assets/screens/feature-f2-en-660.png)
+
+## Ver solo los archivos que quieres
+
+Usa Ordenar por para ordenar por Nombre o Fecha de modificación. Ajusta «Mostrar solo los archivos que MarsDawn puede abrir» en cada carpeta: Markdown, txt, PDF, HTML, JSON y YAML.
+
+![El menú Ordenar por, con Nombre y Fecha de modificación.](https://marsdawn.southern-light.dev/assets/screens/feature-f3-en-2880.png)
+
+## Planes de Claude Code
+
+Elige Archivo ▸ Añadir planes de Claude Code… para añadir la carpeta donde Claude Code guarda sus planes. El más reciente queda arriba. Cómo revisar uno: [Revisar el plan de un agente en cinco minutos](/es/reviewing-agent-plans/).
+
+## Entre esto y el Finder
+
+Arrastra un archivo al Finder para copiarlo. Un clic secundario permite «Mostrar en el Finder» o «Copiar ruta». Un enlace Markdown en la vista previa abre ese archivo. Si está fuera de las carpetas de la barra lateral, MarsDawn te pide que añadas la carpeta. Luego haz clic en el enlace otra vez.
+
+## Qué no hace
+
+- No puedes añadir, renombrar ni eliminar un archivo desde la barra lateral. Usa el Finder.
+- No sube la carpeta a ningún sitio.
+
+## Siguiente
+
+- [Revisar el plan de un agente en cinco minutos](/es/reviewing-agent-plans/)
+- [Skill de agente](/es/claude-code-markdown-viewer/)
+- [Todas las funciones](/es/features/)
+
+---
+
 ## MarsDawn
 
 Source: https://marsdawn.southern-light.dev/ko/
@@ -31473,3 +32125,93 @@ MarsDawn은 회의를 녹음하거나 받아 적지 않고, 실행 항목을 추
 - [명세서(PRD)](/ko/templates/spec/): 문제, 목표, 요구 사항, 흐름도, 인수 기준.
 - [순서도](/ko/templates/flowchart/): Mermaid 다이어그램과 그 아래에 풀어 쓴 단계.
 - [Markdown 템플릿](/ko/templates/)
+
+---
+
+## 에이전트가 쓴 것을, 바뀐 줄에서 엽니다.
+
+Source: https://marsdawn.southern-light.dev/ko/claude-code-markdown-viewer/
+
+# 에이전트가 쓴 것을, 바뀐 줄에서 엽니다.
+
+에이전트가 Markdown을 쓰거나 고치면, MarsDawn이 바뀐 줄에서 그 파일을 엽니다.
+
+![터미널에서 marsdawn open plan.md:42를 실행하고, 옆의 MarsDawn 윈도우는 plan.md 42행에 열려 있다.](https://marsdawn.southern-light.dev/assets/screens/feature-s1-en-2880.png)
+
+## 에이전트에게 시키는 두 가지
+
+- 검토용으로 열기: 첫 변경에서 멈추고, 같은 파일은 한 번만 엽니다.
+- `export --json`으로 PDF를 내보내고, 돌아온 결과를 읽습니다.
+
+## 설정은 한 줄
+
+도움말 ▸ 명령줄 도구 및 에이전트 스킬 설치…를 선택하고, 설명을 에이전트에게 복사하거나 아래 한 줄을 직접 붙여 넣으세요. 이 윈도우는 아무것도 설치하지 않습니다. 전체 단계, 업그레이드, `--force`는 [설치와 옵션](/ko/cli/skill/)을 보세요.
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![명령줄 도구 및 에이전트 스킬 설치 윈도우. 명령과 복사 버튼 두 개.](https://marsdawn.southern-light.dev/assets/screens/feature-s2-en-2880.png)
+
+## 검토하는 동안
+
+다 읽은 뒤 편집 ▸ AI용으로 복사(⌃⌥⌘C)로 경로와 줄 번호를 에이전트에게 돌려줍니다. 방법은 [AI용으로 복사](/ko/copy-for-ai/). 파일이 계획이면 검토 방법은 [에이전트의 계획을 5분 안에 검토하는 법](/ko/reviewing-agent-plans/).
+
+## 하지 않는 일
+
+- 스스로 권한을 얻지 않습니다. 명령을 실행하기 전에 당신에게 묻도록 에이전트에게 알립니다.
+- 문서를 어디로도 보내지 않습니다.
+- `open`은 앱이 필요합니다. `export`는 필요 없습니다.
+
+## 다음으로
+
+- [설치와 옵션](/ko/cli/skill/)
+- [파일 사이드바](/ko/markdown-folder-viewer-mac/)
+- [모든 기능](/ko/features/)
+
+---
+
+## 파일 사이드바
+
+Source: https://marsdawn.southern-light.dev/ko/markdown-folder-viewer-mac/
+
+# 에이전트의 작업 폴더를 옆에 둡니다.
+
+Mac에서 폴더를 열면 Markdown, 계획, PDF, JSON이 사이드바에 나열되고, 파일을 클릭하면 읽습니다.
+
+![파일 사이드바에 Markdown, PDF, JSON이 나열되고, 위에 브랜치 이름, 옆에 미리보기.](https://marsdawn.southern-light.dev/assets/screens/feature-f1-en-2880.png)
+
+## 폴더 열기
+
+파일 ▸ 폴더 열기…(⇧⌘O)를 선택하면, 폴더의 파일이 사이드바의 파일 탭에 나열됩니다. 다른 탭은 개요입니다. 보기 ▸ 사이드바 보기(⌃⌘S)로 사이드바를 보이거나 가립니다. 일시적으로 쓸 수 없는 것을 포함해 최대 10개입니다. 설정 ▸ 폴더에서 관리합니다.
+
+## 새 파일은 저절로 나타납니다
+
+에이전트가 쓰는 동안 새 파일이 저절로 나타나며, 새로 고침은 필요 없습니다. 폴더가 git 체크아웃이면 목록 위에 브랜치 이름이 나오거나, worktree라고 표시됩니다.
+
+![파일 목록 위의 브랜치 또는 worktree 표시.](https://marsdawn.southern-light.dev/assets/screens/feature-f2-en-660.png)
+
+## 원하는 파일만
+
+「다음으로 정렬」에서 「이름」 또는 「수정일」을 고릅니다. 폴더마다 MarsDawn에서 열 수 있는 파일만 보기를 따로 둘 수 있습니다: Markdown, txt, PDF, HTML, JSON, YAML.
+
+![다음으로 정렬 메뉴. 이름과 수정일.](https://marsdawn.southern-light.dev/assets/screens/feature-f3-en-2880.png)
+
+## Claude Code 계획
+
+파일 ▸ Claude Code 계획 추가…로, Claude Code가 계획을 저장하는 폴더를 사이드바에 넣습니다. 최신이 맨 위입니다. 검토 방법은 [에이전트의 계획을 5분 안에 검토하는 법](/ko/reviewing-agent-plans/).
+
+## Finder와 사이
+
+파일을 Finder로 드래그하면 복사됩니다. 보조 클릭으로 Finder에서 보기 또는 경로 복사를 고릅니다. 미리보기 안의 Markdown 링크는 그 파일을 엽니다. 사이드바 폴더 밖이면 MarsDawn이 먼저 폴더를 추가하라고 합니다. 그다음 링크를 다시 클릭합니다.
+
+## 하지 않는 일
+
+- 사이드바에서 파일을 추가하거나, 이름을 바꾸거나, 삭제할 수 없습니다. Finder를 쓰세요.
+- 이 폴더를 업로드하지 않습니다.
+
+## 다음으로
+
+- [에이전트의 계획을 5분 안에 검토하는 법](/ko/reviewing-agent-plans/)
+- [에이전트 스킬](/ko/claude-code-markdown-viewer/)
+- [모든 기능](/ko/features/)

@@ -4,6 +4,14 @@ MarsDawn is a Markdown editor for the Mac. You write on one side and read the re
 
 Each section below says what the app does and links to the page that goes deeper.
 
+**[Agent skill](/claude-code-markdown-viewer/)**
+
+When the agent writes Markdown, it opens it for you, on the line it changed.
+
+**[Files sidebar](/markdown-folder-viewer-mac/)**
+
+Keep the agent's working folder beside you. Click a file to read it.
+
 ![MarsDawn in split view: the Markdown source on the left, the rendered page on the right.](https://marsdawn.southern-light.dev/assets/screens/01-split-1180.png)
 
 In this screenshot:
@@ -23,7 +31,7 @@ Open a Markdown file and read the rendered page next to its source (⌘2), or sw
 
 ### Outline and Files sidebar
 
-The sidebar's Outline tab lists a document's headings; click one to jump there. Open a folder and the Files tab lists what is in it, and new files appear on their own while an agent is writing into it. If the folder is a git checkout, the header names the branch or worktree.
+The sidebar's Outline tab lists a document's headings; click one to jump there. Open a folder and the Files tab lists what is in it, and new files appear on their own while an agent is writing into it. If the folder is a git checkout, the header names the branch or worktree. [See the Files sidebar.](/markdown-folder-viewer-mac/)
 
 [Reading what your agent hands back](/reading-agent-output/)
 
@@ -194,7 +202,7 @@ Add `--json` and both commands return a result an agent or script can parse.
 
 ### Skill and MCP server
 
-An agent skill file teaches a coding agent to open what it wrote in MarsDawn for your review. For clients without a shell, a separate MCP server runs the same export.
+An agent skill file teaches a coding agent to open what it wrote in MarsDawn for your review. For clients without a shell, a separate MCP server runs the same export. See [Let the agent open what it wrote](/claude-code-markdown-viewer/).
 
 [Agent skill](/cli/skill/) · [MCP server](/cli/mcp/)
 

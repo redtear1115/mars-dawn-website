@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6812925073">
+<script>window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+try {
+  if (localStorage.getItem('md-consent') === 'accepted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+  }
+} catch (e) {}</script>
+<script>(function(w,d,s,l,i){
+  var mdInternal = false;
+  try {
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  } catch (e) {}
+  if (mdInternal || w.location.hostname !== 'marsdawn.southern-light.dev' || w.navigator.webdriver === true) return;
+  w[l] = w[l] || [];
+  w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown-Ordner-Viewer für den Mac · MarsDawn</title>
+<meta name="description" content="Markdown, PDF und JSON eines Ordners in der Seitenleiste auf dem Mac durchsehen. Claude-Code-Pläne stehen mit dem neuesten oben.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="en" href="https://marsdawn.southern-light.dev/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="zh-Hant" href="https://marsdawn.southern-light.dev/zh-hant/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="zh-Hans" href="https://marsdawn.southern-light.dev/zh-hans/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="ja" href="https://marsdawn.southern-light.dev/ja/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="de" href="https://marsdawn.southern-light.dev/de/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="fr" href="https://marsdawn.southern-light.dev/fr/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="es" href="https://marsdawn.southern-light.dev/es/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="ko" href="https://marsdawn.southern-light.dev/ko/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="x-default" href="https://marsdawn.southern-light.dev/markdown-folder-viewer-mac/">
+<link rel="canonical" href="https://marsdawn.southern-light.dev/de/markdown-folder-viewer-mac/">
+<link rel="alternate" type="text/markdown" href="/de/markdown-folder-viewer-mac/index.md">
+<meta property="og:title" content="Markdown-Ordner-Viewer für den Mac · MarsDawn">
+<meta property="og:description" content="Markdown, PDF und JSON eines Ordners in der Seitenleiste auf dem Mac durchsehen. Claude-Code-Pläne stehen mit dem neuesten oben.">
+<meta property="og:url" content="https://marsdawn.southern-light.dev/de/markdown-folder-viewer-mac/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MarsDawn. Claim the map. Read the dawn. Markdown for humans who steer agentic work.">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MarsDawn", "item": "https://marsdawn.southern-light.dev/de/"}, {"@type": "ListItem", "position": 2, "name": "Markdown-Ordner-Viewer für den Mac", "item": "https://marsdawn.southern-light.dev/de/markdown-folder-viewer-mac/"}]}</script>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="/de/" aria-label="MarsDawn-Startseite">
+    <img src="/assets/icon-192.png" alt="" width="40" height="40">
+    <strong>MarsDawn</strong>
+  </a>
+  <nav class="site-nav" aria-label="Hauptnavigation">
+    <ul class="site-nav-wide">
+      <li><a href="/de/features/">Funktionen</a></li>
+      <li><a href="/de/cli/">Für Agenten</a></li>
+      <li><a href="/de/themes/">Themen</a></li>
+      <li><a href="/de/vs/">Vergleich</a></li>
+      <li><a href="/de/support/">Support</a></li>
+    </ul>
+    <details class="site-nav-narrow">
+      <summary>Menü</summary>
+      <ul>
+        <li><a href="/de/features/">Funktionen</a></li>
+        <li><a href="/de/cli/">Für Agenten</a></li>
+        <li><a href="/de/themes/">Themen</a></li>
+        <li><a href="/de/vs/">Vergleich</a></li>
+        <li><a href="/de/support/">Support</a></li>
+      </ul>
+    </details>
+  </nav>
+  <nav class="lang" aria-label="Sprache">
+  <div class="lang-wide">
+    <ul>
+      <li><a href="/markdown-folder-viewer-mac/" hreflang="en" lang="en">English</a></li>
+      <li><a href="/zh-hant/markdown-folder-viewer-mac/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+      <li><a href="/ja/markdown-folder-viewer-mac/" hreflang="ja" lang="ja">日本語</a></li>
+      <li><a href="/zh-hans/markdown-folder-viewer-mac/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+    </ul>
+    <details class="lang-more">
+      <summary lang="de">Deutsch</summary>
+      <ul>
+        <li><a href="/de/markdown-folder-viewer-mac/" hreflang="de" aria-current="true" lang="de">Deutsch</a></li>
+        <li><a href="/fr/markdown-folder-viewer-mac/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/markdown-folder-viewer-mac/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/markdown-folder-viewer-mac/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </details>
+  </div>
+  <details class="lang-narrow">
+    <summary>DE</summary>
+    <div class="lang-panel">
+      <ul>
+        <li><a href="/markdown-folder-viewer-mac/" hreflang="en" lang="en">English</a></li>
+        <li><a href="/zh-hant/markdown-folder-viewer-mac/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+        <li><a href="/ja/markdown-folder-viewer-mac/" hreflang="ja" lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/markdown-folder-viewer-mac/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+      </ul>
+      <hr class="lang-sep">
+      <ul>
+        <li><a href="/de/markdown-folder-viewer-mac/" hreflang="de" aria-current="true" lang="de">Deutsch</a></li>
+        <li><a href="/fr/markdown-folder-viewer-mac/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/markdown-folder-viewer-mac/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/markdown-folder-viewer-mac/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </div>
+  </details>
+  </nav>
+</header>
+<main id="main">
+<section class="intro">
+<h1>Den Arbeitsordner des Agenten neben dir behalten.</h1>
+<p>Öffne auf dem Mac einen Ordner und lies Markdown, Pläne, PDFs und JSON aus der Seitenleiste. Klicke eine Datei an, um sie zu öffnen.</p>
+</section>
+<figure class="shot"><div class="shot-frame"><div class="shot-canvas"><img src="/assets/screens/feature-f1-en-2880.png" srcset="/assets/screens/feature-f1-en-800.png 800w, /assets/screens/feature-f1-en-2880.png 2880w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)" width="2880" height="1800" alt="Die Dateien-Seitenleiste listet Markdown, PDF und JSON, oben der Branch-Name, daneben die Vorschau."></div></div></figure>
+<h2 id="open-a-folder">Einen Ordner öffnen</h2>
+<p>Wähle Ablage ▸ Ordner öffnen … (⇧⌘O). Die Dateien stehen im Tab „Dateien“ der Seitenleiste. Der andere Tab ist „Gliederung“. Darstellung ▸ Seitenleiste einblenden (⌃⌘S) blendet sie ein oder aus. Du kannst bis zu 10 Ordner behalten, auch solche, die vorübergehend nicht verfügbar sind. Verwalte sie in Einstellungen ▸ Ordner.</p>
+<h2 id="new-files-show-up-on-their-own">Neue Dateien erscheinen von selbst</h2>
+<p>Während ein Agent schreibt, erscheinen neue Dateien von selbst, ohne Aktualisieren. Ist der Ordner ein Git-Checkout, nennt die Kopfzeile den Branch oder kennzeichnet den Ordner als Worktree.</p>
+<figure class="tpl-shot"><img src="/assets/screens/feature-f2-en-660.png" width="660" height="320" alt="Die Branch- oder Worktree-Angabe über der Dateiliste." loading="lazy"></figure>
+<h2 id="see-only-the-files-you-want">Nur die Dateien, die du willst</h2>
+<p>Mit „Sortieren nach“ ordnest du nach „Name“ oder „Änderungsdatum“. Stelle „Nur Dateien anzeigen, die MarsDawn öffnen kann“ je Ordner ein: Markdown, txt, PDF, HTML, JSON und YAML.</p>
+<figure class="shot"><div class="shot-frame"><div class="shot-canvas"><img src="/assets/screens/feature-f3-en-2880.png" srcset="/assets/screens/feature-f3-en-800.png 800w, /assets/screens/feature-f3-en-2880.png 2880w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)" width="2880" height="1800" alt="Das Menü „Sortieren nach“, mit Name und Änderungsdatum." loading="lazy"></div></div></figure>
+<h2 id="claude-code-plans">Claude-Code-Pläne</h2>
+<p>Wähle Ablage ▸ Claude-Code-Pläne hinzufügen …, um den Ordner hinzuzufügen, in dem Claude Code seine Pläne speichert. Der neueste steht oben. So prüfst du einen: <a href="/de/reviewing-agent-plans/">Einen Agentenplan in fünf Minuten prüfen</a>.</p>
+<h2 id="between-this-and-finder">Zwischen hier und dem Finder</h2>
+<p>Ziehe eine Datei in den Finder, um sie zu kopieren. Klicke bei gedrückter Control-Taste, um „Im Finder zeigen“ oder „Pfad kopieren“ zu wählen. Ein Markdown-Link in der Vorschau öffnet diese Datei. Liegt sie außerhalb deiner Seitenleisten-Ordner, bittet MarsDawn dich, den Ordner hinzuzufügen. Klicke den Link danach erneut.</p>
+<h2 id="what-it-doesn-t-do">Was es nicht tut</h2>
+<ul>
+<li>Du kannst in der Seitenleiste keine Datei hinzufügen, umbenennen oder löschen. Verwende den Finder.</li>
+<li>Es lädt den Ordner nicht hoch.</li>
+</ul>
+<h2 id="next">Weiter</h2>
+<ul>
+<li><a href="/de/reviewing-agent-plans/">Einen Agentenplan in fünf Minuten prüfen</a></li>
+<li><a href="/de/claude-code-markdown-viewer/">Agent-Skill</a></li>
+<li><a href="/de/features/">Alle Funktionen</a></li>
+</ul>
+</main>
+<footer class="footer">
+  <nav class="footer-nav" aria-label="Website-Navigation">
+    <h2 class="footer-nav-title">Website-Navigation</h2>
+    <section aria-labelledby="footer-product">
+      <h3 id="footer-product">Produkt</h3>
+      <ul>
+        <li><a href="/de/features/">Funktionen</a></li>
+        <li><a href="/de/quicklook/">Übersicht für Markdown</a></li>
+        <li><a href="/de/native/">Eine Mac-App</a></li>
+        <li><a href="/de/pdf/">Drucken und PDF</a></li>
+        <li><a href="/de/limits/">Was MarsDawn nicht kann</a></li>
+        <li><a href="/de/pay-once/">Kostenlos testen, einmal bezahlen</a></li>
+        <li><a href="/de/yours/">Deine Texte bleiben auf deinem Mac</a></li>
+        <li><a href="/de/changelog/">Änderungsprotokoll</a></li>
+        <li><a href="/de/roadmap/">Roadmap</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-agents">
+      <h3 id="footer-agents">Für Agenten und CLI</h3>
+      <ul>
+        <li><a href="/de/cli/">Befehlszeile</a></li>
+        <li><a href="/de/cli/agents/">marsdawn für Agenten</a></li>
+        <li><a href="/de/cli/mcp/">MCP-Server</a></li>
+        <li><a href="/de/cli/skill/">Agent-Skill</a></li>
+        <li><a href="/de/agent-transparency/">Transparenz von Agenten</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-guides">
+      <h3 id="footer-guides">Anleitungen</h3>
+      <ul>
+        <li><a href="/de/view-markdown-on-mac/">So öffnest du .md-Dateien auf dem Mac</a></li>
+        <li><a href="/de/markdown-to-pdf/">Markdown zu PDF</a></li>
+        <li><a href="/de/mermaid-preview-mac/">Mermaid-Vorschau auf dem Mac</a></li>
+        <li><a href="/de/reading-agent-output/">Lesen, was dein Agent zurückgibt</a></li>
+        <li><a href="/de/reviewing-ai-output/">Warum KI-Ergebnisse weiterhin einen menschlichen Leser brauchen</a></li>
+        <li><a href="/de/reviewing-agent-plans/">Den Plan eines Agenten prüfen</a></li>
+        <li><a href="/de/token-efficient-review/">Review mit wenigen Tokens</a></li>
+        <li><a href="/de/sharing-exported-pdfs/">Exportierte PDFs teilen</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-compare">
+      <h3 id="footer-compare">Vergleich</h3>
+      <ul>
+        <li><a href="/de/vs/">MarsDawn im Vergleich: VS-Code-Vorschau, Obsidian, QLMarkdown, LynxOffice</a></li>
+        <li><a href="/de/vs/macmd-viewer/">MacMD Viewer vs. MarsDawn</a></li>
+        <li><a href="/de/vs/markdown-preview-tools/">Markdown anderswo ansehen vs. MarsDawn</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-themes">
+      <h3 id="footer-themes">Themen</h3>
+      <ul>
+        <li><a href="/de/themes/">Themen</a></li>
+        <li><a href="/de/themes/gallery/">Themen-Galerie</a></li>
+        <li><a href="/de/themes/new/">Ein Thema erstellen</a></li>
+        <li><a href="/de/themes/agents/">Mit deinem Agenten ein Thema erstellen</a></li>
+        <li><a href="/de/templates/">Vorlagen</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-support">
+      <h3 id="footer-support">Support und Rechtliches</h3>
+      <ul>
+        <li><a href="/de/support/">Support</a></li>
+        <li><a href="/de/privacy/">Datenschutzrichtlinie</a></li>
+        <li><button type="button" id="consent-settings-link" class="footer-link-btn">Cookie-Einstellungen</button></li>
+      </ul>
+    </section>
+  </nav>
+  <p class="footer-meta"><span>Ein neuer Morgen für Markdown.</span> <span>MarsDawn gibt es im <a href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-markdown-folder-viewer-mac&amp;mt=8">Mac App Store</a>.</span> <span class="footer-origin">© 2026 · MADE IN TAIWAN</span></p>
+  <p class="footer-legal">Apple, das Apple Logo, Mac, iPhone, iPad und iCloud sind Marken der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen sind. App Store und Mac App Store sind Dienstleistungsmarken der Apple Inc.</p>
+</footer>
+</div>
+<div id="consent-banner" class="consent-banner" role="region" aria-label="Cookie-Einwilligung" hidden>
+  <p>Wir nutzen Analyse-Cookies. Sie bleiben aus, bis du zustimmst.</p>
+  <div class="consent-actions">
+    <button type="button" id="consent-decline" class="consent-btn">Ablehnen</button>
+    <button type="button" id="consent-accept" class="consent-btn">Akzeptieren</button>
+  </div>
+</div>
+</body>
+</html>

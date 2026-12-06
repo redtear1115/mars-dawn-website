@@ -34,6 +34,7 @@ In a Git checkout MarsDawn can access, or a sidebar folder, the path is relative
 
 ## Next
 
+- [Let the agent open what it wrote](/claude-code-markdown-viewer/)
 - [Reviewing an agent plan in five minutes](/reviewing-agent-plans/)
 - [All features](/features/)
 
