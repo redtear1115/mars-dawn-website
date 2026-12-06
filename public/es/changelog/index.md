@@ -6,6 +6,18 @@ Lo que viene después está en la [hoja de ruta](/es/roadmap/).
 
 ## MarsDawn para Mac
 
+### MarsDawn 1.2.4
+
+6 de diciembre de 2026
+
+- Puedes abrir imágenes PNG, JPEG, GIF, WebP y HEIC. Se abren solo para verlas. Un archivo HEIC muestra su primera imagen.
+- Edición > «Descargar imágenes web en la carpeta del documento…» descarga las imágenes web enlazadas en un documento Markdown a una carpeta «assets» junto a él. MarsDawn pregunta primero y luego hace que esos enlaces apunten a los archivos guardados.
+- Después de elegir «Ejecutar este documento», un documento HTML puede cargar y ejecutar scripts HTTPS. Al abrirse, no se ejecuta ningún script. «Detener», o volver a abrir el archivo, regresa a ese estado.
+- Las estadísticas de uso permanecen desactivadas hasta que eliges «Compartir». Puedes cambiarlo cuando quieras en Ajustes > Privacidad. No se recopilan el contenido de los documentos, los nombres de archivo, las rutas ni el texto del portapapeles.
+- Corregido: cuando se vuelve a cargar una vista previa que no estaba en pantalla, el desplazamiento y los clics esperan a que la página vuelva a su sitio y después se aplican.
+- Los archivos GeoJSON y JSON Lines ahora se abren con una vista previa en árbol, igual que JSON.
+- Ayuda > «Enviar comentarios y deseos…» abre un correo de comentarios para que lo envíes tú. Si no hay ninguna app de correo configurada, MarsDawn muestra la dirección para copiarla.
+
 ### MarsDawn 1.2.3
 
 23 de noviembre de 2026
@@ -63,6 +75,16 @@ Lo que viene después está en la [hoja de ruta](/es/roadmap/).
 Las versiones anteriores solo tienen notas en inglés: [ver el historial en inglés](/changelog/).
 
 ## MarsDawn para iPhone y iPad
+
+### MarsDawn 1.1.0
+
+6 de diciembre de 2026
+
+- Abre archivos HTML con búsqueda, compartir e impresión. Se abren de forma estática, con JavaScript y la carga web desactivados; para esa apertura, puedes dar acceso a la carpeta del documento para cargar recursos locales o (si la página tiene scripts) leer el aviso, tocar «Ejecutar este documento» y «Detener» en cualquier momento.
+- El texto de la vista previa de Markdown ahora sigue el tamaño de texto de «Texto dinámico» del sistema.
+- En el iPad, la barra lateral «Esquema» ahora ajusta su ancho a la ventana, se contrae automáticamente en ventanas estrechas manteniendo tu posición y muestra un encabezado «Esquema».
+- Corregido: cambiar a otro documento ahora cierra cualquier hoja de Compartir o Imprimir que esté abierta.
+- Nuevo ajuste opcional: «Estadísticas de uso», desactivado por omisión. No se recopila nada a menos que elijas «Compartir», y puedes cambiar tu elección en cualquier momento en Ajustes.
 
 ### MarsDawn 1.0.3
 
