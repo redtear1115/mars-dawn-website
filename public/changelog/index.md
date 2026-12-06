@@ -6,6 +6,18 @@ What's coming next is on the [roadmap](/roadmap/).
 
 ## MarsDawn for Mac
 
+### MarsDawn 1.2.4
+
+6 December 2026
+
+- You can open PNG, JPEG, GIF, WebP, and HEIC images. They open for viewing only. A HEIC file shows its first image.
+- Edit > Download Web Images to Document Folder… downloads web images linked in a Markdown document into an assets folder next to it. MarsDawn asks first, then points those links at the saved files.
+- After you choose Run This Document, an HTML document can load and run HTTPS scripts. It still opens with scripts off. Choosing Stop, or opening the file again, returns to that.
+- Usage statistics stay off until you choose Share. You can change that anytime in Settings > Privacy. Document contents, file names, paths, and clipboard text are not collected.
+- Fixed: when a preview that was off screen reloads, scrolling and clicks wait until the page is back in place, then they apply.
+- GeoJSON and JSON Lines files now open with a tree preview, the same way JSON does.
+- Help > Send Feedback and Wishes… opens a feedback email for you to send. If no mail app is set up, MarsDawn shows the address to copy.
+
 ### MarsDawn 1.2.3
 
 23 November 2026
@@ -84,6 +96,16 @@ What's coming next is on the [roadmap](/roadmap/).
 First release.
 
 ## MarsDawn for iPhone and iPad
+
+### MarsDawn 1.1.0
+
+6 December 2026
+
+- Open HTML files with find, share, and print. They open static with JavaScript and web loading off; for that open, you can grant access to the document's folder for local assets, or (if the page has scripts) read the notice and tap Run This Document, then Stop anytime.
+- Markdown preview text now follows your system Dynamic Type text size.
+- On iPad, the Outline sidebar now scales its width to the window, collapses automatically in narrow windows while keeping your place, and shows an Outline header.
+- Fixed: switching to another document now closes any open Share or Print sheet.
+- Added an optional Usage Statistics setting, off by default. Nothing is collected unless you choose Share, and you can change your choice anytime in Settings.
 
 ### MarsDawn 1.0.3
 

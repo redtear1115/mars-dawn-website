@@ -38,6 +38,7 @@ from best228 import data as best_data  # noqa: E402
 from ia247 import data as ia_data  # noqa: E402
 from tmde130 import data as changelog_data  # noqa: E402
 from cli254 import data as cli254_data  # noqa: E402
+from copy445 import data as copy445_data  # noqa: E402
 from copy364 import data as copy364_data  # noqa: E402
 from copy278 import data as copy278_data  # noqa: E402
 from copy369 import data as copy369_data  # noqa: E402
@@ -179,7 +180,11 @@ def with_campaign_links(html: str, token: str) -> str:
 # destination changes twice, and browsers cache a 301.
 def redirects() -> list:
     """(source, destination, status) per redirect, in the order the file lists them."""
-    return [("/go/app-store", LISTING_URL or "/", 302)]
+    return [("/go/app-store", LISTING_URL or "/", 302)] + [
+        (root.rstrip("/") + source, root.rstrip("/") + destination, 301)
+        for root in (definition["root"] for definition in LOCALES.values())
+        for source, destination in copy445_data.ALIASES.items()
+    ]
 
 
 def build_redirects() -> str:
@@ -2770,12 +2775,17 @@ BRAINSTORM_PAGES = {
 <ul>
   <li><strong>Long files:</strong> the Outline tab in the sidebar (&#8963;&#8984;S) lists the headings. Click one and both panes jump there.</li>
   <li><strong>Diagrams and math:</strong> Mermaid and KaTeX are drawn in the preview beside the source (&#8984;2), and the two panes scroll together.</li>
-  <li><strong>Rewritten while you read:</strong> when the agent rewrites the file, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own.</li>
+  <li><strong>Rewritten while you read:</strong> when the agent rewrites the file, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own. If you have unsaved edits, see the next section.</li>
   <li><strong>Several files:</strong> open the agent's folder with File &#9656; Open Folder&#8230; (&#8679;&#8984;O). New files show up in the Files tab within about a second, and for a git checkout the header names the branch or worktree.</li>
   <li><strong>Exact feedback:</strong> Edit &#9656; Copy Reference (&#8997;&#8984;C) copies your place as <code>docs/plan.md:42</code>. Copy for AI (&#8963;&#8997;&#8984;C) adds the selected text under it. Paste either into the agent's chat.</li>
 </ul>
 <p>Two more for the loop: an agent can run <code>marsdawn open plan.md:42</code> to open the file in MarsDawn at line 42, the line it wants you to see first, and a reviewed file exports to PDF from the app or with the free <code>marsdawn export</code> command.</p>
 <p>MarsDawn has no AI model inside. It won't summarize the plan, grade it or tell you what's wrong. You do the reading; it keeps a long, changing file readable and lets you point at the exact line.</p>
+
+<h2>The agent changed the file, but the viewer didn&#8217;t update</h2>
+<p>You already have the Markdown file open. You ask Claude Code, or another agent, to change it. If the file gets overwritten, or replaced by a temporary file renamed over it, MarsDawn on the Mac live-reloads it: no manual refresh, in about half a second.</p>
+<p>With the source and the preview side by side, both switch to the new text. If you haven&#8217;t edited the file since opening it, MarsDawn shows no dialog and no banner.</p>
+<p>With unsaved edits, there is still no dialog. The view switches to the version on disk. A banner appears at the top: &#8220;Another app/agent changed this file. Your previous text was kept.&#8221; Even if you press &#8984;S first, &#8984;Z brings the text you had back on screen, including the line you had not saved.</p>
 
 <h2>Review an agent's plan in five minutes</h2>
 <p>This works in any editor.</p>
@@ -2841,12 +2851,17 @@ BRAINSTORM_PAGES = {
 <ul>
   <li><strong>檔案很長：</strong>側邊欄（&#8963;&#8984;S）的「大綱」分頁列出所有標題，點一下，兩邊窗格都會跳過去。</li>
   <li><strong>圖表和數學式：</strong>Mermaid 和 KaTeX 直接畫在預覽裡，和原始碼並排（&#8984;2），兩邊一起捲動。</li>
-  <li><strong>讀到一半被改寫：</strong>agent 改寫檔案時，MarsDawn 會重新載入，停在你原本讀到的位置，前提是你自己沒有未儲存的修改。</li>
+  <li><strong>讀到一半被改寫：</strong>agent 改寫檔案時，MarsDawn 會重新載入，停在你原本讀到的位置，前提是你自己沒有未儲存的修改。有未儲存的修改時，見下一節。</li>
   <li><strong>好幾個檔案：</strong>用「檔案 &#9656; 打開資料夾&#8943;」（&#8679;&#8984;O）打開 agent 工作的資料夾，新檔案大約一秒內就會出現在「檔案」分頁；如果是 git 檢出，清單上方會標出分支或工作樹。</li>
   <li><strong>回饋要準：</strong>「編輯 &#9656; 拷貝引用」（&#8997;&#8984;C）把目前位置拷貝成 <code>docs/plan.md:42</code>，「拷貝給 AI」（&#8963;&#8997;&#8984;C）會在下面附上你選取的文字，直接貼給 agent 就好。</li>
 </ul>
 <p>另外兩件事也和這個循環有關：agent 可以執行 <code>marsdawn open plan.md:42</code>，在 MarsDawn 裡幫你打開檔案，直接停在第 42 行，也就是它想先讓你看的那一行；審完的檔案可以從 app 輸出 PDF，也可以用免費的 <code>marsdawn export</code> 指令。</p>
 <p>MarsDawn 裡沒有 AI 模型。它不會幫你摘要計畫、打分數，也不會告訴你哪裡錯了。讀的人是你，它負責讓又長又會變的檔案保持好讀，讓你能準確指出是哪一行。</p>
+
+<h2>agent 改了檔案，檢視器沒更新</h2>
+<p>Markdown 檔已經開著。你請 Claude Code 或其他 agent 改它。如果檔案是被直接覆寫，或先寫暫存檔、再改名取代原檔，在 Mac 上 MarsDawn 會自己重新載入，不用手動重新整理，大約半秒內完成。</p>
+<p>原始碼和預覽並排時，兩邊都會換成新的內容。開檔之後你自己沒有改過內容的話，不會跳出對話框，也不會出現橫幅。</p>
+<p>你有未儲存的修改時，不會跳出對話框。畫面換成磁碟上的版本。畫面上方出現一條橫幅：「另一個 App/Agent 更改了這個檔案。先前的內容已保留。」就算先按了 &#8984;S，再按 &#8984;Z，你剛才的文字仍會回到畫面上，包含原本沒儲存的那一行。</p>
 
 <h2>五分鐘審完一份 agent 計畫</h2>
 <p>用什麼編輯器都適用。</p>
@@ -5485,6 +5500,12 @@ def apply_copy369_features(copy: dict, locale: str) -> dict:
     return copy
 
 
+FEATURE_LINK_HEADINGS = {
+    "en": {"Outline and Files sidebar": 0, "Skill and MCP server": 1},
+    "zh-hant": {"大綱和檔案側邊欄": 0, "Skill 和 MCP 伺服器": 1},
+}
+
+
 def features_page(copy: dict, locale: str) -> dict:
     """A locale's /features/ page, from its copy (FEATURES_COPY's shape). Its link, button and
     screenshot marks are filled in by all_pages() and render(), once every locale's labels exist."""
@@ -5493,6 +5514,13 @@ def features_page(copy: dict, locale: str) -> dict:
     copy = apply_copy369_features(copy, locale)
     intro = "\n".join(['<section class="intro">', f"  <h1>{_features_text(copy['h1'])}</h1>"]
                        + [f"  <p>{_features_text(p)}</p>" for p in copy["intro"]] + ["</section>"])
+    cards = [
+        f'<div class="feature-card"><p><strong><a href="{href}">{xml_escape(title)}</a></strong></p>'
+        f'<p>{xml_escape(text)}</p></div>'
+        for lang, title, text, href in copy445_data.CARDS if lang == locale
+    ]
+    if cards:
+        intro += '\n<div class="feature-cards-grid">\n' + "\n".join(cards) + "\n</div>"
     parts = []
     for section in copy["sections"]:
         if section["id"] == "files":
@@ -5502,7 +5530,13 @@ def features_page(copy: dict, locale: str) -> dict:
             parts.append(f"<p>{_features_text(section['lead'])}</p>")
         parts.append(_features_more(section["lead_links"]))
         for item in section["items"]:
-            parts += [f"<h3>{_features_text(item['h'])}</h3>", f"<p>{_features_text(item['p'])}</p>", _features_more(item["links"])]
+            text = _features_text(item["p"])
+            if locale in copy445_data.EDITS:
+                position = FEATURE_LINK_HEADINGS[locale].get(item["h"])
+                if position is not None:
+                    addition = copy445_data.EDITS[locale][position]
+                    text += ("" if locale == "zh-hant" else " ") + feature_inline(addition)
+            parts += [f"<h3>{_features_text(item['h'])}</h3>", f"<p>{text}</p>", _features_more(item["links"])]
         if section["id"] in FEATURES_SHOTS:
             parts.append(f"<!--shot:{FEATURES_SHOTS[section['id']]}-->")
     parts.append(brand_film_mac.MARK)
@@ -6520,6 +6554,8 @@ def annotations_css() -> str:
 
 def page_markdown(pages: dict, locale: str, slug: str) -> str:
     page = pages[(locale, slug)]
+    if slug in copy445_data.SLUGS:
+        return page["markdown"]
     if brand_film_mac.MARK in page["body"]:
         page = {**page, "body": page["body"].replace(brand_film_mac.MARK, brand_film_mac.section_markdown_html(locale, BASE_URL))}
     if brand_film_themes.MARK in page["body"]:
@@ -6578,6 +6614,98 @@ SLUG_TO_UI_KEY = {**{slug: slug for slug in EN_ONLY_SLUGS}, "index": "home", "fe
                   "templates/flowchart": "templates-flowchart", "templates/meeting-notes": "templates-meeting-notes"}
 
 
+# #445 uses the approved Markdown as the twin source, so typography and links
+# survive intact. HTML rendering handles only the constructs used in the pins.
+_FEATURE_INLINE = re.compile(r"`([^`]+)`|\[([^\]]+)\]\((/[^\s)]+)\)")
+_FEATURE_SHOTS = (("S1", "S2"), ("F1", "F2", "F3"))
+_FEATURE_SHOT_AFTER = ((1, 6), (1, 5, 7))
+
+
+def feature_inline(text: str) -> str:
+    parts = []
+    end = 0
+    for match in _FEATURE_INLINE.finditer(text):
+        parts.append(xml_escape(text[end:match.start()]))
+        code, label, href = match.groups()
+        parts.append(f"<code>{xml_escape(code)}</code>" if code is not None else
+                     f'<a href="{_attr(href)}">{xml_escape(label)}</a>')
+        end = match.end()
+    return "".join(parts) + xml_escape(text[end:])
+
+
+def feature_shot(locale: str, id_: str, alt: str, *, main: bool) -> tuple:
+    capture = "zh-hant" if locale == "zh-hant" else "en"
+    stem = f"/assets/screens/feature-{id_.lower()}-{capture}"
+    width, height = (660 if capture == "en" else 640, 320) if id_ == "F2" else (2880, 1800)
+    src = f"{stem}-{width}.png"
+    responsive = ""
+    if width > SMALL_WIDTH:
+        responsive = (f' srcset="{stem}-{SMALL_WIDTH}.png {SMALL_WIDTH}w, {src} {width}w"'
+                      ' sizes="(min-width: 992px) 57rem, calc(100vw - 52px)"')
+    loading = "" if main else ' loading="lazy"'
+    image = (f'<img src="{src}"{responsive} width="{width}" height="{height}"'
+             f' alt="{_attr(alt)}"{loading}>')
+    html = (f'<figure class="shot"><div class="shot-frame"><div class="shot-canvas">{image}</div></div></figure>'
+            if id_ != "F2" else f'<figure class="tpl-shot">{image}</figure>')
+    return html, f"![{alt}]({abs_url(src)})"
+
+
+def feature_page(locale: str, slug: str, copy: dict) -> dict:
+    html = []
+    markdown = []
+    body = copy["body"]
+    blocks = body.removesuffix("\n").split("\n\n")
+    page_index = copy445_data.SLUGS.index(slug)
+    shots = dict(zip(_FEATURE_SHOT_AFTER[page_index], _FEATURE_SHOTS[page_index]))
+    for index, block in enumerate(blocks):
+        markdown.append(block)
+        if block.startswith("# "):
+            html.append(f'<section class="intro">\n<h1>{feature_inline(block[2:])}</h1>')
+        elif block.startswith("## "):
+            html.append(f"<h2>{feature_inline(block[3:])}</h2>")
+        elif block.startswith("```\n"):
+            assert block.endswith("\n```")
+            html.append(f"<pre><code>{xml_escape(block[4:-4])}</code></pre>")
+        elif block.startswith("- "):
+            lines = block.split("\n")
+            assert all(line.startswith("- ") for line in lines)
+            html.append("<ul>\n" + "\n".join(f"<li>{feature_inline(line[2:])}</li>" for line in lines) + "\n</ul>")
+        else:
+            html.append(f"<p>{feature_inline(block)}</p>")
+        if index == 1:
+            html.append("</section>")
+        if index in shots:
+            id_ = shots[index]
+            figure, twin = feature_shot(locale, id_, copy["alt"][id_], main=index == 1)
+            html.append(figure)
+            markdown.append(twin)
+    return {
+        "title": _attr(copy["title"]), "description": _attr(copy["description"]),
+        "body": "\n".join(html), "markdown": "\n\n".join(markdown) + "\n",
+        "llms": copy["llms"],
+    }
+
+
+def apply_feature_pages(merged: dict) -> dict:
+    for (locale, slug), copy in copy445_data.PAGES.items():
+        if (locale, "index") in merged:
+            merged[locale, slug] = feature_page(locale, slug, copy)
+    for locale, edits in copy445_data.EDITS.items():
+        plan = merged[locale, "reviewing-agent-plans"]
+        link = _FEATURE_INLINE.fullmatch(edits[2])
+        phrase = xml_escape(link[2])
+        body, count = re.subn(r"(<p><strong>5\.[^\n]*?)" + re.escape(phrase),
+                              lambda match: match[1] + feature_inline(edits[2]), plan["body"])
+        assert count == 1, f"{locale}: missing step 5 link target"
+        merged[locale, "reviewing-agent-plans"] = {**plan, "body": body}
+        skill = merged[locale, "cli/skill"]
+        body, count = re.subn(r"</h1>", lambda match: match[0] + f"\n  <p>{feature_inline(edits[4])}</p>",
+                              skill["body"])
+        assert count == 1, f"{locale}: missing skill H1"
+        merged[locale, "cli/skill"] = {**skill, "body": body}
+    return merged
+
+
 def _base_pages() -> dict:
     merged = dict(PAGES)
     merged.update(THEME_SIM_PAGES)
@@ -6627,8 +6755,8 @@ def all_pages() -> dict:
             body = "".join(pieces[:-2]) + brand_film_themes.MARK + "\n" + "".join(pieces[-2:])
         if body != page["body"]:
             merged[(locale, slug)] = {**page, "body": body}
-    return apply_from_hackmd(apply_copy_for_ai(apply_copy363(apply_copy369_pdf_pages(apply_app_changelog(apply_cli254(
-        apply_best228(apply_promo130(apply_seo_copy(merged)))))))))
+    return apply_feature_pages(apply_from_hackmd(apply_copy_for_ai(apply_copy363(apply_copy369_pdf_pages(apply_app_changelog(apply_cli254(
+        apply_best228(apply_promo130(apply_seo_copy(merged))))))))))
 
 
 # --- Search and answer-engine copy (scripts/promo130/data.py) ---------------------------------
@@ -6719,6 +6847,8 @@ def copy_for_ai_page(locale: str, copy: dict) -> dict:
     for the feature, and it's the other pages' link text."""
     links = "\n".join(f'  <li><a href="{page_path(locale, slug)}">{text}</a></li>'
                       for slug, text in zip(("reviewing-agent-plans", "features"), copy["next"]))
+    if locale in copy445_data.EDITS:
+        links = f'  <li>{feature_inline(copy445_data.EDITS[locale][3])}</li>\n' + links
     steps = "\n".join(f"  <li>{step}</li>" for step in copy["steps"])
     head, *rows = copy["table"]
     cols = "".join(f'<th scope="col">{cell}</th>' for cell in head[1:])
@@ -7813,7 +7943,11 @@ def add_toc(locale: str, slug: str, html: str) -> str:
 
 # Keep published anchors when English headings are reworded so existing links still work.
 # Other locales use the same English anchors and keep their ids too (website #409).
-PUBLISHED_H2_IDS = {"Open a Markdown file on a Mac": "open-a-md-file-on-your-mac"}
+# Use explicit ids when an automatic id would include an HTML entity number.
+PUBLISHED_H2_IDS = {
+    "Open a Markdown file on a Mac": "open-a-md-file-on-your-mac",
+    "The agent changed the file, but the viewer didn&#8217;t update": "the-agent-changed-the-file-but-the-viewer-didnt-update",
+}
 
 
 def add_h2_ids(locale: str, slug: str, page: dict, html: str) -> str:
@@ -8215,7 +8349,8 @@ def render(locale: str, slug: str, page: dict) -> str:
         main_html = anchor + "\n" + card + "\n" + price.early_bird_html(locale) + main_html[len(anchor):]
     main_html = label_scroll_boxes(slug, main_html)
     main_html = label_code_boxes(main_html)
-    main_html = soft_hyphenate(locale, main_html)
+    if slug not in copy445_data.SLUGS:
+        main_html = soft_hyphenate(locale, main_html)
     if slug in LEGAL_PAGES:
         # A visible link to this page's own .md mirror (issue #33), so a reader can see the
         # Markdown source MarsDawnKit rendered this from. It sits right after the kit-rendered
@@ -8376,7 +8511,7 @@ MarsDawn is **not**:
 
 def build_sitemap(pages: dict, extra_urls: list = None) -> str:
     entries = []
-    for slug in PAGE_ORDER:
+    for slug in (*PAGE_ORDER, *copy445_data.SLUGS):
         for locale in LOCALES:
             if (locale, slug) not in pages:
                 continue
@@ -8430,7 +8565,7 @@ def build_llms_txt(pages: dict) -> str:
     for locale in LOCALES:
         heading = "Docs" if locale == "en" else LOCALES[locale]["label"]
         lines.append(f"## {heading}")
-        for slug in PAGE_ORDER:
+        for slug in (*PAGE_ORDER, *copy445_data.SLUGS):
             # The community gallery's own content (submitted names, summaries, authors) is kept
             # out of llms.txt/llms-full.txt on purpose (#145, W4): it's user-submitted text about
             # third-party themes, not MarsDawn's own facts, and it changes independently of a
@@ -8439,6 +8574,9 @@ def build_llms_txt(pages: dict) -> str:
             if slug == "themes/gallery" or (locale, slug) not in pages:
                 continue
             page = pages[(locale, slug)]
+            if slug in copy445_data.SLUGS:
+                lines.append(page["llms"])
+                continue
             label = UI[locale][SLUG_TO_UI_KEY[slug]]
             url = abs_url(md_path(locale, slug))
             lines.append(f"- [{label}]({url}): {html_unescape(page['description'])}")
@@ -8478,12 +8616,13 @@ def build_llms_txt(pages: dict) -> str:
 def build_llms_full(pages: dict) -> str:
     sections = []
     for locale in LOCALES:
-        for slug in PAGE_ORDER:
+        for slug in (*PAGE_ORDER, *copy445_data.SLUGS):
             # Kept out of llms-full.txt too -- see the matching comment in build_llms_txt.
             if slug == "themes/gallery" or (locale, slug) not in pages:
                 continue
             page = pages[(locale, slug)]
-            label = UI[locale][SLUG_TO_UI_KEY[slug]]
+            label = (page["llms"].split("](", 1)[0][3:] if slug in copy445_data.SLUGS
+                     else UI[locale][SLUG_TO_UI_KEY[slug]])
             url = abs_url(page_path(locale, slug))
             body_md = page_markdown(pages, locale, slug)
             sections.append(f"## {label}\n\nSource: {url}\n\n{body_md}")

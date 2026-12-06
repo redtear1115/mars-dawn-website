@@ -6,6 +6,18 @@ Was als Nächstes kommt, steht in der [Roadmap](/de/roadmap/).
 
 ## MarsDawn für den Mac
 
+### MarsDawn 1.2.4
+
+6. Dezember 2026
+
+- PNG-, JPEG-, GIF-, WebP- und HEIC-Bilder lassen sich öffnen, nur zur Ansicht. Eine HEIC-Datei zeigt das erste Bild.
+- Bearbeiten > „Webbilder in Dokumentordner herunterladen …“ lädt Webbilder, die ein Markdown-Dokument verlinkt, in einen Ordner „assets“ neben dem Dokument. MarsDawn fragt zuerst und setzt diese Links dann auf die gesicherten Dateien.
+- Nach „Dieses Dokument ausführen“ kann ein HTML-Dokument HTTPS-Skripte laden und ausführen. Beim Öffnen werden keine Skripte ausgeführt. „Stopp“ oder erneutes Öffnen der Datei stellt das wieder her.
+- Nutzungsstatistiken bleiben aus, bis du „Teilen“ wählst. Du kannst das jederzeit in Einstellungen > Datenschutz ändern. Dokumentinhalte, Dateinamen, Pfade und Text aus der Zwischenablage werden nicht erfasst.
+- Behoben: Wenn eine Vorschau, die nicht auf dem Bildschirm war, neu geladen wird, warten Scrollen und Klicken, bis die Seite wieder an ihrem Platz ist, und werden dann ausgeführt.
+- GeoJSON- und JSON-Lines-Dateien öffnen sich jetzt mit einer Baumvorschau, wie JSON.
+- Hilfe > „Feedback und Wünsche senden …“ öffnet eine E-Mail für Feedback, die du selbst sendest. Wenn keine Mail-App eingerichtet ist, zeigt MarsDawn die Adresse zum Kopieren.
+
 ### MarsDawn 1.2.3
 
 23. November 2026
@@ -63,6 +75,16 @@ Was als Nächstes kommt, steht in der [Roadmap](/de/roadmap/).
 Frühere Versionen sind nur auf Englisch beschrieben: [zum englischen Änderungsprotokoll](/changelog/).
 
 ## MarsDawn für iPhone und iPad
+
+### MarsDawn 1.1.0
+
+6. Dezember 2026
+
+- Öffne HTML-Dateien mit Suchen, Teilen und Drucken. Sie werden statisch geöffnet, ohne JavaScript und Web-Ladevorgänge; für dieses Öffnen kannst du Zugriff auf den Ordner des Dokuments für lokale Ressourcen erlauben oder (wenn die Seite Skripte enthält) den Hinweis lesen, auf „Dieses Dokument ausführen“ tippen und jederzeit mit „Stopp“ wieder anhalten.
+- Der Text der Markdown-Vorschau folgt jetzt der Systemgröße für „Dynamischer Text“.
+- Auf dem iPad passt sich die Breite der Seitenleiste „Gliederung“ jetzt an das Fenster an, klappt in schmalen Fenstern automatisch zu, während deine Position erhalten bleibt, und zeigt eine Überschrift „Gliederung“.
+- Behoben: Beim Wechsel zu einem anderen Dokument wird ein noch geöffnetes Teilen- oder Drucken-Blatt jetzt geschlossen.
+- Optionale Einstellung „Nutzungsstatistiken“ hinzugefügt (standardmäßig aus). Es wird nichts erfasst, solange du nicht „Teilen“ wählst, und du kannst deine Wahl jederzeit in den Einstellungen ändern.
 
 ### MarsDawn 1.0.3
 

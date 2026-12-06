@@ -207,6 +207,14 @@ MarsDawn is a Markdown editor for the Mac. You write on one side and read the re
 
 Each section below says what the app does and links to the page that goes deeper.
 
+**[Agent skill](/claude-code-markdown-viewer/)**
+
+When the agent writes Markdown, it opens it for you, on the line it changed.
+
+**[Files sidebar](/markdown-folder-viewer-mac/)**
+
+Keep the agent's working folder beside you. Click a file to read it.
+
 ![MarsDawn in split view: the Markdown source on the left, the rendered page on the right.](https://marsdawn.southern-light.dev/assets/screens/01-split-1180.png)
 
 In this screenshot:
@@ -226,7 +234,7 @@ Open a Markdown file and read the rendered page next to its source (⌘2), or sw
 
 ### Outline and Files sidebar
 
-The sidebar's Outline tab lists a document's headings; click one to jump there. Open a folder and the Files tab lists what is in it, and new files appear on their own while an agent is writing into it. If the folder is a git checkout, the header names the branch or worktree.
+The sidebar's Outline tab lists a document's headings; click one to jump there. Open a folder and the Files tab lists what is in it, and new files appear on their own while an agent is writing into it. If the folder is a git checkout, the header names the branch or worktree. [See the Files sidebar.](/markdown-folder-viewer-mac/)
 
 [Reading what your agent hands back](/reading-agent-output/)
 
@@ -397,7 +405,7 @@ Add `--json` and both commands return a result an agent or script can parse.
 
 ### Skill and MCP server
 
-An agent skill file teaches a coding agent to open what it wrote in MarsDawn for your review. For clients without a shell, a separate MCP server runs the same export.
+An agent skill file teaches a coding agent to open what it wrote in MarsDawn for your review. For clients without a shell, a separate MCP server runs the same export. See [Let the agent open what it wrote](/claude-code-markdown-viewer/).
 
 [Agent skill](/cli/skill/) · [MCP server](/cli/mcp/)
 
@@ -1078,6 +1086,7 @@ In a Git checkout MarsDawn can access, or a sidebar folder, the path is relative
 
 ## Next
 
+- [Let the agent open what it wrote](/claude-code-markdown-viewer/)
 - [Reviewing an agent plan in five minutes](/reviewing-agent-plans/)
 - [All features](/features/)
 
@@ -2067,6 +2076,8 @@ Source: https://marsdawn.southern-light.dev/cli/skill/
 
 # Let your agent show you what it wrote, and make the PDF.
 
+Want to know what it is for first? See [Let the agent open what it wrote](/claude-code-markdown-viewer/).
+
 This skill is one Markdown file. It teaches a coding agent to open a document it wrote in MarsDawn for you to review, and to install `marsdawn`, check that it works, export a document to PDF and read the result.
 
 **One Markdown file, at `~/.claude/skills/marsdawn/SKILL.md`.** With it your agent installs `marsdawn`, exports to PDF and reads the JSON result, and it still asks before it runs anything.
@@ -2745,13 +2756,21 @@ The file is long, and the part that matters is rarely near the top. It has Merma
 
 - **Long files:** the Outline tab in the sidebar (⌃⌘S) lists the headings. Click one and both panes jump there.
 - **Diagrams and math:** Mermaid and KaTeX are drawn in the preview beside the source (⌘2), and the two panes scroll together.
-- **Rewritten while you read:** when the agent rewrites the file, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own.
+- **Rewritten while you read:** when the agent rewrites the file, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own. If you have unsaved edits, see the next section.
 - **Several files:** open the agent's folder with File ▸ Open Folder… (⇧⌘O). New files show up in the Files tab within about a second, and for a git checkout the header names the branch or worktree.
 - **Exact feedback:** Edit ▸ Copy Reference (⌥⌘C) copies your place as `docs/plan.md:42`. [Copy for AI](/copy-for-ai/) (⌃⌥⌘C) adds the selected text under it. Paste either into the agent's chat.
 
 Two more for the loop: an agent can run `marsdawn open plan.md:42` to open the file in MarsDawn at line 42, the line it wants you to see first, and a reviewed file exports to PDF from the app or with the free `marsdawn export` command.
 
 MarsDawn has no AI model inside. It won't summarize the plan, grade it or tell you what's wrong. You do the reading; it keeps a long, changing file readable and lets you point at the exact line.
+
+## The agent changed the file, but the viewer didn’t update
+
+You already have the Markdown file open. You ask Claude Code, or another agent, to change it. If the file gets overwritten, or replaced by a temporary file renamed over it, MarsDawn on the Mac live-reloads it: no manual refresh, in about half a second.
+
+With the source and the preview side by side, both switch to the new text. If you haven’t edited the file since opening it, MarsDawn shows no dialog and no banner.
+
+With unsaved edits, there is still no dialog. The view switches to the version on disk. A banner appears at the top: “Another app/agent changed this file. Your previous text was kept.” Even if you press ⌘S first, ⌘Z brings the text you had back on screen, including the line you had not saved.
 
 ## Review an agent's plan in five minutes
 
@@ -2934,7 +2953,7 @@ Here that finds “✅ done” and “All tests pass.” Which tests? Do any of 
 
 **4. Read the diagrams rendered, and check each arrow against the text.** A flowchart that says “copy → verify → delete” while the steps say otherwise is a finding. This plan has no diagram, so skip it today. When there is one, look at the picture, not the Mermaid source: many editors have a preview, and [How to view a Markdown file on a Mac](/view-markdown-on-mac/) and [Viewing Markdown elsewhere](/vs/markdown-preview-tools/) cover the options. In MarsDawn the rendered diagram sits beside its source (⌘2), and a broken diagram shows its source with the error underneath, which is worth a comment of its own.
 
-**5. List the files and systems the plan touches, and ask about anything you didn't request.** *(steps 4 and 5 together, about a minute)* Here: the storage config, the templates, a folder on the server, a bucket. Who can read the bucket? You didn't say it should be public. If you opened the agent's working folder in MarsDawn (File ▸ Open Folder…, ⇧⌘O), new files it writes show up in the Files tab within about a second, and the header names the git branch or worktree, so you know which checkout you're reviewing.
+**5. List the files and systems the plan touches, and ask about anything you didn't request.** *(steps 4 and 5 together, about a minute)* Here: the storage config, the templates, a folder on the server, a bucket. Who can read the bucket? You didn't say it should be public. If you [opened the agent's working folder](/markdown-folder-viewer-mac/) in MarsDawn (File ▸ Open Folder…, ⇧⌘O), new files it writes show up in the Files tab within about a second, and the header names the git branch or worktree, so you know which checkout you're reviewing.
 
 **6. Write feedback as place, problem, fix, one problem per line.** *(the last minute)*
 
@@ -3175,6 +3194,18 @@ What's coming next is on the [roadmap](/roadmap/).
 
 ## MarsDawn for Mac
 
+### MarsDawn 1.2.4
+
+6 December 2026
+
+- You can open PNG, JPEG, GIF, WebP, and HEIC images. They open for viewing only. A HEIC file shows its first image.
+- Edit > Download Web Images to Document Folder… downloads web images linked in a Markdown document into an assets folder next to it. MarsDawn asks first, then points those links at the saved files.
+- After you choose Run This Document, an HTML document can load and run HTTPS scripts. It still opens with scripts off. Choosing Stop, or opening the file again, returns to that.
+- Usage statistics stay off until you choose Share. You can change that anytime in Settings > Privacy. Document contents, file names, paths, and clipboard text are not collected.
+- Fixed: when a preview that was off screen reloads, scrolling and clicks wait until the page is back in place, then they apply.
+- GeoJSON and JSON Lines files now open with a tree preview, the same way JSON does.
+- Help > Send Feedback and Wishes… opens a feedback email for you to send. If no mail app is set up, MarsDawn shows the address to copy.
+
 ### MarsDawn 1.2.3
 
 23 November 2026
@@ -3253,6 +3284,16 @@ What's coming next is on the [roadmap](/roadmap/).
 First release.
 
 ## MarsDawn for iPhone and iPad
+
+### MarsDawn 1.1.0
+
+6 December 2026
+
+- Open HTML files with find, share, and print. They open static with JavaScript and web loading off; for that open, you can grant access to the document's folder for local assets, or (if the page has scripts) read the notice and tap Run This Document, then Stop anytime.
+- Markdown preview text now follows your system Dynamic Type text size.
+- On iPad, the Outline sidebar now scales its width to the window, collapses automatically in narrow windows while keeping your place, and shows an Outline header.
+- Fixed: switching to another document now closes any open Share or Print sheet.
+- Added an optional Usage Statistics setting, off by default. Nothing is collected unless you choose Share, and you can change your choice anytime in Settings.
 
 ### MarsDawn 1.0.3
 
@@ -4047,6 +4088,96 @@ Yes, that's the point of the loop: change one, and ask it to update the rest. Ma
 
 ---
 
+## Let the agent open what it wrote
+
+Source: https://marsdawn.southern-light.dev/claude-code-markdown-viewer/
+
+# Let the agent open what it wrote, on the line it changed.
+
+When the agent writes or edits Markdown, MarsDawn opens it on the line that changed.
+
+![A terminal running marsdawn open plan.md:42, beside a MarsDawn window open on line 42 of plan.md.](https://marsdawn.southern-light.dev/assets/screens/feature-s1-en-2880.png)
+
+## What it has the agent do
+
+- Open it for your review: land on the first change, and open that file only once.
+- Export a PDF with `export --json`, and read the result.
+
+## One line to set it up
+
+Choose Help ▸ Install the CLI and Agent Skill…, copy the instructions to your agent, or paste the line below yourself. This window does not install anything. For the full steps, upgrades and `--force`, see [Install and flags](/cli/skill/).
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![The Install the CLI and Agent Skill window, with the command and the two copy buttons.](https://marsdawn.southern-light.dev/assets/screens/feature-s2-en-2880.png)
+
+## While you review
+
+After you have read it, use Edit ▸ Copy for AI (⌃⌥⌘C) to hand the path and line back to the agent. How: [Copy for AI](/copy-for-ai/). If the file is a plan: [Reviewing an agent plan in five minutes](/reviewing-agent-plans/).
+
+## What it doesn't do
+
+- It does not grant itself permission. It tells the agent to ask you before running a command.
+- It does not send your documents anywhere.
+- `open` needs the app. `export` does not.
+
+## Next
+
+- [Install and flags](/cli/skill/)
+- [Files sidebar](/markdown-folder-viewer-mac/)
+- [All features](/features/)
+
+---
+
+## Files sidebar
+
+Source: https://marsdawn.southern-light.dev/markdown-folder-viewer-mac/
+
+# Keep the agent's working folder beside you.
+
+On a Mac, open a folder and read its Markdown, plans, PDFs and JSON from the sidebar. Click a file to open it.
+
+![The Files sidebar listing Markdown, PDF and JSON, with the branch name above and the preview beside it.](https://marsdawn.southern-light.dev/assets/screens/feature-f1-en-2880.png)
+
+## Open a folder
+
+Choose File ▸ Open Folder… (⇧⌘O). The files are listed on the sidebar's Files tab. The other tab is Outline. View ▸ Show Sidebar (⌃⌘S) shows or hides the sidebar. You can keep up to 10 folders, including ones that are temporarily unavailable. Manage them in Settings ▸ Folders.
+
+## New files show up on their own
+
+While an agent is writing, new files appear on their own, with no refresh. If the folder is a git checkout, the header names the branch, or marks it as a worktree.
+
+![The branch or worktree label above the file list.](https://marsdawn.southern-light.dev/assets/screens/feature-f2-en-660.png)
+
+## See only the files you want
+
+Use Sort By to order by Name or Date Modified. Set Show Only Files MarsDawn Can Open on each folder: Markdown, txt, PDF, HTML, JSON and YAML.
+
+![The Sort By menu, with Name and Date Modified.](https://marsdawn.southern-light.dev/assets/screens/feature-f3-en-2880.png)
+
+## Claude Code plans
+
+Choose File ▸ Add Claude Code Plans… to add the folder where Claude Code saves its plans. The newest is at the top. How to review one: [Reviewing an agent plan in five minutes](/reviewing-agent-plans/).
+
+## Between this and Finder
+
+Drag a file to Finder to copy it. Control-click to Reveal in Finder or Copy Path. A Markdown link in the preview opens that file. If it is outside your sidebar folders, MarsDawn asks you to add the folder. Then click the link again.
+
+## What it doesn't do
+
+- You can't add, rename or delete a file from the sidebar. Use Finder.
+- It does not upload the folder.
+
+## Next
+
+- [Reviewing an agent plan in five minutes](/reviewing-agent-plans/)
+- [Agent skill](/claude-code-markdown-viewer/)
+- [All features](/features/)
+
+---
+
 ## MarsDawn
 
 Source: https://marsdawn.southern-light.dev/zh-hant/
@@ -4252,6 +4383,14 @@ MarsDawn 是為 Mac 做的 Markdown 編輯器。一邊寫，一邊讀排版後�
 
 下面每一節說明 app 做了什麼，並連到講得更細的頁面。
 
+**[agent skill](/zh-hant/claude-code-markdown-viewer/)**
+
+agent 寫好 Markdown，就打開給你看，停在它改的那一行。
+
+**[「檔案」側邊欄](/zh-hant/markdown-folder-viewer-mac/)**
+
+把 agent 的工作資料夾放在手邊，點一下就讀。
+
 ![MarsDawn 的並排版面：左邊是 Markdown 原始碼，右邊是排版後的頁面。](https://marsdawn.southern-light.dev/assets/screens/01-split-1180.png)
 
 這張截圖裡：
@@ -4271,7 +4410,7 @@ MarsDawn 是為 Mac 做的 Markdown 編輯器。一邊寫，一邊讀排版後�
 
 ### 大綱和檔案側邊欄
 
-側邊欄的「大綱」列出文件的標題，點一下就跳到該處。打開資料夾後，「檔案」分頁列出裡面的檔案；agent 正在寫入時，新檔案會自動出現。如果資料夾是 git 檢出，上方標題會寫出是哪個分支或工作樹。
+側邊欄的「大綱」列出文件的標題，點一下就跳到該處。打開資料夾後，「檔案」分頁列出裡面的檔案；agent 正在寫入時，新檔案會自動出現。如果資料夾是 git 檢出，上方標題會寫出是哪個分支或工作樹。詳見[「檔案」側邊欄](/zh-hant/markdown-folder-viewer-mac/)。
 
 [讀懂 agent 交回來的 Markdown](/zh-hant/reading-agent-output/)
 
@@ -4442,7 +4581,7 @@ MarsDawn 也能打開純文字檔（`.txt`、`.log`、程式碼檔）和 PDF。U
 
 ### Skill 和 MCP 伺服器
 
-一個 agent skill 檔案，教寫程式的 agent 把自己寫的東西在 MarsDawn 裡打開給你審閱。沒有 shell 的用戶端，則可以用另外的 MCP 伺服器執行同一個 export。
+一個 agent skill 檔案，教寫程式的 agent 把自己寫的東西在 MarsDawn 裡打開給你審閱。沒有 shell 的用戶端，則可以用另外的 MCP 伺服器執行同一個 export。詳見[讓 agent 寫完，直接打開給你看](/zh-hant/claude-code-markdown-viewer/)。
 
 [給 agent 的 skill](/zh-hant/cli/skill/) · [MCP 伺服器](/zh-hant/cli/mcp/)
 
@@ -5107,6 +5246,7 @@ docs/plan.md:42-43
 
 ## 接下來
 
+- [讓 agent 寫完，直接打開給你看](/zh-hant/claude-code-markdown-viewer/)
 - [五分鐘審完一份 agent 計畫](/zh-hant/reviewing-agent-plans/)
 - [所有功能](/zh-hant/features/)
 
@@ -6024,6 +6164,8 @@ Source: https://marsdawn.southern-light.dev/zh-hant/cli/skill/
 
 # 讓 agent 把寫好的文件拿給你看，也幫你做出 PDF。
 
+想先知道它有什麼用？看[讓 agent 寫完，直接打開給你看](/zh-hant/claude-code-markdown-viewer/)。
+
 這個 skill 是一個 Markdown 檔案。它教寫程式的 agent 把自己寫的文件在 MarsDawn 裡打開給你審閱，也教它安裝 `marsdawn`、確認它能用、把文件輸出成 PDF 並讀懂結果。
 
 **一個 Markdown 檔案，放在 `~/.claude/skills/marsdawn/SKILL.md`。**有了它，你的 agent 會安裝 `marsdawn`、輸出 PDF 並讀懂 JSON 結果；執行任何指令之前，它還是會先問你。
@@ -6702,13 +6844,21 @@ Source: https://marsdawn.southern-light.dev/zh-hant/reading-agent-output/
 
 - **檔案很長：**側邊欄（⌃⌘S）的「大綱」分頁列出所有標題，點一下，兩邊窗格都會跳過去。
 - **圖表和數學式：**Mermaid 和 KaTeX 直接畫在預覽裡，和原始碼並排（⌘2），兩邊一起捲動。
-- **讀到一半被改寫：**agent 改寫檔案時，MarsDawn 會重新載入，停在你原本讀到的位置，前提是你自己沒有未儲存的修改。
+- **讀到一半被改寫：**agent 改寫檔案時，MarsDawn 會重新載入，停在你原本讀到的位置，前提是你自己沒有未儲存的修改。有未儲存的修改時，見下一節。
 - **好幾個檔案：**用「檔案 ▸ 打開資料夾⋯」（⇧⌘O）打開 agent 工作的資料夾，新檔案大約一秒內就會出現在「檔案」分頁；如果是 git 檢出，清單上方會標出分支或工作樹。
 - **回饋要準：**「編輯 ▸ 拷貝引用」（⌥⌘C）把目前位置拷貝成 `docs/plan.md:42`，「[拷貝給 AI](/zh-hant/copy-for-ai/)」（⌃⌥⌘C）會在下面附上你選取的文字，直接貼給 agent 就好。
 
 另外兩件事也和這個循環有關：agent 可以執行 `marsdawn open plan.md:42`，在 MarsDawn 裡幫你打開檔案，直接停在第 42 行，也就是它想先讓你看的那一行；審完的檔案可以從 app 輸出 PDF，也可以用免費的 `marsdawn export` 指令。
 
 MarsDawn 裡沒有 AI 模型。它不會幫你摘要計畫、打分數，也不會告訴你哪裡錯了。讀的人是你，它負責讓又長又會變的檔案保持好讀，讓你能準確指出是哪一行。
+
+## agent 改了檔案，檢視器沒更新
+
+Markdown 檔已經開著。你請 Claude Code 或其他 agent 改它。如果檔案是被直接覆寫，或先寫暫存檔、再改名取代原檔，在 Mac 上 MarsDawn 會自己重新載入，不用手動重新整理，大約半秒內完成。
+
+原始碼和預覽並排時，兩邊都會換成新的內容。開檔之後你自己沒有改過內容的話，不會跳出對話框，也不會出現橫幅。
+
+你有未儲存的修改時，不會跳出對話框。畫面換成磁碟上的版本。畫面上方出現一條橫幅：「另一個 App/Agent 更改了這個檔案。先前的內容已保留。」就算先按了 ⌘S，再按 ⌘Z，你剛才的文字仍會回到畫面上，包含原本沒儲存的那一行。
 
 ## 五分鐘審完一份 agent 計畫
 
@@ -6893,7 +7043,7 @@ grep -n -E '完成|通過|驗證|✅' plan.md
 
 **4. 圖表要看畫出來的樣子，逐一對照每個箭頭和文字說的是不是同一回事。**流程圖畫著「複製 → 檢查 → 刪除」，步驟卻不是這個順序，這本身就是一個發現。這份計畫沒有圖，今天可以跳過。有圖的時候，請看畫出來的圖，不要看 Mermaid 原始碼：很多編輯器都有預覽，〈[在 Mac 上怎麼看 Markdown 檔案](/zh-hant/view-markdown-on-mac/)〉和〈[在別處看 Markdown，對比 MarsDawn](/zh-hant/vs/markdown-preview-tools/)〉整理了各種做法。在 MarsDawn 裡，畫好的圖就在原始碼旁邊（⌘2）；圖表寫錯時，預覽會顯示原始碼、下方附上錯誤訊息，這也值得單獨寫一條意見。
 
-**5. 列出計畫會動到的檔案和系統，你沒要求的部分，先問清楚。**（第 4、5 步合起來大約一分鐘）這份會動到：儲存設定、模板、伺服器上的一個資料夾、一個 bucket。這個 bucket 誰讀得到？你沒說它要公開。如果你用 MarsDawn 打開 agent 工作的資料夾（「檔案 ▸ 打開資料夾⋯」，⇧⌘O），它新寫的檔案大約一秒內就會出現在「檔案」分頁，清單上方也會標出 git 分支或工作樹，你就知道自己審的是哪一份檢出。
+**5. 列出計畫會動到的檔案和系統，你沒要求的部分，先問清楚。**（第 4、5 步合起來大約一分鐘）這份會動到：儲存設定、模板、伺服器上的一個資料夾、一個 bucket。這個 bucket 誰讀得到？你沒說它要公開。如果你用 MarsDawn [打開 agent 工作的資料夾](/zh-hant/markdown-folder-viewer-mac/)（「檔案 ▸ 打開資料夾⋯」，⇧⌘O），它新寫的檔案大約一秒內就會出現在「檔案」分頁，清單上方也會標出 git 分支或工作樹，你就知道自己審的是哪一份檢出。
 
 **6. 回饋寫成「位置、問題、改法」，一行只講一個問題。**（最後一分鐘）
 
@@ -7136,6 +7286,18 @@ MarsDawn 的 Mac、iPhone 和 iPad App，以及免費的 marsdawn 命令列工�
 
 ## Mac 版 MarsDawn
 
+### MarsDawn 1.2.4
+
+2026 年 12 月 6 日
+
+- 可以打開 PNG、JPEG、GIF、WebP 和 HEIC 圖片，只能檢視。HEIC 只顯示第一張圖片。
+- 「編輯 ▸ 下載網路圖片到文件資料夾⋯」會把 Markdown 文件裡連結的網路圖片下載到文件旁的「assets」資料夾。會先詢問，再把那些連結改指向已儲存的檔案。
+- 選擇「執行這份文件」之後，HTML 文件可以載入並執行 HTTPS 腳本。打開時仍然不會執行腳本。按「停止」，或再次打開檔案，會回到這個狀態。
+- 使用統計會保持關閉，直到你選擇「分享」。隨時可在「設定 ▸ 隱私權」更改。不會收集文件內容、檔名、路徑或剪貼簿文字。
+- 修正：不在畫面上的預覽重新載入時，捲動和點擊會先停住，等頁面回到原本的位置再執行。
+- GeoJSON 和 JSON Lines 檔案現在也能打開，並有樹狀預覽，和 JSON 一樣。
+- 「輔助說明 ▸ 意見回饋與許願⋯」會打開一封意見回饋郵件，由你寄出。若尚未設定郵件 App，會顯示地址供拷貝。
+
 ### MarsDawn 1.2.3
 
 2026 年 11 月 23 日
@@ -7215,6 +7377,16 @@ MarsDawn 的 Mac、iPhone 和 iPad App，以及免費的 marsdawn 命令列工�
 首次發表。
 
 ## iPhone 和 iPad 版 MarsDawn
+
+### MarsDawn 1.1.0
+
+2026 年 12 月 6 日
+
+- 新增 HTML 文件閱讀器，支援尋找、分享與列印。HTML 預設以靜態方式開啟，不執行程式碼也不連網；單次開檔時可授權該文件所在資料夾以載入本機圖片與樣式表，若文件含可執行的程式碼，可在看過說明後點「執行這份文件」，並隨時按「停止」切回靜態。
+- Markdown 預覽文字現在會跟隨系統的「動態字體」大小設定縮放。
+- 在 iPad 上，「大綱」側邊欄的寬度現在會依視窗大小調整，窄視窗時會自動收合並保留閱讀位置，並補上「大綱」標題。
+- 修正：切換到另一份文件時，會自動關閉原本開著的分享與列印面板。
+- 新增選用的「使用統計」設定，預設為關閉。除非你選擇「分享」，否則不會收集任何資料，之後也隨時可在「設定」中更改。
 
 ### MarsDawn 1.0.3
 
@@ -8040,6 +8212,96 @@ MarsDawn 不會錄音或轉逐字稿，也不會追蹤行動項目。它只把�
 - [規格文件（PRD）](/zh-hant/templates/spec/)：問題、目標、需求、流程圖和驗收條件。
 - [流程圖](/zh-hant/templates/flowchart/)：一張 Mermaid 圖，下方把每個步驟寫出來。
 - [Markdown 範本](/zh-hant/templates/)
+
+---
+
+## 讓 agent 寫完，直接打開給你看
+
+Source: https://marsdawn.southern-light.dev/zh-hant/claude-code-markdown-viewer/
+
+# 讓 agent 寫完，直接打開給你看。
+
+agent 寫好或改好 Markdown，就在 MarsDawn 打開，停在它改的那一行。
+
+![終端機執行 marsdawn open plan.md:42，旁邊的 MarsDawn 停在 plan.md 第 42 行。](https://marsdawn.southern-light.dev/assets/screens/feature-s1-zh-hant-2880.png)
+
+## 它讓 agent 做哪兩件事
+
+- 打開給你審閱：停在第一處修改，同一份只開一次。
+- 用 `export --json` 輸出 PDF，並讀懂回傳的結果。
+
+## 一行設定
+
+選「輔助說明 ▸ 安裝命令列工具與 agent skill⋯」，把說明拷貝給 agent，或自己貼上下面這一行。這個視窗不會安裝任何東西。完整步驟、升級和 `--force` 見[安裝與旗標](/zh-hant/cli/skill/)。
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![「安裝命令列工具與 agent skill」視窗，裡面有一行指令和兩顆拷貝按鈕。](https://marsdawn.southern-light.dev/assets/screens/feature-s2-zh-hant-2880.png)
+
+## 審閱時接著做什麼
+
+看完後，用「編輯 ▸ 拷貝給 AI」（⌃⌥⌘C）把路徑和行號交回 agent。做法見[拷貝給 AI](/zh-hant/copy-for-ai/)。如果這份是計畫，審法見[五分鐘審完一份 agent 計畫](/zh-hant/reviewing-agent-plans/)。
+
+## 它不會做的事
+
+- 不會自己取得權限。它要求 agent 執行前先問你。
+- 不會把文件傳到任何地方。
+- `open` 需要已安裝 App，`export` 不需要。
+
+## 接下來
+
+- [安裝與旗標](/zh-hant/cli/skill/)
+- [「檔案」側邊欄](/zh-hant/markdown-folder-viewer-mac/)
+- [所有功能](/zh-hant/features/)
+
+---
+
+## 「檔案」側邊欄
+
+Source: https://marsdawn.southern-light.dev/zh-hant/markdown-folder-viewer-mac/
+
+# 把 agent 的工作資料夾放在手邊。
+
+在 Mac 上打開資料夾，Markdown、計畫、PDF 和 JSON 列在側邊欄，點一下就讀。
+
+![「檔案」側邊欄列出 Markdown、PDF 和 JSON，上方是分支名，右邊是預覽。](https://marsdawn.southern-light.dev/assets/screens/feature-f1-zh-hant-2880.png)
+
+## 打開資料夾
+
+選「檔案 ▸ 打開資料夾⋯」（⇧⌘O），資料夾裡的檔案就列在側邊欄的「檔案」分頁。另一個分頁是「大綱」。「顯示方式 ▸ 顯示側邊欄」（⌃⌘S）可顯示或隱藏。最多 10 個，包含暫時無法使用的，在「設定 ▸ 資料夾」管理。
+
+## 新檔案自己出現
+
+agent 寫入時，新檔案會自己出現，不用重新整理。資料夾是 git 檢出時，清單上方會顯示分支，或標出這是工作樹。
+
+![檔案清單上方的分支或工作樹標示。](https://marsdawn.southern-light.dev/assets/screens/feature-f2-zh-hant-640.png)
+
+## 只看你要的檔案
+
+用「排序方式」依「名稱」或「修改日期」排列。每個資料夾可以分開設定「只顯示 MarsDawn 能打開的檔案」：Markdown、txt、PDF、HTML、JSON 和 YAML。
+
+![「排序方式」選單，有「名稱」和「修改日期」。](https://marsdawn.southern-light.dev/assets/screens/feature-f3-zh-hant-2880.png)
+
+## Claude Code 計畫
+
+選「檔案 ▸ 加入 Claude Code 計畫⋯」，把 Claude Code 存計畫的資料夾加進側邊欄，最新的在最上面。審法另見[五分鐘審完一份 agent 計畫](/zh-hant/reviewing-agent-plans/)。
+
+## 和 Finder 之間
+
+把檔案拖到 Finder 就是拷貝。右鍵可「在 Finder 中顯示」或「拷貝路徑」。點預覽裡的 Markdown 連結會打開那個檔案。它不在側邊欄的資料夾裡時，MarsDawn 會先請你加入，然後再點一次。
+
+## 它不做的事
+
+- 不能在側邊欄新增、改名或刪除檔案。請用 Finder。
+- 不會上傳這個資料夾。
+
+## 接下來
+
+- [五分鐘審完一份 agent 計畫](/zh-hant/reviewing-agent-plans/)
+- [agent skill](/zh-hant/claude-code-markdown-viewer/)
+- [所有功能](/zh-hant/features/)
 
 ---
 
@@ -10637,13 +10899,21 @@ Source: https://marsdawn.southern-light.dev/zh-hans/reading-agent-output/
 
 - **文件很长：**侧边栏（⌃⌘S）的“大纲”标签页列出所有标题，点一下，两边窗格都会跳过去。
 - **图表和数学式：**Mermaid 和 KaTeX 直接画在预览里，和原始码并排（⌘2），两边一起卷动。
-- **读到一半被改写：**代理改写文件时，MarsDawn 会重新加载，停在你原本读到的位置，前提是你自己没有未储存的修改。
+- **读到一半被改写：**代理改写文件时，MarsDawn 会重新加载，停在你原本读到的位置，前提是你自己没有未存储的修改。有未存储的修改时，见下一节。
 - **好几个文件：**用“文件 ▸ 打开文件夹⋯”（⇧⌘O）打开代理工作的文件夹，新文件大约一秒内就会出现在“文件”标签页；如果是 git 检出，清单上方会标出分支或工作树。
 - **反馈要准：**“编辑 ▸ 拷贝引用”（⌥⌘C）把目前位置拷贝成 `docs/plan.md:42`，“[拷贝给 AI](/zh-hans/copy-for-ai/)”（⌃⌥⌘C）会在下面附上你选取的文字，直接贴给代理就好。
 
 另外两件事也和这个循环有关：代理可以执行 `marsdawn open plan.md:42`，在 MarsDawn 里帮你打开文件，直接停在第 42 行，也就是它想先让你看的那一行；审完的文件可以从 app 导出 PDF，也可以用免费的 `marsdawn export` 指令。
 
 MarsDawn 里没有 AI 模型。它不会帮你摘要计划、打分数，也不会告诉你哪里错了。读的人是你，它负责让又长又会变的文件保持好读，让你能准确指出是哪一行。
+
+## 代理改了文件，查看器没更新
+
+Markdown 文件已经开着。你请 Claude Code 或其他代理改它。如果文件是被直接覆盖，或先写临时文件、再改名取代原文件，在 Mac 上 MarsDawn 会自己重新载入，不用手动刷新，大约半秒内完成。
+
+源代码和预览并排时，两边都会换成新的内容。打开文件之后你自己没有改过内容的话，不会跳出对话框，也不会出现横幅。
+
+你有未存储的修改时，不会跳出对话框。画面换成磁盘上的版本。画面上方出现一条横幅：“另一个 App/Agent 更改了此文件。之前的内容已保留。”就算先按了 ⌘S，再按 ⌘Z，你刚才的文字仍会回到画面上，包含原本没存储的那一行。
 
 ## 五分钟审完一份代理计划
 
@@ -11071,6 +11341,18 @@ MarsDawn 的 Mac、iPhone 和 iPad App，以及免费的 marsdawn 命令行工�
 
 ## Mac 版 MarsDawn
 
+### MarsDawn 1.2.4
+
+2026 年 12 月 6 日
+
+- 可以打开 PNG、JPEG、GIF、WebP 和 HEIC 图像，只能查看。HEIC 只显示第一张图像。
+- “编辑 ▸ 将网络图像下载到文稿文件夹…”会把 Markdown 文稿里链接的网络图像下载到文稿旁边的“assets”文件夹。会先询问，再把那些链接改为指向已存储的文件。
+- 选择“运行这份文稿”之后，HTML 文稿可以载入并运行 HTTPS 脚本。打开时仍然不会运行脚本。点按“停止”，或再次打开文件，会回到这个状态。
+- 使用统计会保持关闭，直到你选择“共享”。随时可在“设置 ▸ 隐私”中更改。不会收集文稿内容、文件名、路径或剪贴板文本。
+- 修复：不在屏幕上的预览重新载入时，滚动和点按会先停住，等页面回到原来的位置再执行。
+- GeoJSON 和 JSON Lines 文件现在也能打开，并带树状预览，和 JSON 一样。
+- “帮助 ▸ 意见反馈与许愿…”会打开一封意见反馈邮件，由你寄出。若尚未设置邮件 App，会显示地址供拷贝。
+
 ### MarsDawn 1.2.3
 
 2026 年 11 月 23 日
@@ -11150,6 +11432,16 @@ MarsDawn 的 Mac、iPhone 和 iPad App，以及免费的 marsdawn 命令行工�
 首次发布。
 
 ## iPhone 和 iPad 版 MarsDawn
+
+### MarsDawn 1.1.0
+
+2026 年 12 月 6 日
+
+- 新增 HTML 文稿阅读器，支持查找、共享与打印。HTML 默认以静态方式打开，不运行代码也不联网；单次打开时可授予该文稿所在文件夹访问权限以加载本地图像与样式表，若文稿含可运行的代码，可在阅读说明后轻点“运行这份文稿”，并随时按“停止”切回静态。
+- Markdown 预览文字现在会跟随系统的“动态字体”大小设置缩放。
+- 在 iPad 上，“大纲”边栏的宽度现在会随窗口大小调整，窄窗口时会自动收起并保留阅读位置，并补上“大纲”标题。
+- 修复：切换到另一份文稿时，会自动关闭原本打开的共享或打印面板。
+- 新增可选的“使用统计”设置，默认为关闭。除非你选择“共享”，否则不会收集任何数据，之后也随时可在“设置”中更改。
 
 ### MarsDawn 1.0.3
 
@@ -11975,6 +12267,96 @@ MarsDawn 不会录音或转成逐字稿，也不会跟踪行动项。它只把�
 - [规格文档（PRD）](/zh-hans/templates/spec/)：问题、目标、需求、流程图和验收标准。
 - [流程图](/zh-hans/templates/flowchart/)：一张 Mermaid 图，下方把每个步骤写出来。
 - [Markdown 模板](/zh-hans/templates/)
+
+---
+
+## 让代理写完，直接打开给你看。
+
+Source: https://marsdawn.southern-light.dev/zh-hans/claude-code-markdown-viewer/
+
+# 让代理写完，直接打开给你看。
+
+代理写好或改好 Markdown，就在 MarsDawn 打开，停在它改的那一行。
+
+![终端执行 marsdawn open plan.md:42，旁边的 MarsDawn 窗口停在 plan.md 第 42 行。](https://marsdawn.southern-light.dev/assets/screens/feature-s1-en-2880.png)
+
+## 它让代理做哪两件事
+
+- 打开给你审阅：停在第一处修改，同一份只开一次。
+- 用 `export --json` 导出 PDF，并读懂返回的结果。
+
+## 一行设置
+
+选取“帮助 ▸ 安装命令行工具与代理技能…”，把说明拷贝给代理，或自己贴上下面这一行。这个窗口不会安装任何东西。完整步骤、升级和 `--force` 见[安装与选项](/zh-hans/cli/skill/)。
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![“安装命令行工具与代理技能”窗口，里面有一行命令和两个拷贝按钮。](https://marsdawn.southern-light.dev/assets/screens/feature-s2-en-2880.png)
+
+## 审阅时接着做什么
+
+看完后，用“编辑 ▸ 拷贝给 AI”（⌃⌥⌘C）把路径和行号交回代理。做法见[拷贝给 AI](/zh-hans/copy-for-ai/)。如果这份是计划，审法见[五分钟审完一份代理计划](/zh-hans/reviewing-agent-plans/)。
+
+## 它不会做的事
+
+- 不会自己取得权限。它要求代理执行前先问你。
+- 不会把文稿传到任何地方。
+- `open` 需要已安装 App，`export` 不需要。
+
+## 接下来
+
+- [安装与选项](/zh-hans/cli/skill/)
+- [“文件”边栏](/zh-hans/markdown-folder-viewer-mac/)
+- [所有功能](/zh-hans/features/)
+
+---
+
+## “文件”边栏
+
+Source: https://marsdawn.southern-light.dev/zh-hans/markdown-folder-viewer-mac/
+
+# 把代理的工作文件夹放在手边。
+
+在 Mac 上打开文件夹，Markdown、计划、PDF 和 JSON 列在边栏，点按一下就读。
+
+![“文件”边栏列出 Markdown、PDF 和 JSON，上方是分支名，右边是预览。](https://marsdawn.southern-light.dev/assets/screens/feature-f1-en-2880.png)
+
+## 打开文件夹
+
+选取“文件 ▸ 打开文件夹…”（⇧⌘O），文件夹里的文件就列在边栏的“文件”标签。另一个标签是“大纲”。“显示 ▸ 显示边栏”（⌃⌘S）可显示或隐藏。最多 10 个，包含暂时无法使用的，在“设置 ▸ 文件夹”管理。
+
+## 新文件自己出现
+
+代理写入时，新文件会自己出现，不用重新载入。文件夹是 git 检出时，清单上方会显示分支，或标出这是工作树。
+
+![文件清单上方的分支或工作树标示。](https://marsdawn.southern-light.dev/assets/screens/feature-f2-en-660.png)
+
+## 只看你要的文件
+
+用“排序方式”按“名称”或“修改日期”排列。每个文件夹可以分开设置“仅显示 MarsDawn 能打开的文件”：Markdown、txt、PDF、HTML、JSON 和 YAML。
+
+![“排序方式”菜单，有“名称”和“修改日期”。](https://marsdawn.southern-light.dev/assets/screens/feature-f3-en-2880.png)
+
+## Claude Code 计划
+
+选取“文件 ▸ 添加 Claude Code 计划…”，把 Claude Code 存计划的文件夹加进边栏，最新的在最上面。审法另见[五分钟审完一份代理计划](/zh-hans/reviewing-agent-plans/)。
+
+## 和访达之间
+
+把文件拖到访达就是拷贝。辅助点按可“在访达中显示”或“拷贝路径”。点按预览里的 Markdown 链接会打开那个文件。它不在边栏的文件夹里时，MarsDawn 会先请你加入，然后再点按一次。
+
+## 它不做的事
+
+- 不能在边栏新增、改名或删除文件。请用访达。
+- 不会上传这个文件夹。
+
+## 接下来
+
+- [五分钟审完一份代理计划](/zh-hans/reviewing-agent-plans/)
+- [代理技能](/zh-hans/claude-code-markdown-viewer/)
+- [所有功能](/zh-hans/features/)
 
 ---
 
@@ -14572,13 +14954,21 @@ Source: https://marsdawn.southern-light.dev/ja/reading-agent-output/
 
 - **長いファイル：**サイドバーのアウトラインタブ（⌃⌘S）に見出しが並ぶ。クリックすると両方のペインがそこへ移動する。
 - **図と数式：**Mermaid と KaTeX はソースの隣のプレビューに描画され（⌘2）、両方のペインが一緒にスクロールする。
-- **読んでいる途中の書き換え：**エージェントがファイルを書き換えると、MarsDawn は再読み込みしつつ、あなた自身に未保存の編集がなければ、読んでいた位置を保つ。
+- **読んでいる途中の書き換え：**エージェントがファイルを書き換えると、MarsDawn は再読み込みしつつ、あなた自身に未保存の編集がなければ、読んでいた位置を保つ。未保存の編集がある場合は、次の節を見てほしい。
 - **複数のファイル：**「ファイル ▸ フォルダを開く⋯」（⇧⌘O）でエージェントの作業フォルダを開く。新しいファイルは 1 秒ほどでファイルタブに現れ、git のチェックアウトならヘッダーにブランチや worktree の名前が出る。
 - **正確なフィードバック：**「編集 ▸ 参照をコピー」（⌥⌘C）で、いまいる場所を `docs/plan.md:42` の形でコピーできる。「[AI 用にコピー](/ja/copy-for-ai/)」（⌃⌥⌘C）は、その下に選択したテキストを付け加える。どちらもエージェントのチャットに貼り付ければいい。
 
 このループにはもう 2 つ関係がある。エージェントは `marsdawn open plan.md:42` を実行して、MarsDawn でファイルを 42 行目、つまりまず見てほしい行で開かせることができる。そしてレビューが終わったファイルは、アプリから、あるいは無料の `marsdawn export` コマンドで PDF に書き出せる。
 
 MarsDawn の中に AI モデルはない。計画を要約したり、採点したり、何が間違っているか教えたりはしない。読むのはあなたで、MarsDawn は長く変わり続けるファイルを読みやすく保ち、正確な行を指し示せるようにするだけだ。
+
+## エージェントがファイルを変えたのに、ビューアが更新されない
+
+Markdown ファイルはすでに開いている。Claude Code か、別のエージェントに、そのファイルを変えるよう頼む。ファイルが直接上書きされた場合、または一時ファイルを書いてから名前を変えて元のファイルを置き換えた場合、Mac の MarsDawn は自分で再読み込みする。手動で更新する必要はなく、およそ半秒で終わる。
+
+ソースとプレビューを並べていると、両方とも新しい内容に切り替わる。ファイルを開いてから自分で内容を変えていなければ、ダイアログもバナーも出ない。
+
+未保存の編集があるときも、ダイアログは出ない。表示はディスク上のバージョンに切り替わる。画面の上部にバナーが出る。「別の App/エージェントがこのファイルを変更しました。以前のテキストは保持されています。」先に ⌘S を押していても、⌘Z を押せば、保存していなかった行も含めて、それまでのテキストが画面に戻る。
 
 ## 5 分でエージェントの計画をレビューする
 
@@ -15006,6 +15396,18 @@ Mac、iPhone、iPad 版 MarsDawn アプリと、無料の marsdawn コマンド�
 
 ## Mac 版 MarsDawn
 
+### MarsDawn 1.2.4
+
+2026年12月6日
+
+- PNG、JPEG、GIF、WebP、HEIC のイメージを開けます。表示専用です。HEIC は最初のイメージを表示します。
+- 「編集 > Web イメージを書類フォルダにダウンロード…」は、Markdown 書類がリンクしている Web イメージを、書類の横にある「assets」フォルダにダウンロードします。先に確認してから、それらのリンクの参照先を保存したファイルに変えます。
+- 「この書類を実行」を選ぶと、HTML 書類は HTTPS のスクリプトを読み込んで実行できます。開いたときは、スクリプトは実行されません。「停止」を選ぶか、ファイルを開き直すと、その状態に戻ります。
+- 利用統計は、「共有する」を選ぶまでオフのままです。「設定」>「プライバシー」でいつでも変更できます。書類の内容、ファイル名、パス、クリップボードのテキストは収集しません。
+- 修正：画面に出ていなかったプレビューを読み込み直すとき、スクロールとクリックは、ページが元の位置に戻るまで待ってから実行されます。
+- GeoJSON と JSON Lines のファイルも開けるようになり、JSON と同じツリープレビューで表示できます。
+- 「ヘルプ > フィードバックと願いを送信…」で、自分で送るフィードバック用のメールを開きます。メール App が設定されていない場合は、コピーするアドレスを表示します。
+
 ### MarsDawn 1.2.3
 
 2026年11月23日
@@ -15084,6 +15486,16 @@ Mac、iPhone、iPad 版 MarsDawn アプリと、無料の marsdawn コマンド�
 最初のリリースです。
 
 ## iPhone・iPad 版 MarsDawn
+
+### MarsDawn 1.1.0
+
+2026年12月6日
+
+- HTML 書類を開いて検索、共有、プリントができるようになりました。HTML はデフォルトで JavaScript とネットワーク読み込みをオフにした静的な状態で開きます。その開いている間だけ書類のフォルダへのアクセスを許可してローカルのイメージやスタイルシートを読み込めるほか、スクリプトを含むページでは案内を確認してから「この書類を実行」をタップし、いつでも「停止」で戻せます。
+- Markdown プレビューの文字が、システムの「ダイナミックタイプ」の文字サイズ設定に合わせて拡大縮小されるようになりました。
+- iPad では、「アウトライン」サイドバーの幅がウインドウに合わせて調整されるようになり、狭いウインドウでは現在地を保ったまま自動で折りたたまれ、「アウトライン」ヘッダも表示されます。
+- 修正：別の書類に切り替えると、開いていた共有やプリントのシートが閉じるようになりました。
+- オプションの「利用統計」設定を追加しました（デフォルトはオフ）。「共有する」を選ばない限り何も収集されず、「設定」からいつでも変更できます。
 
 ### MarsDawn 1.0.3
 
@@ -15909,6 +16321,96 @@ MarsDawn は会議を録音も文字起こしもせず、アクションアイ�
 - [仕様書（PRD）](/ja/templates/spec/)：課題、目標、要件、フロー図、受け入れ基準。
 - [フローチャート](/ja/templates/flowchart/)：Mermaid の図と、その下に書き出した各ステップ。
 - [Markdown テンプレート](/ja/templates/)
+
+---
+
+## エージェントが書いたものを、変わった行で開く。
+
+Source: https://marsdawn.southern-light.dev/ja/claude-code-markdown-viewer/
+
+# エージェントが書いたものを、変わった行で開く。
+
+エージェントが Markdown を書くか修正すると、MarsDawn は変わった行でそれを開きます。
+
+![ターミナルで marsdawn open plan.md:42 を実行し、隣の MarsDawn ウインドウは plan.md の 42 行目で開いている。](https://marsdawn.southern-light.dev/assets/screens/feature-s1-en-2880.png)
+
+## エージェントにさせる二つのこと
+
+- 確認のために開く：最初の変更で止まり、同じファイルは一度だけ開きます。
+- `export --json` で PDF を書き出し、返ってきた結果を読みます。
+
+## 設定は 1 行
+
+「ヘルプ ▸ コマンドラインツールとエージェントスキルをインストール…」を選び、説明をエージェントにコピーするか、下の 1 行を自分で貼り付けます。このウインドウは何もインストールしません。手順の全体、アップグレード、`--force` は[インストールとオプション](/ja/cli/skill/)を見てください。
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![「コマンドラインツールとエージェントスキルをインストール」ウインドウ。コマンドと、コピーのボタンが二つある。](https://marsdawn.southern-light.dev/assets/screens/feature-s2-en-2880.png)
+
+## 確認しているあいだに
+
+読み終えたら、「編集 ▸ AI 用にコピー」（⌃⌥⌘C）でパスと行番号をエージェントに戻します。やり方は[AI 用にコピー](/ja/copy-for-ai/)。ファイルが計画なら、確認のしかたは[エージェントの計画を 5 分でレビューする](/ja/reviewing-agent-plans/)。
+
+## しないこと
+
+- 自分で権限は取りません。コマンドを実行する前に確認するよう、エージェントへ伝えます。
+- 書類をどこにも送りません。
+- `open` は App が必要です。`export` は不要です。
+
+## 次に読む
+
+- [インストールとオプション](/ja/cli/skill/)
+- [「ファイル」サイドバー](/ja/markdown-folder-viewer-mac/)
+- [すべての機能](/ja/features/)
+
+---
+
+## 「ファイル」サイドバー
+
+Source: https://marsdawn.southern-light.dev/ja/markdown-folder-viewer-mac/
+
+# エージェントの作業フォルダを手元に置く。
+
+Mac でフォルダを開くと、Markdown、計画、PDF、JSON がサイドバーに並び、ファイルをクリックすれば読めます。
+
+![「ファイル」サイドバーに Markdown、PDF、JSON が並び、上にブランチ名、横にプレビュー。](https://marsdawn.southern-light.dev/assets/screens/feature-f1-en-2880.png)
+
+## フォルダを開く
+
+「ファイル ▸ フォルダを開く…」（⇧⌘O）を選ぶと、フォルダ内のファイルがサイドバーの「ファイル」タブに並びます。もう一つのタブは「アウトライン」です。「表示 ▸ サイドバーを表示」（⌃⌘S）で表示または非表示にします。一時的に使えないものを含めて 10 個までです。「設定 ▸ フォルダ」で管理します。
+
+## 新しいファイルは自分で現れる
+
+エージェントが書き込んでいるあいだ、新しいファイルは再読み込みなしで現れます。フォルダが git のチェックアウトなら、見出しにブランチ名が出るか、そのフォルダがワークツリーだと示されます。
+
+![ファイル一覧の上にある、ブランチまたはワークツリーの表示。](https://marsdawn.southern-light.dev/assets/screens/feature-f2-en-660.png)
+
+## 見たいファイルだけ
+
+「並べ替え」で「名前」または「変更日」に並べます。フォルダごとに「MarsDawn で開けるファイルのみ表示」を設定できます：Markdown、txt、PDF、HTML、JSON、YAML。
+
+![「並べ替え」メニュー。「名前」と「変更日」。](https://marsdawn.southern-light.dev/assets/screens/feature-f3-en-2880.png)
+
+## Claude Code の計画
+
+「ファイル ▸ Claude Code の計画を追加…」で、Claude Code が計画を保存するフォルダをサイドバーに加えます。新しいものが一番上です。確認のしかたは[エージェントの計画を 5 分でレビューする](/ja/reviewing-agent-plans/)。
+
+## Finder とのあいだ
+
+ファイルを Finder にドラッグするとコピーになります。副ボタンでクリックすると「Finder に表示」または「パスをコピー」を選べます。プレビュー内の Markdown リンクは、そのファイルを開きます。サイドバーのフォルダの外なら、MarsDawn は先にフォルダの追加を求めます。そのあと、リンクをもう一度クリックします。
+
+## しないこと
+
+- サイドバーからファイルの追加、名前の変更、削除はできません。Finder を使ってください。
+- このフォルダをアップロードしません。
+
+## 次に読む
+
+- [エージェントの計画を 5 分でレビューする](/ja/reviewing-agent-plans/)
+- [エージェントスキル](/ja/claude-code-markdown-viewer/)
+- [すべての機能](/ja/features/)
 
 ---
 
@@ -18513,13 +19015,21 @@ Die Datei ist lang, und der wichtige Teil steht selten oben. Sie enthält Mermai
 
 - **Lange Dateien:** Der Tab Gliederung in der Seitenleiste (⌃⌘S) listet die Überschriften. Klick auf eine, und beide Bereiche springen dorthin.
 - **Diagramme und Formeln:** Mermaid und KaTeX werden in der Vorschau neben dem Quelltext gezeichnet (⌘2), und beide Bereiche scrollen gemeinsam.
-- **Umgeschrieben, während du liest:** Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und behält deine Stelle, solange du keine eigenen ungesicherten Änderungen hast.
+- **Umgeschrieben, während du liest:** Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und behält deine Stelle, solange du keine eigenen ungesicherten Änderungen hast. Wenn du ungesicherte Änderungen hast, siehe den nächsten Abschnitt.
 - **Mehrere Dateien:** Öffne den Ordner des Agenten mit Ablage ▸ Ordner öffnen … (⇧⌘O). Neue Dateien erscheinen innerhalb etwa einer Sekunde im Tab Dateien, und bei einem Git-Checkout nennt die Kopfzeile den Branch oder Worktree.
 - **Genaues Feedback:** Bearbeiten ▸ Verweis kopieren (⌥⌘C) kopiert deine Stelle als `docs/plan.md:42`. [Für KI kopieren](/de/copy-for-ai/) (⌃⌥⌘C) fügt den ausgewählten Text darunter ein. Füge beides in den Chat mit dem Agenten ein.
 
 Zwei weitere für den Ablauf: Ein Agent kann `marsdawn open plan.md:42` ausführen, um die Datei in MarsDawn bei Zeile 42 zu öffnen, der Zeile, die du zuerst sehen sollst, und eine geprüfte Datei lässt sich aus der App oder mit dem kostenlosen Befehl `marsdawn export` als PDF exportieren.
 
 In MarsDawn steckt kein KI-Modell. Es fasst den Plan nicht zusammen, bewertet ihn nicht und sagt dir nicht, was falsch ist. Du liest; es hält eine lange, sich ändernde Datei lesbar und lässt dich auf die genaue Zeile zeigen.
+
+## Der Agent hat die Datei geändert, aber der Viewer hat sich nicht aktualisiert
+
+Die Markdown-Datei ist schon offen. Du bittest Claude Code oder einen anderen Agenten, sie zu ändern. Wird die Datei überschrieben oder durch Umbenennen einer temporären Datei über das Original ersetzt, lädt MarsDawn auf dem Mac sie von selbst neu: ohne manuelles Aktualisieren, in etwa einer halben Sekunde.
+
+Stehen Quelltext und Vorschau nebeneinander, wechseln beide zum neuen Text. Wenn du die Datei seit dem Öffnen nicht selbst bearbeitet hast, zeigt MarsDawn weder einen Dialog noch ein Banner.
+
+Auch bei ungesicherten Änderungen gibt es weiterhin keinen Dialog. Die Ansicht wechselt zur Version auf dem Datenträger. Oben erscheint ein Banner: „Eine andere App oder ein Agent hat diese Datei geändert. Dein vorheriger Text wurde behalten.“ Auch wenn du zuerst ⌘S drückst, holt ⌘Z den bisherigen Text zurück auf den Bildschirm, einschließlich der Zeile, die du nicht gesichert hattest.
 
 ## Einen Agentenplan in fünf Minuten prüfen
 
@@ -18936,6 +19446,18 @@ Was als Nächstes kommt, steht in der [Roadmap](/de/roadmap/).
 
 ## MarsDawn für den Mac
 
+### MarsDawn 1.2.4
+
+6. Dezember 2026
+
+- PNG-, JPEG-, GIF-, WebP- und HEIC-Bilder lassen sich öffnen, nur zur Ansicht. Eine HEIC-Datei zeigt das erste Bild.
+- Bearbeiten > „Webbilder in Dokumentordner herunterladen …“ lädt Webbilder, die ein Markdown-Dokument verlinkt, in einen Ordner „assets“ neben dem Dokument. MarsDawn fragt zuerst und setzt diese Links dann auf die gesicherten Dateien.
+- Nach „Dieses Dokument ausführen“ kann ein HTML-Dokument HTTPS-Skripte laden und ausführen. Beim Öffnen werden keine Skripte ausgeführt. „Stopp“ oder erneutes Öffnen der Datei stellt das wieder her.
+- Nutzungsstatistiken bleiben aus, bis du „Teilen“ wählst. Du kannst das jederzeit in Einstellungen > Datenschutz ändern. Dokumentinhalte, Dateinamen, Pfade und Text aus der Zwischenablage werden nicht erfasst.
+- Behoben: Wenn eine Vorschau, die nicht auf dem Bildschirm war, neu geladen wird, warten Scrollen und Klicken, bis die Seite wieder an ihrem Platz ist, und werden dann ausgeführt.
+- GeoJSON- und JSON-Lines-Dateien öffnen sich jetzt mit einer Baumvorschau, wie JSON.
+- Hilfe > „Feedback und Wünsche senden …“ öffnet eine E-Mail für Feedback, die du selbst sendest. Wenn keine Mail-App eingerichtet ist, zeigt MarsDawn die Adresse zum Kopieren.
+
 ### MarsDawn 1.2.3
 
 23. November 2026
@@ -18993,6 +19515,16 @@ Was als Nächstes kommt, steht in der [Roadmap](/de/roadmap/).
 Frühere Versionen sind nur auf Englisch beschrieben: [zum englischen Änderungsprotokoll](/changelog/).
 
 ## MarsDawn für iPhone und iPad
+
+### MarsDawn 1.1.0
+
+6. Dezember 2026
+
+- Öffne HTML-Dateien mit Suchen, Teilen und Drucken. Sie werden statisch geöffnet, ohne JavaScript und Web-Ladevorgänge; für dieses Öffnen kannst du Zugriff auf den Ordner des Dokuments für lokale Ressourcen erlauben oder (wenn die Seite Skripte enthält) den Hinweis lesen, auf „Dieses Dokument ausführen“ tippen und jederzeit mit „Stopp“ wieder anhalten.
+- Der Text der Markdown-Vorschau folgt jetzt der Systemgröße für „Dynamischer Text“.
+- Auf dem iPad passt sich die Breite der Seitenleiste „Gliederung“ jetzt an das Fenster an, klappt in schmalen Fenstern automatisch zu, während deine Position erhalten bleibt, und zeigt eine Überschrift „Gliederung“.
+- Behoben: Beim Wechsel zu einem anderen Dokument wird ein noch geöffnetes Teilen- oder Drucken-Blatt jetzt geschlossen.
+- Optionale Einstellung „Nutzungsstatistiken“ hinzugefügt (standardmäßig aus). Es wird nichts erfasst, solange du nicht „Teilen“ wählst, und du kannst deine Wahl jederzeit in den Einstellungen ändern.
 
 ### MarsDawn 1.0.3
 
@@ -19784,6 +20316,96 @@ Ja, genau darum geht es in der Schleife: Ändere das eine und bitte ihn, den Res
 - [Spezifikation (PRD)](/de/templates/spec/): Problem, Ziele, Anforderungen, ein Ablaufdiagramm und Akzeptanzkriterien.
 - [Flussdiagramm](/de/templates/flowchart/): ein Mermaid-Diagramm, darunter die Schritte ausgeschrieben.
 - [Markdown-Vorlagen](/de/templates/)
+
+---
+
+## Lass den Agenten öffnen, was er geschrieben hat, auf der geänderten Zeile.
+
+Source: https://marsdawn.southern-light.dev/de/claude-code-markdown-viewer/
+
+# Lass den Agenten öffnen, was er geschrieben hat, auf der geänderten Zeile.
+
+Wenn der Agent Markdown schreibt oder ändert, öffnet MarsDawn es auf der Zeile, die sich geändert hat.
+
+![Ein Terminal führt marsdawn open plan.md:42 aus, daneben ein MarsDawn-Fenster auf Zeile 42 von plan.md.](https://marsdawn.southern-light.dev/assets/screens/feature-s1-en-2880.png)
+
+## Was es den Agenten tun lässt
+
+- Zum Prüfen öffnen: an der ersten Änderung landen und diese Datei nur einmal öffnen.
+- Mit `export --json` ein PDF exportieren und das Ergebnis lesen.
+
+## Eine Zeile zum Einrichten
+
+Wähle Hilfe ▸ Befehlszeilentool und Agent-Skill installieren …, kopiere die Anleitung an deinen Agenten oder füge die Zeile unten selbst ein. Dieses Fenster installiert nichts. Die ganzen Schritte, Upgrades und `--force`: [Installation und Optionen](/de/cli/skill/).
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![Das Fenster „Befehlszeilentool und Agent-Skill installieren“, mit dem Befehl und den zwei Tasten zum Kopieren.](https://marsdawn.southern-light.dev/assets/screens/feature-s2-en-2880.png)
+
+## Während du prüfst
+
+Wenn du es gelesen hast, gib Pfad und Zeile mit Bearbeiten ▸ Für KI kopieren (⌃⌥⌘C) an den Agenten zurück. So geht es: [Für KI kopieren](/de/copy-for-ai/). Wenn die Datei ein Plan ist: [Einen Agentenplan in fünf Minuten prüfen](/de/reviewing-agent-plans/).
+
+## Was es nicht tut
+
+- Es erteilt sich keine Berechtigung. Es sagt dem Agenten, dich zu fragen, bevor er einen Befehl ausführt.
+- Es sendet deine Dokumente nirgendwohin.
+- `open` braucht die App. `export` nicht.
+
+## Weiter
+
+- [Installation und Optionen](/de/cli/skill/)
+- [Dateien-Seitenleiste](/de/markdown-folder-viewer-mac/)
+- [Alle Funktionen](/de/features/)
+
+---
+
+## Dateien-Seitenleiste
+
+Source: https://marsdawn.southern-light.dev/de/markdown-folder-viewer-mac/
+
+# Den Arbeitsordner des Agenten neben dir behalten.
+
+Öffne auf dem Mac einen Ordner und lies Markdown, Pläne, PDFs und JSON aus der Seitenleiste. Klicke eine Datei an, um sie zu öffnen.
+
+![Die Dateien-Seitenleiste listet Markdown, PDF und JSON, oben der Branch-Name, daneben die Vorschau.](https://marsdawn.southern-light.dev/assets/screens/feature-f1-en-2880.png)
+
+## Einen Ordner öffnen
+
+Wähle Ablage ▸ Ordner öffnen … (⇧⌘O). Die Dateien stehen im Tab „Dateien“ der Seitenleiste. Der andere Tab ist „Gliederung“. Darstellung ▸ Seitenleiste einblenden (⌃⌘S) blendet sie ein oder aus. Du kannst bis zu 10 Ordner behalten, auch solche, die vorübergehend nicht verfügbar sind. Verwalte sie in Einstellungen ▸ Ordner.
+
+## Neue Dateien erscheinen von selbst
+
+Während ein Agent schreibt, erscheinen neue Dateien von selbst, ohne Aktualisieren. Ist der Ordner ein Git-Checkout, nennt die Kopfzeile den Branch oder kennzeichnet den Ordner als Worktree.
+
+![Die Branch- oder Worktree-Angabe über der Dateiliste.](https://marsdawn.southern-light.dev/assets/screens/feature-f2-en-660.png)
+
+## Nur die Dateien, die du willst
+
+Mit „Sortieren nach“ ordnest du nach „Name“ oder „Änderungsdatum“. Stelle „Nur Dateien anzeigen, die MarsDawn öffnen kann“ je Ordner ein: Markdown, txt, PDF, HTML, JSON und YAML.
+
+![Das Menü „Sortieren nach“, mit Name und Änderungsdatum.](https://marsdawn.southern-light.dev/assets/screens/feature-f3-en-2880.png)
+
+## Claude-Code-Pläne
+
+Wähle Ablage ▸ Claude-Code-Pläne hinzufügen …, um den Ordner hinzuzufügen, in dem Claude Code seine Pläne speichert. Der neueste steht oben. So prüfst du einen: [Einen Agentenplan in fünf Minuten prüfen](/de/reviewing-agent-plans/).
+
+## Zwischen hier und dem Finder
+
+Ziehe eine Datei in den Finder, um sie zu kopieren. Klicke bei gedrückter Control-Taste, um „Im Finder zeigen“ oder „Pfad kopieren“ zu wählen. Ein Markdown-Link in der Vorschau öffnet diese Datei. Liegt sie außerhalb deiner Seitenleisten-Ordner, bittet MarsDawn dich, den Ordner hinzuzufügen. Klicke den Link danach erneut.
+
+## Was es nicht tut
+
+- Du kannst in der Seitenleiste keine Datei hinzufügen, umbenennen oder löschen. Verwende den Finder.
+- Es lädt den Ordner nicht hoch.
+
+## Weiter
+
+- [Einen Agentenplan in fünf Minuten prüfen](/de/reviewing-agent-plans/)
+- [Agent-Skill](/de/claude-code-markdown-viewer/)
+- [Alle Funktionen](/de/features/)
 
 ---
 
@@ -22388,13 +23010,21 @@ Le fichier est long, et la partie importante se trouve rarement en haut. Il cont
 
 - **Fichiers longs :** l’onglet Plan de la barre latérale (⌃⌘S) liste les titres. Cliquez sur l’un d’eux et les deux volets y sautent.
 - **Diagrammes et maths :** Mermaid et KaTeX sont dessinés dans l’aperçu à côté de la source (⌘2), et les deux volets défilent ensemble.
-- **Réécrit pendant que vous lisez :** quand l’agent réécrit le fichier, MarsDawn le recharge et garde votre position, tant que vous n’avez pas de modifications non enregistrées.
+- **Réécrit pendant que vous lisez :** quand l’agent réécrit le fichier, MarsDawn le recharge et garde votre position, tant que vous n’avez pas de modifications non enregistrées. Si vous avez des modifications non enregistrées, consultez la section suivante.
 - **Plusieurs fichiers :** ouvrez le dossier de l’agent avec Fichier ▸ Ouvrir un dossier… (⇧⌘O). Les nouveaux fichiers apparaissent dans l’onglet Fichiers en une seconde environ, et pour un checkout git, l’en-tête indique la branche ou le worktree.
 - **Un retour précis :** Édition ▸ Copier la référence (⌥⌘C) copie votre position sous la forme `docs/plan.md:42`. [Copier pour l’IA](/fr/copy-for-ai/) (⌃⌥⌘C) ajoute le texte sélectionné en dessous. Collez l’un ou l’autre dans la conversation avec l’agent.
 
 Deux de plus pour la boucle : un agent peut lancer `marsdawn open plan.md:42` pour ouvrir le fichier dans MarsDawn à la ligne 42, celle qu’il veut vous montrer en premier, et un fichier relu s’exporte en PDF depuis l’app ou avec la commande gratuite `marsdawn export`.
 
 MarsDawn n’embarque aucun modèle d’IA. Il ne résume pas le plan, ne le note pas et ne vous dit pas ce qui ne va pas. C’est vous qui lisez ; il garde lisible un fichier long qui change, et vous permet de désigner la ligne exacte.
+
+## L’agent a modifié le fichier, mais la visionneuse ne s’est pas mise à jour
+
+Le fichier Markdown est déjà ouvert. Vous demandez à Claude Code, ou à un autre agent, de le modifier. Si le fichier est écrasé, ou si un fichier temporaire est renommé par-dessus l’original, MarsDawn sur Mac le recharge de lui-même : sans actualisation manuelle, en environ une demi-seconde.
+
+Quand la source et l’aperçu sont côte à côte, les deux passent au nouveau texte. Si vous n’avez pas modifié le fichier depuis que vous l’avez ouvert, MarsDawn n’affiche ni dialogue ni bannière.
+
+S’il y a des modifications non enregistrées, il n’y a toujours pas de dialogue. L’affichage passe à la version sur le disque. Une bannière apparaît en haut : « Une autre app ou un agent a modifié ce fichier. Votre texte précédent a été conservé. » Même si vous appuyez d’abord sur ⌘S, ⌘Z ramène à l’écran le texte que vous aviez, y compris la ligne que vous n’aviez pas enregistrée.
 
 ## Relire le plan d’un agent en cinq minutes
 
@@ -22811,6 +23441,18 @@ Ce qui arrive ensuite figure dans la [feuille de route](/fr/roadmap/).
 
 ## MarsDawn pour Mac
 
+### MarsDawn 1.2.4
+
+6 décembre 2026
+
+- Vous pouvez ouvrir des images PNG, JPEG, GIF, WebP et HEIC. Elles s’ouvrent uniquement pour être consultées. Un fichier HEIC affiche sa première image.
+- Édition > « Télécharger les images web dans le dossier du document… » télécharge les images web liées dans un document Markdown dans un dossier « assets » à côté de celui-ci. MarsDawn demande d’abord, puis fait pointer ces liens vers les fichiers enregistrés.
+- Après « Exécuter ce document », un document HTML peut charger et exécuter des scripts HTTPS. À l’ouverture, aucun script ne s’exécute. « Arrêter », ou rouvrir le fichier, rétablit cet état.
+- Les statistiques d’utilisation restent désactivées jusqu’à ce que vous choisissiez « Partager ». Vous pouvez modifier ce choix à tout moment dans Réglages > Confidentialité. Le contenu des documents, les noms de fichiers, les chemins et le texte du presse-papiers ne sont pas collectés.
+- Corrigé : lorsqu’un aperçu qui n’était pas à l’écran se recharge, le défilement et les clics attendent que la page soit revenue à sa place, puis s’appliquent.
+- Les fichiers GeoJSON et JSON Lines s’ouvrent désormais avec un aperçu en arbre, comme les fichiers JSON.
+- Aide > « Envoyer des commentaires et des souhaits… » ouvre un e-mail de commentaires, que vous envoyez vous-même. Si aucune app de messagerie n’est configurée, MarsDawn affiche l’adresse à copier.
+
 ### MarsDawn 1.2.3
 
 23 novembre 2026
@@ -22868,6 +23510,16 @@ Ce qui arrive ensuite figure dans la [feuille de route](/fr/roadmap/).
 Les versions précédentes ne sont décrites qu’en anglais : [voir l’historique en anglais](/changelog/).
 
 ## MarsDawn pour iPhone et iPad
+
+### MarsDawn 1.1.0
+
+6 décembre 2026
+
+- Ouvrez des fichiers HTML avec recherche, partage et impression. Ils s’ouvrent de façon statique, avec JavaScript et le chargement depuis le web désactivés ; pour cette ouverture, vous pouvez autoriser l’accès au dossier du document pour les ressources locales, ou (si la page contient des scripts) lire l’avis, toucher « Exécuter ce document », puis « Arrêter » à tout moment.
+- Le texte de l’aperçu Markdown suit désormais la taille de texte du format dynamique du système.
+- Sur iPad, la largeur de la barre latérale « Plan » s’adapte désormais à la fenêtre, se replie automatiquement dans les fenêtres étroites tout en conservant votre position et affiche un en-tête « Plan ».
+- Corrigé : passer à un autre document ferme désormais toute feuille de partage ou d’impression ouverte.
+- Ajout du réglage facultatif « Statistiques d’utilisation », désactivé par défaut. Rien n’est collecté sauf si vous choisissez « Partager », et vous pouvez modifier votre choix à tout moment dans Réglages.
 
 ### MarsDawn 1.0.3
 
@@ -23659,6 +24311,96 @@ Oui, c’est tout l’intérêt de la boucle : modifiez l’un, et demandez-lui
 - [Spécification (PRD)](/fr/templates/spec/) : problème, objectifs, exigences, un diagramme de flux et des critères d’acceptation.
 - [Organigramme](/fr/templates/flowchart/) : un diagramme Mermaid, avec les étapes écrites en dessous.
 - [Modèles Markdown](/fr/templates/)
+
+---
+
+## Laissez l’agent ouvrir ce qu’il a écrit, sur la ligne qu’il a changée.
+
+Source: https://marsdawn.southern-light.dev/fr/claude-code-markdown-viewer/
+
+# Laissez l’agent ouvrir ce qu’il a écrit, sur la ligne qu’il a changée.
+
+Quand l’agent écrit ou modifie du Markdown, MarsDawn l’ouvre sur la ligne qui a changé.
+
+![Un terminal exécute marsdawn open plan.md:42, à côté d’une fenêtre MarsDawn ouverte à la ligne 42 de plan.md.](https://marsdawn.southern-light.dev/assets/screens/feature-s1-en-2880.png)
+
+## Ce qu’il fait faire à l’agent
+
+- L’ouvrir pour votre relecture : arriver sur le premier changement, et n’ouvrir ce fichier qu’une fois.
+- Exporter un PDF avec `export --json` et lire le résultat.
+
+## Une ligne pour le mettre en place
+
+Choisissez Aide ▸ Installer l’outil en ligne de commande et le skill d’agent…, copiez les instructions pour votre agent, ou collez vous-même la ligne ci-dessous. Cette fenêtre n’installe rien. Pour toutes les étapes, les mises à jour et `--force`, voir [Installation et options](/fr/cli/skill/).
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![La fenêtre « Installer l’outil en ligne de commande et le skill d’agent », avec la commande et les deux boutons de copie.](https://marsdawn.southern-light.dev/assets/screens/feature-s2-en-2880.png)
+
+## Pendant la relecture
+
+Après l’avoir lu, utilisez Édition ▸ Copier pour l’IA (⌃⌥⌘C) pour renvoyer le chemin et la ligne à l’agent. Comment : [Copier pour l’IA](/fr/copy-for-ai/). Si le fichier est un plan : [Relire le plan d’un agent en cinq minutes](/fr/reviewing-agent-plans/).
+
+## Ce qu’il ne fait pas
+
+- Il ne s’accorde pas de permission. Il dit à l’agent de vous demander avant d’exécuter une commande.
+- Il n’envoie vos documents nulle part.
+- `open` a besoin de l’app. `export` non.
+
+## Pour aller plus loin
+
+- [Installation et options](/fr/cli/skill/)
+- [Barre latérale Fichiers](/fr/markdown-folder-viewer-mac/)
+- [Toutes les fonctionnalités](/fr/features/)
+
+---
+
+## Barre latérale Fichiers
+
+Source: https://marsdawn.southern-light.dev/fr/markdown-folder-viewer-mac/
+
+# Gardez le dossier de travail de l’agent à côté de vous.
+
+Sur un Mac, ouvrez un dossier et lisez son Markdown, ses plans, ses PDF et son JSON depuis la barre latérale. Cliquez sur un fichier pour l’ouvrir.
+
+![La barre latérale Fichiers liste Markdown, PDF et JSON, avec le nom de la branche au-dessus et l’aperçu à côté.](https://marsdawn.southern-light.dev/assets/screens/feature-f1-en-2880.png)
+
+## Ouvrir un dossier
+
+Choisissez Fichier ▸ Ouvrir un dossier… (⇧⌘O). Les fichiers sont listés dans l’onglet Fichiers de la barre latérale. L’autre onglet est « Plan ». Présentation ▸ Afficher la barre latérale (⌃⌘S) l’affiche ou la masque. Vous pouvez en garder jusqu’à 10, y compris ceux qui sont temporairement indisponibles. Gérez-les dans Réglages ▸ Dossiers.
+
+## Les nouveaux fichiers apparaissent seuls
+
+Pendant qu’un agent écrit, les nouveaux fichiers apparaissent seuls, sans avoir à actualiser. Si le dossier est un checkout git, l’en-tête nomme la branche, ou marque le dossier comme worktree.
+
+![L’indication de branche ou de worktree au-dessus de la liste des fichiers.](https://marsdawn.southern-light.dev/assets/screens/feature-f2-en-660.png)
+
+## Voir seulement les fichiers voulus
+
+Utilisez Trier par pour ordonner par Nom ou Date de modification. Réglez « Afficher uniquement les fichiers que MarsDawn peut ouvrir » pour chaque dossier : Markdown, txt, PDF, HTML, JSON et YAML.
+
+![Le menu Trier par, avec Nom et Date de modification.](https://marsdawn.southern-light.dev/assets/screens/feature-f3-en-2880.png)
+
+## Plans Claude Code
+
+Choisissez Fichier ▸ Ajouter les plans Claude Code… pour ajouter le dossier où Claude Code enregistre ses plans. Le plus récent est en haut. Comment en relire un : [Relire le plan d’un agent en cinq minutes](/fr/reviewing-agent-plans/).
+
+## Entre ceci et le Finder
+
+Faites glisser un fichier vers le Finder pour le copier. Un clic secondaire permet « Afficher dans le Finder » ou « Copier le chemin ». Un lien Markdown dans l’aperçu ouvre ce fichier. S’il est hors des dossiers de la barre latérale, MarsDawn vous demande d’ajouter le dossier. Cliquez ensuite de nouveau sur le lien.
+
+## Ce qu’il ne fait pas
+
+- Vous ne pouvez pas ajouter, renommer ou supprimer un fichier depuis la barre latérale. Utilisez le Finder.
+- Il ne téléverse pas le dossier.
+
+## Pour aller plus loin
+
+- [Relire le plan d’un agent en cinq minutes](/fr/reviewing-agent-plans/)
+- [Skill d’agent](/fr/claude-code-markdown-viewer/)
+- [Toutes les fonctionnalités](/fr/features/)
 
 ---
 
@@ -26263,13 +27005,21 @@ El archivo es largo, y la parte que importa rara vez está arriba. Tiene diagram
 
 - **Archivos largos:** la pestaña Esquema de la barra lateral (⌃⌘S) lista los títulos. Haz clic en uno y los dos paneles saltan ahí.
 - **Diagramas y fórmulas:** Mermaid y KaTeX se dibujan en la vista previa junto al código fuente (⌘2), y los dos paneles se desplazan juntos.
-- **Reescrito mientras lees:** cuando el agente reescribe el archivo, MarsDawn lo vuelve a cargar y conserva tu posición, siempre que no tengas cambios propios sin guardar.
+- **Reescrito mientras lees:** cuando el agente reescribe el archivo, MarsDawn lo vuelve a cargar y conserva tu posición, siempre que no tengas cambios propios sin guardar. Si tienes cambios propios sin guardar, mira la sección siguiente.
 - **Varios archivos:** abre la carpeta del agente con Archivo ▸ Abrir carpeta… (⇧⌘O). Los archivos nuevos aparecen en la pestaña Archivos en aproximadamente un segundo y, en un checkout de git, el encabezado indica la rama o el worktree.
 - **Comentarios exactos:** Edición ▸ Copiar referencia (⌥⌘C) copia tu posición como `docs/plan.md:42`. [Copiar para IA](/es/copy-for-ai/) (⌃⌥⌘C) agrega el texto seleccionado debajo. Pega cualquiera de los dos en el chat con el agente.
 
 Dos más para el ciclo: un agente puede ejecutar `marsdawn open plan.md:42` para abrir el archivo en MarsDawn en la línea 42, la que quiere que veas primero, y un archivo revisado se exporta a PDF desde la app o con el comando gratuito `marsdawn export`.
 
 MarsDawn no tiene ningún modelo de IA dentro. No resume el plan, no lo califica ni te dice qué está mal. Tú lees; la app mantiene legible un archivo largo que cambia y te deja señalar la línea exacta.
+
+## El agente cambió el archivo, pero el visor no se actualizó
+
+El archivo Markdown ya está abierto. Le pides a Claude Code, o a otro agente, que lo cambie. Si el archivo se sobrescribe, o un archivo temporal se renombra sobre el original y lo reemplaza, MarsDawn en el Mac lo vuelve a cargar solo. Sin actualización manual, en aproximadamente medio segundo.
+
+Con el código fuente y la vista previa uno al lado del otro, ambos pasan al texto nuevo. Si no has editado el archivo desde que lo abriste, MarsDawn no muestra diálogo ni banner.
+
+Si tienes cambios propios sin guardar, sigue sin haber diálogo. La vista cambia a la versión en el disco. Arriba aparece un banner: «Otra app o un agente modificó este archivo. Se conservó tu texto anterior.» Aunque pulses ⌘S primero, ⌘Z devuelve a la pantalla el texto que tenías, incluida la línea que no habías guardado.
 
 ## Revisar el plan de un agente en cinco minutos
 
@@ -26686,6 +27436,18 @@ Lo que viene después está en la [hoja de ruta](/es/roadmap/).
 
 ## MarsDawn para Mac
 
+### MarsDawn 1.2.4
+
+6 de diciembre de 2026
+
+- Puedes abrir imágenes PNG, JPEG, GIF, WebP y HEIC. Se abren solo para verlas. Un archivo HEIC muestra su primera imagen.
+- Edición > «Descargar imágenes web en la carpeta del documento…» descarga las imágenes web enlazadas en un documento Markdown a una carpeta «assets» junto a él. MarsDawn pregunta primero y luego hace que esos enlaces apunten a los archivos guardados.
+- Después de elegir «Ejecutar este documento», un documento HTML puede cargar y ejecutar scripts HTTPS. Al abrirse, no se ejecuta ningún script. «Detener», o volver a abrir el archivo, regresa a ese estado.
+- Las estadísticas de uso permanecen desactivadas hasta que eliges «Compartir». Puedes cambiarlo cuando quieras en Ajustes > Privacidad. No se recopilan el contenido de los documentos, los nombres de archivo, las rutas ni el texto del portapapeles.
+- Corregido: cuando se vuelve a cargar una vista previa que no estaba en pantalla, el desplazamiento y los clics esperan a que la página vuelva a su sitio y después se aplican.
+- Los archivos GeoJSON y JSON Lines ahora se abren con una vista previa en árbol, igual que JSON.
+- Ayuda > «Enviar comentarios y deseos…» abre un correo de comentarios para que lo envíes tú. Si no hay ninguna app de correo configurada, MarsDawn muestra la dirección para copiarla.
+
 ### MarsDawn 1.2.3
 
 23 de noviembre de 2026
@@ -26743,6 +27505,16 @@ Lo que viene después está en la [hoja de ruta](/es/roadmap/).
 Las versiones anteriores solo tienen notas en inglés: [ver el historial en inglés](/changelog/).
 
 ## MarsDawn para iPhone y iPad
+
+### MarsDawn 1.1.0
+
+6 de diciembre de 2026
+
+- Abre archivos HTML con búsqueda, compartir e impresión. Se abren de forma estática, con JavaScript y la carga web desactivados; para esa apertura, puedes dar acceso a la carpeta del documento para cargar recursos locales o (si la página tiene scripts) leer el aviso, tocar «Ejecutar este documento» y «Detener» en cualquier momento.
+- El texto de la vista previa de Markdown ahora sigue el tamaño de texto de «Texto dinámico» del sistema.
+- En el iPad, la barra lateral «Esquema» ahora ajusta su ancho a la ventana, se contrae automáticamente en ventanas estrechas manteniendo tu posición y muestra un encabezado «Esquema».
+- Corregido: cambiar a otro documento ahora cierra cualquier hoja de Compartir o Imprimir que esté abierta.
+- Nuevo ajuste opcional: «Estadísticas de uso», desactivado por omisión. No se recopila nada a menos que elijas «Compartir», y puedes cambiar tu elección en cualquier momento en Ajustes.
 
 ### MarsDawn 1.0.3
 
@@ -27534,6 +28306,96 @@ Sí, ese es el sentido del ciclo: cambia una cosa y pídele que actualice el res
 - [Especificación (PRD)](/es/templates/spec/): problema, objetivos, requisitos, un diagrama del flujo y criterios de aceptación.
 - [Diagrama de flujo](/es/templates/flowchart/): un diagrama Mermaid con los pasos escritos debajo.
 - [Plantillas de Markdown](/es/templates/)
+
+---
+
+## Deja que el agente abra lo que escribió, en la línea que cambió.
+
+Source: https://marsdawn.southern-light.dev/es/claude-code-markdown-viewer/
+
+# Deja que el agente abra lo que escribió, en la línea que cambió.
+
+Cuando el agente escribe o edita Markdown, MarsDawn lo abre en la línea que cambió.
+
+![Una terminal ejecuta marsdawn open plan.md:42, junto a una ventana de MarsDawn abierta en la línea 42 de plan.md.](https://marsdawn.southern-light.dev/assets/screens/feature-s1-en-2880.png)
+
+## Qué hace hacer al agente
+
+- Abrirlo para tu revisión: llegar al primer cambio y abrir ese archivo solo una vez.
+- Exportar un PDF con `export --json` y leer el resultado.
+
+## Una línea para dejarlo listo
+
+Elige Ayuda ▸ Instalar la herramienta de línea de comandos y la skill de agente…, copia las instrucciones para tu agente o pega tú la línea de abajo. Esta ventana no instala nada. Los pasos completos, las actualizaciones y `--force`: [Instalación y opciones](/es/cli/skill/).
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![La ventana «Instalar la herramienta de línea de comandos y la skill de agente», con el comando y los dos botones de copiar.](https://marsdawn.southern-light.dev/assets/screens/feature-s2-en-2880.png)
+
+## Mientras revisas
+
+Cuando lo hayas leído, usa Edición ▸ Copiar para IA (⌃⌥⌘C) para devolver la ruta y la línea al agente. Cómo: [Copiar para IA](/es/copy-for-ai/). Si el archivo es un plan: [Revisar el plan de un agente en cinco minutos](/es/reviewing-agent-plans/).
+
+## Qué no hace
+
+- No se concede permiso a sí mismo. Le dice al agente que te pregunte antes de ejecutar un comando.
+- No envía tus documentos a ningún sitio.
+- `open` necesita la app. `export` no.
+
+## Siguiente
+
+- [Instalación y opciones](/es/cli/skill/)
+- [Barra lateral Archivos](/es/markdown-folder-viewer-mac/)
+- [Todas las funciones](/es/features/)
+
+---
+
+## Barra lateral Archivos
+
+Source: https://marsdawn.southern-light.dev/es/markdown-folder-viewer-mac/
+
+# Ten la carpeta de trabajo del agente a tu lado.
+
+En un Mac, abre una carpeta y lee su Markdown, sus planes, sus PDF y su JSON desde la barra lateral. Haz clic en un archivo para abrirlo.
+
+![La barra lateral Archivos lista Markdown, PDF y JSON, con el nombre de la rama arriba y la vista previa al lado.](https://marsdawn.southern-light.dev/assets/screens/feature-f1-en-2880.png)
+
+## Abrir una carpeta
+
+Elige Archivo ▸ Abrir carpeta… (⇧⌘O). Los archivos se listan en la pestaña Archivos de la barra lateral. La otra pestaña es Esquema. Visualización ▸ Mostrar barra lateral (⌃⌘S) la muestra o la oculta. Puedes guardar hasta 10 carpetas, incluidas las que no están disponibles temporalmente. Gestiónalas en Ajustes ▸ Carpetas.
+
+## Los archivos nuevos aparecen solos
+
+Mientras un agente escribe, los archivos nuevos aparecen solos, sin tener que actualizar. Si la carpeta es un checkout de git, el encabezado nombra la rama, o marca la carpeta como worktree.
+
+![La indicación de rama o worktree sobre la lista de archivos.](https://marsdawn.southern-light.dev/assets/screens/feature-f2-en-660.png)
+
+## Ver solo los archivos que quieres
+
+Usa Ordenar por para ordenar por Nombre o Fecha de modificación. Ajusta «Mostrar solo los archivos que MarsDawn puede abrir» en cada carpeta: Markdown, txt, PDF, HTML, JSON y YAML.
+
+![El menú Ordenar por, con Nombre y Fecha de modificación.](https://marsdawn.southern-light.dev/assets/screens/feature-f3-en-2880.png)
+
+## Planes de Claude Code
+
+Elige Archivo ▸ Añadir planes de Claude Code… para añadir la carpeta donde Claude Code guarda sus planes. El más reciente queda arriba. Cómo revisar uno: [Revisar el plan de un agente en cinco minutos](/es/reviewing-agent-plans/).
+
+## Entre esto y el Finder
+
+Arrastra un archivo al Finder para copiarlo. Un clic secundario permite «Mostrar en el Finder» o «Copiar ruta». Un enlace Markdown en la vista previa abre ese archivo. Si está fuera de las carpetas de la barra lateral, MarsDawn te pide que añadas la carpeta. Luego haz clic en el enlace otra vez.
+
+## Qué no hace
+
+- No puedes añadir, renombrar ni eliminar un archivo desde la barra lateral. Usa el Finder.
+- No sube la carpeta a ningún sitio.
+
+## Siguiente
+
+- [Revisar el plan de un agente en cinco minutos](/es/reviewing-agent-plans/)
+- [Skill de agente](/es/claude-code-markdown-viewer/)
+- [Todas las funciones](/es/features/)
 
 ---
 
@@ -30138,13 +31000,21 @@ Source: https://marsdawn.southern-light.dev/ko/reading-agent-output/
 
 - **긴 파일:** 사이드바의 개요 탭(⌃⌘S)에 제목이 나열됩니다. 하나를 클릭하면 두 패널이 모두 그곳으로 이동합니다.
 - **다이어그램과 수식:** Mermaid와 KaTeX가 소스 옆 미리보기에 그려지고(⌘2), 두 패널이 함께 스크롤됩니다.
-- **읽는 동안 고쳐 쓰일 때:** 에이전트가 파일을 고쳐 쓰면 MarsDawn이 다시 불러오고 읽던 위치를 유지합니다. 여러분이 저장하지 않은 편집이 없는 한 그렇습니다.
+- **읽는 동안 고쳐 쓰일 때:** 에이전트가 파일을 고쳐 쓰면 MarsDawn이 다시 불러오고 읽던 위치를 유지합니다. 여러분이 저장하지 않은 편집이 없는 한 그렇습니다. 저장하지 않은 편집이 있으면 다음 절을 보세요.
 - **여러 파일:** 파일 ▸ 폴더 열기…(⇧⌘O)로 에이전트의 폴더를 여세요. 새 파일은 약 1초 안에 파일 탭에 나타나고, git 체크아웃이라면 헤더에 브랜치나 워크트리 이름이 표시됩니다.
 - **정확한 피드백:** 편집 ▸ 참조 복사(⌥⌘C)는 현재 위치를 `docs/plan.md:42` 형식으로 복사합니다. [AI용으로 복사](/ko/copy-for-ai/)(⌃⌥⌘C)는 그 아래에 선택한 텍스트를 덧붙입니다. 어느 쪽이든 에이전트와의 채팅에 붙여 넣으세요.
 
 반복 과정에 쓸 것이 두 가지 더 있습니다. 에이전트는 `marsdawn open plan.md:42`를 실행해 여러분이 가장 먼저 봤으면 하는 42번째 줄에서 MarsDawn으로 파일을 열 수 있고, 검토를 마친 파일은 앱에서 또는 무료 `marsdawn export` 명령으로 PDF로 내보낼 수 있습니다.
 
 MarsDawn 안에는 AI 모델이 없습니다. 계획을 요약하거나, 평가하거나, 무엇이 틀렸는지 알려 주지 않습니다. 읽는 것은 여러분이고, MarsDawn은 길고 계속 바뀌는 파일을 읽기 좋게 유지하며 정확한 줄을 가리킬 수 있게 해 줍니다.
+
+## 에이전트가 파일을 바꿨는데, 뷰어는 업데이트되지 않음
+
+Markdown 파일은 이미 열려 있습니다. Claude Code나 다른 에이전트에게 그 파일을 바꾸라고 합니다. 파일이 직접 덮어쓰이거나, 임시 파일을 쓴 다음 이름을 바꿔 원본을 대체하면, Mac의 MarsDawn이 스스로 다시 불러옵니다. 수동으로 새로 고칠 필요는 없고, 약 반 초 안에 끝납니다.
+
+소스와 미리보기를 나란히 두면, 양쪽 모두 새 내용으로 바뀝니다. 파일을 연 뒤 직접 내용을 고치지 않았다면, 대화상자도 배너도 나타나지 않습니다.
+
+저장하지 않은 편집이 있어도 대화상자는 나오지 않습니다. 화면은 디스크에 있는 버전으로 바뀝니다. 위쪽에 배너가 나타납니다. “다른 앱 또는 에이전트가 이 파일을 변경했습니다. 이전 텍스트는 보존되었습니다.” ⌘S를 먼저 눌러도 ⌘Z를 누르면, 저장하지 않았던 줄을 포함해 그때의 텍스트가 화면으로 돌아옵니다.
 
 ## 에이전트의 계획을 5분 만에 검토하기
 
@@ -30561,6 +31431,18 @@ Mac, iPhone, iPad용 MarsDawn 앱과 무료 marsdawn 명령줄 도구에서 버�
 
 ## Mac용 MarsDawn
 
+### MarsDawn 1.2.4
+
+2026년 12월 6일
+
+- PNG, JPEG, GIF, WebP, HEIC 이미지를 열 수 있습니다. 보기 전용입니다. HEIC는 첫 이미지를 표시합니다.
+- 편집 > ‘문서 폴더로 웹 이미지 다운로드…’는 Markdown 문서에 링크된 웹 이미지를 문서 옆의 ‘assets’ 폴더에 다운로드합니다. 먼저 확인한 뒤, 해당 링크가 저장된 파일을 가리키도록 바꿉니다.
+- ‘이 문서 실행’을 선택하면 HTML 문서가 HTTPS 스크립트를 불러와 실행할 수 있습니다. 열 때는 스크립트가 실행되지 않습니다. ‘중단’을 선택하거나 파일을 다시 열면 그 상태로 돌아갑니다.
+- 사용 통계는 ‘공유’를 선택할 때까지 꺼져 있습니다. 설정 > ‘개인정보 보호’에서 언제든 바꿀 수 있습니다. 문서 내용, 파일 이름, 경로, 클립보드 텍스트는 수집하지 않습니다.
+- 수정: 화면에 없던 미리보기를 다시 불러올 때, 스크롤과 클릭은 페이지가 원래 위치로 돌아온 뒤에 적용됩니다.
+- GeoJSON과 JSON Lines 파일도 열리며, JSON과 같은 트리 미리보기를 제공합니다.
+- 도움말 > ‘피드백과 소망 보내기…’로 직접 보낼 피드백 메일을 엽니다. 메일 앱이 설정되어 있지 않으면 복사할 주소를 표시합니다.
+
 ### MarsDawn 1.2.3
 
 2026년 11월 23일
@@ -30618,6 +31500,16 @@ Mac, iPhone, iPad용 MarsDawn 앱과 무료 marsdawn 명령줄 도구에서 버�
 이전 버전의 설명은 영어로만 제공됩니다. [영어 변경 내역 보기](/changelog/)
 
 ## iPhone 및 iPad용 MarsDawn
+
+### MarsDawn 1.1.0
+
+2026년 12월 6일
+
+- 찾기, 공유, 프린트를 지원하는 HTML 문서 리더를 추가했습니다. HTML 문서는 JavaScript와 웹 불러오기를 끈 정적인 상태로 열리며, 문서를 여는 동안 해당 폴더 접근을 허용해 로컬 이미지와 스타일 시트를 불러오거나, 스크립트가 포함된 경우 안내를 읽은 뒤 ‘이 문서 실행’을 탭하고 언제든 ‘중단’을 눌러 되돌릴 수 있습니다.
+- 이제 Markdown 미리보기 텍스트가 시스템의 ‘유동적 글자 크기’ 설정에 맞춰 조절됩니다.
+- iPad에서 ‘개요’ 사이드바의 너비가 윈도우 크기에 맞춰 조절되고, 좁은 윈도우에서는 읽던 위치를 유지한 채 자동으로 접히며 ‘개요’ 헤더가 표시됩니다.
+- 수정: 다른 문서로 전환할 때 열려 있던 공유 또는 프린트 시트가 자동으로 닫힙니다.
+- 선택 사항인 ‘사용 통계’ 설정이 추가되었습니다(기본값: 끔). ‘공유’를 선택하지 않으면 아무것도 수집되지 않으며, ‘설정’에서 언제든 선택을 바꿀 수 있습니다.
 
 ### MarsDawn 1.0.3
 
@@ -31409,3 +32301,93 @@ MarsDawn은 회의를 녹음하거나 받아 적지 않고, 실행 항목을 추
 - [명세서(PRD)](/ko/templates/spec/): 문제, 목표, 요구 사항, 흐름도, 인수 기준.
 - [순서도](/ko/templates/flowchart/): Mermaid 다이어그램과 그 아래에 풀어 쓴 단계.
 - [Markdown 템플릿](/ko/templates/)
+
+---
+
+## 에이전트가 쓴 것을, 바뀐 줄에서 엽니다.
+
+Source: https://marsdawn.southern-light.dev/ko/claude-code-markdown-viewer/
+
+# 에이전트가 쓴 것을, 바뀐 줄에서 엽니다.
+
+에이전트가 Markdown을 쓰거나 고치면, MarsDawn이 바뀐 줄에서 그 파일을 엽니다.
+
+![터미널에서 marsdawn open plan.md:42를 실행하고, 옆의 MarsDawn 윈도우는 plan.md 42행에 열려 있다.](https://marsdawn.southern-light.dev/assets/screens/feature-s1-en-2880.png)
+
+## 에이전트에게 시키는 두 가지
+
+- 검토용으로 열기: 첫 변경에서 멈추고, 같은 파일은 한 번만 엽니다.
+- `export --json`으로 PDF를 내보내고, 돌아온 결과를 읽습니다.
+
+## 설정은 한 줄
+
+도움말 ▸ 명령줄 도구 및 에이전트 스킬 설치…를 선택하고, 설명을 에이전트에게 복사하거나 아래 한 줄을 직접 붙여 넣으세요. 이 윈도우는 아무것도 설치하지 않습니다. 전체 단계, 업그레이드, `--force`는 [설치와 옵션](/ko/cli/skill/)을 보세요.
+
+```
+brew install redtear1115/tap/marsdawn && marsdawn skill --install
+```
+
+![명령줄 도구 및 에이전트 스킬 설치 윈도우. 명령과 복사 버튼 두 개.](https://marsdawn.southern-light.dev/assets/screens/feature-s2-en-2880.png)
+
+## 검토하는 동안
+
+다 읽은 뒤 편집 ▸ AI용으로 복사(⌃⌥⌘C)로 경로와 줄 번호를 에이전트에게 돌려줍니다. 방법은 [AI용으로 복사](/ko/copy-for-ai/). 파일이 계획이면 검토 방법은 [에이전트의 계획을 5분 안에 검토하는 법](/ko/reviewing-agent-plans/).
+
+## 하지 않는 일
+
+- 스스로 권한을 얻지 않습니다. 명령을 실행하기 전에 당신에게 묻도록 에이전트에게 알립니다.
+- 문서를 어디로도 보내지 않습니다.
+- `open`은 앱이 필요합니다. `export`는 필요 없습니다.
+
+## 다음으로
+
+- [설치와 옵션](/ko/cli/skill/)
+- [파일 사이드바](/ko/markdown-folder-viewer-mac/)
+- [모든 기능](/ko/features/)
+
+---
+
+## 파일 사이드바
+
+Source: https://marsdawn.southern-light.dev/ko/markdown-folder-viewer-mac/
+
+# 에이전트의 작업 폴더를 옆에 둡니다.
+
+Mac에서 폴더를 열면 Markdown, 계획, PDF, JSON이 사이드바에 나열되고, 파일을 클릭하면 읽습니다.
+
+![파일 사이드바에 Markdown, PDF, JSON이 나열되고, 위에 브랜치 이름, 옆에 미리보기.](https://marsdawn.southern-light.dev/assets/screens/feature-f1-en-2880.png)
+
+## 폴더 열기
+
+파일 ▸ 폴더 열기…(⇧⌘O)를 선택하면, 폴더의 파일이 사이드바의 파일 탭에 나열됩니다. 다른 탭은 개요입니다. 보기 ▸ 사이드바 보기(⌃⌘S)로 사이드바를 보이거나 가립니다. 일시적으로 쓸 수 없는 것을 포함해 최대 10개입니다. 설정 ▸ 폴더에서 관리합니다.
+
+## 새 파일은 저절로 나타납니다
+
+에이전트가 쓰는 동안 새 파일이 저절로 나타나며, 새로 고침은 필요 없습니다. 폴더가 git 체크아웃이면 목록 위에 브랜치 이름이 나오거나, worktree라고 표시됩니다.
+
+![파일 목록 위의 브랜치 또는 worktree 표시.](https://marsdawn.southern-light.dev/assets/screens/feature-f2-en-660.png)
+
+## 원하는 파일만
+
+「다음으로 정렬」에서 「이름」 또는 「수정일」을 고릅니다. 폴더마다 MarsDawn에서 열 수 있는 파일만 보기를 따로 둘 수 있습니다: Markdown, txt, PDF, HTML, JSON, YAML.
+
+![다음으로 정렬 메뉴. 이름과 수정일.](https://marsdawn.southern-light.dev/assets/screens/feature-f3-en-2880.png)
+
+## Claude Code 계획
+
+파일 ▸ Claude Code 계획 추가…로, Claude Code가 계획을 저장하는 폴더를 사이드바에 넣습니다. 최신이 맨 위입니다. 검토 방법은 [에이전트의 계획을 5분 안에 검토하는 법](/ko/reviewing-agent-plans/).
+
+## Finder와 사이
+
+파일을 Finder로 드래그하면 복사됩니다. 보조 클릭으로 Finder에서 보기 또는 경로 복사를 고릅니다. 미리보기 안의 Markdown 링크는 그 파일을 엽니다. 사이드바 폴더 밖이면 MarsDawn이 먼저 폴더를 추가하라고 합니다. 그다음 링크를 다시 클릭합니다.
+
+## 하지 않는 일
+
+- 사이드바에서 파일을 추가하거나, 이름을 바꾸거나, 삭제할 수 없습니다. Finder를 쓰세요.
+- 이 폴더를 업로드하지 않습니다.
+
+## 다음으로
+
+- [에이전트의 계획을 5분 안에 검토하는 법](/ko/reviewing-agent-plans/)
+- [에이전트 스킬](/ko/claude-code-markdown-viewer/)
+- [모든 기능](/ko/features/)

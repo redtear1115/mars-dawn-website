@@ -1,5 +1,7 @@
 # 讓 agent 把寫好的文件拿給你看，也幫你做出 PDF。
 
+想先知道它有什麼用？看[讓 agent 寫完，直接打開給你看](/zh-hant/claude-code-markdown-viewer/)。
+
 這個 skill 是一個 Markdown 檔案。它教寫程式的 agent 把自己寫的文件在 MarsDawn 裡打開給你審閱，也教它安裝 `marsdawn`、確認它能用、把文件輸出成 PDF 並讀懂結果。
 
 **一個 Markdown 檔案，放在 `~/.claude/skills/marsdawn/SKILL.md`。**有了它，你的 agent 會安裝 `marsdawn`、輸出 PDF 並讀懂 JSON 結果；執行任何指令之前，它還是會先問你。

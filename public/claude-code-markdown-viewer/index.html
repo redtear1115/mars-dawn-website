@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6812925073">
+<script>window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+try {
+  if (localStorage.getItem('md-consent') === 'accepted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+  }
+} catch (e) {}</script>
+<script>(function(w,d,s,l,i){
+  var mdInternal = false;
+  try {
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  } catch (e) {}
+  if (mdInternal || w.location.hostname !== 'marsdawn.southern-light.dev' || w.navigator.webdriver === true) return;
+  w[l] = w[l] || [];
+  w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Markdown viewer for Mac · MarsDawn</title>
+<meta name="description" content="A Mac view of Markdown Claude Code just wrote, stopped on the changed line.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="en" href="https://marsdawn.southern-light.dev/claude-code-markdown-viewer/">
+<link rel="alternate" hreflang="zh-Hant" href="https://marsdawn.southern-light.dev/zh-hant/claude-code-markdown-viewer/">
+<link rel="alternate" hreflang="zh-Hans" href="https://marsdawn.southern-light.dev/zh-hans/claude-code-markdown-viewer/">
+<link rel="alternate" hreflang="ja" href="https://marsdawn.southern-light.dev/ja/claude-code-markdown-viewer/">
+<link rel="alternate" hreflang="de" href="https://marsdawn.southern-light.dev/de/claude-code-markdown-viewer/">
+<link rel="alternate" hreflang="fr" href="https://marsdawn.southern-light.dev/fr/claude-code-markdown-viewer/">
+<link rel="alternate" hreflang="es" href="https://marsdawn.southern-light.dev/es/claude-code-markdown-viewer/">
+<link rel="alternate" hreflang="ko" href="https://marsdawn.southern-light.dev/ko/claude-code-markdown-viewer/">
+<link rel="alternate" hreflang="x-default" href="https://marsdawn.southern-light.dev/claude-code-markdown-viewer/">
+<link rel="canonical" href="https://marsdawn.southern-light.dev/claude-code-markdown-viewer/">
+<link rel="alternate" type="text/markdown" href="/claude-code-markdown-viewer/index.md">
+<meta property="og:title" content="Claude Code Markdown viewer for Mac · MarsDawn">
+<meta property="og:description" content="A Mac view of Markdown Claude Code just wrote, stopped on the changed line.">
+<meta property="og:url" content="https://marsdawn.southern-light.dev/claude-code-markdown-viewer/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MarsDawn. Claim the map. Read the dawn. Markdown for humans who steer agentic work.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MarsDawn", "item": "https://marsdawn.southern-light.dev/"}, {"@type": "ListItem", "position": 2, "name": "Claude Code Markdown viewer for Mac", "item": "https://marsdawn.southern-light.dev/claude-code-markdown-viewer/"}]}</script>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="/" aria-label="MarsDawn home">
+    <img src="/assets/icon-192.png" alt="" width="40" height="40">
+    <strong>MarsDawn</strong>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul class="site-nav-wide">
+      <li><a href="/features/">Features</a></li>
+      <li><a href="/cli/">For agents</a></li>
+      <li><a href="/themes/">Themes</a></li>
+      <li><a href="/vs/">Compare</a></li>
+      <li><a href="/support/">Support</a></li>
+    </ul>
+    <details class="site-nav-narrow">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="/features/">Features</a></li>
+        <li><a href="/cli/">For agents</a></li>
+        <li><a href="/themes/">Themes</a></li>
+        <li><a href="/vs/">Compare</a></li>
+        <li><a href="/support/">Support</a></li>
+      </ul>
+    </details>
+  </nav>
+  <nav class="lang" aria-label="Language">
+  <div class="lang-wide">
+    <ul>
+      <li><a href="/claude-code-markdown-viewer/" hreflang="en" aria-current="true" lang="en">English</a></li>
+      <li><a href="/zh-hant/claude-code-markdown-viewer/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+      <li><a href="/ja/claude-code-markdown-viewer/" hreflang="ja" lang="ja">日本語</a></li>
+      <li><a href="/zh-hans/claude-code-markdown-viewer/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+    </ul>
+    <details class="lang-more">
+      <summary>More</summary>
+      <ul>
+        <li><a href="/de/claude-code-markdown-viewer/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/claude-code-markdown-viewer/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/claude-code-markdown-viewer/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/claude-code-markdown-viewer/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </details>
+  </div>
+  <details class="lang-narrow">
+    <summary>EN</summary>
+    <div class="lang-panel">
+      <ul>
+        <li><a href="/claude-code-markdown-viewer/" hreflang="en" aria-current="true" lang="en">English</a></li>
+        <li><a href="/zh-hant/claude-code-markdown-viewer/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+        <li><a href="/ja/claude-code-markdown-viewer/" hreflang="ja" lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/claude-code-markdown-viewer/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+      </ul>
+      <hr class="lang-sep">
+      <ul>
+        <li><a href="/de/claude-code-markdown-viewer/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/claude-code-markdown-viewer/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/claude-code-markdown-viewer/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/claude-code-markdown-viewer/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </div>
+  </details>
+  </nav>
+</header>
+<main id="main">
+<section class="intro">
+<h1>Let the agent open what it wrote, on the line it changed.</h1>
+<p>When the agent writes or edits Markdown, MarsDawn opens it on the line that changed.</p>
+</section>
+<figure class="shot"><div class="shot-frame"><div class="shot-canvas"><img src="/assets/screens/feature-s1-en-2880.png" srcset="/assets/screens/feature-s1-en-800.png 800w, /assets/screens/feature-s1-en-2880.png 2880w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)" width="2880" height="1800" alt="A terminal running marsdawn open plan.md:42, beside a MarsDawn window open on line 42 of plan.md."></div></div></figure>
+<h2 id="what-it-has-the-agent-do">What it has the agent do</h2>
+<ul>
+<li>Open it for your review: land on the first change, and open that file only once.</li>
+<li>Export a PDF with <code>export --json</code>, and read the result.</li>
+</ul>
+<h2 id="one-line-to-set-it-up">One line to set it up</h2>
+<p>Choose Help ▸ Install the CLI and Agent Skill…, copy the instructions to your agent, or paste the line below yourself. This window does not install anything. For the full steps, upgrades and <code>--force</code>, see <a href="/cli/skill/">Install and flags</a>.</p>
+<pre tabindex="0" role="region" aria-labelledby="one-line-to-set-it-up"><code>brew install redtear1115/tap/marsdawn &amp;&amp; marsdawn skill --install</code></pre>
+<figure class="shot"><div class="shot-frame"><div class="shot-canvas"><img src="/assets/screens/feature-s2-en-2880.png" srcset="/assets/screens/feature-s2-en-800.png 800w, /assets/screens/feature-s2-en-2880.png 2880w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)" width="2880" height="1800" alt="The Install the CLI and Agent Skill window, with the command and the two copy buttons." loading="lazy"></div></div></figure>
+<h2 id="while-you-review">While you review</h2>
+<p>After you have read it, use Edit ▸ Copy for AI (⌃⌥⌘C) to hand the path and line back to the agent. How: <a href="/copy-for-ai/">Copy for AI</a>. If the file is a plan: <a href="/reviewing-agent-plans/">Reviewing an agent plan in five minutes</a>.</p>
+<h2 id="what-it-doesn-t-do">What it doesn't do</h2>
+<ul>
+<li>It does not grant itself permission. It tells the agent to ask you before running a command.</li>
+<li>It does not send your documents anywhere.</li>
+<li><code>open</code> needs the app. <code>export</code> does not.</li>
+</ul>
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="/cli/skill/">Install and flags</a></li>
+<li><a href="/markdown-folder-viewer-mac/">Files sidebar</a></li>
+<li><a href="/features/">All features</a></li>
+</ul>
+</main>
+<footer class="footer">
+  <nav class="footer-nav" aria-label="Site navigation">
+    <h2 class="footer-nav-title">Site navigation</h2>
+    <section aria-labelledby="footer-product">
+      <h3 id="footer-product">Product</h3>
+      <ul>
+        <li><a href="/features/">Features</a></li>
+        <li><a href="/quicklook/">Quick Look for Markdown</a></li>
+        <li><a href="/native/">A Mac app</a></li>
+        <li><a href="/pdf/">Print &amp; PDF</a></li>
+        <li><a href="/limits/">What MarsDawn doesn't do</a></li>
+        <li><a href="/pay-once/">Try free, pay once</a></li>
+        <li><a href="/yours/">Your writing stays on your Mac</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/roadmap/">Roadmap</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-agents">
+      <h3 id="footer-agents">For agents &amp; CLI</h3>
+      <ul>
+        <li><a href="/cli/">Command Line</a></li>
+        <li><a href="/cli/agents/">marsdawn for agents</a></li>
+        <li><a href="/cli/mcp/">MCP server</a></li>
+        <li><a href="/cli/skill/">Agent skill</a></li>
+        <li><a href="/agent-transparency/">Agent transparency</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-guides">
+      <h3 id="footer-guides">Guides</h3>
+      <ul>
+        <li><a href="/view-markdown-on-mac/">How to open .md files on Mac</a></li>
+        <li><a href="/markdown-to-pdf/">Markdown to PDF</a></li>
+        <li><a href="/mermaid-preview-mac/">Mermaid preview on Mac</a></li>
+        <li><a href="/reading-agent-output/">Reading what your agent hands back</a></li>
+        <li><a href="/reviewing-ai-output/">Why AI output still needs a human reader</a></li>
+        <li><a href="/reviewing-agent-plans/">Reviewing an agent plan</a></li>
+        <li><a href="/token-efficient-review/">Token-efficient review</a></li>
+        <li><a href="/sharing-exported-pdfs/">Sharing exported PDFs</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-compare">
+      <h3 id="footer-compare">Compare</h3>
+      <ul>
+        <li><a href="/vs/">MarsDawn compared: VS Code preview, Obsidian, QLMarkdown, LynxOffice</a></li>
+        <li><a href="/vs/macmd-viewer/">MacMD Viewer vs. MarsDawn</a></li>
+        <li><a href="/vs/markdown-preview-tools/">Viewing Markdown elsewhere vs. MarsDawn</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-themes">
+      <h3 id="footer-themes">Themes</h3>
+      <ul>
+        <li><a href="/themes/">Themes</a></li>
+        <li><a href="/themes/gallery/">Theme gallery</a></li>
+        <li><a href="/themes/new/">Build a theme</a></li>
+        <li><a href="/themes/agents/">Make a theme with your agent</a></li>
+        <li><a href="/templates/">Templates</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-support">
+      <h3 id="footer-support">Support &amp; legal</h3>
+      <ul>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><button type="button" id="consent-settings-link" class="footer-link-btn">Cookie settings</button></li>
+      </ul>
+    </section>
+  </nav>
+  <p class="footer-meta"><span>A new dawn for Markdown.</span> <span>MarsDawn is on the <a href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-claude-code-markdown-viewer&amp;mt=8">Mac App Store</a>.</span> <span class="footer-origin">© 2026 · MADE IN TAIWAN</span></p>
+  <p class="footer-legal">Apple, the Apple logo, Mac, iPhone, iPad and iCloud are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store and Mac App Store are service marks of Apple Inc.</p>
+</footer>
+</div>
+<div id="consent-banner" class="consent-banner" role="region" aria-label="Cookie consent" hidden>
+  <p>We use analytics cookies. They stay off unless you accept.</p>
+  <div class="consent-actions">
+    <button type="button" id="consent-decline" class="consent-btn">Decline</button>
+    <button type="button" id="consent-accept" class="consent-btn">Accept</button>
+  </div>
+</div>
+</body>
+</html>
