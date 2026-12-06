@@ -23,13 +23,21 @@ Die Datei ist lang, und der wichtige Teil steht selten oben. Sie enthält Mermai
 
 - **Lange Dateien:** Der Tab Gliederung in der Seitenleiste (⌃⌘S) listet die Überschriften. Klick auf eine, und beide Bereiche springen dorthin.
 - **Diagramme und Formeln:** Mermaid und KaTeX werden in der Vorschau neben dem Quelltext gezeichnet (⌘2), und beide Bereiche scrollen gemeinsam.
-- **Umgeschrieben, während du liest:** Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und behält deine Stelle, solange du keine eigenen ungesicherten Änderungen hast.
+- **Umgeschrieben, während du liest:** Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und behält deine Stelle, solange du keine eigenen ungesicherten Änderungen hast. Wenn du ungesicherte Änderungen hast, siehe den nächsten Abschnitt.
 - **Mehrere Dateien:** Öffne den Ordner des Agenten mit Ablage ▸ Ordner öffnen … (⇧⌘O). Neue Dateien erscheinen innerhalb etwa einer Sekunde im Tab Dateien, und bei einem Git-Checkout nennt die Kopfzeile den Branch oder Worktree.
 - **Genaues Feedback:** Bearbeiten ▸ Verweis kopieren (⌥⌘C) kopiert deine Stelle als `docs/plan.md:42`. [Für KI kopieren](/de/copy-for-ai/) (⌃⌥⌘C) fügt den ausgewählten Text darunter ein. Füge beides in den Chat mit dem Agenten ein.
 
 Zwei weitere für den Ablauf: Ein Agent kann `marsdawn open plan.md:42` ausführen, um die Datei in MarsDawn bei Zeile 42 zu öffnen, der Zeile, die du zuerst sehen sollst, und eine geprüfte Datei lässt sich aus der App oder mit dem kostenlosen Befehl `marsdawn export` als PDF exportieren.
 
 In MarsDawn steckt kein KI-Modell. Es fasst den Plan nicht zusammen, bewertet ihn nicht und sagt dir nicht, was falsch ist. Du liest; es hält eine lange, sich ändernde Datei lesbar und lässt dich auf die genaue Zeile zeigen.
+
+## Der Agent hat die Datei geändert, aber der Viewer hat sich nicht aktualisiert
+
+Die Markdown-Datei ist schon offen. Du bittest Claude Code oder einen anderen Agenten, sie zu ändern. Wird die Datei überschrieben oder durch Umbenennen einer temporären Datei über das Original ersetzt, lädt MarsDawn auf dem Mac sie von selbst neu: ohne manuelles Aktualisieren, in etwa einer halben Sekunde.
+
+Stehen Quelltext und Vorschau nebeneinander, wechseln beide zum neuen Text. Wenn du die Datei seit dem Öffnen nicht selbst bearbeitet hast, zeigt MarsDawn weder einen Dialog noch ein Banner.
+
+Auch bei ungesicherten Änderungen gibt es weiterhin keinen Dialog. Die Ansicht wechselt zur Version auf dem Datenträger. Oben erscheint ein Banner: „Eine andere App oder ein Agent hat diese Datei geändert. Dein vorheriger Text wurde behalten.“ Auch wenn du zuerst ⌘S drückst, holt ⌘Z den bisherigen Text zurück auf den Bildschirm, einschließlich der Zeile, die du nicht gesichert hattest.
 
 ## Einen Agentenplan in fünf Minuten prüfen
 

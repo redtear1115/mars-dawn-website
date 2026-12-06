@@ -2745,13 +2745,21 @@ The file is long, and the part that matters is rarely near the top. It has Merma
 
 - **Long files:** the Outline tab in the sidebar (⌃⌘S) lists the headings. Click one and both panes jump there.
 - **Diagrams and math:** Mermaid and KaTeX are drawn in the preview beside the source (⌘2), and the two panes scroll together.
-- **Rewritten while you read:** when the agent rewrites the file, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own.
+- **Rewritten while you read:** when the agent rewrites the file, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own. If you have unsaved edits, see the next section.
 - **Several files:** open the agent's folder with File ▸ Open Folder… (⇧⌘O). New files show up in the Files tab within about a second, and for a git checkout the header names the branch or worktree.
 - **Exact feedback:** Edit ▸ Copy Reference (⌥⌘C) copies your place as `docs/plan.md:42`. [Copy for AI](/copy-for-ai/) (⌃⌥⌘C) adds the selected text under it. Paste either into the agent's chat.
 
 Two more for the loop: an agent can run `marsdawn open plan.md:42` to open the file in MarsDawn at line 42, the line it wants you to see first, and a reviewed file exports to PDF from the app or with the free `marsdawn export` command.
 
 MarsDawn has no AI model inside. It won't summarize the plan, grade it or tell you what's wrong. You do the reading; it keeps a long, changing file readable and lets you point at the exact line.
+
+## The agent changed the file, but the viewer didn’t update
+
+You already have the Markdown file open. You ask Claude Code, or another agent, to change it. If the file gets overwritten, or replaced by a temporary file renamed over it, MarsDawn on the Mac live-reloads it: no manual refresh, in about half a second.
+
+With the source and the preview side by side, both switch to the new text. If you haven’t edited the file since opening it, MarsDawn shows no dialog and no banner.
+
+With unsaved edits, there is still no dialog. The view switches to the version on disk. A banner appears at the top: “Another app/agent changed this file. Your previous text was kept.” Even if you press ⌘S first, ⌘Z brings the text you had back on screen, including the line you had not saved.
 
 ## Review an agent's plan in five minutes
 
@@ -6702,13 +6710,21 @@ Source: https://marsdawn.southern-light.dev/zh-hant/reading-agent-output/
 
 - **檔案很長：**側邊欄（⌃⌘S）的「大綱」分頁列出所有標題，點一下，兩邊窗格都會跳過去。
 - **圖表和數學式：**Mermaid 和 KaTeX 直接畫在預覽裡，和原始碼並排（⌘2），兩邊一起捲動。
-- **讀到一半被改寫：**agent 改寫檔案時，MarsDawn 會重新載入，停在你原本讀到的位置，前提是你自己沒有未儲存的修改。
+- **讀到一半被改寫：**agent 改寫檔案時，MarsDawn 會重新載入，停在你原本讀到的位置，前提是你自己沒有未儲存的修改。有未儲存的修改時，見下一節。
 - **好幾個檔案：**用「檔案 ▸ 打開資料夾⋯」（⇧⌘O）打開 agent 工作的資料夾，新檔案大約一秒內就會出現在「檔案」分頁；如果是 git 檢出，清單上方會標出分支或工作樹。
 - **回饋要準：**「編輯 ▸ 拷貝引用」（⌥⌘C）把目前位置拷貝成 `docs/plan.md:42`，「[拷貝給 AI](/zh-hant/copy-for-ai/)」（⌃⌥⌘C）會在下面附上你選取的文字，直接貼給 agent 就好。
 
 另外兩件事也和這個循環有關：agent 可以執行 `marsdawn open plan.md:42`，在 MarsDawn 裡幫你打開檔案，直接停在第 42 行，也就是它想先讓你看的那一行；審完的檔案可以從 app 輸出 PDF，也可以用免費的 `marsdawn export` 指令。
 
 MarsDawn 裡沒有 AI 模型。它不會幫你摘要計畫、打分數，也不會告訴你哪裡錯了。讀的人是你，它負責讓又長又會變的檔案保持好讀，讓你能準確指出是哪一行。
+
+## agent 改了檔案，檢視器沒更新
+
+Markdown 檔已經開著。你請 Claude Code 或其他 agent 改它。如果檔案是被直接覆寫，或先寫暫存檔、再改名取代原檔，在 Mac 上 MarsDawn 會自己重新載入，不用手動重新整理，大約半秒內完成。
+
+原始碼和預覽並排時，兩邊都會換成新的內容。開檔之後你自己沒有改過內容的話，不會跳出對話框，也不會出現橫幅。
+
+你有未儲存的修改時，不會跳出對話框。畫面換成磁碟上的版本。畫面上方出現一條橫幅：「另一個 App/Agent 更改了這個檔案。先前的內容已保留。」就算先按了 ⌘S，再按 ⌘Z，你剛才的文字仍會回到畫面上，包含原本沒儲存的那一行。
 
 ## 五分鐘審完一份 agent 計畫
 
@@ -10637,13 +10653,21 @@ Source: https://marsdawn.southern-light.dev/zh-hans/reading-agent-output/
 
 - **文件很长：**侧边栏（⌃⌘S）的“大纲”标签页列出所有标题，点一下，两边窗格都会跳过去。
 - **图表和数学式：**Mermaid 和 KaTeX 直接画在预览里，和原始码并排（⌘2），两边一起卷动。
-- **读到一半被改写：**代理改写文件时，MarsDawn 会重新加载，停在你原本读到的位置，前提是你自己没有未储存的修改。
+- **读到一半被改写：**代理改写文件时，MarsDawn 会重新加载，停在你原本读到的位置，前提是你自己没有未存储的修改。有未存储的修改时，见下一节。
 - **好几个文件：**用“文件 ▸ 打开文件夹⋯”（⇧⌘O）打开代理工作的文件夹，新文件大约一秒内就会出现在“文件”标签页；如果是 git 检出，清单上方会标出分支或工作树。
 - **反馈要准：**“编辑 ▸ 拷贝引用”（⌥⌘C）把目前位置拷贝成 `docs/plan.md:42`，“[拷贝给 AI](/zh-hans/copy-for-ai/)”（⌃⌥⌘C）会在下面附上你选取的文字，直接贴给代理就好。
 
 另外两件事也和这个循环有关：代理可以执行 `marsdawn open plan.md:42`，在 MarsDawn 里帮你打开文件，直接停在第 42 行，也就是它想先让你看的那一行；审完的文件可以从 app 导出 PDF，也可以用免费的 `marsdawn export` 指令。
 
 MarsDawn 里没有 AI 模型。它不会帮你摘要计划、打分数，也不会告诉你哪里错了。读的人是你，它负责让又长又会变的文件保持好读，让你能准确指出是哪一行。
+
+## 代理改了文件，查看器没更新
+
+Markdown 文件已经开着。你请 Claude Code 或其他代理改它。如果文件是被直接覆盖，或先写临时文件、再改名取代原文件，在 Mac 上 MarsDawn 会自己重新载入，不用手动刷新，大约半秒内完成。
+
+源代码和预览并排时，两边都会换成新的内容。打开文件之后你自己没有改过内容的话，不会跳出对话框，也不会出现横幅。
+
+你有未存储的修改时，不会跳出对话框。画面换成磁盘上的版本。画面上方出现一条横幅：“另一个 App/Agent 更改了此文件。之前的内容已保留。”就算先按了 ⌘S，再按 ⌘Z，你刚才的文字仍会回到画面上，包含原本没存储的那一行。
 
 ## 五分钟审完一份代理计划
 
@@ -14572,13 +14596,21 @@ Source: https://marsdawn.southern-light.dev/ja/reading-agent-output/
 
 - **長いファイル：**サイドバーのアウトラインタブ（⌃⌘S）に見出しが並ぶ。クリックすると両方のペインがそこへ移動する。
 - **図と数式：**Mermaid と KaTeX はソースの隣のプレビューに描画され（⌘2）、両方のペインが一緒にスクロールする。
-- **読んでいる途中の書き換え：**エージェントがファイルを書き換えると、MarsDawn は再読み込みしつつ、あなた自身に未保存の編集がなければ、読んでいた位置を保つ。
+- **読んでいる途中の書き換え：**エージェントがファイルを書き換えると、MarsDawn は再読み込みしつつ、あなた自身に未保存の編集がなければ、読んでいた位置を保つ。未保存の編集がある場合は、次の節を見てほしい。
 - **複数のファイル：**「ファイル ▸ フォルダを開く⋯」（⇧⌘O）でエージェントの作業フォルダを開く。新しいファイルは 1 秒ほどでファイルタブに現れ、git のチェックアウトならヘッダーにブランチや worktree の名前が出る。
 - **正確なフィードバック：**「編集 ▸ 参照をコピー」（⌥⌘C）で、いまいる場所を `docs/plan.md:42` の形でコピーできる。「[AI 用にコピー](/ja/copy-for-ai/)」（⌃⌥⌘C）は、その下に選択したテキストを付け加える。どちらもエージェントのチャットに貼り付ければいい。
 
 このループにはもう 2 つ関係がある。エージェントは `marsdawn open plan.md:42` を実行して、MarsDawn でファイルを 42 行目、つまりまず見てほしい行で開かせることができる。そしてレビューが終わったファイルは、アプリから、あるいは無料の `marsdawn export` コマンドで PDF に書き出せる。
 
 MarsDawn の中に AI モデルはない。計画を要約したり、採点したり、何が間違っているか教えたりはしない。読むのはあなたで、MarsDawn は長く変わり続けるファイルを読みやすく保ち、正確な行を指し示せるようにするだけだ。
+
+## エージェントがファイルを変えたのに、ビューアが更新されない
+
+Markdown ファイルはすでに開いている。Claude Code か、別のエージェントに、そのファイルを変えるよう頼む。ファイルが直接上書きされた場合、または一時ファイルを書いてから名前を変えて元のファイルを置き換えた場合、Mac の MarsDawn は自分で再読み込みする。手動で更新する必要はなく、およそ半秒で終わる。
+
+ソースとプレビューを並べていると、両方とも新しい内容に切り替わる。ファイルを開いてから自分で内容を変えていなければ、ダイアログもバナーも出ない。
+
+未保存の編集があるときも、ダイアログは出ない。表示はディスク上のバージョンに切り替わる。画面の上部にバナーが出る。「別の App/エージェントがこのファイルを変更しました。以前のテキストは保持されています。」先に ⌘S を押していても、⌘Z を押せば、保存していなかった行も含めて、それまでのテキストが画面に戻る。
 
 ## 5 分でエージェントの計画をレビューする
 
@@ -18513,13 +18545,21 @@ Die Datei ist lang, und der wichtige Teil steht selten oben. Sie enthält Mermai
 
 - **Lange Dateien:** Der Tab Gliederung in der Seitenleiste (⌃⌘S) listet die Überschriften. Klick auf eine, und beide Bereiche springen dorthin.
 - **Diagramme und Formeln:** Mermaid und KaTeX werden in der Vorschau neben dem Quelltext gezeichnet (⌘2), und beide Bereiche scrollen gemeinsam.
-- **Umgeschrieben, während du liest:** Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und behält deine Stelle, solange du keine eigenen ungesicherten Änderungen hast.
+- **Umgeschrieben, während du liest:** Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und behält deine Stelle, solange du keine eigenen ungesicherten Änderungen hast. Wenn du ungesicherte Änderungen hast, siehe den nächsten Abschnitt.
 - **Mehrere Dateien:** Öffne den Ordner des Agenten mit Ablage ▸ Ordner öffnen … (⇧⌘O). Neue Dateien erscheinen innerhalb etwa einer Sekunde im Tab Dateien, und bei einem Git-Checkout nennt die Kopfzeile den Branch oder Worktree.
 - **Genaues Feedback:** Bearbeiten ▸ Verweis kopieren (⌥⌘C) kopiert deine Stelle als `docs/plan.md:42`. [Für KI kopieren](/de/copy-for-ai/) (⌃⌥⌘C) fügt den ausgewählten Text darunter ein. Füge beides in den Chat mit dem Agenten ein.
 
 Zwei weitere für den Ablauf: Ein Agent kann `marsdawn open plan.md:42` ausführen, um die Datei in MarsDawn bei Zeile 42 zu öffnen, der Zeile, die du zuerst sehen sollst, und eine geprüfte Datei lässt sich aus der App oder mit dem kostenlosen Befehl `marsdawn export` als PDF exportieren.
 
 In MarsDawn steckt kein KI-Modell. Es fasst den Plan nicht zusammen, bewertet ihn nicht und sagt dir nicht, was falsch ist. Du liest; es hält eine lange, sich ändernde Datei lesbar und lässt dich auf die genaue Zeile zeigen.
+
+## Der Agent hat die Datei geändert, aber der Viewer hat sich nicht aktualisiert
+
+Die Markdown-Datei ist schon offen. Du bittest Claude Code oder einen anderen Agenten, sie zu ändern. Wird die Datei überschrieben oder durch Umbenennen einer temporären Datei über das Original ersetzt, lädt MarsDawn auf dem Mac sie von selbst neu: ohne manuelles Aktualisieren, in etwa einer halben Sekunde.
+
+Stehen Quelltext und Vorschau nebeneinander, wechseln beide zum neuen Text. Wenn du die Datei seit dem Öffnen nicht selbst bearbeitet hast, zeigt MarsDawn weder einen Dialog noch ein Banner.
+
+Auch bei ungesicherten Änderungen gibt es weiterhin keinen Dialog. Die Ansicht wechselt zur Version auf dem Datenträger. Oben erscheint ein Banner: „Eine andere App oder ein Agent hat diese Datei geändert. Dein vorheriger Text wurde behalten.“ Auch wenn du zuerst ⌘S drückst, holt ⌘Z den bisherigen Text zurück auf den Bildschirm, einschließlich der Zeile, die du nicht gesichert hattest.
 
 ## Einen Agentenplan in fünf Minuten prüfen
 
@@ -22388,13 +22428,21 @@ Le fichier est long, et la partie importante se trouve rarement en haut. Il cont
 
 - **Fichiers longs :** l’onglet Plan de la barre latérale (⌃⌘S) liste les titres. Cliquez sur l’un d’eux et les deux volets y sautent.
 - **Diagrammes et maths :** Mermaid et KaTeX sont dessinés dans l’aperçu à côté de la source (⌘2), et les deux volets défilent ensemble.
-- **Réécrit pendant que vous lisez :** quand l’agent réécrit le fichier, MarsDawn le recharge et garde votre position, tant que vous n’avez pas de modifications non enregistrées.
+- **Réécrit pendant que vous lisez :** quand l’agent réécrit le fichier, MarsDawn le recharge et garde votre position, tant que vous n’avez pas de modifications non enregistrées. Si vous avez des modifications non enregistrées, consultez la section suivante.
 - **Plusieurs fichiers :** ouvrez le dossier de l’agent avec Fichier ▸ Ouvrir un dossier… (⇧⌘O). Les nouveaux fichiers apparaissent dans l’onglet Fichiers en une seconde environ, et pour un checkout git, l’en-tête indique la branche ou le worktree.
 - **Un retour précis :** Édition ▸ Copier la référence (⌥⌘C) copie votre position sous la forme `docs/plan.md:42`. [Copier pour l’IA](/fr/copy-for-ai/) (⌃⌥⌘C) ajoute le texte sélectionné en dessous. Collez l’un ou l’autre dans la conversation avec l’agent.
 
 Deux de plus pour la boucle : un agent peut lancer `marsdawn open plan.md:42` pour ouvrir le fichier dans MarsDawn à la ligne 42, celle qu’il veut vous montrer en premier, et un fichier relu s’exporte en PDF depuis l’app ou avec la commande gratuite `marsdawn export`.
 
 MarsDawn n’embarque aucun modèle d’IA. Il ne résume pas le plan, ne le note pas et ne vous dit pas ce qui ne va pas. C’est vous qui lisez ; il garde lisible un fichier long qui change, et vous permet de désigner la ligne exacte.
+
+## L’agent a modifié le fichier, mais la visionneuse ne s’est pas mise à jour
+
+Le fichier Markdown est déjà ouvert. Vous demandez à Claude Code, ou à un autre agent, de le modifier. Si le fichier est écrasé, ou si un fichier temporaire est renommé par-dessus l’original, MarsDawn sur Mac le recharge de lui-même : sans actualisation manuelle, en environ une demi-seconde.
+
+Quand la source et l’aperçu sont côte à côte, les deux passent au nouveau texte. Si vous n’avez pas modifié le fichier depuis que vous l’avez ouvert, MarsDawn n’affiche ni dialogue ni bannière.
+
+S’il y a des modifications non enregistrées, il n’y a toujours pas de dialogue. L’affichage passe à la version sur le disque. Une bannière apparaît en haut : « Une autre app ou un agent a modifié ce fichier. Votre texte précédent a été conservé. » Même si vous appuyez d’abord sur ⌘S, ⌘Z ramène à l’écran le texte que vous aviez, y compris la ligne que vous n’aviez pas enregistrée.
 
 ## Relire le plan d’un agent en cinq minutes
 
@@ -26263,13 +26311,21 @@ El archivo es largo, y la parte que importa rara vez está arriba. Tiene diagram
 
 - **Archivos largos:** la pestaña Esquema de la barra lateral (⌃⌘S) lista los títulos. Haz clic en uno y los dos paneles saltan ahí.
 - **Diagramas y fórmulas:** Mermaid y KaTeX se dibujan en la vista previa junto al código fuente (⌘2), y los dos paneles se desplazan juntos.
-- **Reescrito mientras lees:** cuando el agente reescribe el archivo, MarsDawn lo vuelve a cargar y conserva tu posición, siempre que no tengas cambios propios sin guardar.
+- **Reescrito mientras lees:** cuando el agente reescribe el archivo, MarsDawn lo vuelve a cargar y conserva tu posición, siempre que no tengas cambios propios sin guardar. Si tienes cambios propios sin guardar, mira la sección siguiente.
 - **Varios archivos:** abre la carpeta del agente con Archivo ▸ Abrir carpeta… (⇧⌘O). Los archivos nuevos aparecen en la pestaña Archivos en aproximadamente un segundo y, en un checkout de git, el encabezado indica la rama o el worktree.
 - **Comentarios exactos:** Edición ▸ Copiar referencia (⌥⌘C) copia tu posición como `docs/plan.md:42`. [Copiar para IA](/es/copy-for-ai/) (⌃⌥⌘C) agrega el texto seleccionado debajo. Pega cualquiera de los dos en el chat con el agente.
 
 Dos más para el ciclo: un agente puede ejecutar `marsdawn open plan.md:42` para abrir el archivo en MarsDawn en la línea 42, la que quiere que veas primero, y un archivo revisado se exporta a PDF desde la app o con el comando gratuito `marsdawn export`.
 
 MarsDawn no tiene ningún modelo de IA dentro. No resume el plan, no lo califica ni te dice qué está mal. Tú lees; la app mantiene legible un archivo largo que cambia y te deja señalar la línea exacta.
+
+## El agente cambió el archivo, pero el visor no se actualizó
+
+El archivo Markdown ya está abierto. Le pides a Claude Code, o a otro agente, que lo cambie. Si el archivo se sobrescribe, o un archivo temporal se renombra sobre el original y lo reemplaza, MarsDawn en el Mac lo vuelve a cargar solo. Sin actualización manual, en aproximadamente medio segundo.
+
+Con el código fuente y la vista previa uno al lado del otro, ambos pasan al texto nuevo. Si no has editado el archivo desde que lo abriste, MarsDawn no muestra diálogo ni banner.
+
+Si tienes cambios propios sin guardar, sigue sin haber diálogo. La vista cambia a la versión en el disco. Arriba aparece un banner: «Otra app o un agente modificó este archivo. Se conservó tu texto anterior.» Aunque pulses ⌘S primero, ⌘Z devuelve a la pantalla el texto que tenías, incluida la línea que no habías guardado.
 
 ## Revisar el plan de un agente en cinco minutos
 
@@ -30138,13 +30194,21 @@ Source: https://marsdawn.southern-light.dev/ko/reading-agent-output/
 
 - **긴 파일:** 사이드바의 개요 탭(⌃⌘S)에 제목이 나열됩니다. 하나를 클릭하면 두 패널이 모두 그곳으로 이동합니다.
 - **다이어그램과 수식:** Mermaid와 KaTeX가 소스 옆 미리보기에 그려지고(⌘2), 두 패널이 함께 스크롤됩니다.
-- **읽는 동안 고쳐 쓰일 때:** 에이전트가 파일을 고쳐 쓰면 MarsDawn이 다시 불러오고 읽던 위치를 유지합니다. 여러분이 저장하지 않은 편집이 없는 한 그렇습니다.
+- **읽는 동안 고쳐 쓰일 때:** 에이전트가 파일을 고쳐 쓰면 MarsDawn이 다시 불러오고 읽던 위치를 유지합니다. 여러분이 저장하지 않은 편집이 없는 한 그렇습니다. 저장하지 않은 편집이 있으면 다음 절을 보세요.
 - **여러 파일:** 파일 ▸ 폴더 열기…(⇧⌘O)로 에이전트의 폴더를 여세요. 새 파일은 약 1초 안에 파일 탭에 나타나고, git 체크아웃이라면 헤더에 브랜치나 워크트리 이름이 표시됩니다.
 - **정확한 피드백:** 편집 ▸ 참조 복사(⌥⌘C)는 현재 위치를 `docs/plan.md:42` 형식으로 복사합니다. [AI용으로 복사](/ko/copy-for-ai/)(⌃⌥⌘C)는 그 아래에 선택한 텍스트를 덧붙입니다. 어느 쪽이든 에이전트와의 채팅에 붙여 넣으세요.
 
 반복 과정에 쓸 것이 두 가지 더 있습니다. 에이전트는 `marsdawn open plan.md:42`를 실행해 여러분이 가장 먼저 봤으면 하는 42번째 줄에서 MarsDawn으로 파일을 열 수 있고, 검토를 마친 파일은 앱에서 또는 무료 `marsdawn export` 명령으로 PDF로 내보낼 수 있습니다.
 
 MarsDawn 안에는 AI 모델이 없습니다. 계획을 요약하거나, 평가하거나, 무엇이 틀렸는지 알려 주지 않습니다. 읽는 것은 여러분이고, MarsDawn은 길고 계속 바뀌는 파일을 읽기 좋게 유지하며 정확한 줄을 가리킬 수 있게 해 줍니다.
+
+## 에이전트가 파일을 바꿨는데, 뷰어는 업데이트되지 않음
+
+Markdown 파일은 이미 열려 있습니다. Claude Code나 다른 에이전트에게 그 파일을 바꾸라고 합니다. 파일이 직접 덮어쓰이거나, 임시 파일을 쓴 다음 이름을 바꿔 원본을 대체하면, Mac의 MarsDawn이 스스로 다시 불러옵니다. 수동으로 새로 고칠 필요는 없고, 약 반 초 안에 끝납니다.
+
+소스와 미리보기를 나란히 두면, 양쪽 모두 새 내용으로 바뀝니다. 파일을 연 뒤 직접 내용을 고치지 않았다면, 대화상자도 배너도 나타나지 않습니다.
+
+저장하지 않은 편집이 있어도 대화상자는 나오지 않습니다. 화면은 디스크에 있는 버전으로 바뀝니다. 위쪽에 배너가 나타납니다. “다른 앱 또는 에이전트가 이 파일을 변경했습니다. 이전 텍스트는 보존되었습니다.” ⌘S를 먼저 눌러도 ⌘Z를 누르면, 저장하지 않았던 줄을 포함해 그때의 텍스트가 화면으로 돌아옵니다.
 
 ## 에이전트의 계획을 5분 만에 검토하기
 
