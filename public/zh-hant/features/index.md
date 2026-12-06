@@ -4,6 +4,14 @@ MarsDawn 是為 Mac 做的 Markdown 編輯器。一邊寫，一邊讀排版後�
 
 下面每一節說明 app 做了什麼，並連到講得更細的頁面。
 
+**[agent skill](/zh-hant/claude-code-markdown-viewer/)**
+
+agent 寫好 Markdown，就打開給你看，停在它改的那一行。
+
+**[「檔案」側邊欄](/zh-hant/markdown-folder-viewer-mac/)**
+
+把 agent 的工作資料夾放在手邊，點一下就讀。
+
 ![MarsDawn 的並排版面：左邊是 Markdown 原始碼，右邊是排版後的頁面。](https://marsdawn.southern-light.dev/assets/screens/01-split-1180.png)
 
 這張截圖裡：
@@ -23,7 +31,7 @@ MarsDawn 是為 Mac 做的 Markdown 編輯器。一邊寫，一邊讀排版後�
 
 ### 大綱和檔案側邊欄
 
-側邊欄的「大綱」列出文件的標題，點一下就跳到該處。打開資料夾後，「檔案」分頁列出裡面的檔案；agent 正在寫入時，新檔案會自動出現。如果資料夾是 git 檢出，上方標題會寫出是哪個分支或工作樹。
+側邊欄的「大綱」列出文件的標題，點一下就跳到該處。打開資料夾後，「檔案」分頁列出裡面的檔案；agent 正在寫入時，新檔案會自動出現。如果資料夾是 git 檢出，上方標題會寫出是哪個分支或工作樹。詳見[「檔案」側邊欄](/zh-hant/markdown-folder-viewer-mac/)。
 
 [讀懂 agent 交回來的 Markdown](/zh-hant/reading-agent-output/)
 
@@ -194,7 +202,7 @@ MarsDawn 也能打開純文字檔（`.txt`、`.log`、程式碼檔）和 PDF。U
 
 ### Skill 和 MCP 伺服器
 
-一個 agent skill 檔案，教寫程式的 agent 把自己寫的東西在 MarsDawn 裡打開給你審閱。沒有 shell 的用戶端，則可以用另外的 MCP 伺服器執行同一個 export。
+一個 agent skill 檔案，教寫程式的 agent 把自己寫的東西在 MarsDawn 裡打開給你審閱。沒有 shell 的用戶端，則可以用另外的 MCP 伺服器執行同一個 export。詳見[讓 agent 寫完，直接打開給你看](/zh-hant/claude-code-markdown-viewer/)。
 
 [給 agent 的 skill](/zh-hant/cli/skill/) · [MCP 伺服器](/zh-hant/cli/mcp/)
 

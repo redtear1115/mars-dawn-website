@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6812925073">
+<script>window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+try {
+  if (localStorage.getItem('md-consent') === 'accepted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+  }
+} catch (e) {}</script>
+<script>(function(w,d,s,l,i){
+  var mdInternal = false;
+  try {
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  } catch (e) {}
+  if (mdInternal || w.location.hostname !== 'marsdawn.southern-light.dev' || w.navigator.webdriver === true) return;
+  w[l] = w[l] || [];
+  w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac용 Markdown 폴더 뷰어 · MarsDawn</title>
+<meta name="description" content="Mac 사이드바에서 폴더의 Markdown, PDF, JSON을 둘러봅니다. Claude Code 계획은 최신이 맨 위입니다.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="en" href="https://marsdawn.southern-light.dev/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="zh-Hant" href="https://marsdawn.southern-light.dev/zh-hant/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="zh-Hans" href="https://marsdawn.southern-light.dev/zh-hans/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="ja" href="https://marsdawn.southern-light.dev/ja/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="de" href="https://marsdawn.southern-light.dev/de/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="fr" href="https://marsdawn.southern-light.dev/fr/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="es" href="https://marsdawn.southern-light.dev/es/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="ko" href="https://marsdawn.southern-light.dev/ko/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="x-default" href="https://marsdawn.southern-light.dev/markdown-folder-viewer-mac/">
+<link rel="canonical" href="https://marsdawn.southern-light.dev/ko/markdown-folder-viewer-mac/">
+<link rel="alternate" type="text/markdown" href="/ko/markdown-folder-viewer-mac/index.md">
+<meta property="og:title" content="Mac용 Markdown 폴더 뷰어 · MarsDawn">
+<meta property="og:description" content="Mac 사이드바에서 폴더의 Markdown, PDF, JSON을 둘러봅니다. Claude Code 계획은 최신이 맨 위입니다.">
+<meta property="og:url" content="https://marsdawn.southern-light.dev/ko/markdown-folder-viewer-mac/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MarsDawn. Claim the map. Read the dawn. Markdown for humans who steer agentic work.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MarsDawn", "item": "https://marsdawn.southern-light.dev/ko/"}, {"@type": "ListItem", "position": 2, "name": "Mac용 Markdown 폴더 뷰어", "item": "https://marsdawn.southern-light.dev/ko/markdown-folder-viewer-mac/"}]}</script>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="/ko/" aria-label="MarsDawn 홈">
+    <img src="/assets/icon-192.png" alt="" width="40" height="40">
+    <strong>MarsDawn</strong>
+  </a>
+  <nav class="site-nav" aria-label="주요 탐색">
+    <ul class="site-nav-wide">
+      <li><a href="/ko/features/">기능</a></li>
+      <li><a href="/ko/cli/">에이전트</a></li>
+      <li><a href="/ko/themes/">테마</a></li>
+      <li><a href="/ko/vs/">비교</a></li>
+      <li><a href="/ko/support/">지원</a></li>
+    </ul>
+    <details class="site-nav-narrow">
+      <summary>메뉴</summary>
+      <ul>
+        <li><a href="/ko/features/">기능</a></li>
+        <li><a href="/ko/cli/">에이전트</a></li>
+        <li><a href="/ko/themes/">테마</a></li>
+        <li><a href="/ko/vs/">비교</a></li>
+        <li><a href="/ko/support/">지원</a></li>
+      </ul>
+    </details>
+  </nav>
+  <nav class="lang" aria-label="언어">
+  <div class="lang-wide">
+    <ul>
+      <li><a href="/markdown-folder-viewer-mac/" hreflang="en" lang="en">English</a></li>
+      <li><a href="/zh-hant/markdown-folder-viewer-mac/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+      <li><a href="/ja/markdown-folder-viewer-mac/" hreflang="ja" lang="ja">日本語</a></li>
+      <li><a href="/zh-hans/markdown-folder-viewer-mac/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+    </ul>
+    <details class="lang-more">
+      <summary lang="ko">한국어</summary>
+      <ul>
+        <li><a href="/de/markdown-folder-viewer-mac/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/markdown-folder-viewer-mac/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/markdown-folder-viewer-mac/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/markdown-folder-viewer-mac/" hreflang="ko" aria-current="true" lang="ko">한국어</a></li>
+      </ul>
+    </details>
+  </div>
+  <details class="lang-narrow">
+    <summary>KO</summary>
+    <div class="lang-panel">
+      <ul>
+        <li><a href="/markdown-folder-viewer-mac/" hreflang="en" lang="en">English</a></li>
+        <li><a href="/zh-hant/markdown-folder-viewer-mac/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+        <li><a href="/ja/markdown-folder-viewer-mac/" hreflang="ja" lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/markdown-folder-viewer-mac/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+      </ul>
+      <hr class="lang-sep">
+      <ul>
+        <li><a href="/de/markdown-folder-viewer-mac/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/markdown-folder-viewer-mac/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/markdown-folder-viewer-mac/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/markdown-folder-viewer-mac/" hreflang="ko" aria-current="true" lang="ko">한국어</a></li>
+      </ul>
+    </div>
+  </details>
+  </nav>
+</header>
+<main id="main">
+<section class="intro">
+<h1>에이전트의 작업 폴더를 옆에 둡니다.</h1>
+<p>Mac에서 폴더를 열면 Markdown, 계획, PDF, JSON이 사이드바에 나열되고, 파일을 클릭하면 읽습니다.</p>
+</section>
+<figure class="shot"><div class="shot-frame"><div class="shot-canvas"><img src="/assets/screens/feature-f1-en-2880.png" srcset="/assets/screens/feature-f1-en-800.png 800w, /assets/screens/feature-f1-en-2880.png 2880w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)" width="2880" height="1800" alt="파일 사이드바에 Markdown, PDF, JSON이 나열되고, 위에 브랜치 이름, 옆에 미리보기."></div></div></figure>
+<h2 id="open-a-folder">폴더 열기</h2>
+<p>파일 ▸ 폴더 열기…(⇧⌘O)를 선택하면, 폴더의 파일이 사이드바의 파일 탭에 나열됩니다. 다른 탭은 개요입니다. 보기 ▸ 사이드바 보기(⌃⌘S)로 사이드바를 보이거나 가립니다. 일시적으로 쓸 수 없는 것을 포함해 최대 10개입니다. 설정 ▸ 폴더에서 관리합니다.</p>
+<h2 id="new-files-show-up-on-their-own">새 파일은 저절로 나타납니다</h2>
+<p>에이전트가 쓰는 동안 새 파일이 저절로 나타나며, 새로 고침은 필요 없습니다. 폴더가 git 체크아웃이면 목록 위에 브랜치 이름이 나오거나, worktree라고 표시됩니다.</p>
+<figure class="tpl-shot"><img src="/assets/screens/feature-f2-en-660.png" width="660" height="320" alt="파일 목록 위의 브랜치 또는 worktree 표시." loading="lazy"></figure>
+<h2 id="see-only-the-files-you-want">원하는 파일만</h2>
+<p>「다음으로 정렬」에서 「이름」 또는 「수정일」을 고릅니다. 폴더마다 MarsDawn에서 열 수 있는 파일만 보기를 따로 둘 수 있습니다: Markdown, txt, PDF, HTML, JSON, YAML.</p>
+<figure class="shot"><div class="shot-frame"><div class="shot-canvas"><img src="/assets/screens/feature-f3-en-2880.png" srcset="/assets/screens/feature-f3-en-800.png 800w, /assets/screens/feature-f3-en-2880.png 2880w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)" width="2880" height="1800" alt="다음으로 정렬 메뉴. 이름과 수정일." loading="lazy"></div></div></figure>
+<h2 id="claude-code-plans">Claude Code 계획</h2>
+<p>파일 ▸ Claude Code 계획 추가…로, Claude Code가 계획을 저장하는 폴더를 사이드바에 넣습니다. 최신이 맨 위입니다. 검토 방법은 <a href="/ko/reviewing-agent-plans/">에이전트의 계획을 5분 안에 검토하는 법</a>.</p>
+<h2 id="between-this-and-finder">Finder와 사이</h2>
+<p>파일을 Finder로 드래그하면 복사됩니다. 보조 클릭으로 Finder에서 보기 또는 경로 복사를 고릅니다. 미리보기 안의 Markdown 링크는 그 파일을 엽니다. 사이드바 폴더 밖이면 MarsDawn이 먼저 폴더를 추가하라고 합니다. 그다음 링크를 다시 클릭합니다.</p>
+<h2 id="what-it-doesn-t-do">하지 않는 일</h2>
+<ul>
+<li>사이드바에서 파일을 추가하거나, 이름을 바꾸거나, 삭제할 수 없습니다. Finder를 쓰세요.</li>
+<li>이 폴더를 업로드하지 않습니다.</li>
+</ul>
+<h2 id="next">다음으로</h2>
+<ul>
+<li><a href="/ko/reviewing-agent-plans/">에이전트의 계획을 5분 안에 검토하는 법</a></li>
+<li><a href="/ko/claude-code-markdown-viewer/">에이전트 스킬</a></li>
+<li><a href="/ko/features/">모든 기능</a></li>
+</ul>
+</main>
+<footer class="footer">
+  <nav class="footer-nav" aria-label="사이트 탐색">
+    <h2 class="footer-nav-title">사이트 탐색</h2>
+    <section aria-labelledby="footer-product">
+      <h3 id="footer-product">제품</h3>
+      <ul>
+        <li><a href="/ko/features/">기능 한눈에 보기</a></li>
+        <li><a href="/ko/quicklook/">Markdown 훑어보기</a></li>
+        <li><a href="/ko/native/">Mac 앱</a></li>
+        <li><a href="/ko/pdf/">프린트 및 PDF</a></li>
+        <li><a href="/ko/limits/">MarsDawn이 하지 않는 일</a></li>
+        <li><a href="/ko/pay-once/">무료로 체험하고, 한 번만 구입</a></li>
+        <li><a href="/ko/yours/">내 글은 내 Mac에</a></li>
+        <li><a href="/ko/changelog/">변경 내역</a></li>
+        <li><a href="/ko/roadmap/">로드맵</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-agents">
+      <h3 id="footer-agents">에이전트와 CLI</h3>
+      <ul>
+        <li><a href="/ko/cli/">명령줄</a></li>
+        <li><a href="/ko/cli/agents/">에이전트를 위한 marsdawn</a></li>
+        <li><a href="/ko/cli/mcp/">MCP 서버</a></li>
+        <li><a href="/ko/cli/skill/">에이전트 스킬</a></li>
+        <li><a href="/ko/agent-transparency/">에이전트의 투명성</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-guides">
+      <h3 id="footer-guides">가이드</h3>
+      <ul>
+        <li><a href="/ko/view-markdown-on-mac/">Mac에서 .md 파일 여는 방법</a></li>
+        <li><a href="/ko/markdown-to-pdf/">Markdown을 PDF로</a></li>
+        <li><a href="/ko/mermaid-preview-mac/">Mac에서 Mermaid 미리보기</a></li>
+        <li><a href="/ko/reading-agent-output/">에이전트가 돌려준 결과 읽기</a></li>
+        <li><a href="/ko/reviewing-ai-output/">AI가 만든 결과물에 여전히 사람의 읽기가 필요한 이유</a></li>
+        <li><a href="/ko/reviewing-agent-plans/">에이전트의 계획 검토하기</a></li>
+        <li><a href="/ko/token-efficient-review/">토큰을 아끼는 검토</a></li>
+        <li><a href="/ko/sharing-exported-pdfs/">내보낸 PDF 공유하기</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-compare">
+      <h3 id="footer-compare">비교</h3>
+      <ul>
+        <li><a href="/ko/vs/">MarsDawn 비교: VS Code 미리보기, Obsidian, QLMarkdown, LynxOffice</a></li>
+        <li><a href="/ko/vs/macmd-viewer/">MacMD Viewer와 MarsDawn 비교</a></li>
+        <li><a href="/ko/vs/markdown-preview-tools/">다른 도구로 Markdown 보기와 MarsDawn 비교</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-themes">
+      <h3 id="footer-themes">테마</h3>
+      <ul>
+        <li><a href="/ko/themes/">테마</a></li>
+        <li><a href="/ko/themes/gallery/">테마 갤러리</a></li>
+        <li><a href="/ko/themes/new/">테마 만들기</a></li>
+        <li><a href="/ko/themes/agents/">에이전트와 함께 테마 만들기</a></li>
+        <li><a href="/ko/templates/">템플릿</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-support">
+      <h3 id="footer-support">지원 및 법적 정보</h3>
+      <ul>
+        <li><a href="/ko/support/">지원</a></li>
+        <li><a href="/ko/privacy/">개인정보 처리방침</a></li>
+        <li><button type="button" id="consent-settings-link" class="footer-link-btn">쿠키 설정</button></li>
+      </ul>
+    </section>
+  </nav>
+  <p class="footer-meta"><span>Markdown의 새로운 새벽.</span> <span>MarsDawn은 <a href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-markdown-folder-viewer-mac&amp;mt=8">Mac App Store</a>에서 구입할 수 있습니다.</span> <span class="footer-origin">© 2026 · MADE IN TAIWAN</span></p>
+  <p class="footer-legal">Apple, Apple 로고, Mac, iPhone, iPad 및 iCloud는 미국 및 기타 국가와 지역에서 등록된 Apple Inc.의 상표입니다. App Store 및 Mac App Store는 Apple Inc.의 서비스 마크입니다.</p>
+</footer>
+</div>
+<div id="consent-banner" class="consent-banner" role="region" aria-label="쿠키 동의" hidden>
+  <p>분석 쿠키를 사용합니다. 수락하기 전에는 꺼져 있습니다.</p>
+  <div class="consent-actions">
+    <button type="button" id="consent-decline" class="consent-btn">거부</button>
+    <button type="button" id="consent-accept" class="consent-btn">수락</button>
+  </div>
+</div>
+</body>
+</html>

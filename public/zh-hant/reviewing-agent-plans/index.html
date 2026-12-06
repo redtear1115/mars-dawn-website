@@ -167,7 +167,7 @@ try {
 <p>在這份計畫裡，會找到「&#9989; 完成」和「所有測試都通過」。是哪些測試？有任何一個碰到頭像嗎？自己跑一次，或直接問。這一步 MarsDawn 沒辦法替你做，除了你，沒有人能替你做。</p>
 <p><strong>3. 找出做了就回不去的步驟。</strong>（大約一分鐘）刪資料、資料庫遷移、force push，還有任何會寄出、付款或發佈的動作。這些要等你明確點頭。Chip Huyen 從系統設計的角度講過同一件事：「If a plan involves risky operations, such as updating a database or merging a code change, the system can ask for explicit human approval before executing or defer to humans to execute these operations.」（如果計畫牽涉有風險的操作，例如更新資料庫或合併程式碼變更，系統可以在執行前要求人類明確核准，或交給人類自己執行。）這份計畫的第 4 步會刪掉原始檔案，而且排在第 5 步複製之前。</p>
 <p><strong>4. 圖表要看畫出來的樣子，逐一對照每個箭頭和文字說的是不是同一回事。</strong>流程圖畫著「複製 &#8594; 檢查 &#8594; 刪除」，步驟卻不是這個順序，這本身就是一個發現。這份計畫沒有圖，今天可以跳過。有圖的時候，請看畫出來的圖，不要看 Mermaid 原始碼：很多編輯器都有預覽，〈<a href="/zh-hant/view-markdown-on-mac/">在 Mac 上怎麼看 Markdown 檔案</a>〉和〈<a href="/zh-hant/vs/markdown-preview-tools/">在別處看 Markdown，對比 MarsDawn</a>〉整理了各種做法。在 MarsDawn 裡，畫好的圖就在原始碼旁邊（&#8984;2）；圖表寫錯時，預覽會顯示原始碼、下方附上錯誤訊息，這也值得單獨寫一條意見。</p>
-<p><strong>5. 列出計畫會動到的檔案和系統，你沒要求的部分，先問清楚。</strong>（第 4、5 步合起來大約一分鐘）這份會動到：儲存設定、模板、伺服器上的一個資料夾、一個 bucket。這個 bucket 誰讀得到？你沒說它要公開。如果你用 MarsDawn 打開 agent 工作的資料夾（「檔案 &#9656; 打開資料夾&#8943;」，&#8679;&#8984;O），它新寫的檔案大約一秒內就會出現在「檔案」分頁，清單上方也會標出 git 分支或工作樹，你就知道自己審的是哪一份檢出。</p>
+<p><strong>5. 列出計畫會動到的檔案和系統，你沒要求的部分，先問清楚。</strong>（第 4、5 步合起來大約一分鐘）這份會動到：儲存設定、模板、伺服器上的一個資料夾、一個 bucket。這個 bucket 誰讀得到？你沒說它要公開。如果你用 MarsDawn <a href="/zh-hant/markdown-folder-viewer-mac/">打開 agent 工作的資料夾</a>（「檔案 &#9656; 打開資料夾&#8943;」，&#8679;&#8984;O），它新寫的檔案大約一秒內就會出現在「檔案」分頁，清單上方也會標出 git 分支或工作樹，你就知道自己審的是哪一份檢出。</p>
 <p><strong>6. 回饋寫成「位置、問題、改法」，一行只講一個問題。</strong>（最後一分鐘）</p>
 <pre tabindex="0"><code>plan.md:10：第 5 步還沒複製，這裡就先刪了。先複製、核對數量，再刪；刪之前等我確認。
 plan.md:14：是哪些測試？加一個切換後載入舊頭像網址的測試。

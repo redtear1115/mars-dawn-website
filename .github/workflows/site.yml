@@ -64,6 +64,8 @@ jobs:
           python3 scripts/check_locales.py
           python3 scripts/new_locale.py --check
           python3 scripts/check_locales.py --self-test
+      - name: Feature pages carry the approved #445 copy
+        run: python3 scripts/check_copy445.py --self-test && python3 scripts/check_copy445.py
       - name: Every same-site link points at a file that exists
         run: python3 scripts/check_links.py
       # public/_redirects: fixed destinations, no tracking parameters, and the phase's rule for

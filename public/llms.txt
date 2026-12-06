@@ -54,6 +54,8 @@ Early-bird price: the one-time unlock is USD 4.99 (no subscription) through 12 J
 - [Spec template](https://marsdawn.southern-light.dev/templates/spec/index.md): A Markdown spec template with requirements, a Mermaid flow diagram and acceptance criteria. Your agent fills it in; you review it in MarsDawn.
 - [Flowchart template](https://marsdawn.southern-light.dev/templates/flowchart/index.md): A Mermaid flowchart template in Markdown, with the steps written out below it. Preview it on a Mac and export it to PDF.
 - [Meeting notes template](https://marsdawn.southern-light.dev/templates/meeting-notes/index.md): A Markdown meeting notes template with decisions and action items, each with an owner. Your agent writes it up; you check it in MarsDawn.
+- [Let the agent open what it wrote](https://marsdawn.southern-light.dev/claude-code-markdown-viewer/index.md): A Claude Code skill that opens Markdown the agent just wrote, on your Mac, on the line that changed.
+- [Files sidebar](https://marsdawn.southern-light.dev/markdown-folder-viewer-mac/index.md): Open a folder on your Mac and read its Markdown, Claude Code plans, PDFs and JSON from the Files sidebar.
 
 ## 繁體中文
 - [MarsDawn](https://marsdawn.southern-light.dev/zh-hant/index.md): 檢查 agent 寫的 Markdown、JSON、YAML：Mac 原生 app，即時預覽、Mermaid、KaTeX、快速查看、PDF。免費試用，之後一次 USD 4.99。
@@ -103,6 +105,8 @@ Early-bird price: the one-time unlock is USD 4.99 (no subscription) through 12 J
 - [規格文件範本](https://marsdawn.southern-light.dev/zh-hant/templates/spec/index.md): Markdown 規格文件範本，含需求、Mermaid 流程圖和驗收條件。agent 來填，你在 MarsDawn 裡審閱。
 - [流程圖範本](https://marsdawn.southern-light.dev/zh-hant/templates/flowchart/index.md): Markdown 的 Mermaid 流程圖範本，圖的下方把步驟寫出來。在 Mac 上預覽，也能輸出成 PDF。
 - [會議記錄範本](https://marsdawn.southern-light.dev/zh-hant/templates/meeting-notes/index.md): Markdown 會議記錄範本，列出決議和行動項目，每項都有負責人。agent 來寫，你在 MarsDawn 裡確認。
+- [讓 agent 寫完，直接打開給你看](https://marsdawn.southern-light.dev/zh-hant/claude-code-markdown-viewer/index.md): 用 Claude Code skill 在 Mac 上打開 agent 剛寫的 Markdown，停在它改的那一行。
+- [「檔案」側邊欄](https://marsdawn.southern-light.dev/zh-hant/markdown-folder-viewer-mac/index.md): 在 Mac 上打開資料夾，從「檔案」側邊欄讀 Markdown、Claude Code 計畫、PDF 和 JSON。
 
 ## 简体中文
 - [MarsDawn](https://marsdawn.southern-light.dev/zh-hans/index.md): 检查代理写的 Markdown、JSON、YAML：Mac 原生 app，实时预览、Mermaid、KaTeX、快速查看、PDF。免费试用，之后一次 USD 4.99。
@@ -152,6 +156,8 @@ Early-bird price: the one-time unlock is USD 4.99 (no subscription) through 12 J
 - [规格文档模板](https://marsdawn.southern-light.dev/zh-hans/templates/spec/index.md): Markdown 规格文档模板，包含需求、Mermaid 流程图和验收标准。代理来填，你在 MarsDawn 里审阅。
 - [流程图模板](https://marsdawn.southern-light.dev/zh-hans/templates/flowchart/index.md): Markdown 的 Mermaid 流程图模板，图的下方把步骤写出来。在 Mac 上预览，也能导出成 PDF。
 - [会议记录模板](https://marsdawn.southern-light.dev/zh-hans/templates/meeting-notes/index.md): Markdown 会议记录模板，列出决议和行动项，每项都有负责人。代理来写，你在 MarsDawn 里确认。
+- [让代理写完，直接打开给你看。](https://marsdawn.southern-light.dev/zh-hans/claude-code-markdown-viewer/index.md): 用 Claude Code 的代理技能，在 Mac 上打开代理刚写的 Markdown，停在它改的那一行。
+- [“文件”边栏](https://marsdawn.southern-light.dev/zh-hans/markdown-folder-viewer-mac/index.md): 在 Mac 上打开文件夹，从“文件”边栏读 Markdown、Claude Code 计划、PDF 和 JSON。
 
 ## 日本語
 - [MarsDawn](https://marsdawn.southern-light.dev/ja/index.md): エージェントが書いた Markdown・JSON・YAML を確かめる Mac ネイティブアプリ。ライブプレビュー、Mermaid、KaTeX、クイックルック、PDF。無料で試せて、一度だけ USD 4.99。
@@ -201,6 +207,8 @@ Early-bird price: the one-time unlock is USD 4.99 (no subscription) through 12 J
 - [仕様書テンプレート](https://marsdawn.southern-light.dev/ja/templates/spec/index.md): 要件、Mermaid のフロー図、受け入れ基準を含む Markdown の仕様書テンプレート。エージェントが埋め、あなたが MarsDawn で確認します。
 - [フローチャートテンプレート](https://marsdawn.southern-light.dev/ja/templates/flowchart/index.md): Markdown で書く Mermaid フローチャートのテンプレート。図の下に各ステップを書き出します。Mac でプレビューし、PDF に書き出せます。
 - [議事録テンプレート](https://marsdawn.southern-light.dev/ja/templates/meeting-notes/index.md): 決定事項と、担当者付きのアクションアイテムをまとめる Markdown の議事録テンプレート。エージェントが書き、あなたが MarsDawn で確かめます。
+- [エージェントが書いたものを、変わった行で開く。](https://marsdawn.southern-light.dev/ja/claude-code-markdown-viewer/index.md): Claude Code のエージェントスキルが、Mac 上でエージェントの書いた Markdown を、変わった行で開きます。
+- [「ファイル」サイドバー](https://marsdawn.southern-light.dev/ja/markdown-folder-viewer-mac/index.md): Mac でフォルダを開き、「ファイル」サイドバーから Markdown、Claude Code の計画、PDF、JSON を読みます。
 
 ## Deutsch
 - [MarsDawn](https://marsdawn.southern-light.dev/de/index.md): Lies Markdown, JSON und YAML deines Agenten nativ auf dem Mac: Live-Vorschau, Mermaid, KaTeX, Übersicht, PDF-Export. Kostenlos testen, dann einmal 4,99 USD.
@@ -250,6 +258,8 @@ Early-bird price: the one-time unlock is USD 4.99 (no subscription) through 12 J
 - [Spezifikationsvorlage](https://marsdawn.southern-light.dev/de/templates/spec/index.md): Eine Markdown-Vorlage für Spezifikationen mit Anforderungen, einem Mermaid-Ablaufdiagramm und Akzeptanzkriterien. Dein Agent füllt sie aus, du prüfst sie in MarsDawn.
 - [Flussdiagramm-Vorlage](https://marsdawn.southern-light.dev/de/templates/flowchart/index.md): Eine Mermaid-Flussdiagramm-Vorlage in Markdown, darunter die Schritte ausgeschrieben. Auf dem Mac in der Vorschau ansehen und als PDF exportieren.
 - [Protokollvorlage](https://marsdawn.southern-light.dev/de/templates/meeting-notes/index.md): Eine Markdown-Vorlage für Besprechungsprotokolle mit Entscheidungen und Aufgaben, jeweils mit einer verantwortlichen Person. Dein Agent schreibt es, du prüfst es in MarsDawn.
+- [Lass den Agenten öffnen, was er geschrieben hat, auf der geänderten Zeile.](https://marsdawn.southern-light.dev/de/claude-code-markdown-viewer/index.md): Ein Claude-Code-Skill, der Markdown, das der Agent gerade geschrieben hat, auf dem Mac auf der geänderten Zeile öffnet.
+- [Dateien-Seitenleiste](https://marsdawn.southern-light.dev/de/markdown-folder-viewer-mac/index.md): Öffne auf dem Mac einen Ordner und lies Markdown, Claude-Code-Pläne, PDFs und JSON aus der Dateien-Seitenleiste.
 
 ## Français
 - [MarsDawn](https://marsdawn.southern-light.dev/fr/index.md): Relisez le Markdown, JSON et YAML de votre agent sur Mac : aperçu en direct, Mermaid, KaTeX, Coup d’œil, export PDF. Essai gratuit, puis 4,99 USD une fois.
@@ -299,6 +309,8 @@ Early-bird price: the one-time unlock is USD 4.99 (no subscription) through 12 J
 - [Modèle de spécification](https://marsdawn.southern-light.dev/fr/templates/spec/index.md): Un modèle de spécification en Markdown avec exigences, diagramme de flux Mermaid et critères d’acceptation. Votre agent le remplit ; vous le relisez dans MarsDawn.
 - [Modèle d’organigramme](https://marsdawn.southern-light.dev/fr/templates/flowchart/index.md): Un modèle d’organigramme Mermaid en Markdown, avec les étapes écrites en dessous. Prévisualisez-le sur Mac et exportez-le en PDF.
 - [Modèle de compte rendu](https://marsdawn.southern-light.dev/fr/templates/meeting-notes/index.md): Un modèle de compte rendu de réunion en Markdown, avec les décisions et les actions, chacune avec un responsable. Votre agent le rédige ; vous le vérifiez dans MarsDawn.
+- [Laissez l’agent ouvrir ce qu’il a écrit, sur la ligne qu’il a changée.](https://marsdawn.southern-light.dev/fr/claude-code-markdown-viewer/index.md) : Un skill Claude Code qui ouvre, sur votre Mac, le Markdown que l’agent vient d’écrire, sur la ligne qui a changé.
+- [Barre latérale Fichiers](https://marsdawn.southern-light.dev/fr/markdown-folder-viewer-mac/index.md) : Ouvrez un dossier sur votre Mac et lisez son Markdown, ses plans Claude Code, ses PDF et son JSON depuis la barre latérale Fichiers.
 
 ## Español
 - [MarsDawn](https://marsdawn.southern-light.dev/es/index.md): Revisa el Markdown, JSON y YAML de tu agente en tu Mac: vista previa en vivo, Mermaid, KaTeX, Vista Rápida y PDF. Pruébalo gratis y luego 4,99 USD una vez.
@@ -348,6 +360,8 @@ Early-bird price: the one-time unlock is USD 4.99 (no subscription) through 12 J
 - [Plantilla de especificación](https://marsdawn.southern-light.dev/es/templates/spec/index.md): Una plantilla de especificación en Markdown con requisitos, un diagrama de flujo Mermaid y criterios de aceptación. Tu agente la completa; tú la revisas en MarsDawn.
 - [Plantilla de diagrama de flujo](https://marsdawn.southern-light.dev/es/templates/flowchart/index.md): Una plantilla de diagrama de flujo Mermaid en Markdown, con los pasos escritos debajo. Previsualízala en la Mac y expórtala a PDF.
 - [Plantilla de minuta de reunión](https://marsdawn.southern-light.dev/es/templates/meeting-notes/index.md): Una plantilla de minuta de reunión en Markdown con decisiones y tareas, cada una con un responsable. Tu agente la redacta; tú la revisas en MarsDawn.
+- [Deja que el agente abra lo que escribió, en la línea que cambió.](https://marsdawn.southern-light.dev/es/claude-code-markdown-viewer/index.md): Una skill de Claude Code que abre, en tu Mac, el Markdown que el agente acaba de escribir, en la línea que cambió.
+- [Barra lateral Archivos](https://marsdawn.southern-light.dev/es/markdown-folder-viewer-mac/index.md): Abre una carpeta en tu Mac y lee su Markdown, sus planes de Claude Code, sus PDF y su JSON desde la barra lateral Archivos.
 
 ## 한국어
 - [MarsDawn](https://marsdawn.southern-light.dev/ko/index.md): 에이전트가 쓴 Markdown, JSON, YAML을 검토하는 Mac 네이티브 앱. 실시간 미리보기, Mermaid, KaTeX, 훑어보기, PDF 내보내기. 무료 체험 후 한 번만 USD 4.99.
@@ -397,6 +411,8 @@ Early-bird price: the one-time unlock is USD 4.99 (no subscription) through 12 J
 - [명세서 템플릿](https://marsdawn.southern-light.dev/ko/templates/spec/index.md): 요구 사항, Mermaid 흐름도, 인수 기준이 들어 있는 Markdown 명세서 템플릿입니다. 에이전트가 채우고, 여러분은 MarsDawn에서 검토하세요.
 - [순서도 템플릿](https://marsdawn.southern-light.dev/ko/templates/flowchart/index.md): Markdown으로 쓰는 Mermaid 순서도 템플릿으로, 다이어그램 아래에 단계를 풀어 씁니다. Mac에서 미리 보고 PDF로 내보내세요.
 - [회의록 템플릿](https://marsdawn.southern-light.dev/ko/templates/meeting-notes/index.md): 결정 사항과 담당자가 정해진 실행 항목을 정리하는 Markdown 회의록 템플릿입니다. 에이전트가 쓰고, 여러분은 MarsDawn에서 확인하세요.
+- [에이전트가 쓴 것을, 바뀐 줄에서 엽니다.](https://marsdawn.southern-light.dev/ko/claude-code-markdown-viewer/index.md): Claude Code 에이전트 스킬이 Mac에서 에이전트가 방금 쓴 Markdown을, 바뀐 줄에서 엽니다.
+- [파일 사이드바](https://marsdawn.southern-light.dev/ko/markdown-folder-viewer-mac/index.md): Mac에서 폴더를 열고, 파일 사이드바에서 Markdown, Claude Code 계획, PDF, JSON을 읽습니다.
 
 ## Using the CLI
 - [marsdawn for agents](https://marsdawn.southern-light.dev/cli/agents/index.md): commands, JSON output, exit codes and requirements, with examples that were run before publishing

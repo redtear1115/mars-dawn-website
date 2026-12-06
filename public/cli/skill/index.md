@@ -1,5 +1,7 @@
 # Let your agent show you what it wrote, and make the PDF.
 
+Want to know what it is for first? See [Let the agent open what it wrote](/claude-code-markdown-viewer/).
+
 This skill is one Markdown file. It teaches a coding agent to open a document it wrote in MarsDawn for you to review, and to install `marsdawn`, check that it works, export a document to PDF and read the result.
 
 **One Markdown file, at `~/.claude/skills/marsdawn/SKILL.md`.** With it your agent installs `marsdawn`, exports to PDF and reads the JSON result, and it still asks before it runs anything.

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6812925073">
+<script>window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+try {
+  if (localStorage.getItem('md-consent') === 'accepted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+  }
+} catch (e) {}</script>
+<script>(function(w,d,s,l,i){
+  var mdInternal = false;
+  try {
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  } catch (e) {}
+  if (mdInternal || w.location.hostname !== 'marsdawn.southern-light.dev' || w.navigator.webdriver === true) return;
+  w[l] = w[l] || [];
+  w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac 上的 Markdown 文件夹浏览 · MarsDawn</title>
+<meta name="description" content="在边栏浏览文件夹里的 Markdown、PDF 和 JSON。Claude Code 计划最新的在最上面。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="en" href="https://marsdawn.southern-light.dev/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="zh-Hant" href="https://marsdawn.southern-light.dev/zh-hant/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="zh-Hans" href="https://marsdawn.southern-light.dev/zh-hans/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="ja" href="https://marsdawn.southern-light.dev/ja/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="de" href="https://marsdawn.southern-light.dev/de/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="fr" href="https://marsdawn.southern-light.dev/fr/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="es" href="https://marsdawn.southern-light.dev/es/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="ko" href="https://marsdawn.southern-light.dev/ko/markdown-folder-viewer-mac/">
+<link rel="alternate" hreflang="x-default" href="https://marsdawn.southern-light.dev/markdown-folder-viewer-mac/">
+<link rel="canonical" href="https://marsdawn.southern-light.dev/zh-hans/markdown-folder-viewer-mac/">
+<link rel="alternate" type="text/markdown" href="/zh-hans/markdown-folder-viewer-mac/index.md">
+<meta property="og:title" content="Mac 上的 Markdown 文件夹浏览 · MarsDawn">
+<meta property="og:description" content="在边栏浏览文件夹里的 Markdown、PDF 和 JSON。Claude Code 计划最新的在最上面。">
+<meta property="og:url" content="https://marsdawn.southern-light.dev/zh-hans/markdown-folder-viewer-mac/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MarsDawn. Claim the map. Read the dawn. Markdown for humans who steer agentic work.">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MarsDawn", "item": "https://marsdawn.southern-light.dev/zh-hans/"}, {"@type": "ListItem", "position": 2, "name": "Mac 上的 Markdown 文件夹浏览", "item": "https://marsdawn.southern-light.dev/zh-hans/markdown-folder-viewer-mac/"}]}</script>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到内容</a>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="/zh-hans/" aria-label="MarsDawn 首页">
+    <img src="/assets/icon-192.png" alt="" width="40" height="40">
+    <strong>MarsDawn</strong>
+  </a>
+  <nav class="site-nav" aria-label="主导航">
+    <ul class="site-nav-wide">
+      <li><a href="/zh-hans/features/">功能</a></li>
+      <li><a href="/zh-hans/cli/">代理</a></li>
+      <li><a href="/zh-hans/themes/">主题</a></li>
+      <li><a href="/zh-hans/vs/">比较</a></li>
+      <li><a href="/zh-hans/support/">支持</a></li>
+    </ul>
+    <details class="site-nav-narrow">
+      <summary>菜单</summary>
+      <ul>
+        <li><a href="/zh-hans/features/">功能</a></li>
+        <li><a href="/zh-hans/cli/">代理</a></li>
+        <li><a href="/zh-hans/themes/">主题</a></li>
+        <li><a href="/zh-hans/vs/">比较</a></li>
+        <li><a href="/zh-hans/support/">支持</a></li>
+      </ul>
+    </details>
+  </nav>
+  <nav class="lang" aria-label="语言">
+  <div class="lang-wide">
+    <ul>
+      <li><a href="/markdown-folder-viewer-mac/" hreflang="en" lang="en">English</a></li>
+      <li><a href="/zh-hant/markdown-folder-viewer-mac/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+      <li><a href="/ja/markdown-folder-viewer-mac/" hreflang="ja" lang="ja">日本語</a></li>
+      <li><a href="/zh-hans/markdown-folder-viewer-mac/" hreflang="zh-Hans" aria-current="true" lang="zh-Hans">简体中文</a></li>
+    </ul>
+    <details class="lang-more">
+      <summary>更多</summary>
+      <ul>
+        <li><a href="/de/markdown-folder-viewer-mac/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/markdown-folder-viewer-mac/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/markdown-folder-viewer-mac/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/markdown-folder-viewer-mac/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </details>
+  </div>
+  <details class="lang-narrow">
+    <summary>简中</summary>
+    <div class="lang-panel">
+      <ul>
+        <li><a href="/markdown-folder-viewer-mac/" hreflang="en" lang="en">English</a></li>
+        <li><a href="/zh-hant/markdown-folder-viewer-mac/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+        <li><a href="/ja/markdown-folder-viewer-mac/" hreflang="ja" lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/markdown-folder-viewer-mac/" hreflang="zh-Hans" aria-current="true" lang="zh-Hans">简体中文</a></li>
+      </ul>
+      <hr class="lang-sep">
+      <ul>
+        <li><a href="/de/markdown-folder-viewer-mac/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/markdown-folder-viewer-mac/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/markdown-folder-viewer-mac/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/markdown-folder-viewer-mac/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </div>
+  </details>
+  </nav>
+</header>
+<main id="main">
+<section class="intro">
+<h1>把代理的工作文件夹放在手边。</h1>
+<p>在 Mac 上打开文件夹，Markdown、计划、PDF 和 JSON 列在边栏，点按一下就读。</p>
+</section>
+<figure class="shot"><div class="shot-frame"><div class="shot-canvas"><img src="/assets/screens/feature-f1-en-2880.png" srcset="/assets/screens/feature-f1-en-800.png 800w, /assets/screens/feature-f1-en-2880.png 2880w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)" width="2880" height="1800" alt="“文件”边栏列出 Markdown、PDF 和 JSON，上方是分支名，右边是预览。"></div></div></figure>
+<h2 id="open-a-folder">打开文件夹</h2>
+<p>选取“文件 ▸ 打开文件夹…”（⇧⌘O），文件夹里的文件就列在边栏的“文件”标签。另一个标签是“大纲”。“显示 ▸ 显示边栏”（⌃⌘S）可显示或隐藏。最多 10 个，包含暂时无法使用的，在“设置 ▸ 文件夹”管理。</p>
+<h2 id="new-files-show-up-on-their-own">新文件自己出现</h2>
+<p>代理写入时，新文件会自己出现，不用重新载入。文件夹是 git 检出时，清单上方会显示分支，或标出这是工作树。</p>
+<figure class="tpl-shot"><img src="/assets/screens/feature-f2-en-660.png" width="660" height="320" alt="文件清单上方的分支或工作树标示。" loading="lazy"></figure>
+<h2 id="see-only-the-files-you-want">只看你要的文件</h2>
+<p>用“排序方式”按“名称”或“修改日期”排列。每个文件夹可以分开设置“仅显示 MarsDawn 能打开的文件”：Markdown、txt、PDF、HTML、JSON 和 YAML。</p>
+<figure class="shot"><div class="shot-frame"><div class="shot-canvas"><img src="/assets/screens/feature-f3-en-2880.png" srcset="/assets/screens/feature-f3-en-800.png 800w, /assets/screens/feature-f3-en-2880.png 2880w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)" width="2880" height="1800" alt="“排序方式”菜单，有“名称”和“修改日期”。" loading="lazy"></div></div></figure>
+<h2 id="claude-code-plans">Claude Code 计划</h2>
+<p>选取“文件 ▸ 添加 Claude Code 计划…”，把 Claude Code 存计划的文件夹加进边栏，最新的在最上面。审法另见<a href="/zh-hans/reviewing-agent-plans/">五分钟审完一份代理计划</a>。</p>
+<h2 id="between-this-and-finder">和访达之间</h2>
+<p>把文件拖到访达就是拷贝。辅助点按可“在访达中显示”或“拷贝路径”。点按预览里的 Markdown 链接会打开那个文件。它不在边栏的文件夹里时，MarsDawn 会先请你加入，然后再点按一次。</p>
+<h2 id="what-it-doesn-t-do">它不做的事</h2>
+<ul>
+<li>不能在边栏新增、改名或删除文件。请用访达。</li>
+<li>不会上传这个文件夹。</li>
+</ul>
+<h2 id="next">接下来</h2>
+<ul>
+<li><a href="/zh-hans/reviewing-agent-plans/">五分钟审完一份代理计划</a></li>
+<li><a href="/zh-hans/claude-code-markdown-viewer/">代理技能</a></li>
+<li><a href="/zh-hans/features/">所有功能</a></li>
+</ul>
+</main>
+<footer class="footer">
+  <nav class="footer-nav" aria-label="网站导航">
+    <h2 class="footer-nav-title">网站导航</h2>
+    <section aria-labelledby="footer-product">
+      <h3 id="footer-product">产品</h3>
+      <ul>
+        <li><a href="/zh-hans/features/">功能一览</a></li>
+        <li><a href="/zh-hans/quicklook/">Markdown 快速查看</a></li>
+        <li><a href="/zh-hans/native/">为 Mac 而做</a></li>
+        <li><a href="/zh-hans/pdf/">打印与 PDF</a></li>
+        <li><a href="/zh-hans/limits/">MarsDawn 做不到的事</a></li>
+        <li><a href="/zh-hans/pay-once/">免费试用，买一次就好</a></li>
+        <li><a href="/zh-hans/yours/">你写的内容留在你的 Mac 上</a></li>
+        <li><a href="/zh-hans/changelog/">更新记录</a></li>
+        <li><a href="/zh-hans/roadmap/">路线图</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-agents">
+      <h3 id="footer-agents">代理与命令行</h3>
+      <ul>
+        <li><a href="/zh-hans/cli/">命令行工具</a></li>
+        <li><a href="/zh-hans/cli/agents/">给 AI 代理的 marsdawn 参考</a></li>
+        <li><a href="/zh-hans/cli/mcp/">MCP 服务器</a></li>
+        <li><a href="/zh-hans/cli/skill/">给代理的 skill</a></li>
+        <li><a href="/zh-hans/agent-transparency/">代理的透明</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-guides">
+      <h3 id="footer-guides">教学</h3>
+      <ul>
+        <li><a href="/zh-hans/view-markdown-on-mac/">Mac 上怎么打开 md 文件</a></li>
+        <li><a href="/zh-hans/markdown-to-pdf/">Markdown 转 PDF</a></li>
+        <li><a href="/zh-hans/mermaid-preview-mac/">在 Mac 上预览 Mermaid</a></li>
+        <li><a href="/zh-hans/reading-agent-output/">读懂代理交回来的 Markdown</a></li>
+        <li><a href="/zh-hans/reviewing-ai-output/">为什么 AI 写的东西还是需要人读过</a></li>
+        <li><a href="/zh-hans/reviewing-agent-plans/">审代理计划</a></li>
+        <li><a href="/zh-hans/token-efficient-review/">节省 token 的审阅方式</a></li>
+        <li><a href="/zh-hans/sharing-exported-pdfs/">分享导出的 PDF</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-compare">
+      <h3 id="footer-compare">比较</h3>
+      <ul>
+        <li><a href="/zh-hans/vs/">MarsDawn 对比：VS Code 预览、Obsidian、QLMarkdown、LynxOffice</a></li>
+        <li><a href="/zh-hans/vs/macmd-viewer/">MacMD Viewer 对比 MarsDawn</a></li>
+        <li><a href="/zh-hans/vs/markdown-preview-tools/">在别处看 Markdown，对比 MarsDawn</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-themes">
+      <h3 id="footer-themes">主题</h3>
+      <ul>
+        <li><a href="/zh-hans/themes/">主题</a></li>
+        <li><a href="/zh-hans/themes/gallery/">主题图库</a></li>
+        <li><a href="/zh-hans/themes/new/">打造一个主题</a></li>
+        <li><a href="/zh-hans/themes/agents/">和代理一起做主题</a></li>
+        <li><a href="/zh-hans/templates/">模板</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-support">
+      <h3 id="footer-support">支持与法律</h3>
+      <ul>
+        <li><a href="/zh-hans/support/">支持</a></li>
+        <li><a href="/zh-hans/privacy/">隐私政策</a></li>
+        <li><button type="button" id="consent-settings-link" class="footer-link-btn">Cookie 设置</button></li>
+      </ul>
+    </section>
+  </nav>
+  <p class="footer-meta"><span>Markdown 的新黎明。</span> <span>MarsDawn 已在 <a href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-markdown-folder-viewer-mac&amp;mt=8">Mac App Store</a> 上架。</span> <span class="footer-origin">© 2026 · MADE IN TAIWAN</span></p>
+  <p class="footer-legal">Apple、Apple 标志、Mac、iPhone、iPad 和 iCloud 是 Apple Inc. 在美国和其他国家和地区注册的商标。App Store 和 Mac App Store 是 Apple Inc. 的服务商标。</p>
+</footer>
+</div>
+<div id="consent-banner" class="consent-banner" role="region" aria-label="Cookie 同意设置" hidden>
+  <p>本站使用分析用 cookie，点击“接受”前不会启用。</p>
+  <div class="consent-actions">
+    <button type="button" id="consent-decline" class="consent-btn">拒绝</button>
+    <button type="button" id="consent-accept" class="consent-btn">接受</button>
+  </div>
+</div>
+</body>
+</html>
