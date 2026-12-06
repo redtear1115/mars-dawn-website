@@ -2770,12 +2770,17 @@ BRAINSTORM_PAGES = {
 <ul>
   <li><strong>Long files:</strong> the Outline tab in the sidebar (&#8963;&#8984;S) lists the headings. Click one and both panes jump there.</li>
   <li><strong>Diagrams and math:</strong> Mermaid and KaTeX are drawn in the preview beside the source (&#8984;2), and the two panes scroll together.</li>
-  <li><strong>Rewritten while you read:</strong> when the agent rewrites the file, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own.</li>
+  <li><strong>Rewritten while you read:</strong> when the agent rewrites the file, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own. If you have unsaved edits, see the next section.</li>
   <li><strong>Several files:</strong> open the agent's folder with File &#9656; Open Folder&#8230; (&#8679;&#8984;O). New files show up in the Files tab within about a second, and for a git checkout the header names the branch or worktree.</li>
   <li><strong>Exact feedback:</strong> Edit &#9656; Copy Reference (&#8997;&#8984;C) copies your place as <code>docs/plan.md:42</code>. Copy for AI (&#8963;&#8997;&#8984;C) adds the selected text under it. Paste either into the agent's chat.</li>
 </ul>
 <p>Two more for the loop: an agent can run <code>marsdawn open plan.md:42</code> to open the file in MarsDawn at line 42, the line it wants you to see first, and a reviewed file exports to PDF from the app or with the free <code>marsdawn export</code> command.</p>
 <p>MarsDawn has no AI model inside. It won't summarize the plan, grade it or tell you what's wrong. You do the reading; it keeps a long, changing file readable and lets you point at the exact line.</p>
+
+<h2>The agent changed the file, but the viewer didn&#8217;t update</h2>
+<p>You already have the Markdown file open. You ask Claude Code, or another agent, to change it. If the file gets overwritten, or replaced by a temporary file renamed over it, MarsDawn on the Mac live-reloads it: no manual refresh, in about half a second.</p>
+<p>With the source and the preview side by side, both switch to the new text. If you haven&#8217;t edited the file since opening it, MarsDawn shows no dialog and no banner.</p>
+<p>With unsaved edits, there is still no dialog. The view switches to the version on disk. A banner appears at the top: &#8220;Another app/agent changed this file. Your previous text was kept.&#8221; Even if you press &#8984;S first, &#8984;Z brings the text you had back on screen, including the line you had not saved.</p>
 
 <h2>Review an agent's plan in five minutes</h2>
 <p>This works in any editor.</p>
@@ -2841,12 +2846,17 @@ BRAINSTORM_PAGES = {
 <ul>
   <li><strong>檔案很長：</strong>側邊欄（&#8963;&#8984;S）的「大綱」分頁列出所有標題，點一下，兩邊窗格都會跳過去。</li>
   <li><strong>圖表和數學式：</strong>Mermaid 和 KaTeX 直接畫在預覽裡，和原始碼並排（&#8984;2），兩邊一起捲動。</li>
-  <li><strong>讀到一半被改寫：</strong>agent 改寫檔案時，MarsDawn 會重新載入，停在你原本讀到的位置，前提是你自己沒有未儲存的修改。</li>
+  <li><strong>讀到一半被改寫：</strong>agent 改寫檔案時，MarsDawn 會重新載入，停在你原本讀到的位置，前提是你自己沒有未儲存的修改。有未儲存的修改時，見下一節。</li>
   <li><strong>好幾個檔案：</strong>用「檔案 &#9656; 打開資料夾&#8943;」（&#8679;&#8984;O）打開 agent 工作的資料夾，新檔案大約一秒內就會出現在「檔案」分頁；如果是 git 檢出，清單上方會標出分支或工作樹。</li>
   <li><strong>回饋要準：</strong>「編輯 &#9656; 拷貝引用」（&#8997;&#8984;C）把目前位置拷貝成 <code>docs/plan.md:42</code>，「拷貝給 AI」（&#8963;&#8997;&#8984;C）會在下面附上你選取的文字，直接貼給 agent 就好。</li>
 </ul>
 <p>另外兩件事也和這個循環有關：agent 可以執行 <code>marsdawn open plan.md:42</code>，在 MarsDawn 裡幫你打開檔案，直接停在第 42 行，也就是它想先讓你看的那一行；審完的檔案可以從 app 輸出 PDF，也可以用免費的 <code>marsdawn export</code> 指令。</p>
 <p>MarsDawn 裡沒有 AI 模型。它不會幫你摘要計畫、打分數，也不會告訴你哪裡錯了。讀的人是你，它負責讓又長又會變的檔案保持好讀，讓你能準確指出是哪一行。</p>
+
+<h2>agent 改了檔案，檢視器沒更新</h2>
+<p>Markdown 檔已經開著。你請 Claude Code 或其他 agent 改它。如果檔案是被直接覆寫，或先寫暫存檔、再改名取代原檔，在 Mac 上 MarsDawn 會自己重新載入，不用手動重新整理，大約半秒內完成。</p>
+<p>原始碼和預覽並排時，兩邊都會換成新的內容。開檔之後你自己沒有改過內容的話，不會跳出對話框，也不會出現橫幅。</p>
+<p>你有未儲存的修改時，不會跳出對話框。畫面換成磁碟上的版本。畫面上方出現一條橫幅：「另一個 App/Agent 更改了這個檔案。先前的內容已保留。」就算先按了 &#8984;S，再按 &#8984;Z，你剛才的文字仍會回到畫面上，包含原本沒儲存的那一行。</p>
 
 <h2>五分鐘審完一份 agent 計畫</h2>
 <p>用什麼編輯器都適用。</p>

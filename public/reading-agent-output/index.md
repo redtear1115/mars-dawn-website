@@ -23,13 +23,21 @@ The file is long, and the part that matters is rarely near the top. It has Merma
 
 - **Long files:** the Outline tab in the sidebar (⌃⌘S) lists the headings. Click one and both panes jump there.
 - **Diagrams and math:** Mermaid and KaTeX are drawn in the preview beside the source (⌘2), and the two panes scroll together.
-- **Rewritten while you read:** when the agent rewrites the file, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own.
+- **Rewritten while you read:** when the agent rewrites the file, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own. If you have unsaved edits, see the next section.
 - **Several files:** open the agent's folder with File ▸ Open Folder… (⇧⌘O). New files show up in the Files tab within about a second, and for a git checkout the header names the branch or worktree.
 - **Exact feedback:** Edit ▸ Copy Reference (⌥⌘C) copies your place as `docs/plan.md:42`. [Copy for AI](/copy-for-ai/) (⌃⌥⌘C) adds the selected text under it. Paste either into the agent's chat.
 
 Two more for the loop: an agent can run `marsdawn open plan.md:42` to open the file in MarsDawn at line 42, the line it wants you to see first, and a reviewed file exports to PDF from the app or with the free `marsdawn export` command.
 
 MarsDawn has no AI model inside. It won't summarize the plan, grade it or tell you what's wrong. You do the reading; it keeps a long, changing file readable and lets you point at the exact line.
+
+## The agent changed the file, but the viewer didn’t update
+
+You already have the Markdown file open. You ask Claude Code, or another agent, to change it. If the file gets overwritten, or replaced by a temporary file renamed over it, MarsDawn on the Mac live-reloads it: no manual refresh, in about half a second.
+
+With the source and the preview side by side, both switch to the new text. If you haven’t edited the file since opening it, MarsDawn shows no dialog and no banner.
+
+With unsaved edits, there is still no dialog. The view switches to the version on disk. A banner appears at the top: “Another app/agent changed this file. Your previous text was kept.” Even if you press ⌘S first, ⌘Z brings the text you had back on screen, including the line you had not saved.
 
 ## Review an agent's plan in five minutes
 

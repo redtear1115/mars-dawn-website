@@ -155,12 +155,17 @@ try {
 <ul>
   <li><strong>Fichiers longs :</strong> l’onglet Plan de la barre latérale (&#8963;&#8984;S) liste les titres. Cliquez sur l’un d’eux et les deux volets y sautent.</li>
   <li><strong>Diagrammes et maths :</strong> Mermaid et KaTeX sont dessinés dans l’aperçu à côté de la source (&#8984;2), et les deux volets défilent ensemble.</li>
-  <li><strong>Réécrit pendant que vous lisez :</strong> quand l’agent réécrit le fichier, MarsDawn le recharge et garde votre position, tant que vous n’avez pas de modifications non enregistrées.</li>
+  <li><strong>Réécrit pendant que vous lisez&nbsp;:</strong> quand l&#8217;agent réécrit le fichier, MarsDawn le recharge et garde votre position, tant que vous n&#8217;avez pas de modifications non enregistrées. Consultez la section suivante.</li>
   <li><strong>Plusieurs fichiers :</strong> ouvrez le dossier de l’agent avec Fichier &#9656; Ouvrir un dossier&#8230; (&#8679;&#8984;O). Les nouveaux fichiers apparaissent dans l’onglet Fichiers en une seconde environ, et pour un checkout git, l’en-tête indique la branche ou le worktree.</li>
   <li><strong>Un retour précis :</strong> Édition &#9656; Copier la référence (&#8997;&#8984;C) copie votre position sous la forme <code>docs/plan.md:42</code>. <a href="/fr/copy-for-ai/">Copier pour l’IA</a> (&#8963;&#8997;&#8984;C) ajoute le texte sélectionné en dessous. Collez l’un ou l’autre dans la conversation avec l’agent.</li>
 </ul>
 <p>Deux de plus pour la boucle : un agent peut lancer <code>marsdawn open plan.md:42</code> pour ouvrir le fichier dans MarsDawn à la ligne 42, celle qu’il veut vous montrer en premier, et un fichier relu s’exporte en PDF depuis l’app ou avec la commande gratuite <code>marsdawn export</code>.</p>
 <p>MarsDawn n’embarque aucun modèle d’IA. Il ne résume pas le plan, ne le note pas et ne vous dit pas ce qui ne va pas. C’est vous qui lisez ; il garde lisible un fichier long qui change, et vous permet de désigner la ligne exacte.</p>
+
+<h2 id="the-agent-changed-the-file-but-the-viewer-didn-8217-t-update">L&#8217;agent a modifié le fichier, mais la visionneuse ne s&#8217;est pas mise à jour</h2>
+<p>Le fichier Markdown est déjà ouvert. Vous demandez à Claude Code, ou à un autre agent, de le modifier. Si le fichier est écrasé, ou si un fichier temporaire est renommé par-dessus l&#8217;original, MarsDawn sur Mac le recharge de lui-même&nbsp;: sans actualisation manuelle, en environ une demi-seconde.</p>
+<p>Quand la source et l&#8217;aperçu sont côte à côte, les deux passent au nouveau texte. Si vous n&#8217;avez pas modifié le fichier depuis que vous l&#8217;avez ouvert, MarsDawn n&#8217;affiche ni dialogue ni bannière.</p>
+<p>S&#8217;il y a des modifications non enregistrées, il n&#8217;y a toujours pas de dialogue. L&#8217;affichage passe à la version sur le disque. Une bannière apparaît en haut&nbsp;: «&nbsp;Une autre app ou un agent a modifié ce fichier. Votre texte précédent a été conservé.&nbsp;» Même si vous appuyez d&#8217;abord sur &#8984;S, &#8984;Z ramène à l&#8217;écran le texte que vous aviez, y compris la ligne que vous n&#8217;aviez pas enregistrée.</p>
 
 <h2 id="review-an-agent-s-plan-in-five-minutes">Relire le plan d’un agent en cinq minutes</h2>
 <p>Cela marche dans n’importe quel éditeur.</p>
