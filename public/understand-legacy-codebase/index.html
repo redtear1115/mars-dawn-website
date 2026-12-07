@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6812925073">
+<script>window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+try {
+  if (localStorage.getItem('md-consent') === 'accepted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+  }
+} catch (e) {}</script>
+<script>(function(w,d,s,l,i){
+  var mdInternal = false;
+  try {
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  } catch (e) {}
+  if (mdInternal || w.location.hostname !== 'marsdawn.southern-light.dev' || w.navigator.webdriver === true) return;
+  w[l] = w[l] || [];
+  w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understand a legacy codebase with an AI agent: map it first · MarsDawn</title>
+<meta name="description" content="Before your AI agent touches old code, have it write a tour in Markdown with a Mermaid flowchart. A prompt to copy, a sample, and how to check it.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="en" href="https://marsdawn.southern-light.dev/understand-legacy-codebase/">
+<link rel="alternate" hreflang="zh-Hant" href="https://marsdawn.southern-light.dev/zh-hant/understand-legacy-codebase/">
+<link rel="alternate" hreflang="zh-Hans" href="https://marsdawn.southern-light.dev/zh-hans/understand-legacy-codebase/">
+<link rel="alternate" hreflang="ja" href="https://marsdawn.southern-light.dev/ja/understand-legacy-codebase/">
+<link rel="alternate" hreflang="de" href="https://marsdawn.southern-light.dev/de/understand-legacy-codebase/">
+<link rel="alternate" hreflang="fr" href="https://marsdawn.southern-light.dev/fr/understand-legacy-codebase/">
+<link rel="alternate" hreflang="es" href="https://marsdawn.southern-light.dev/es/understand-legacy-codebase/">
+<link rel="alternate" hreflang="ko" href="https://marsdawn.southern-light.dev/ko/understand-legacy-codebase/">
+<link rel="alternate" hreflang="x-default" href="https://marsdawn.southern-light.dev/understand-legacy-codebase/">
+<link rel="canonical" href="https://marsdawn.southern-light.dev/understand-legacy-codebase/">
+<link rel="alternate" type="text/markdown" href="/understand-legacy-codebase/index.md">
+<meta property="og:title" content="Understand a legacy codebase with an AI agent: map it first · MarsDawn">
+<meta property="og:description" content="Before your AI agent touches old code, have it write a tour in Markdown with a Mermaid flowchart. A prompt to copy, a sample, and how to check it.">
+<meta property="og:url" content="https://marsdawn.southern-light.dev/understand-legacy-codebase/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MarsDawn. Claim the map. Read the dawn. Markdown for humans who steer agentic work.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MarsDawn", "item": "https://marsdawn.southern-light.dev/"}, {"@type": "ListItem", "position": 2, "name": "Understand a legacy codebase with an AI agent", "item": "https://marsdawn.southern-light.dev/understand-legacy-codebase/"}]}</script>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="/" aria-label="MarsDawn home">
+    <img src="/assets/icon-192.png" alt="" width="40" height="40">
+    <strong>MarsDawn</strong>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul class="site-nav-wide">
+      <li><a href="/features/">Features</a></li>
+      <li><a href="/cli/">For agents</a></li>
+      <li><a href="/themes/">Themes</a></li>
+      <li><a href="/vs/">Compare</a></li>
+      <li><a href="/support/">Support</a></li>
+    </ul>
+    <details class="site-nav-narrow">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="/features/">Features</a></li>
+        <li><a href="/cli/">For agents</a></li>
+        <li><a href="/themes/">Themes</a></li>
+        <li><a href="/vs/">Compare</a></li>
+        <li><a href="/support/">Support</a></li>
+      </ul>
+    </details>
+  </nav>
+  <nav class="lang" aria-label="Language">
+  <div class="lang-wide">
+    <ul>
+      <li><a href="/understand-legacy-codebase/" hreflang="en" aria-current="true" lang="en">English</a></li>
+      <li><a href="/zh-hant/understand-legacy-codebase/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+      <li><a href="/ja/understand-legacy-codebase/" hreflang="ja" lang="ja">日本語</a></li>
+      <li><a href="/zh-hans/understand-legacy-codebase/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+    </ul>
+    <details class="lang-more">
+      <summary>More</summary>
+      <ul>
+        <li><a href="/de/understand-legacy-codebase/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/understand-legacy-codebase/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/understand-legacy-codebase/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/understand-legacy-codebase/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </details>
+  </div>
+  <details class="lang-narrow">
+    <summary>EN</summary>
+    <div class="lang-panel">
+      <ul>
+        <li><a href="/understand-legacy-codebase/" hreflang="en" aria-current="true" lang="en">English</a></li>
+        <li><a href="/zh-hant/understand-legacy-codebase/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+        <li><a href="/ja/understand-legacy-codebase/" hreflang="ja" lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/understand-legacy-codebase/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+      </ul>
+      <hr class="lang-sep">
+      <ul>
+        <li><a href="/de/understand-legacy-codebase/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/understand-legacy-codebase/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/understand-legacy-codebase/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/understand-legacy-codebase/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </div>
+  </details>
+  </nav>
+</header>
+<main id="main">
+<section class="intro">
+  <h1>Inherited an old codebase? Get a map before any changes.</h1>
+  <p>Taking over an old project, someone else's or your own from years ago? Don't start by asking your agent to fix things. Ask it for a tour first: entry points, main modules, one path through the data, danger spots and what it isn't sure about, in one Markdown file with a Mermaid flowchart. Then check that tour against the code.</p>
+</section>
+<h2 id="before-the-first-prompt">Before the first prompt</h2>
+<ul>
+  <li>If the project has a <code>CLAUDE.md</code> or <code>AGENTS.md</code>, open it first. Claude Code reads <code>CLAUDE.md</code> at the start of every session and Codex reads <code>AGENTS.md</code> before doing any work, so an old instruction can send your agent somewhere you didn't expect.</li>
+  <li>If the project is in git, run <code>git status</code> and note what's already changed.</li>
+</ul>
+<h2 id="1-ask-for-a-tour-not-a-change">1. Ask for a tour, not a change</h2>
+<pre tabindex="0" role="region" aria-labelledby="1-ask-for-a-tour-not-a-change"><code>I'm taking over this project. Don't edit, move or delete any file, and don't install anything. Don't run the app, tests or scripts without asking me first. The only file you write is TOUR.md.
+
+Read the code and write TOUR.md with these sections:
+
+1. What it does: three lines at most.
+2. Entry points: every place execution starts (servers, CLI commands, cron jobs, queue workers), each with its location and function name.
+3. Main modules: one row each: path, what it's for, what calls it.
+4. One path, end to end: pick the most important entry point and follow it step by step, from input to stored result. Each step gives its location and function.
+5. A Mermaid flowchart of that path: one node per step, numbered like the list above. Put every label in double quotes. Draw inferred links as dashed arrows.
+6. Danger spots: code that deletes, migrates, sends or pays; shared global state; anything important with no tests.
+7. Not sure: every guess, every call you couldn't follow, and every part you didn't read.
+
+Write every location as `path:line` in backticks. Don't cite a line you haven't opened. Mark each claim (read) if you opened the code, (inferred) if it comes from names, comments or docs, or (unknown). Where comments or the README disagree with the code, say so. Don't copy keys, passwords or personal data into the file.</code></pre>
+<p>On a big project, ask for one folder or one path at a time. A shorter tour is one you can finish checking.</p>
+<h2 id="what-you-should-get-back">What you should get back</h2>
+<p>A made-up shop backend:</p>
+<pre tabindex="0" role="region" aria-labelledby="what-you-should-get-back"><code># Tour: shop-backend
+
+## What it does
+
+Takes orders from the web shop, charges the card and emails a receipt.
+
+## Entry points
+
+- `server.js:12` `start()`: starts the HTTP server. (read)
+- `jobs/receipts.js:8` `run()`: emails receipts for orders that don't have one yet. (read)
+
+## Main modules
+
+| Path | What it's for | Called by |
+|---|---|---|
+| `routes/orders.js` | Checks the request, then calls checkout | `server.js` (read) |
+| `services/checkout.js` | Prices the cart, charges the card, saves the order | `routes/orders.js` (read) |
+| `db/orders.js` | Reads and writes the orders table | checkout, receipts job (read) |
+
+## One path: placing an order
+
+1. `routes/orders.js:21` `createOrder()` checks the request body. (read)
+2. `services/checkout.js:14` `priceCart()` adds up the total. (read)
+3. `services/checkout.js:40` `charge()` calls the payment provider. A declined card gets a 402. (read)
+4. `db/orders.js:9` `insertOrder()` saves the order. (read)
+5. `jobs/receipts.js:8` `run()` picks it up later and emails the receipt. (inferred: both use the `receipt_sent` column, and I found no direct call)
+
+## Flowchart
+
+```mermaid
+flowchart TD
+    S1["1. createOrder()&lt;br/&gt;routes/orders.js:21"] --&gt; S2["2. priceCart()&lt;br/&gt;services/checkout.js:14"]
+    S2 --&gt; S3["3. charge()&lt;br/&gt;services/checkout.js:40"]
+    S3 --&gt;|"paid"| S4["4. insertOrder()&lt;br/&gt;db/orders.js:9"]
+    S3 --&gt;|"declined"| E["Return 402"]
+    S4 -.-&gt;|"inferred"| S5["5. run()&lt;br/&gt;jobs/receipts.js:8"]
+```
+
+## Danger spots
+
+- `services/checkout.js:40`: charges the card before the order is saved. If the save fails, the customer has paid and there is no order. (read)
+- `jobs/receipts.js:8`: sends email to real customers. (read)
+- I found no tests for `services/checkout.js`. (read)
+
+## Not sure
+
+- What runs `jobs/receipts.js`, and how often. There is no crontab in the repo. (unknown)
+- I didn't read `admin/`. (unknown)</code></pre>
+<figure class="shot">
+  <div class="shot-frame"><div class="shot-canvas">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="/assets/screens/tour-en-dark-800.png 800w, /assets/screens/tour-en-dark-2360.png 2360w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)">
+      <img src="/assets/screens/tour-en-2360.png" srcset="/assets/screens/tour-en-800.png 800w, /assets/screens/tour-en-2360.png 2360w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)" width="2360" height="1688" loading="lazy" alt="MarsDawn on a Mac with TOUR.md open, Markdown source on the left and the drawn order flowchart on the right.">
+    </picture>
+  </div></div>
+</figure>
+<p>Any viewer that draws Mermaid will do. On a Mac, MarsDawn can show the source and the drawn flowchart side by side (⌘2), and when a diagram won't draw, the preview shows <a href="/mermaid-preview-mac/">Mermaid's error message</a>.</p>
+<p>One thing that stops a chart from drawing is parentheses in an unquoted label: <code>A[createOrder()]</code> fails, <code>A["createOrder()"]</code> works. To start a flowchart of your own, use the <a href="/templates/flowchart/">flowchart template</a>.</p>
+<h2 id="2-check-it-against-the-code">2. Check it against the code</h2>
+<ol>
+  <li>In git: run <code>git status</code> again. The only new thing should be <code>TOUR.md</code>.</li>
+  <li>Read "Not sure" first. That's where the map is blank.</li>
+  <li>Print every line the tour cites (from the project root, in a Unix shell):</li>
+</ol>
+<pre tabindex="0" role="region" aria-labelledby="2-check-it-against-the-code"><code>grep -oE '`[^` ]+:[0-9]+`' TOUR.md | tr -d '`' | sort -u | while IFS=: read -r f n; do printf '%s:%s  %s\n' "$f" "$n" "$(sed -n "${n}p" "$f")"; done</code></pre>
+<p>A missing file, a blank line or a line that doesn't match the claim means that section is unchecked. Have the agent redo it.</p>
+<ol start="4">
+  <li>Walk the one path in the source, in order. Does each step really lead to the next? Are branches or error returns missing? Search for other callers: <code>grep -rn "priceCart" .</code></li>
+  <li>Look at the flowchart. For every solid arrow, you should be able to point to the line that makes that step happen next. If you can't, treat it as a guess.</li>
+  <li>Once this path holds up, move to the next entry point. When you find a mistake, have the agent fix <code>TOUR.md</code>, so the copy you keep is the corrected one.</li>
+</ol>
+<h2 id="3-spot-the-guesses">3. Spot the guesses</h2>
+<p>"(read)" is the agent's own label, not proof, so spot-check those too. Look harder when you see:</p>
+<ul>
+  <li>A cited line that doesn't contain the function it names.</li>
+  <li>Words like "probably", "likely", "typically" or "should".</li>
+  <li>A description that only repeats the name: "<code>UserManager</code> manages users."</li>
+  <li>A tidy explanation with no line number.</li>
+  <li>Calls routed through event names, strings, reflection or config. Ask: "Which line makes this call?"</li>
+</ul>
+<h2 id="before-you-change-anything">Before you change anything</h2>
+<p>Once the tour matches the code, ask for a plan before any edit, and <a href="/reviewing-agent-plans/">review the plan</a> before it runs.</p>
+<h2 id="next">Next</h2>
+<ul>
+  <li>How to read what your agent writes: <a href="/reading-agent-output/">Reading what your agent hands back</a>.</li>
+  <li>Using Claude Code on a Mac: <a href="/claude-code-markdown-viewer/">Let the agent open what it wrote</a>.</li>
+</ul>
+</main>
+<footer class="footer">
+  <nav class="footer-nav" aria-label="Site navigation">
+    <h2 class="footer-nav-title">Site navigation</h2>
+    <section aria-labelledby="footer-product">
+      <h3 id="footer-product">Product</h3>
+      <ul>
+        <li><a href="/features/">Features</a></li>
+        <li><a href="/quicklook/">Quick Look for Markdown</a></li>
+        <li><a href="/native/">A Mac app</a></li>
+        <li><a href="/pdf/">Print &amp; PDF</a></li>
+        <li><a href="/limits/">What MarsDawn doesn't do</a></li>
+        <li><a href="/pay-once/">Try free, pay once</a></li>
+        <li><a href="/yours/">Your writing stays on your Mac</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/roadmap/">Roadmap</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-agents">
+      <h3 id="footer-agents">For agents &amp; CLI</h3>
+      <ul>
+        <li><a href="/cli/">Command Line</a></li>
+        <li><a href="/cli/agents/">marsdawn for agents</a></li>
+        <li><a href="/cli/mcp/">MCP server</a></li>
+        <li><a href="/cli/skill/">Agent skill</a></li>
+        <li><a href="/agent-transparency/">Agent transparency</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-guides">
+      <h3 id="footer-guides">Guides</h3>
+      <ul>
+        <li><a href="/view-markdown-on-mac/">How to open .md files on Mac</a></li>
+        <li><a href="/markdown-to-pdf/">Markdown to PDF</a></li>
+        <li><a href="/mermaid-preview-mac/">Mermaid preview on Mac</a></li>
+        <li><a href="/reading-agent-output/">Reading what your agent hands back</a></li>
+        <li><a href="/reviewing-ai-output/">Why AI output still needs a human reader</a></li>
+        <li><a href="/reviewing-agent-plans/">Reviewing an agent plan</a></li>
+        <li><a href="/token-efficient-review/">Token-efficient review</a></li>
+        <li><a href="/sharing-exported-pdfs/">Sharing exported PDFs</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-compare">
+      <h3 id="footer-compare">Compare</h3>
+      <ul>
+        <li><a href="/vs/">MarsDawn compared: VS Code preview, Obsidian, QLMarkdown, LynxOffice</a></li>
+        <li><a href="/vs/macmd-viewer/">MacMD Viewer vs. MarsDawn</a></li>
+        <li><a href="/vs/markdown-preview-tools/">Viewing Markdown elsewhere vs. MarsDawn</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-themes">
+      <h3 id="footer-themes">Themes</h3>
+      <ul>
+        <li><a href="/themes/">Themes</a></li>
+        <li><a href="/themes/gallery/">Theme gallery</a></li>
+        <li><a href="/themes/new/">Build a theme</a></li>
+        <li><a href="/themes/agents/">Make a theme with your agent</a></li>
+        <li><a href="/templates/">Templates</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-support">
+      <h3 id="footer-support">Support &amp; legal</h3>
+      <ul>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><button type="button" id="consent-settings-link" class="footer-link-btn">Cookie settings</button></li>
+      </ul>
+    </section>
+  </nav>
+  <p class="footer-meta"><span>A new dawn for Markdown.</span> <span>MarsDawn is on the <a href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-understand-legacy-codebase&amp;mt=8">Mac App Store</a>.</span> <span class="footer-origin">© 2026 · MADE IN TAIWAN</span></p>
+  <p class="footer-legal">Apple, the Apple logo, Mac, iPhone, iPad and iCloud are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store and Mac App Store are service marks of Apple Inc.</p>
+</footer>
+</div>
+<div id="consent-banner" class="consent-banner" role="region" aria-label="Cookie consent" hidden>
+  <p>We use analytics cookies. They stay off unless you accept.</p>
+  <div class="consent-actions">
+    <button type="button" id="consent-decline" class="consent-btn">Decline</button>
+    <button type="button" id="consent-accept" class="consent-btn">Accept</button>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6812925073">
+<script>window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+try {
+  if (localStorage.getItem('md-consent') === 'accepted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+  }
+} catch (e) {}</script>
+<script>(function(w,d,s,l,i){
+  var mdInternal = false;
+  try {
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  } catch (e) {}
+  if (mdInternal || w.location.hostname !== 'marsdawn.southern-light.dev' || w.navigator.webdriver === true) return;
+  w[l] = w[l] || [];
+  w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI エージェントでレガシーコードを理解する：まず地図を作る · MarsDawn</title>
+<meta name="description" content="AI エージェントに古いコードを触らせる前に、Mermaid フローチャートつきの案内書を Markdown で書かせる。コピーできるプロンプト、サンプル、確かめ方も。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="en" href="https://marsdawn.southern-light.dev/understand-legacy-codebase/">
+<link rel="alternate" hreflang="zh-Hant" href="https://marsdawn.southern-light.dev/zh-hant/understand-legacy-codebase/">
+<link rel="alternate" hreflang="zh-Hans" href="https://marsdawn.southern-light.dev/zh-hans/understand-legacy-codebase/">
+<link rel="alternate" hreflang="ja" href="https://marsdawn.southern-light.dev/ja/understand-legacy-codebase/">
+<link rel="alternate" hreflang="de" href="https://marsdawn.southern-light.dev/de/understand-legacy-codebase/">
+<link rel="alternate" hreflang="fr" href="https://marsdawn.southern-light.dev/fr/understand-legacy-codebase/">
+<link rel="alternate" hreflang="es" href="https://marsdawn.southern-light.dev/es/understand-legacy-codebase/">
+<link rel="alternate" hreflang="ko" href="https://marsdawn.southern-light.dev/ko/understand-legacy-codebase/">
+<link rel="alternate" hreflang="x-default" href="https://marsdawn.southern-light.dev/understand-legacy-codebase/">
+<link rel="canonical" href="https://marsdawn.southern-light.dev/ja/understand-legacy-codebase/">
+<link rel="alternate" type="text/markdown" href="/ja/understand-legacy-codebase/index.md">
+<meta property="og:title" content="AI エージェントでレガシーコードを理解する：まず地図を作る · MarsDawn">
+<meta property="og:description" content="AI エージェントに古いコードを触らせる前に、Mermaid フローチャートつきの案内書を Markdown で書かせる。コピーできるプロンプト、サンプル、確かめ方も。">
+<meta property="og:url" content="https://marsdawn.southern-light.dev/ja/understand-legacy-codebase/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MarsDawn. Claim the map. Read the dawn. Markdown for humans who steer agentic work.">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MarsDawn", "item": "https://marsdawn.southern-light.dev/ja/"}, {"@type": "ListItem", "position": 2, "name": "AI エージェントでレガシーコードを理解する", "item": "https://marsdawn.southern-light.dev/ja/understand-legacy-codebase/"}]}</script>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="/ja/" aria-label="MarsDawn ホーム">
+    <img src="/assets/icon-192.png" alt="" width="40" height="40">
+    <strong>MarsDawn</strong>
+  </a>
+  <nav class="site-nav" aria-label="メインナビゲーション">
+    <ul class="site-nav-wide">
+      <li><a href="/ja/features/">機能</a></li>
+      <li><a href="/ja/cli/">エージェント</a></li>
+      <li><a href="/ja/themes/">テーマ</a></li>
+      <li><a href="/ja/vs/">比較</a></li>
+      <li><a href="/ja/support/">サポート</a></li>
+    </ul>
+    <details class="site-nav-narrow">
+      <summary>メニュー</summary>
+      <ul>
+        <li><a href="/ja/features/">機能</a></li>
+        <li><a href="/ja/cli/">エージェント</a></li>
+        <li><a href="/ja/themes/">テーマ</a></li>
+        <li><a href="/ja/vs/">比較</a></li>
+        <li><a href="/ja/support/">サポート</a></li>
+      </ul>
+    </details>
+  </nav>
+  <nav class="lang" aria-label="言語">
+  <div class="lang-wide">
+    <ul>
+      <li><a href="/understand-legacy-codebase/" hreflang="en" lang="en">English</a></li>
+      <li><a href="/zh-hant/understand-legacy-codebase/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+      <li><a href="/ja/understand-legacy-codebase/" hreflang="ja" aria-current="true" lang="ja">日本語</a></li>
+      <li><a href="/zh-hans/understand-legacy-codebase/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+    </ul>
+    <details class="lang-more">
+      <summary>その他</summary>
+      <ul>
+        <li><a href="/de/understand-legacy-codebase/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/understand-legacy-codebase/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/understand-legacy-codebase/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/understand-legacy-codebase/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </details>
+  </div>
+  <details class="lang-narrow">
+    <summary>日本語</summary>
+    <div class="lang-panel">
+      <ul>
+        <li><a href="/understand-legacy-codebase/" hreflang="en" lang="en">English</a></li>
+        <li><a href="/zh-hant/understand-legacy-codebase/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+        <li><a href="/ja/understand-legacy-codebase/" hreflang="ja" aria-current="true" lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/understand-legacy-codebase/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+      </ul>
+      <hr class="lang-sep">
+      <ul>
+        <li><a href="/de/understand-legacy-codebase/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/understand-legacy-codebase/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/understand-legacy-codebase/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/understand-legacy-codebase/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </div>
+  </details>
+  </nav>
+</header>
+<main id="main">
+<section class="intro">
+  <h1>古いコードを引き継いだら、変更の前にまず地図を。</h1>
+  <p>他人が残したものでも、何年も前に自分で書いたものでも、古いプロジェクトを引き継いだとき、最初にエージェントに頼むのは修正ではない。まず案内書を書かせる。エントリポイント、主なモジュール、データが通る経路を 1 本、危険な箇所、エージェントが確信を持てない点を、Mermaid フローチャートを添えた Markdown ファイル 1 つにまとめてもらう。それから、その案内書をコードと突き合わせる。</p>
+</section>
+<h2 id="before-the-first-prompt">最初のプロンプトの前に</h2>
+<ul>
+  <li>プロジェクトに <code>CLAUDE.md</code> や <code>AGENTS.md</code> があれば、先に開いて読む。Claude Code はセッションを始めるたびに <code>CLAUDE.md</code> を読み、Codex は作業を始める前に <code>AGENTS.md</code> を読む。古い指示がエージェントを思わぬ方向へ連れていくことがある。</li>
+  <li>プロジェクトを git で管理しているなら、<code>git status</code> を実行し、すでに変更されているものを控えておく。</li>
+</ul>
+<h2 id="1-ask-for-a-tour-not-a-change">1. 頼むのは変更ではなく、案内書</h2>
+<pre tabindex="0" role="region" aria-labelledby="1-ask-for-a-tour-not-a-change"><code>このプロジェクトを引き継ぎます。ファイルの編集、移動、削除はしないでください。何もインストールしないでください。アプリ、テスト、スクリプトを実行する前に、必ず私に確認してください。書き込んでよいファイルは TOUR.md だけです。
+
+コードを読んで、次の節からなる TOUR.md を書いてください。
+
+1. 何をするものか：3 行以内。
+2. エントリポイント：実行が始まるすべての場所（サーバー、CLI コマンド、cron ジョブ、queue worker）。それぞれに場所と関数名を付ける。
+3. 主なモジュール：1 モジュールにつき 1 行。パス、役割、呼び出し元。
+4. 1 本の経路を最初から最後まで：いちばん重要なエントリポイントを選び、入力から結果の保存まで順に追う。各ステップに場所と関数名を付ける。
+5. その経路の Mermaid フローチャート：1 ステップにつき 1 ノード、番号は上の一覧に合わせる。ラベルはすべて半角の二重引用符（"）で囲む。推測したつながりは破線の矢印にする。
+6. 危険な箇所：削除、マイグレーション、送信、支払いをするコード。共有されるグローバルな状態。重要なのにテストがない部分。
+7. 不確かな点：推測した内容、追いきれなかった呼び出し、読んでいない部分をすべて。
+
+場所はすべて `パス:行番号` の形で、バッククォートで囲んでください。開いて見ていない行は引用しないでください。記述ごとに印を付けてください。コードを開いて確かめたなら（コード確認）、名前、コメント、ドキュメントから推し量ったなら（推測）、分からなければ（不明）です。コメントや README がコードと食い違う場合は、そう書いてください。鍵、パスワード、個人情報はファイルに書き写さないでください。</code></pre>
+<p>大きなプロジェクトでは、一度に頼むのはフォルダ 1 つか経路 1 本にする。案内書が短ければ、最後まで確かめられる。</p>
+<h2 id="what-you-should-get-back">こんなものが返ってくる</h2>
+<p>架空のショップのバックエンドの例：</p>
+<pre tabindex="0" role="region" aria-labelledby="what-you-should-get-back"><code># 案内：shop-backend
+
+## 何をするものか
+
+ウェブショップの注文を受け、カードに請求し、領収書をメールで送る。
+
+## エントリポイント
+
+- `server.js:12` `start()`：HTTP サーバーを起動する。（コード確認）
+- `jobs/receipts.js:8` `run()`：領収書をまだ送っていない注文に、領収書をメールする。（コード確認）
+
+## 主なモジュール
+
+| パス | 役割 | 呼び出し元 |
+|---|---|---|
+| `routes/orders.js` | リクエストを検査して、決済処理を呼ぶ | `server.js`（コード確認） |
+| `services/checkout.js` | 金額を計算し、カードに請求し、注文を保存する | `routes/orders.js`（コード確認） |
+| `db/orders.js` | 注文テーブルを読み書きする | 決済処理、領収書ジョブ（コード確認） |
+
+## 1 本の経路：注文する
+
+1. `routes/orders.js:21` `createOrder()` がリクエスト本文を検査する。（コード確認）
+2. `services/checkout.js:14` `priceCart()` が合計金額を出す。（コード確認）
+3. `services/checkout.js:40` `charge()` が決済サービスを呼ぶ。カードが拒否されると 402 を返す。（コード確認）
+4. `db/orders.js:9` `insertOrder()` が注文を保存する。（コード確認）
+5. `jobs/receipts.js:8` `run()` があとでその注文を拾い、領収書を送る。（推測：どちらも `receipt_sent` 列を使うが、直接の呼び出しは見つからなかった）
+
+## フローチャート
+
+```mermaid
+flowchart TD
+    S1["1. createOrder()&lt;br/&gt;routes/orders.js:21"] --&gt; S2["2. priceCart()&lt;br/&gt;services/checkout.js:14"]
+    S2 --&gt; S3["3. charge()&lt;br/&gt;services/checkout.js:40"]
+    S3 --&gt;|"決済成功"| S4["4. insertOrder()&lt;br/&gt;db/orders.js:9"]
+    S3 --&gt;|"カード拒否"| E["402 を返す"]
+    S4 -.-&gt;|"推測"| S5["5. run()&lt;br/&gt;jobs/receipts.js:8"]
+```
+
+## 危険な箇所
+
+- `services/checkout.js:40`：注文を保存する前にカードに請求する。保存に失敗すると、客は支払ったのに注文が残らない。（コード確認）
+- `jobs/receipts.js:8`：実際の顧客にメールを送る。（コード確認）
+- `services/checkout.js` のテストは見つからなかった。（コード確認）
+
+## 不確かな点
+
+- `jobs/receipts.js` を何が、どのくらいの頻度で実行するのか。リポジトリに crontab はない。（不明）
+- `admin/` は読んでいない。（不明）</code></pre>
+<figure class="shot">
+  <div class="shot-frame"><div class="shot-canvas">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="/assets/screens/tour-en-dark-800.png 800w, /assets/screens/tour-en-dark-2360.png 2360w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)">
+      <img src="/assets/screens/tour-en-2360.png" srcset="/assets/screens/tour-en-800.png 800w, /assets/screens/tour-en-2360.png 2360w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)" width="2360" height="1688" loading="lazy" alt="Mac の MarsDawn で TOUR.md を開いた画面。左に Markdown のソース、右に描画された注文のフローチャート。">
+    </picture>
+  </div></div>
+</figure>
+<p>Mermaid を描画できるビューアなら、どれでも読める。Mac の MarsDawn なら、ソースと描画されたフローチャートを左右に並べて表示でき（⌘2）、図が描画できないときは、プレビューに <a href="/ja/mermaid-preview-mac/">Mermaid のエラーメッセージ</a>が表示される。</p>
+<p>図が描画できない原因のひとつは、引用符で囲んでいないラベル内の丸かっこだ。<code>A[createOrder()]</code> は失敗し、<code>A["createOrder()"]</code> なら通る。自分でフローチャートを書き始めるなら、<a href="/ja/templates/flowchart/">フローチャートテンプレート</a>が使える。</p>
+<h2 id="2-check-it-against-the-code">2. コードと突き合わせる</h2>
+<ol>
+  <li>git の場合：もう一度 <code>git status</code> を実行する。増えているのは <code>TOUR.md</code> だけのはずだ。</li>
+  <li>最初に「不確かな点」を読む。そこが地図の空白だ。</li>
+  <li>案内書が引用している行をすべて出力する（プロジェクトのルートで、Unix シェルから）：</li>
+</ol>
+<pre tabindex="0" role="region" aria-labelledby="2-check-it-against-the-code"><code>grep -oE '`[^` ]+:[0-9]+`' TOUR.md | tr -d '`' | sort -u | while IFS=: read -r f n; do printf '%s:%s  %s\n' "$f" "$n" "$(sed -n "${n}p" "$f")"; done</code></pre>
+<p>ファイルがない、行が空、行の中身が説明と合わない。そういう節は未確認とみなし、エージェントに書き直させる。</p>
+<ol start="4">
+  <li>その 1 本の経路を、ソース上で順にたどる。各ステップは本当に次へつながっているか。分岐やエラー時の戻りが抜けていないか。ほかの呼び出し元は検索して探す：<code>grep -rn "priceCart" .</code></li>
+  <li>フローチャートを見る。実線の矢印はどれも、次のステップを実際に起こしている行を指せるはずだ。指せないものは推測として扱う。</li>
+  <li>この経路が確かめられたら、次のエントリポイントへ。間違いを見つけたら、エージェントに <code>TOUR.md</code> を直させる。そうすれば、手元に残るのは訂正済みの版になる。</li>
+</ol>
+<h2 id="3-spot-the-guesses">3. 推測と誤りを見抜く</h2>
+<p>（コード確認）はエージェントが自分で付けた印で、証拠ではない。そこも抜き取りで確かめる。次のようなものには特に注意する：</p>
+<ul>
+  <li>引用された行に、挙げられた関数がない。</li>
+  <li>「おそらく」「たぶん」「一般的には」「はずだ」といった言葉。</li>
+  <li>名前を言い換えただけの説明：「<code>UserManager</code> はユーザーを管理する」。</li>
+  <li>筋は通っているのに、行番号がない説明。</li>
+  <li>イベント名、文字列、リフレクション、設定を経由する呼び出し。こう聞く：「この呼び出しをしているのはどの行ですか？」</li>
+</ul>
+<h2 id="before-you-change-anything">何かを変える前に</h2>
+<p>案内書がコードと合ったら、編集の前に計画を出してもらい、実行させる前に<a href="/ja/reviewing-agent-plans/">計画をレビューする</a>。</p>
+<h2 id="next">次に</h2>
+<ul>
+  <li>エージェントが書いたものの読み方：<a href="/ja/reading-agent-output/">エージェントが返してくるものを読む</a>。</li>
+  <li>Mac で Claude Code を使うなら：<a href="/ja/claude-code-markdown-viewer/">エージェントが書いたものを、変わった行で開く</a>。</li>
+</ul>
+</main>
+<footer class="footer">
+  <nav class="footer-nav" aria-label="サイトナビゲーション">
+    <h2 class="footer-nav-title">サイトナビゲーション</h2>
+    <section aria-labelledby="footer-product">
+      <h3 id="footer-product">製品</h3>
+      <ul>
+        <li><a href="/ja/features/">機能一覧</a></li>
+        <li><a href="/ja/quicklook/">Markdown のクイックルック</a></li>
+        <li><a href="/ja/native/">Mac アプリ</a></li>
+        <li><a href="/ja/pdf/">プリントと PDF</a></li>
+        <li><a href="/ja/limits/">MarsDawn ができないこと</a></li>
+        <li><a href="/ja/pay-once/">無料で試して、一度だけ購入</a></li>
+        <li><a href="/ja/yours/">あなたの文章は Mac に残ります</a></li>
+        <li><a href="/ja/changelog/">更新履歴</a></li>
+        <li><a href="/ja/roadmap/">ロードマップ</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-agents">
+      <h3 id="footer-agents">エージェントと CLI</h3>
+      <ul>
+        <li><a href="/ja/cli/">コマンドライン</a></li>
+        <li><a href="/ja/cli/agents/">AI エージェント向け marsdawn</a></li>
+        <li><a href="/ja/cli/mcp/">MCP サーバー</a></li>
+        <li><a href="/ja/cli/skill/">エージェント用スキル</a></li>
+        <li><a href="/ja/agent-transparency/">エージェントの透明性</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-guides">
+      <h3 id="footer-guides">ガイド</h3>
+      <ul>
+        <li><a href="/ja/view-markdown-on-mac/">Mac で .md ファイルを開く方法</a></li>
+        <li><a href="/ja/markdown-to-pdf/">Markdown から PDF へ</a></li>
+        <li><a href="/ja/mermaid-preview-mac/">Mac で Mermaid をプレビューする</a></li>
+        <li><a href="/ja/reading-agent-output/">エージェントが返してくるものを読む</a></li>
+        <li><a href="/ja/reviewing-ai-output/">AI の出力を人が確認する理由</a></li>
+        <li><a href="/ja/reviewing-agent-plans/">エージェントの計画をレビューする</a></li>
+        <li><a href="/ja/token-efficient-review/">トークンを抑えたレビュー</a></li>
+        <li><a href="/ja/sharing-exported-pdfs/">書き出した PDF を共有する</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-compare">
+      <h3 id="footer-compare">比較</h3>
+      <ul>
+        <li><a href="/ja/vs/">MarsDawn と比較：VS Code プレビュー、Obsidian、QLMarkdown、LynxOffice</a></li>
+        <li><a href="/ja/vs/macmd-viewer/">MacMD Viewer と MarsDawn</a></li>
+        <li><a href="/ja/vs/markdown-preview-tools/">他のツールで Markdown を見る場合との比較</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-themes">
+      <h3 id="footer-themes">テーマ</h3>
+      <ul>
+        <li><a href="/ja/themes/">テーマ</a></li>
+        <li><a href="/ja/themes/gallery/">テーマギャラリー</a></li>
+        <li><a href="/ja/themes/new/">テーマを作る</a></li>
+        <li><a href="/ja/themes/agents/">エージェントとテーマを作る</a></li>
+        <li><a href="/ja/templates/">テンプレート</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-support">
+      <h3 id="footer-support">サポートと法的情報</h3>
+      <ul>
+        <li><a href="/ja/support/">サポート</a></li>
+        <li><a href="/ja/privacy/">プライバシーポリシー</a></li>
+        <li><button type="button" id="consent-settings-link" class="footer-link-btn">Cookie 設定</button></li>
+      </ul>
+    </section>
+  </nav>
+  <p class="footer-meta"><span>Markdown の新しい夜明け。</span> <span>MarsDawn は <a href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-understand-legacy-codebase&amp;mt=8">Mac App Store</a> で配信中です。</span> <span class="footer-origin">© 2026 · MADE IN TAIWAN</span></p>
+  <p class="footer-legal">Apple、Apple のロゴ、Mac、iPhone、iPad、iCloud は、米国およびその他の国や地域で登録された Apple Inc. の商標です。App Store および Mac App Store は Apple Inc. のサービスマークです。</p>
+</footer>
+</div>
+<div id="consent-banner" class="consent-banner" role="region" aria-label="クッキーの同意設定" hidden>
+  <p>分析用クッキーを使います。「同意する」を選ぶまで無効です。</p>
+  <div class="consent-actions">
+    <button type="button" id="consent-decline" class="consent-btn">同意しない</button>
+    <button type="button" id="consent-accept" class="consent-btn">同意する</button>
+  </div>
+</div>
+</body>
+</html>
