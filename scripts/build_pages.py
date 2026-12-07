@@ -40,6 +40,7 @@ from tmde130 import data as changelog_data  # noqa: E402
 from cli254 import data as cli254_data  # noqa: E402
 from copy445 import data as copy445_data  # noqa: E402
 from copy454 import data as copy454_data  # noqa: E402
+from copy455 import data as copy455_data  # noqa: E402
 from copy364 import data as copy364_data  # noqa: E402
 from copy278 import data as copy278_data  # noqa: E402
 from copy369 import data as copy369_data  # noqa: E402
@@ -6595,7 +6596,7 @@ def page_markdown(pages: dict, locale: str, slug: str) -> str:
 
 PAGE_ORDER = ["index", "features", "yours", "pay-once", "pdf", "native", "limits", "support", "privacy", "view-markdown-on-mac", "mermaid-preview-mac", "quicklook", "copy-for-ai", "from-hackmd", "markdown-to-pdf", *EN_ONLY_SLUGS, "vs", "vs/macmd-viewer", "best-markdown-viewer-mac", "cli", "cli/agents", "cli/skill",
               "cli/mcp", "token-efficient-review", "vs/markdown-preview-tools", "themes", "themes/new", "themes/agents", "themes/gallery", "sharing-exported-pdfs", "reviewing-ai-output",
-              "reading-agent-output", "agent-transparency", "reviewing-agent-plans", copy454_data.SLUG, "agent-design-patterns", "how-we-test", "changelog", "roadmap",
+              "reading-agent-output", "agent-transparency", "reviewing-agent-plans", copy454_data.SLUG, copy455_data.SLUG, "agent-design-patterns", "how-we-test", "changelog", "roadmap",
               "reading-notes", "reading-notes/anthropic-building-effective-agents", "reading-notes/chip-huyen-agents", "reading-notes/lilian-weng-llm-agents", "reading-notes/harrison-chase-what-is-an-agent", "reading-notes/langchain-what-is-an-agent", "reading-notes/andrew-ng-design-patterns",
               *templates_pages.SLUGS]
 SLUG_TO_UI_KEY = {**{slug: slug for slug in EN_ONLY_SLUGS}, "index": "home", "features": "features", "support": "support", "privacy": "privacy", "cli": "cli", "cli/agents": "agents",
@@ -6789,6 +6790,100 @@ def apply_reading_order_backlinks(pages: dict) -> dict:
     return pages
 
 
+def legacy_tour_figure(locale: str, alt: str) -> tuple:
+    capture = "zh-hant" if locale == "zh-hant" else "en"
+    stem = f"/assets/screens/tour-{capture}"
+    src = f"{stem}-2360.png"
+    sizes = "(min-width: 992px) 57rem, calc(100vw - 52px)"
+    html = f"""<figure class="shot">
+  <div class="shot-frame"><div class="shot-canvas">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="{stem}-dark-800.png 800w, {stem}-dark-2360.png 2360w" sizes="{sizes}">
+      <img src="{src}" srcset="{stem}-800.png 800w, {src} 2360w" sizes="{sizes}" width="2360" height="1688" loading="lazy" alt="{_attr(alt)}">
+    </picture>
+  </div></div>
+</figure>"""
+    return html, f"![{alt}]({abs_url(src)})"
+
+
+def legacy_tour_page(locale: str, copy: dict) -> dict:
+    """Render the tour and keep its fenced source verbatim in the twin."""
+    lede, body = copy["body"].split("\n\n", 1)
+    html = [
+        f'<section class="intro">\n  <h1>{feature_inline(copy["h1"])}</h1>\n'
+        f'  <p>{reading_order_inline(lede)}</p>\n</section>',
+    ]
+    markdown = [f'# {copy["h1"]}\n\n{lede}\n\n']
+    placeholder, = re.finditer(rf"^{copy455_data.FIGURE.pattern}$", body, re.M)
+    shot_html, shot_md = legacy_tour_figure(locale, placeholder["alt"].removeprefix(" "))
+    for text, code in copy455_data.chunks(body):
+        if code is not None:
+            html.append(f"<pre><code>{xml_escape(code)}</code></pre>")
+            markdown.append(text)
+            continue
+
+        # The paragraph after the shell fence runs straight into the next list item.
+        html_text = re.sub(r"(^ {3}[^\n]+\n)(?=\d+\. )", r"\1\n", text, flags=re.M)
+        for block in html_text.strip("\n").split("\n\n"):
+            if not block:
+                continue
+            if block.startswith("### "):
+                html.append(f"<h2>{reading_order_inline(block[4:])}</h2>")
+            elif block == placeholder[0]:
+                html.append(shot_html)
+            elif marker := re.match(r"(- |(\d+)\. )", block):
+                number = marker[2]
+                tag = "ol" if number else "ul"
+                start = f' start="{number}"' if number and number != "1" else ""
+                items = [re.sub(r"^(?:- |\d+\. )", "", line) for line in block.splitlines()]
+                html.append(f"<{tag}{start}>\n" + "\n".join(
+                    f"  <li>{reading_order_inline(item)}</li>" for item in items
+                ) + f"\n</{tag}>")
+            else:
+                html.append(f"<p>{reading_order_inline(block.lstrip(' '))}</p>")
+
+        text = re.sub(r"^### ", "## ", text, flags=re.M)
+        markdown.append(text.replace(placeholder[0], shot_md))
+
+    return {
+        "title": _attr(f'{copy["title"]} · MarsDawn'), "description": _attr(copy["description"]),
+        "body": "\n".join(html), "markdown": "".join(markdown) + "\n",
+        "llms": copy["llms"], "label": copy["label"],
+    }
+
+
+def apply_legacy_tour_backlinks(pages: dict) -> dict:
+    for locale, links in copy455_data.BACKLINKS.items():
+        reading_order_links = {slug: copy for slug, copy, _ in copy454_data.BACKLINKS[locale]}
+        for slug, copy in links.items():
+            page = pages[locale, slug]
+            body = page["body"]
+            sentence = feature_inline(copy)
+            updated = dict(page)
+            if slug in reading_order_links:
+                previous = reading_order_links[slug]
+                anchor, = re.finditer(rf"^( *)<li>{re.escape(feature_inline(previous))}</li>\n", body, re.M)
+                index = anchor.end()
+                body = body[:index] + f"{anchor[1]}<li>{sentence}</li>\n" + body[index:]
+                if "markdown" in page:
+                    anchor, = re.finditer(rf"^- {re.escape(previous)}\n", page["markdown"], re.M)
+                    index = anchor.end()
+                    updated["markdown"] = page["markdown"][:index] + f"- {copy}\n" + page["markdown"][index:]
+            elif slug == "mermaid-preview-mac":
+                # The last list is the closing Next list in every locale.
+                *_, next_list = re.finditer(r"<h2>[^<]+</h2>\s*<ul>\n(.*?)</ul>", body, re.S)
+                assert f'href="{page_path(locale, "templates/flowchart")}"' in next_list[1]
+                index = next_list.end(1)
+                body = body[:index] + f"  <li>{sentence}</li>\n" + body[index:]
+            else:
+                assert slug == "templates/flowchart", slug
+                prompt, = re.finditer(r'<pre class="tpl-prompt">.*?</pre>\n', body, re.S)
+                index = prompt.end()
+                body = body[:index] + f"<p>{sentence}</p>\n" + body[index:]
+            pages[locale, slug] = {**updated, "body": body}
+    return pages
+
+
 def _base_pages() -> dict:
     merged = dict(PAGES)
     merged.update(THEME_SIM_PAGES)
@@ -6843,7 +6938,9 @@ def all_pages() -> dict:
     # This page has its own copy sources, independent of the locale modules.
     merged.update({(locale, copy454_data.SLUG): reading_order_page(copy454_data.PAGES[locale])
                    for locale in LOCALES})
-    return apply_reading_order_backlinks(merged)
+    merged.update({(locale, copy455_data.SLUG): legacy_tour_page(locale, copy455_data.PAGES[locale])
+                   for locale in LOCALES})
+    return apply_legacy_tour_backlinks(apply_reading_order_backlinks(merged))
 
 
 # --- Search and answer-engine copy (scripts/promo130/data.py) ---------------------------------

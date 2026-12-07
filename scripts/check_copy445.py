@@ -8,6 +8,7 @@ import re
 from build_pages import BASE_URL, LOCALES, UI, html_to_markdown, page_path
 from copy445 import data
 from copy454 import data as copy454_data
+from copy455 import data as copy455_data
 
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
 EXISTING = ("features", "reviewing-agent-plans", "copy-for-ai", "cli/skill")
@@ -50,7 +51,10 @@ def check_page(locale, slug, html, twin, lines, full):
     link, = (link for referrer, link, before_features in copy454_data.BACKLINKS[locale]
              if referrer == slug and before_features)
     anchor, = re.findall(rf"^- \[.*?\]\({page_path(locale, 'features')}\)$", copy["body"], re.M)
-    expected_body = copy["body"].replace(anchor, f"- {link}\n{anchor}", 1)
+    inserted = f"- {link}\n"
+    if slug == "claude-code-markdown-viewer":
+        inserted += f"- {copy455_data.BACKLINKS[locale][slug]}\n"
+    expected_body = copy["body"].replace(anchor, inserted + anchor, 1)
     rendered = html_to_markdown(FIGURE.sub("", main))
     assert rendered == expected_body, f"{path}: HTML body converted to Markdown differs"
     body = twin_body(locale, twin)

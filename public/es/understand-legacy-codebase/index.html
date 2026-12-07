@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6812925073">
+<script>window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+try {
+  if (localStorage.getItem('md-consent') === 'accepted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+  }
+} catch (e) {}</script>
+<script>(function(w,d,s,l,i){
+  var mdInternal = false;
+  try {
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  } catch (e) {}
+  if (mdInternal || w.location.hostname !== 'marsdawn.southern-light.dev' || w.navigator.webdriver === true) return;
+  w[l] = w[l] || [];
+  w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entender código heredado con un agente de IA: primero el mapa · MarsDawn</title>
+<meta name="description" content="Antes de que tu agente de IA toque código antiguo, pídele un recorrido en Markdown con un diagrama de flujo Mermaid. Prompt, ejemplo y cómo comprobarlo.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="en" href="https://marsdawn.southern-light.dev/understand-legacy-codebase/">
+<link rel="alternate" hreflang="zh-Hant" href="https://marsdawn.southern-light.dev/zh-hant/understand-legacy-codebase/">
+<link rel="alternate" hreflang="zh-Hans" href="https://marsdawn.southern-light.dev/zh-hans/understand-legacy-codebase/">
+<link rel="alternate" hreflang="ja" href="https://marsdawn.southern-light.dev/ja/understand-legacy-codebase/">
+<link rel="alternate" hreflang="de" href="https://marsdawn.southern-light.dev/de/understand-legacy-codebase/">
+<link rel="alternate" hreflang="fr" href="https://marsdawn.southern-light.dev/fr/understand-legacy-codebase/">
+<link rel="alternate" hreflang="es" href="https://marsdawn.southern-light.dev/es/understand-legacy-codebase/">
+<link rel="alternate" hreflang="ko" href="https://marsdawn.southern-light.dev/ko/understand-legacy-codebase/">
+<link rel="alternate" hreflang="x-default" href="https://marsdawn.southern-light.dev/understand-legacy-codebase/">
+<link rel="canonical" href="https://marsdawn.southern-light.dev/es/understand-legacy-codebase/">
+<link rel="alternate" type="text/markdown" href="/es/understand-legacy-codebase/index.md">
+<meta property="og:title" content="Entender código heredado con un agente de IA: primero el mapa · MarsDawn">
+<meta property="og:description" content="Antes de que tu agente de IA toque código antiguo, pídele un recorrido en Markdown con un diagrama de flujo Mermaid. Prompt, ejemplo y cómo comprobarlo.">
+<meta property="og:url" content="https://marsdawn.southern-light.dev/es/understand-legacy-codebase/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MarsDawn. Claim the map. Read the dawn. Markdown for humans who steer agentic work.">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MarsDawn", "item": "https://marsdawn.southern-light.dev/es/"}, {"@type": "ListItem", "position": 2, "name": "Entender código heredado con un agente de IA", "item": "https://marsdawn.southern-light.dev/es/understand-legacy-codebase/"}]}</script>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="/es/" aria-label="Inicio de MarsDawn">
+    <img src="/assets/icon-192.png" alt="" width="40" height="40">
+    <strong>MarsDawn</strong>
+  </a>
+  <nav class="site-nav" aria-label="Navegación principal">
+    <ul class="site-nav-wide">
+      <li><a href="/es/features/">Funciones</a></li>
+      <li><a href="/es/cli/">Agentes</a></li>
+      <li><a href="/es/themes/">Temas</a></li>
+      <li><a href="/es/vs/">Comparar</a></li>
+      <li><a href="/es/support/">Soporte</a></li>
+    </ul>
+    <details class="site-nav-narrow">
+      <summary>Menú</summary>
+      <ul>
+        <li><a href="/es/features/">Funciones</a></li>
+        <li><a href="/es/cli/">Agentes</a></li>
+        <li><a href="/es/themes/">Temas</a></li>
+        <li><a href="/es/vs/">Comparar</a></li>
+        <li><a href="/es/support/">Soporte</a></li>
+      </ul>
+    </details>
+  </nav>
+  <nav class="lang" aria-label="Idioma">
+  <div class="lang-wide">
+    <ul>
+      <li><a href="/understand-legacy-codebase/" hreflang="en" lang="en">English</a></li>
+      <li><a href="/zh-hant/understand-legacy-codebase/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+      <li><a href="/ja/understand-legacy-codebase/" hreflang="ja" lang="ja">日本語</a></li>
+      <li><a href="/zh-hans/understand-legacy-codebase/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+    </ul>
+    <details class="lang-more">
+      <summary lang="es">Español</summary>
+      <ul>
+        <li><a href="/de/understand-legacy-codebase/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/understand-legacy-codebase/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/understand-legacy-codebase/" hreflang="es" aria-current="true" lang="es">Español</a></li>
+        <li><a href="/ko/understand-legacy-codebase/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </details>
+  </div>
+  <details class="lang-narrow">
+    <summary>ES</summary>
+    <div class="lang-panel">
+      <ul>
+        <li><a href="/understand-legacy-codebase/" hreflang="en" lang="en">English</a></li>
+        <li><a href="/zh-hant/understand-legacy-codebase/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+        <li><a href="/ja/understand-legacy-codebase/" hreflang="ja" lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/understand-legacy-codebase/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+      </ul>
+      <hr class="lang-sep">
+      <ul>
+        <li><a href="/de/understand-legacy-codebase/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/understand-legacy-codebase/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/understand-legacy-codebase/" hreflang="es" aria-current="true" lang="es">Español</a></li>
+        <li><a href="/ko/understand-legacy-codebase/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </div>
+  </details>
+  </nav>
+</header>
+<main id="main">
+<section class="intro">
+  <h1>¿Heredaste código antiguo? Primero el mapa, luego los cambios.</h1>
+  <p>¿Te toca un proyecto antiguo, de otra persona o tuyo de hace años? No empieces pidiéndole a tu agente que arregle cosas. Pídele primero un recorrido: puntos de entrada, módulos principales, un camino a través de los datos, zonas de peligro y lo que no tiene claro, en un solo archivo Markdown con un diagrama de flujo Mermaid. Después, comprueba ese recorrido contra el código.</p>
+</section>
+<h2 id="before-the-first-prompt">Antes del primer prompt</h2>
+<ul>
+  <li>Si el proyecto tiene un <code>CLAUDE.md</code> o un <code>AGENTS.md</code>, ábrelo primero. Claude Code lee <code>CLAUDE.md</code> al comienzo de cada sesión y Codex lee <code>AGENTS.md</code> antes de empezar a trabajar, así que una instrucción vieja puede llevar a tu agente adonde no esperabas.</li>
+  <li>Si el proyecto está en git, ejecuta <code>git status</code> y anota lo que ya está modificado.</li>
+</ul>
+<h2 id="1-ask-for-a-tour-not-a-change">1. Pide un recorrido, no un cambio</h2>
+<pre tabindex="0" role="region" aria-labelledby="1-ask-for-a-tour-not-a-change"><code>Voy a hacerme cargo de este proyecto. No edites, muevas ni borres ningún archivo, y no instales nada. No ejecutes la aplicación, las pruebas ni scripts sin preguntarme antes. El único archivo que escribes es TOUR.md.
+
+Lee el código y escribe TOUR.md con estas secciones:
+
+1. Qué hace: tres líneas como máximo.
+2. Puntos de entrada: todos los lugares donde empieza la ejecución (servidores, comandos de CLI, tareas cron, workers de colas), cada uno con su ubicación y el nombre de la función.
+3. Módulos principales: una fila para cada uno: ruta, para qué sirve, quién lo llama.
+4. Un camino de principio a fin: elige el punto de entrada más importante y síguelo paso a paso, desde los datos que entran hasta el resultado guardado. Cada paso indica su ubicación y su función.
+5. Un diagrama de flujo Mermaid de ese camino: un nodo por paso, numerado como la lista de arriba. Pon cada etiqueta entre comillas dobles rectas ("). Dibuja los enlaces deducidos con flechas discontinuas.
+6. Zonas de peligro: código que borra, migra, envía o paga; estado global compartido; todo lo importante que no tiene pruebas.
+7. Dudas: cada suposición, cada llamada que no pudiste seguir y cada parte que no leíste.
+
+Escribe cada ubicación como `ruta:línea`, entre acentos graves. No cites una línea que no hayas abierto. Marca cada afirmación con (leído) si abriste el código, (deducido) si sale de nombres, comentarios o documentación, o (desconocido). Cuando los comentarios o el README contradigan el código, dilo. No copies claves, contraseñas ni datos personales en el archivo.</code></pre>
+<p>En un proyecto grande, pide una carpeta o un camino cada vez. Un recorrido más corto es uno que puedes terminar de comprobar.</p>
+<h2 id="what-you-should-get-back">Lo que deberías recibir</h2>
+<p>El backend de una tienda inventada:</p>
+<pre tabindex="0" role="region" aria-labelledby="what-you-should-get-back"><code># Recorrido: shop-backend
+
+## Qué hace
+
+Recibe los pedidos de la tienda web, cobra en la tarjeta y envía el recibo por correo.
+
+## Puntos de entrada
+
+- `server.js:12` `start()`: arranca el servidor HTTP. (leído)
+- `jobs/receipts.js:8` `run()`: envía por correo los recibos de los pedidos que aún no lo tienen. (leído)
+
+## Módulos principales
+
+| Ruta | Para qué sirve | Quién lo llama |
+|---|---|---|
+| `routes/orders.js` | Revisa la solicitud y llama al cobro | `server.js` (leído) |
+| `services/checkout.js` | Calcula el carrito, cobra en la tarjeta, guarda el pedido | `routes/orders.js` (leído) |
+| `db/orders.js` | Lee y escribe la tabla de pedidos | cobro, tarea de recibos (leído) |
+
+## Un camino: hacer un pedido
+
+1. `routes/orders.js:21` `createOrder()` revisa el cuerpo de la solicitud. (leído)
+2. `services/checkout.js:14` `priceCart()` suma el total. (leído)
+3. `services/checkout.js:40` `charge()` llama al proveedor de pagos. Una tarjeta rechazada recibe un 402. (leído)
+4. `db/orders.js:9` `insertOrder()` guarda el pedido. (leído)
+5. `jobs/receipts.js:8` `run()` lo recoge más tarde y envía el recibo. (deducido: ambos usan la columna `receipt_sent`, y no encontré ninguna llamada directa)
+
+## Diagrama de flujo
+
+```mermaid
+flowchart TD
+    S1["1. createOrder()&lt;br/&gt;routes/orders.js:21"] --&gt; S2["2. priceCart()&lt;br/&gt;services/checkout.js:14"]
+    S2 --&gt; S3["3. charge()&lt;br/&gt;services/checkout.js:40"]
+    S3 --&gt;|"cobrado"| S4["4. insertOrder()&lt;br/&gt;db/orders.js:9"]
+    S3 --&gt;|"rechazado"| E["Devolver 402"]
+    S4 -.-&gt;|"deducido"| S5["5. run()&lt;br/&gt;jobs/receipts.js:8"]
+```
+
+## Zonas de peligro
+
+- `services/checkout.js:40`: cobra en la tarjeta antes de guardar el pedido. Si falla el guardado, el cliente ya pagó y no hay pedido. (leído)
+- `jobs/receipts.js:8`: envía correos a clientes reales. (leído)
+- No encontré pruebas de `services/checkout.js`. (leído)
+
+## Dudas
+
+- Qué ejecuta `jobs/receipts.js`, y cada cuánto. No hay crontab en el repositorio. (desconocido)
+- No leí `admin/`. (desconocido)</code></pre>
+<figure class="shot">
+  <div class="shot-frame"><div class="shot-canvas">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="/assets/screens/tour-en-dark-800.png 800w, /assets/screens/tour-en-dark-2360.png 2360w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)">
+      <img src="/assets/screens/tour-en-2360.png" srcset="/assets/screens/tour-en-800.png 800w, /assets/screens/tour-en-2360.png 2360w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)" width="2360" height="1688" loading="lazy" alt="MarsDawn en una Mac con TOUR.md abierto: el código Markdown a la izquierda y el diagrama de flujo del pedido dibujado a la derecha.">
+    </picture>
+  </div></div>
+</figure>
+<p>Sirve cualquier visor que dibuje Mermaid. En la Mac, MarsDawn puede mostrar el código fuente y el diagrama de flujo dibujado lado a lado (⌘2), y cuando un diagrama no se puede dibujar, la vista previa muestra <a href="/es/mermaid-preview-mac/">el mensaje de error de Mermaid</a>.</p>
+<p>Una de las cosas que impiden dibujar un diagrama son los paréntesis en una etiqueta sin comillas: <code>A[createOrder()]</code> falla, <code>A["createOrder()"]</code> funciona. Para empezar tu propio diagrama de flujo, usa la <a href="/es/templates/flowchart/">plantilla de diagrama de flujo</a>.</p>
+<h2 id="2-check-it-against-the-code">2. Compruébalo contra el código</h2>
+<ol>
+  <li>Con git: ejecuta <code>git status</code> otra vez. Lo único nuevo debería ser <code>TOUR.md</code>.</li>
+  <li>Lee primero «Dudas». Ahí es donde el mapa está en blanco.</li>
+  <li>Imprime cada línea que cita el recorrido (desde la raíz del proyecto, en una shell de Unix):</li>
+</ol>
+<pre tabindex="0" role="region" aria-labelledby="2-check-it-against-the-code"><code>grep -oE '`[^` ]+:[0-9]+`' TOUR.md | tr -d '`' | sort -u | while IFS=: read -r f n; do printf '%s:%s  %s\n' "$f" "$n" "$(sed -n "${n}p" "$f")"; done</code></pre>
+<p>Un archivo que no existe, una línea en blanco o una línea que no cuadra con la afirmación significan que esa sección está sin comprobar. Haz que el agente la rehaga.</p>
+<ol start="4">
+  <li>Recorre ese camino en el código, en orden. ¿Cada paso lleva de verdad al siguiente? ¿Faltan ramas o retornos de error? Busca quién más llama a la misma función: <code>grep -rn "priceCart" .</code></li>
+  <li>Mira el diagrama de flujo. En cada flecha continua deberías poder señalar la línea que hace que ocurra el paso siguiente. Si no puedes, trátala como una suposición.</li>
+  <li>Cuando este camino se sostenga, pasa al siguiente punto de entrada. Cuando encuentres un error, haz que el agente corrija <code>TOUR.md</code>, para que la copia que conserves sea la corregida.</li>
+</ol>
+<h2 id="3-spot-the-guesses">3. Detecta las suposiciones</h2>
+<p>«(leído)» es la etiqueta que pone el propio agente, no una prueba, así que revisa algunas de esas también. Mira con más cuidado cuando veas:</p>
+<ul>
+  <li>Una línea citada que no contiene la función que nombra.</li>
+  <li>Palabras como «probablemente», «seguramente», «normalmente» o «debería».</li>
+  <li>Una descripción que solo repite el nombre: «<code>UserManager</code> gestiona usuarios».</li>
+  <li>Una explicación muy redonda, pero sin número de línea.</li>
+  <li>Llamadas que pasan por nombres de eventos, cadenas, reflexión o configuración. Pregunta: «¿Qué línea hace esta llamada?».</li>
+</ul>
+<h2 id="before-you-change-anything">Antes de cambiar nada</h2>
+<p>Cuando el recorrido coincida con el código, pide un plan antes de cualquier edición y <a href="/es/reviewing-agent-plans/">revisa el plan</a> antes de que se ejecute.</p>
+<h2 id="next">Siguiente</h2>
+<ul>
+  <li>Cómo leer lo que escribe tu agente: <a href="/es/reading-agent-output/">Leer lo que te devuelve tu agente</a>.</li>
+  <li>Claude Code en la Mac: <a href="/es/claude-code-markdown-viewer/">Deja que el agente abra lo que escribió</a>.</li>
+</ul>
+</main>
+<footer class="footer">
+  <nav class="footer-nav" aria-label="Navegación del sitio">
+    <h2 class="footer-nav-title">Navegación del sitio</h2>
+    <section aria-labelledby="footer-product">
+      <h3 id="footer-product">Producto</h3>
+      <ul>
+        <li><a href="/es/features/">Funciones</a></li>
+        <li><a href="/es/quicklook/">Vista Rápida para Markdown</a></li>
+        <li><a href="/es/native/">Una app para Mac</a></li>
+        <li><a href="/es/pdf/">Imprimir y PDF</a></li>
+        <li><a href="/es/limits/">Lo que MarsDawn no hace</a></li>
+        <li><a href="/es/pay-once/">Pruébalo gratis, paga una vez</a></li>
+        <li><a href="/es/yours/">Lo que escribes se queda en tu Mac</a></li>
+        <li><a href="/es/changelog/">Historial de cambios</a></li>
+        <li><a href="/es/roadmap/">Hoja de ruta</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-agents">
+      <h3 id="footer-agents">Para agentes y la CLI</h3>
+      <ul>
+        <li><a href="/es/cli/">Línea de comandos</a></li>
+        <li><a href="/es/cli/agents/">marsdawn para agentes</a></li>
+        <li><a href="/es/cli/mcp/">Servidor MCP</a></li>
+        <li><a href="/es/cli/skill/">Skill para agentes</a></li>
+        <li><a href="/es/agent-transparency/">Transparencia de los agentes</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-guides">
+      <h3 id="footer-guides">Guías</h3>
+      <ul>
+        <li><a href="/es/view-markdown-on-mac/">Cómo abrir archivos .md en Mac</a></li>
+        <li><a href="/es/markdown-to-pdf/">De Markdown a PDF</a></li>
+        <li><a href="/es/mermaid-preview-mac/">Vista previa de Mermaid en Mac</a></li>
+        <li><a href="/es/reading-agent-output/">Leer lo que te devuelve tu agente</a></li>
+        <li><a href="/es/reviewing-ai-output/">Por qué lo que produce la IA todavía necesita un lector humano</a></li>
+        <li><a href="/es/reviewing-agent-plans/">Revisar el plan de un agente</a></li>
+        <li><a href="/es/token-efficient-review/">Revisión que ahorra tokens</a></li>
+        <li><a href="/es/sharing-exported-pdfs/">Compartir los PDF exportados</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-compare">
+      <h3 id="footer-compare">Comparar</h3>
+      <ul>
+        <li><a href="/es/vs/">MarsDawn comparado: vista previa de VS Code, Obsidian, QLMarkdown, LynxOffice</a></li>
+        <li><a href="/es/vs/macmd-viewer/">MacMD Viewer frente a MarsDawn</a></li>
+        <li><a href="/es/vs/markdown-preview-tools/">Ver Markdown en otras herramientas frente a MarsDawn</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-themes">
+      <h3 id="footer-themes">Temas</h3>
+      <ul>
+        <li><a href="/es/themes/">Temas</a></li>
+        <li><a href="/es/themes/gallery/">Galería de temas</a></li>
+        <li><a href="/es/themes/new/">Crear un tema</a></li>
+        <li><a href="/es/themes/agents/">Crea un tema con tu agente</a></li>
+        <li><a href="/es/templates/">Plantillas</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-support">
+      <h3 id="footer-support">Soporte e información legal</h3>
+      <ul>
+        <li><a href="/es/support/">Soporte</a></li>
+        <li><a href="/es/privacy/">Política de privacidad</a></li>
+        <li><button type="button" id="consent-settings-link" class="footer-link-btn">Ajustes de cookies</button></li>
+      </ul>
+    </section>
+  </nav>
+  <p class="footer-meta"><span>Un nuevo amanecer para Markdown.</span> <span>MarsDawn está en el <a href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-understand-legacy-codebase&amp;mt=8">Mac App Store</a>.</span> <span class="footer-origin">© 2026 · MADE IN TAIWAN</span></p>
+  <p class="footer-legal">Apple, el logotipo de Apple, Mac, iPhone, iPad e iCloud son marcas comerciales de Apple Inc., registradas en EE. UU. y en otros países y regiones. App Store y Mac App Store son marcas de servicio de Apple Inc.</p>
+</footer>
+</div>
+<div id="consent-banner" class="consent-banner" role="region" aria-label="Consentimiento de cookies" hidden>
+  <p>Usamos cookies de analítica, desactivadas hasta que las aceptes.</p>
+  <div class="consent-actions">
+    <button type="button" id="consent-decline" class="consent-btn">Rechazar</button>
+    <button type="button" id="consent-accept" class="consent-btn">Aceptar</button>
+  </div>
+</div>
+</body>
+</html>
