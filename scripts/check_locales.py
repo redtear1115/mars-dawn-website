@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks that each of de, fr, es and ko is either completely served or not at all (website #162).
+"""Checks locale page parity and that de, fr, es and ko are completely served or absent (website #162).
 
 Usage:
     python3 scripts/check_locales.py [--root public]
@@ -63,6 +63,16 @@ def main_text(html: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def check_page_parity(folder: Path, slug: str, sitemap: set, problems: list) -> None:
+    url = f"/{slug}/" if slug else "/"
+    for name in ("index.html", "index.md"):
+        if not (folder / slug / name).is_file():
+            problems.append(f"parity: {folder.name} is missing {url}{name if name != 'index.html' else ''}, which en has")
+    canonical = f"{BASE_URL}/{folder.name}{url}"
+    if canonical not in sitemap:
+        problems.append(f"sitemap: {canonical} is not in the sitemap, so not in IndexNow's list either")
+
+
 def check(root: Path, public: Path) -> list:
     import indexnow_urls
     problems = []
@@ -70,6 +80,11 @@ def check(root: Path, public: Path) -> list:
     sitemap = set(indexnow_urls.sitemap_urls(public))
     legal = root / "content" / "legal"
     manifest = (legal / "manifest.json").read_text(encoding="utf-8") if (legal / "manifest.json").is_file() else ""
+    for locale in BASE_PREFIXES:
+        folder = public / locale
+        for slug in slugs:
+            if slug not in EN_ONLY_SLUGS or (folder / slug / "index.html").is_file():
+                check_page_parity(folder, slug, sitemap, problems)
     for locale in PLANNED:
         folder = public / locale
         built = folder.is_dir()
@@ -89,12 +104,8 @@ def check(root: Path, public: Path) -> list:
         for slug in slugs:
             if slug in EN_ONLY_SLUGS and not (folder / slug / "index.html").is_file():
                 continue
+            check_page_parity(folder, slug, sitemap, problems)
             url = f"/{slug}/" if slug else "/"
-            for name in ("index.html", "index.md"):
-                if not (folder / slug / name).is_file():
-                    problems.append(f"parity: {locale} is missing {url}{name if name != 'index.html' else ''}, which en has")
-            if f"{BASE_URL}/{locale}/{slug}{'/' if slug else ''}" not in sitemap:
-                problems.append(f"sitemap: {BASE_URL}/{locale}/{slug}{'/' if slug else ''} is not in the sitemap, so not in IndexNow's list either")
             page, en_page = folder / slug / "index.html", public / slug / "index.html"
             if page.is_file():
                 html = page.read_text(encoding="utf-8")

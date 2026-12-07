@@ -7,6 +7,7 @@ import re
 
 from build_pages import BASE_URL, LOCALES, UI, html_to_markdown, page_path
 from copy445 import data
+from copy454 import data as copy454_data
 
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
 EXISTING = ("features", "reviewing-agent-plans", "copy-for-ai", "cli/skill")
@@ -46,10 +47,14 @@ def check_page(locale, slug, html, twin, lines, full):
             if tag == "link" and attrs.get("rel") == "canonical"] == [BASE_URL + path], f"{path}: canonical"
     assert not any(tag == "style" or "style" in attrs for tag, attrs in tags), f"{path}: inline style"
     main = html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
+    link, = (link for referrer, link, before_features in copy454_data.BACKLINKS[locale]
+             if referrer == slug and before_features)
+    anchor, = re.findall(rf"^- \[.*?\]\({page_path(locale, 'features')}\)$", copy["body"], re.M)
+    expected_body = copy["body"].replace(anchor, f"- {link}\n{anchor}", 1)
     rendered = html_to_markdown(FIGURE.sub("", main))
-    assert rendered == copy["body"], f"{path}: HTML body converted to Markdown differs"
+    assert rendered == expected_body, f"{path}: HTML body converted to Markdown differs"
     body = twin_body(locale, twin)
-    assert without_figures(body) == copy["body"], f"{path}: twin body differs"
+    assert without_figures(body) == expected_body, f"{path}: twin body differs"
     images = [attrs for tag, attrs in PageTags(main).tags if tag == "img"]
     assert [img["alt"] for img in images] == list(copy["alt"].values()), f"{path}: alts"
     capture = "zh-hant" if locale == "zh-hant" else "en"

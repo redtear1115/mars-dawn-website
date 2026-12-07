@@ -33,7 +33,7 @@ from check_locales import EN_ONLY_SLUGS
 
 REPO = Path(__file__).resolve().parent.parent
 LOCALE = "de"
-EXPECTED_PAGE_COUNT = 50
+EXPECTED_PAGE_COUNT = 51
 
 
 def sh(scratch: Path, *args, check=False) -> subprocess.CompletedProcess:
@@ -279,6 +279,7 @@ def run() -> int:
         loc_plants = [
             ("parity", "a missing page", lambda: remove(de / "pdf" / "index.html"), "de is missing /pdf/"),
             ("parity", "a missing Markdown twin", lambda: remove(de / "pdf" / "index.md"), "de is missing /pdf/index.md"),
+            ("parity", "a missing base-locale page", lambda: remove(pub / "zh-hant" / "pdf" / "index.html"), "zh-hant is missing /pdf/"),
             ("parity", "a missing 404", lambda: remove(de / "404.html"), "de is missing 404.html"),
             ("parity", "an extra page", lambda: _write(de / "extra" / "index.html", "x"), "de has /extra/"),
             ("legal", "a missing source", lambda: remove(scratch / "content" / "legal" / "privacy.de.md"), "content/legal/privacy.de.md is missing"),
@@ -288,7 +289,7 @@ def run() -> int:
             ("copy", "an empty title", lambda: edit(de / "pdf" / "index.html", lambda s: re.sub(r"<title>.*?</title>", "<title></title>", s, count=1, flags=re.S)), "/de/pdf/ has no title text"),
             ("assets", "a missing image", lambda: remove(pub / "assets" / "templates" / "flowchart-de.png"), "flowchart-de.png is missing"),
             ("sitemap", "a page left out of the sitemap", lambda: edit(pub / "sitemap.xml", lambda s: re.sub(r"<url>\s*<loc>[^<]*/de/pdf/</loc>.*?</url>", "", s, count=1, flags=re.S)), "/de/pdf/ is not in the sitemap"),
-            ("parity", "complete but never built", lambda: _move(de, pub / "de.gone"), "de is complete"),
+            ("parity", "complete but never built", lambda: _move(de, scratch / "de.gone"), "de is complete"),
             ("unlisted", "built but not complete", lambda: edit(copy_path, lambda s: s.replace("COMPLETE = True", "COMPLETE = False", 1)), "de is not complete"),
             ("unlisted", "a stray page for a locale that isn't", lambda: _write(pub / "ko" / "index.html", "<html lang=\"ko\"></html>"), "ko is not complete"),
             ("unlisted", "a link into a locale that isn't", lambda: edit(pub / "pdf" / "index.html", lambda s: s.replace("</main>", '<a href="/fr/pdf/">x</a></main>', 1)), "mentions fr, which is not complete"),
