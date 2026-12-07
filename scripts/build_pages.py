@@ -6854,6 +6854,9 @@ def legacy_tour_page(locale: str, copy: dict) -> dict:
 
 def apply_legacy_tour_backlinks(pages: dict) -> dict:
     for locale, links in copy455_data.BACKLINKS.items():
+        # Planned locales are absent until COMPLETE, and check_locales --self-test rebuilds that site.
+        if (locale, copy455_data.SLUG) not in pages:
+            continue
         reading_order_links = {slug: copy for slug, copy, _ in copy454_data.BACKLINKS[locale]}
         for slug, copy in links.items():
             page = pages[locale, slug]

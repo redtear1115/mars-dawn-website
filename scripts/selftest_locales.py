@@ -33,7 +33,7 @@ from check_locales import EN_ONLY_SLUGS
 
 REPO = Path(__file__).resolve().parent.parent
 LOCALE = "de"
-EXPECTED_PAGE_COUNT = 51
+EXPECTED_PAGE_COUNT = 52
 
 
 def sh(scratch: Path, *args, check=False) -> subprocess.CompletedProcess:
