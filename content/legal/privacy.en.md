@@ -2,7 +2,7 @@
 
 How MarsDawn, the Markdown app for Mac, iPhone and iPad, handles your information.
 
-Last updated 2026-12-04
+Last updated 2026-12-07
 
 > **By default, the MarsDawn app collects no data about you.** There is no account and no advertising. Optional usage statistics stay off until you choose *Share*, and your documents and settings stay on your devices.
 
@@ -60,7 +60,7 @@ From 26 October to 8 November 2026, MarsDawn ran a short survey on Google Forms.
 
 MarsDawn works fully offline. It connects to the internet only **when you choose to**: for a document that refers to the web, or for the theme gallery. For documents:
 
-- **Markdown documents.** Web images are blocked by default. They load only after you click *Load Images* in the preview, or if you turn on *Load remote images automatically* in Settings. Nothing else a Markdown document refers to is loaded from the web.
+- **Markdown documents.** Web images are blocked by default. They load only after you click *Load Images* in the preview or choose *View › Load Web Images*, or if you turn on *Load remote images automatically* in Settings. Downloading them to the document's folder is a separate command, described below. Nothing else a Markdown document refers to is loaded from the web.
 - **HTML documents.** An HTML document opens static: its code doesn't run and nothing is loaded from the web. If a document contains code that could run, you can choose *View › Run This Document* for that document. Its code then runs until you stop it, the document reloads or you close the window. That choice is never remembered, and it isn't a setting. While it runs, the document can send data over the network, and read images, style sheets, fonts and media in its folder and the folders inside it. The code that runs can include code the document downloads from https sites. That code isn't in the file and can change at any time. Those sites see the request, as any website does. Code from plain http addresses doesn't run.
 
 MarsDawn loads web content over https only. A plain http address is never loaded, in any setting, and MarsDawn does not rewrite it to https. In a Markdown document, the preview shows a placeholder in its place.
@@ -68,6 +68,8 @@ MarsDawn loads web content over https only. A plain http address is never loaded
 When web content loads, your Mac requests it directly from the servers that host it. Like any web request, this lets those servers see your IP address and what was requested. MarsDawn's developer receives none of this information.
 
 Links you click in the preview open in your default web browser, under that browser's own privacy practices. Audio and video never play by themselves.
+
+If you choose *Edit › Download Web Images to Document Folder…* (on Mac, from version 1.2.4) and click *Download* in the dialog that lists the hosts, MarsDawn downloads https web images linked in your Markdown document directly from the sites that host them, not through any MarsDawn server. It requests each image at the address written in the document. It follows up to three redirects, to https addresses only; a redirect can lead to a host that wasn't listed. This command downloads nothing until you click *Download*. MarsDawn adds no account, cookie, saved password, identifier or other document data to the request, and does not sign in to any site. The request identifies the app as MarsDawn; like any web request, the servers it reaches see your IP address and what was requested. Downloaded images are saved in an `assets` folder next to the document, and their links in the document are changed to point to those files.
 
 If you open *Settings › Appearance › Get More Themes…*, choose *Check for Theme Updates*, or install or update a theme, MarsDawn downloads the theme list, previews and theme files from marsdawn.southern-light.dev. Themes update automatically only during these downloads, never in the background. The request carries no account, identifier, cookie or document data; like any web request, our host Cloudflare sees your IP address and which files were requested. *Report Theme…* makes no request from the app: it only opens a GitHub or email link in your browser or mail app.
 
