@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6812925073">
+<script>window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+try {
+  if (localStorage.getItem('md-consent') === 'accepted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+  }
+} catch (e) {}</script>
+<script>(function(w,d,s,l,i){
+  var mdInternal = false;
+  try {
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  } catch (e) {}
+  if (mdInternal || w.location.hostname !== 'marsdawn.southern-light.dev' || w.navigator.webdriver === true) return;
+  w[l] = w[l] || [];
+  w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown 數學公式怎麼寫：在 Mac 上用 $ 和 $$ 預覽 KaTeX · MarsDawn</title>
+<meta name="description" content="Markdown 裡的數學公式用 $ 和 $$ 寫，MarsDawn 在 Mac 上畫出來。哪些寫法可以、\(…\) 會顯示成什麼，附一段請 agent 改寫的提示詞。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="en" href="https://marsdawn.southern-light.dev/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="zh-Hant" href="https://marsdawn.southern-light.dev/zh-hant/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="zh-Hans" href="https://marsdawn.southern-light.dev/zh-hans/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="ja" href="https://marsdawn.southern-light.dev/ja/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="de" href="https://marsdawn.southern-light.dev/de/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="fr" href="https://marsdawn.southern-light.dev/fr/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="es" href="https://marsdawn.southern-light.dev/es/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="ko" href="https://marsdawn.southern-light.dev/ko/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="x-default" href="https://marsdawn.southern-light.dev/markdown-math-preview-mac/">
+<link rel="canonical" href="https://marsdawn.southern-light.dev/zh-hant/markdown-math-preview-mac/">
+<link rel="alternate" type="text/markdown" href="/zh-hant/markdown-math-preview-mac/index.md">
+<meta property="og:title" content="Markdown 數學公式怎麼寫：在 Mac 上用 $ 和 $$ 預覽 KaTeX · MarsDawn">
+<meta property="og:description" content="Markdown 裡的數學公式用 $ 和 $$ 寫，MarsDawn 在 Mac 上畫出來。哪些寫法可以、\(…\) 會顯示成什麼，附一段請 agent 改寫的提示詞。">
+<meta property="og:url" content="https://marsdawn.southern-light.dev/zh-hant/markdown-math-preview-mac/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MarsDawn. Claim the map. Read the dawn. Markdown for humans who steer agentic work.">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MarsDawn", "item": "https://marsdawn.southern-light.dev/zh-hant/"}, {"@type": "ListItem", "position": 2, "name": "Markdown 數學公式", "item": "https://marsdawn.southern-light.dev/zh-hant/markdown-math-preview-mac/"}]}</script>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="/zh-hant/" aria-label="MarsDawn 首頁">
+    <img src="/assets/icon-192.png" alt="" width="40" height="40">
+    <strong>MarsDawn</strong>
+  </a>
+  <nav class="site-nav" aria-label="主要導覽">
+    <ul class="site-nav-wide">
+      <li><a href="/zh-hant/features/">功能</a></li>
+      <li><a href="/zh-hant/cli/">Agent</a></li>
+      <li><a href="/zh-hant/themes/">主題</a></li>
+      <li><a href="/zh-hant/vs/">比較</a></li>
+      <li><a href="/zh-hant/support/">支援</a></li>
+    </ul>
+    <details class="site-nav-narrow">
+      <summary>選單</summary>
+      <ul>
+        <li><a href="/zh-hant/features/">功能</a></li>
+        <li><a href="/zh-hant/cli/">Agent</a></li>
+        <li><a href="/zh-hant/themes/">主題</a></li>
+        <li><a href="/zh-hant/vs/">比較</a></li>
+        <li><a href="/zh-hant/support/">支援</a></li>
+      </ul>
+    </details>
+  </nav>
+  <nav class="lang" aria-label="語言">
+  <div class="lang-wide">
+    <ul>
+      <li><a href="/markdown-math-preview-mac/" hreflang="en" lang="en">English</a></li>
+      <li><a href="/zh-hant/markdown-math-preview-mac/" hreflang="zh-Hant" aria-current="true" lang="zh-Hant">繁體中文</a></li>
+      <li><a href="/ja/markdown-math-preview-mac/" hreflang="ja" lang="ja">日本語</a></li>
+      <li><a href="/zh-hans/markdown-math-preview-mac/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+    </ul>
+    <details class="lang-more">
+      <summary>更多</summary>
+      <ul>
+        <li><a href="/de/markdown-math-preview-mac/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/markdown-math-preview-mac/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/markdown-math-preview-mac/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/markdown-math-preview-mac/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </details>
+  </div>
+  <details class="lang-narrow">
+    <summary>繁中</summary>
+    <div class="lang-panel">
+      <ul>
+        <li><a href="/markdown-math-preview-mac/" hreflang="en" lang="en">English</a></li>
+        <li><a href="/zh-hant/markdown-math-preview-mac/" hreflang="zh-Hant" aria-current="true" lang="zh-Hant">繁體中文</a></li>
+        <li><a href="/ja/markdown-math-preview-mac/" hreflang="ja" lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/markdown-math-preview-mac/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+      </ul>
+      <hr class="lang-sep">
+      <ul>
+        <li><a href="/de/markdown-math-preview-mac/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/markdown-math-preview-mac/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/markdown-math-preview-mac/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/markdown-math-preview-mac/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </div>
+  </details>
+  </nav>
+</header>
+<main id="main">
+<section class="intro">
+  <h1>在 Mac 上看 Markdown 的數學公式。</h1>
+  <p>行內的數學式寫成 <code>$…$</code>，獨立一行的寫成 <code>$$…$$</code>。MarsDawn 用 KaTeX 把它畫出來。<code>\(…\)</code> 和 <code>\[…\]</code> 目前<strong>不會</strong>畫成數學式。</p>
+</section>
+<h2 id="write-it-like-this">這樣寫</h2>
+<pre tabindex="0"><code>歐拉恆等式是 $e^{i\pi} + 1 = 0$。圓面積是 $A = \pi r^2$。
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
+$$
+
+$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
+
+$$
+\begin{aligned}
+(a+b)^2 &amp;= a^2 + 2ab + b^2 \\
+(a-b)^2 &amp;= a^2 - 2ab + b^2
+\end{aligned}
+$$
+
+$$
+|x| = \begin{cases} x &amp; \text{if } x \ge 0 \\ -x &amp; \text{if } x &lt; 0 \end{cases}
+$$
+
+```math
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+```</code></pre>
+<figure class="shot">
+  <div class="shot-frame"><div class="shot-canvas">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="/assets/screens/math-zh-hant-dark-800.png 800w, /assets/screens/math-zh-hant-dark-2360.png 2360w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)">
+      <img src="/assets/screens/math-zh-hant-2360.png" srcset="/assets/screens/math-zh-hant-800.png 800w, /assets/screens/math-zh-hant-2360.png 2360w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)" width="2360" height="1688" loading="lazy" alt="Mac 上的 MarsDawn，左邊是用錢字號寫數學式的 Markdown 原始碼，右邊是畫好的數學式。">
+    </picture>
+  </div></div>
+</figure>
+<ul>
+  <li>行內：<code>$</code> 的內側不要留空格，整個式子寫在同一行。</li>
+  <li>獨立：<code>$$</code> 區塊如果分成多行，前後都要空一行。</li>
+  <li>標記為 <code>math</code> 的程式碼區塊也會畫成獨立的數學式。</li>
+  <li>表格儲存格和標題裡也可以寫。</li>
+  <li>程式碼裡的 <code>$</code> 不會被當成數學式。要確保顯示的是錢字號，寫 <code>\$</code>。</li>
+</ul>
+<h2 id="where-it-s-drawn">會畫在哪裡</h2>
+<ul>
+  <li><strong>Mac 預覽。</strong> 打開檔案，數學式就在原始碼旁邊（⌘2）。</li>
+  <li><strong>快速查看。</strong> 在 Finder 選取檔案按空白鍵。</li>
+  <li><strong>App 輸出的 PDF。</strong> 「檔案 ▸ 輸出為 PDF⋯」會把數學式畫進頁面。</li>
+  <li><strong>命令列。</strong> 免費的 <code>marsdawn export</code> 工具也會畫，不需要 App：<code>marsdawn export notes.md</code>。需要 macOS 15 以上。</li>
+  <li><strong>iPhone 和 iPad。</strong> 在 MarsDawn 裡打開檔案，讀到的頁面會畫出數學式。iPhone 和 iPad 版只能讀，不能編輯。</li>
+</ul>
+<h2 id="if-your-agent-wrote-or">agent 寫了 <code>\(…\)</code> 或 <code>\[…\]</code> 的話</h2>
+<p>有些 agent 會用這兩種寫法。MarsDawn 目前畫不出來，畫面上看到的是括號和原本的 TeX 指令：</p>
+<table>
+<thead><tr><th>檔案裡寫的</th><th>畫面上看到的</th></tr></thead>
+<tbody>
+<tr><td><code>\(a^2 + b^2\)</code></td><td><code>(a^2 + b^2)</code></td></tr>
+<tr><td><code>\[ \int_0^1 x \, dx \]</code></td><td><code>[ \int_0^1 x , dx ]</code></td></tr>
+</tbody>
+</table>
+<p>支援這兩種寫法記在 <a href="https://github.com/redtear1115/mars-dawn-kit/issues/309">mars-dawn-kit#309</a>，目前在待辦清單，還沒排時間。現在的做法是請 agent 改寫。把這段貼給它：</p>
+<pre tabindex="0"><code>把這份 Markdown 裡的數學式全部改成錢字號寫法：
+- \(x\) 這種寫法改成 $x$：$ 內側不留空格，整個式子寫在同一行。
+- \[x\] 這種寫法改成獨立區塊：$$ 單獨一行、式子、$$ 單獨一行，區塊前後各空一行。
+- 多行的 $$ 區塊不要放在清單項目或引言裡。
+- 區塊裡不要有空行，任何一行都不要用「+ 」或「- 」開頭，也不要有只寫 = 的一行。
+- 要顯示金額的錢字號寫成 \$。
+程式碼區塊和其他內容不要動。</code></pre>
+<h2 id="used-and-still-see-source">寫對了 <code>$</code> 卻還是看到原始碼</h2>
+<ul>
+  <li>多行 <code>$$</code> 區塊的上一行或下一行緊接著文字：空一行。</li>
+  <li>區塊裡面有空行：拿掉。</li>
+  <li>多行區塊放在清單項目或引言裡：移出來，或整個寫成一行 <code>$$…$$</code>。</li>
+  <li>區塊裡某一行用「+ 」或「- 」開頭，或只有一個 <code>=</code>：把它接到上一行。</li>
+  <li>行內 <code>$…$</code> 斷成兩行，或寫成 <code>$ x $</code>：寫在同一行，拿掉內側空格。</li>
+  <li><code>\begin{align}</code> 外面沒有 <code>$$</code>：包起來。</li>
+</ul>
+<h2 id="what-katex-can-do-here">KaTeX 哪些可以用</h2>
+<p>指令以 <a href="https://katex.org/docs/support_table">KaTeX 支援列表</a>為準，但有幾個不同：</p>
+<ul>
+  <li>化學式的 <code>\ce</code>、<code>\pu</code> 要另外的擴充，MarsDawn 沒有內建。</li>
+  <li>式子裡的連結和圖片指令（<code>\href</code>、<code>\url</code>、<code>\includegraphics</code>）是關掉的。</li>
+  <li>用 <code>\gdef</code> 定義的巨集不會帶到下一個式子。</li>
+</ul>
+<p>打錯的指令會用紅字顯示；KaTeX 看不懂整個式子時，會用紅字顯示原始碼。超過約 256 KB 的 Markdown 檔，數學式會維持原始碼。</p>
+<h2 id="next">接下來</h2>
+<ul>
+  <li>要給別人 PDF：<a href="/zh-hant/pdf/">列印與 PDF</a>；從指令轉檔：<a href="/zh-hant/markdown-to-pdf/">Markdown 轉 PDF</a>。</li>
+  <li>腳本或 agent 要用的選項：<a href="/zh-hant/cli/">命令列工具</a>。</li>
+  <li>還不知道怎麼打開 <code>.md</code>：<a href="/zh-hant/view-markdown-on-mac/">Mac 怎麼開 md 檔</a>。</li>
+  <li>其他功能：<a href="/zh-hant/features/">功能一覽</a>。</li>
+</ul>
+<h2 id="try-it-on-your-mac">在你的 Mac 上試試</h2>
+<p>MarsDawn 可以免費下載。先免費試用 14 天，之後花 USD 4.99 解鎖一次就好。沒有訂閱，也不需要帳號。需要 macOS 26 以上。</p>
+<p><a class="store-badge" href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-markdown-math-preview-mac&amp;mt=8"><img src="/assets/badges/app-store-zh-hant.svg" width="109" height="40" alt="在 App Store 下載"></a></p>
+</main>
+<footer class="footer">
+  <nav class="footer-nav" aria-label="網站導覽">
+    <h2 class="footer-nav-title">網站導覽</h2>
+    <section aria-labelledby="footer-product">
+      <h3 id="footer-product">產品</h3>
+      <ul>
+        <li><a href="/zh-hant/features/">功能一覽</a></li>
+        <li><a href="/zh-hant/quicklook/">Markdown 快速查看</a></li>
+        <li><a href="/zh-hant/native/">為 Mac 而做</a></li>
+        <li><a href="/zh-hant/pdf/">列印與 PDF</a></li>
+        <li><a href="/zh-hant/limits/">MarsDawn 做不到的事</a></li>
+        <li><a href="/zh-hant/pay-once/">免費試用，買一次就好</a></li>
+        <li><a href="/zh-hant/yours/">你寫的內容留在你的 Mac 上</a></li>
+        <li><a href="/zh-hant/changelog/">更新紀錄</a></li>
+        <li><a href="/zh-hant/roadmap/">路線圖</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-agents">
+      <h3 id="footer-agents">Agent 與命令列</h3>
+      <ul>
+        <li><a href="/zh-hant/cli/">命令列工具</a></li>
+        <li><a href="/zh-hant/cli/agents/">給 AI agent 的 marsdawn 參考</a></li>
+        <li><a href="/zh-hant/cli/mcp/">MCP 伺服器</a></li>
+        <li><a href="/zh-hant/cli/skill/">給 agent 的 skill</a></li>
+        <li><a href="/zh-hant/agent-transparency/">agent 的透明</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-guides">
+      <h3 id="footer-guides">教學</h3>
+      <ul>
+        <li><a href="/zh-hant/view-markdown-on-mac/">Mac 怎麼開 md 檔</a></li>
+        <li><a href="/zh-hant/markdown-to-pdf/">Markdown 轉 PDF</a></li>
+        <li><a href="/zh-hant/mermaid-preview-mac/">在 Mac 上預覽 Mermaid</a></li>
+        <li><a href="/zh-hant/reading-agent-output/">讀懂 agent 交回來的 Markdown</a></li>
+        <li><a href="/zh-hant/reviewing-ai-output/">為什麼 AI 寫的東西還是需要人讀過</a></li>
+        <li><a href="/zh-hant/reviewing-agent-plans/">審 agent 計畫</a></li>
+        <li><a href="/zh-hant/token-efficient-review/">節省 token 的審閱方式</a></li>
+        <li><a href="/zh-hant/sharing-exported-pdfs/">分享輸出的 PDF</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-compare">
+      <h3 id="footer-compare">比較</h3>
+      <ul>
+        <li><a href="/zh-hant/vs/">MarsDawn 比較：VS Code 預覽、Obsidian、QLMarkdown、LynxOffice</a></li>
+        <li><a href="/zh-hant/vs/macmd-viewer/">MacMD Viewer 對比 MarsDawn</a></li>
+        <li><a href="/zh-hant/vs/markdown-preview-tools/">在別處看 Markdown，對比 MarsDawn</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-themes">
+      <h3 id="footer-themes">主題</h3>
+      <ul>
+        <li><a href="/zh-hant/themes/">主題</a></li>
+        <li><a href="/zh-hant/themes/gallery/">主題庫</a></li>
+        <li><a href="/zh-hant/themes/new/">打造一個主題</a></li>
+        <li><a href="/zh-hant/themes/agents/">和 agent 一起做主題</a></li>
+        <li><a href="/zh-hant/templates/">範本</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-support">
+      <h3 id="footer-support">支援與法律</h3>
+      <ul>
+        <li><a href="/zh-hant/support/">支援</a></li>
+        <li><a href="/zh-hant/privacy/">隱私權政策</a></li>
+        <li><button type="button" id="consent-settings-link" class="footer-link-btn">Cookie 設定</button></li>
+      </ul>
+    </section>
+  </nav>
+  <p class="footer-meta"><span>Markdown 的新黎明。</span> <span>MarsDawn 已在 <a href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-markdown-math-preview-mac&amp;mt=8">Mac App Store</a> 上架。</span> <span class="footer-origin">© 2026 · MADE IN TAIWAN</span></p>
+  <p class="footer-legal">Apple、Apple 標誌、Mac、iPhone、iPad 和 iCloud 是 Apple Inc. 在美國及其他國家和地區註冊的商標。App Store 和 Mac App Store 是 Apple Inc. 的服務標誌。</p>
+</footer>
+</div>
+<div id="consent-banner" class="consent-banner" role="region" aria-label="Cookie 同意設定" hidden>
+  <p>本站使用分析用 cookie，按下「接受」前不會啟用。</p>
+  <div class="consent-actions">
+    <button type="button" id="consent-decline" class="consent-btn">拒絕</button>
+    <button type="button" id="consent-accept" class="consent-btn">接受</button>
+  </div>
+</div>
+</body>
+</html>
