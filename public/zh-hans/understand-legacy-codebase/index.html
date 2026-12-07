@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6812925073">
+<script>window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+try {
+  if (localStorage.getItem('md-consent') === 'accepted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+  }
+} catch (e) {}</script>
+<script>(function(w,d,s,l,i){
+  var mdInternal = false;
+  try {
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  } catch (e) {}
+  if (mdInternal || w.location.hostname !== 'marsdawn.southern-light.dev' || w.navigator.webdriver === true) return;
+  w[l] = w[l] || [];
+  w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 AI 代理接手旧项目：先写导览，再动代码 · MarsDawn</title>
+<meta name="description" content="让代理改旧项目之前，先叫它写一份 Markdown 导览和 Mermaid 流程图。附可直接复制的提示词、范例导览，以及怎么抓出猜的和写错的地方。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="en" href="https://marsdawn.southern-light.dev/understand-legacy-codebase/">
+<link rel="alternate" hreflang="zh-Hant" href="https://marsdawn.southern-light.dev/zh-hant/understand-legacy-codebase/">
+<link rel="alternate" hreflang="zh-Hans" href="https://marsdawn.southern-light.dev/zh-hans/understand-legacy-codebase/">
+<link rel="alternate" hreflang="ja" href="https://marsdawn.southern-light.dev/ja/understand-legacy-codebase/">
+<link rel="alternate" hreflang="de" href="https://marsdawn.southern-light.dev/de/understand-legacy-codebase/">
+<link rel="alternate" hreflang="fr" href="https://marsdawn.southern-light.dev/fr/understand-legacy-codebase/">
+<link rel="alternate" hreflang="es" href="https://marsdawn.southern-light.dev/es/understand-legacy-codebase/">
+<link rel="alternate" hreflang="ko" href="https://marsdawn.southern-light.dev/ko/understand-legacy-codebase/">
+<link rel="alternate" hreflang="x-default" href="https://marsdawn.southern-light.dev/understand-legacy-codebase/">
+<link rel="canonical" href="https://marsdawn.southern-light.dev/zh-hans/understand-legacy-codebase/">
+<link rel="alternate" type="text/markdown" href="/zh-hans/understand-legacy-codebase/index.md">
+<meta property="og:title" content="用 AI 代理接手旧项目：先写导览，再动代码 · MarsDawn">
+<meta property="og:description" content="让代理改旧项目之前，先叫它写一份 Markdown 导览和 Mermaid 流程图。附可直接复制的提示词、范例导览，以及怎么抓出猜的和写错的地方。">
+<meta property="og:url" content="https://marsdawn.southern-light.dev/zh-hans/understand-legacy-codebase/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MarsDawn. Claim the map. Read the dawn. Markdown for humans who steer agentic work.">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MarsDawn", "item": "https://marsdawn.southern-light.dev/zh-hans/"}, {"@type": "ListItem", "position": 2, "name": "用 AI 代理接手旧项目", "item": "https://marsdawn.southern-light.dev/zh-hans/understand-legacy-codebase/"}]}</script>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到内容</a>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="/zh-hans/" aria-label="MarsDawn 首页">
+    <img src="/assets/icon-192.png" alt="" width="40" height="40">
+    <strong>MarsDawn</strong>
+  </a>
+  <nav class="site-nav" aria-label="主导航">
+    <ul class="site-nav-wide">
+      <li><a href="/zh-hans/features/">功能</a></li>
+      <li><a href="/zh-hans/cli/">代理</a></li>
+      <li><a href="/zh-hans/themes/">主题</a></li>
+      <li><a href="/zh-hans/vs/">比较</a></li>
+      <li><a href="/zh-hans/support/">支持</a></li>
+    </ul>
+    <details class="site-nav-narrow">
+      <summary>菜单</summary>
+      <ul>
+        <li><a href="/zh-hans/features/">功能</a></li>
+        <li><a href="/zh-hans/cli/">代理</a></li>
+        <li><a href="/zh-hans/themes/">主题</a></li>
+        <li><a href="/zh-hans/vs/">比较</a></li>
+        <li><a href="/zh-hans/support/">支持</a></li>
+      </ul>
+    </details>
+  </nav>
+  <nav class="lang" aria-label="语言">
+  <div class="lang-wide">
+    <ul>
+      <li><a href="/understand-legacy-codebase/" hreflang="en" lang="en">English</a></li>
+      <li><a href="/zh-hant/understand-legacy-codebase/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+      <li><a href="/ja/understand-legacy-codebase/" hreflang="ja" lang="ja">日本語</a></li>
+      <li><a href="/zh-hans/understand-legacy-codebase/" hreflang="zh-Hans" aria-current="true" lang="zh-Hans">简体中文</a></li>
+    </ul>
+    <details class="lang-more">
+      <summary>更多</summary>
+      <ul>
+        <li><a href="/de/understand-legacy-codebase/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/understand-legacy-codebase/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/understand-legacy-codebase/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/understand-legacy-codebase/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </details>
+  </div>
+  <details class="lang-narrow">
+    <summary>简中</summary>
+    <div class="lang-panel">
+      <ul>
+        <li><a href="/understand-legacy-codebase/" hreflang="en" lang="en">English</a></li>
+        <li><a href="/zh-hant/understand-legacy-codebase/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+        <li><a href="/ja/understand-legacy-codebase/" hreflang="ja" lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/understand-legacy-codebase/" hreflang="zh-Hans" aria-current="true" lang="zh-Hans">简体中文</a></li>
+      </ul>
+      <hr class="lang-sep">
+      <ul>
+        <li><a href="/de/understand-legacy-codebase/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/understand-legacy-codebase/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/understand-legacy-codebase/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/understand-legacy-codebase/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </div>
+  </details>
+  </nav>
+</header>
+<main id="main">
+<section class="intro">
+  <h1>接手旧项目？先叫代理写导览，别急着改</h1>
+  <p>接手旧项目，不管是别人留下的，还是自己很久没碰的，第一件事不是叫代理修东西。先叫它写一份导览：入口点、主要模块、一条数据怎么走、哪里危险、哪里它不确定，写成一个 Markdown 文件，附一张 Mermaid 流程图。然后你拿这份导览去对源代码。</p>
+</section>
+<h2 id="before-the-first-prompt">发提示词之前</h2>
+<ul>
+  <li>项目里有 <code>CLAUDE.md</code> 或 <code>AGENTS.md</code> 的话，先打开看。Claude Code 每次开工都会读 <code>CLAUDE.md</code>，Codex 动手前会读 <code>AGENTS.md</code>；旧的指示可能让代理做出你没料到的事。</li>
+  <li>项目用了 git 的话，先运行 <code>git status</code>，记下哪些本来就改过。</li>
+</ul>
+<h2 id="1-ask-for-a-tour-not-a-change">1. 先要导览，不要修改</h2>
+<pre tabindex="0" role="region" aria-labelledby="1-ask-for-a-tour-not-a-change"><code>我要接手这个项目。不要修改、移动或删除任何文件，不要安装任何东西。要运行应用、测试或脚本之前，先问我。你只能写一个文件：TOUR.md。
+
+读完代码后写 TOUR.md，分这几节：
+
+1. 这是做什么的：最多三行。
+2. 入口点：程序从哪些地方开始运行（服务器、命令行命令、cron、queue worker），每个附位置和函数名。
+3. 主要模块：一个模块一行：路径、用途、谁调用它。
+4. 一条路径走到底：挑最重要的入口点，从输入一步一步追到数据存下来。每一步附位置和函数名。
+5. 这条路径的 Mermaid 流程图：一步一个节点，编号和上面一样。所有标签都用英文双引号（"）括起来。推测的连线画虚线。
+6. 危险的地方：会删数据、做 migration、对外发送、付款的代码；共享的全局状态；重要但没有测试的部分。
+7. 不确定：所有猜的地方、追不下去的调用、没读的部分。
+
+位置一律写成 `路径:行号`，用反引号括起来。没打开过的行号不要引用。每个说法都要标：打开代码看过的写（读过），从名称、注释或文档猜的写（推测），查不出来的写（不知道）。注释或 README 和代码对不上时，直接写出来。不要把密钥、密码或个人信息抄进文件。</code></pre>
+<p>项目很大的话，一次只要一个文件夹或一条路径。导览短一点，你才查得完。</p>
+<h2 id="what-you-should-get-back">拿到的东西大概长这样</h2>
+<p>虚构的商店后端：</p>
+<pre tabindex="0" role="region" aria-labelledby="what-you-should-get-back"><code># 导览：shop-backend
+
+## 这是做什么的
+
+接收网店订单、刷卡扣款、发收据。
+
+## 入口点
+
+- `server.js:12` `start()`：启动 HTTP 服务器。（读过）
+- `jobs/receipts.js:8` `run()`：给还没收到收据的订单发收据。（读过）
+
+## 主要模块
+
+| 路径 | 用途 | 谁调用它 |
+|---|---|---|
+| `routes/orders.js` | 检查请求，再调用结账 | `server.js`（读过） |
+| `services/checkout.js` | 算金额、扣款、保存订单 | `routes/orders.js`（读过） |
+| `db/orders.js` | 读写订单表 | 结账、收据任务（读过） |
+
+## 一条路径：下订单
+
+1. `routes/orders.js:21` `createOrder()` 检查请求内容。（读过）
+2. `services/checkout.js:14` `priceCart()` 合计金额。（读过）
+3. `services/checkout.js:40` `charge()` 调用支付服务。刷卡被拒就返回 402。（读过）
+4. `db/orders.js:9` `insertOrder()` 保存订单。（读过）
+5. `jobs/receipts.js:8` `run()` 之后捡到这笔订单，发出收据。（推测：两边都用 `receipt_sent` 字段，没找到直接调用）
+
+## 流程图
+
+```mermaid
+flowchart TD
+    S1["1. createOrder()&lt;br/&gt;routes/orders.js:21"] --&gt; S2["2. priceCart()&lt;br/&gt;services/checkout.js:14"]
+    S2 --&gt; S3["3. charge()&lt;br/&gt;services/checkout.js:40"]
+    S3 --&gt;|"扣款成功"| S4["4. insertOrder()&lt;br/&gt;db/orders.js:9"]
+    S3 --&gt;|"刷卡被拒"| E["返回 402"]
+    S4 -.-&gt;|"推测"| S5["5. run()&lt;br/&gt;jobs/receipts.js:8"]
+```
+
+## 危险的地方
+
+- `services/checkout.js:40`：先扣款才保存订单。保存失败的话，客户付了钱却没有订单。（读过）
+- `jobs/receipts.js:8`：会给真实客户发邮件。（读过）
+- 没找到 `services/checkout.js` 的测试。（读过）
+
+## 不确定
+
+- 谁在运行 `jobs/receipts.js`、多久一次。项目里没有 crontab。（不知道）
+- `admin/` 没有读。（不知道）</code></pre>
+<figure class="shot">
+  <div class="shot-frame"><div class="shot-canvas">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="/assets/screens/tour-en-dark-800.png 800w, /assets/screens/tour-en-dark-2360.png 2360w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)">
+      <img src="/assets/screens/tour-en-2360.png" srcset="/assets/screens/tour-en-800.png 800w, /assets/screens/tour-en-2360.png 2360w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)" width="2360" height="1688" loading="lazy" alt="Mac 上的 MarsDawn 打开 TOUR.md，左边是 Markdown 源代码，右边是画好的下单流程图。">
+    </picture>
+  </div></div>
+</figure>
+<p>能画 Mermaid 的工具都能看这份导览。在 Mac 上，MarsDawn 可以把源代码和画好的流程图并排显示（⌘2）；图画不出来时，预览会显示 <a href="/zh-hans/mermaid-preview-mac/">Mermaid 的错误信息</a>。</p>
+<p>图画不出来的一种原因，是标签里有括号却没加引号：<code>A[createOrder()]</code> 会失败，<code>A["createOrder()"]</code> 才行。想自己起一张流程图，可以从<a href="/zh-hans/templates/flowchart/">流程图模板</a>开始。</p>
+<h2 id="2-check-it-against-the-code">2. 拿去对源代码</h2>
+<ol>
+  <li>用了 git 的话：再运行一次 <code>git status</code>。和刚才比，只该多一个 <code>TOUR.md</code>。</li>
+  <li>先读“不确定”那一节。那是地图上空白的地方。</li>
+  <li>把导览引用的每一行打印出来（在项目根目录的 Unix shell 里运行）：</li>
+</ol>
+<pre tabindex="0" role="region" aria-labelledby="2-check-it-against-the-code"><code>grep -oE '`[^` ]+:[0-9]+`' TOUR.md | tr -d '`' | sort -u | while IFS=: read -r f n; do printf '%s:%s  %s\n' "$f" "$n" "$(sed -n "${n}p" "$f")"; done</code></pre>
+<p>文件不存在、那一行是空的，或内容和导览说的对不上，那一节就当作没查过，叫代理重做。</p>
+<ol start="4">
+  <li>在源代码里照顺序走那一条路径。每一步真的会走到下一步吗？有没有漏掉分支或错误返回？还有谁在调用同一个函数，用搜索找：<code>grep -rn "priceCart" .</code></li>
+  <li>看流程图。每一条实线箭头，你都要指得出是哪一行让它走到下一步。指不出来的，当作猜的。</li>
+  <li>这条走通了，再换下一个入口点。发现错的地方叫代理改 <code>TOUR.md</code>，留下来的才是改对的版本。</li>
+</ol>
+<h2 id="3-spot-the-guesses">3. 抓出猜的和写错的</h2>
+<p>（读过）是代理自己标的，不是证明，一样要抽查。看到这些要特别小心：</p>
+<ul>
+  <li>引用的那一行里，没有它说的函数。</li>
+  <li>“应该”“可能”“通常”“看起来”这类字眼。</li>
+  <li>说明只是把名字再讲一遍：“<code>UserManager</code> 负责管理用户”。</li>
+  <li>讲得很顺，但没有附行号。</li>
+  <li>通过事件名、字符串、反射或配置文件转接的调用。直接问：“是哪一行调用的？”</li>
+</ul>
+<h2 id="before-you-change-anything">要改之前</h2>
+<p>导览对得上了，要改代码之前，先叫代理交一份计划，<a href="/zh-hans/reviewing-agent-plans/">花五分钟审完</a>再放行。</p>
+<h2 id="next">接下来</h2>
+<ul>
+  <li>代理交回来的文档怎么读：<a href="/zh-hans/reading-agent-output/">读懂代理交回来的 Markdown</a>。</li>
+  <li>在 Mac 上用 Claude Code：<a href="/zh-hans/claude-code-markdown-viewer/">让代理写完，直接打开给你看</a>。</li>
+</ul>
+</main>
+<footer class="footer">
+  <nav class="footer-nav" aria-label="网站导航">
+    <h2 class="footer-nav-title">网站导航</h2>
+    <section aria-labelledby="footer-product">
+      <h3 id="footer-product">产品</h3>
+      <ul>
+        <li><a href="/zh-hans/features/">功能一览</a></li>
+        <li><a href="/zh-hans/quicklook/">Markdown 快速查看</a></li>
+        <li><a href="/zh-hans/native/">为 Mac 而做</a></li>
+        <li><a href="/zh-hans/pdf/">打印与 PDF</a></li>
+        <li><a href="/zh-hans/limits/">MarsDawn 做不到的事</a></li>
+        <li><a href="/zh-hans/pay-once/">免费试用，买一次就好</a></li>
+        <li><a href="/zh-hans/yours/">你写的内容留在你的 Mac 上</a></li>
+        <li><a href="/zh-hans/changelog/">更新记录</a></li>
+        <li><a href="/zh-hans/roadmap/">路线图</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-agents">
+      <h3 id="footer-agents">代理与命令行</h3>
+      <ul>
+        <li><a href="/zh-hans/cli/">命令行工具</a></li>
+        <li><a href="/zh-hans/cli/agents/">给 AI 代理的 marsdawn 参考</a></li>
+        <li><a href="/zh-hans/cli/mcp/">MCP 服务器</a></li>
+        <li><a href="/zh-hans/cli/skill/">给代理的 skill</a></li>
+        <li><a href="/zh-hans/agent-transparency/">代理的透明</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-guides">
+      <h3 id="footer-guides">教学</h3>
+      <ul>
+        <li><a href="/zh-hans/view-markdown-on-mac/">Mac 上怎么打开 md 文件</a></li>
+        <li><a href="/zh-hans/markdown-to-pdf/">Markdown 转 PDF</a></li>
+        <li><a href="/zh-hans/mermaid-preview-mac/">在 Mac 上预览 Mermaid</a></li>
+        <li><a href="/zh-hans/reading-agent-output/">读懂代理交回来的 Markdown</a></li>
+        <li><a href="/zh-hans/reviewing-ai-output/">为什么 AI 写的东西还是需要人读过</a></li>
+        <li><a href="/zh-hans/reviewing-agent-plans/">审代理计划</a></li>
+        <li><a href="/zh-hans/token-efficient-review/">节省 token 的审阅方式</a></li>
+        <li><a href="/zh-hans/sharing-exported-pdfs/">分享导出的 PDF</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-compare">
+      <h3 id="footer-compare">比较</h3>
+      <ul>
+        <li><a href="/zh-hans/vs/">MarsDawn 对比：VS Code 预览、Obsidian、QLMarkdown、LynxOffice</a></li>
+        <li><a href="/zh-hans/vs/macmd-viewer/">MacMD Viewer 对比 MarsDawn</a></li>
+        <li><a href="/zh-hans/vs/markdown-preview-tools/">在别处看 Markdown，对比 MarsDawn</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-themes">
+      <h3 id="footer-themes">主题</h3>
+      <ul>
+        <li><a href="/zh-hans/themes/">主题</a></li>
+        <li><a href="/zh-hans/themes/gallery/">主题图库</a></li>
+        <li><a href="/zh-hans/themes/new/">打造一个主题</a></li>
+        <li><a href="/zh-hans/themes/agents/">和代理一起做主题</a></li>
+        <li><a href="/zh-hans/templates/">模板</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-support">
+      <h3 id="footer-support">支持与法律</h3>
+      <ul>
+        <li><a href="/zh-hans/support/">支持</a></li>
+        <li><a href="/zh-hans/privacy/">隐私政策</a></li>
+        <li><button type="button" id="consent-settings-link" class="footer-link-btn">Cookie 设置</button></li>
+      </ul>
+    </section>
+  </nav>
+  <p class="footer-meta"><span>Markdown 的新黎明。</span> <span>MarsDawn 已在 <a href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-understand-legacy-codebase&amp;mt=8">Mac App Store</a> 上架。</span> <span class="footer-origin">© 2026 · MADE IN TAIWAN</span></p>
+  <p class="footer-legal">Apple、Apple 标志、Mac、iPhone、iPad 和 iCloud 是 Apple Inc. 在美国和其他国家和地区注册的商标。App Store 和 Mac App Store 是 Apple Inc. 的服务商标。</p>
+</footer>
+</div>
+<div id="consent-banner" class="consent-banner" role="region" aria-label="Cookie 同意设置" hidden>
+  <p>本站使用分析用 cookie，点击“接受”前不会启用。</p>
+  <div class="consent-actions">
+    <button type="button" id="consent-decline" class="consent-btn">拒绝</button>
+    <button type="button" id="consent-accept" class="consent-btn">接受</button>
+  </div>
+</div>
+</body>
+</html>

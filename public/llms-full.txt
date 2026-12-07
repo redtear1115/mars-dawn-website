@@ -982,6 +982,7 @@ If Mermaid can't draw a diagram, the preview shows the diagram's source with the
 - Start from a diagram that already works: the [flowchart template](/templates/flowchart/).
 - Export it: [Print & PDF](/pdf/), or from a script, [Command Line](/cli/).
 - Not sure how to open the file? [How to open .md files on Mac](/view-markdown-on-mac/).
+- A flowchart that helps you read old code: [have your agent map the codebase](/understand-legacy-codebase/).
 
 ## Try it on your Mac
 
@@ -2809,6 +2810,7 @@ It exports Markdown to PDF without the app, and `marsdawn open` lets your agent 
 - Which documents different kinds of agents hand you: [Four agent design patterns and the documents each one hands you](/agent-design-patterns/).
 - Six longer notes on what the people building agents actually say: [Editor's reading notes](/reading-notes/).
 - More files than you can read: [which .md files to read first](/too-many-markdown-files/).
+- Facing a whole codebase, not one file: [have the agent write a tour first](/understand-legacy-codebase/).
 
 ## Sources
 
@@ -3003,6 +3005,7 @@ It exports Markdown to PDF without the app.
 - Chip Huyen's read-only/write-action split, read closer: [Chip Huyen's read-only/write-action split, and why it matters before you approve anything](/reading-notes/chip-huyen-agents/)
 - Andrew Ng's own ranking of his design patterns, read closer: [Andrew Ng ranks his own design patterns by how predictable they are](/reading-notes/andrew-ng-design-patterns/)
 - More files than you can read: [which .md files to read first](/too-many-markdown-files/).
+- Plan touches code you don't know yet? [Map the codebase first](/understand-legacy-codebase/).
 
 ## Sources
 
@@ -3099,6 +3102,136 @@ On a Mac, MarsDawn can open your agent's working folder in a sidebar and sort it
 - [Reading what your agent hands back](/reading-agent-output/)
 - [Why AI output still needs a human reader](/reviewing-ai-output/)
 - [Agent skill](/claude-code-markdown-viewer/)
+
+---
+
+## Understand a legacy codebase with an AI agent
+
+Source: https://marsdawn.southern-light.dev/understand-legacy-codebase/
+
+# Inherited an old codebase? Get a map before any changes.
+
+Taking over an old project, someone else's or your own from years ago? Don't start by asking your agent to fix things. Ask it for a tour first: entry points, main modules, one path through the data, danger spots and what it isn't sure about, in one Markdown file with a Mermaid flowchart. Then check that tour against the code.
+
+## Before the first prompt
+
+- If the project has a `CLAUDE.md` or `AGENTS.md`, open it first. Claude Code reads `CLAUDE.md` at the start of every session and Codex reads `AGENTS.md` before doing any work, so an old instruction can send your agent somewhere you didn't expect.
+- If the project is in git, run `git status` and note what's already changed.
+
+## 1. Ask for a tour, not a change
+
+```
+I'm taking over this project. Don't edit, move or delete any file, and don't install anything. Don't run the app, tests or scripts without asking me first. The only file you write is TOUR.md.
+
+Read the code and write TOUR.md with these sections:
+
+1. What it does: three lines at most.
+2. Entry points: every place execution starts (servers, CLI commands, cron jobs, queue workers), each with its location and function name.
+3. Main modules: one row each: path, what it's for, what calls it.
+4. One path, end to end: pick the most important entry point and follow it step by step, from input to stored result. Each step gives its location and function.
+5. A Mermaid flowchart of that path: one node per step, numbered like the list above. Put every label in double quotes. Draw inferred links as dashed arrows.
+6. Danger spots: code that deletes, migrates, sends or pays; shared global state; anything important with no tests.
+7. Not sure: every guess, every call you couldn't follow, and every part you didn't read.
+
+Write every location as `path:line` in backticks. Don't cite a line you haven't opened. Mark each claim (read) if you opened the code, (inferred) if it comes from names, comments or docs, or (unknown). Where comments or the README disagree with the code, say so. Don't copy keys, passwords or personal data into the file.
+```
+
+On a big project, ask for one folder or one path at a time. A shorter tour is one you can finish checking.
+
+## What you should get back
+
+A made-up shop backend:
+
+````markdown
+# Tour: shop-backend
+
+## What it does
+
+Takes orders from the web shop, charges the card and emails a receipt.
+
+## Entry points
+
+- `server.js:12` `start()`: starts the HTTP server. (read)
+- `jobs/receipts.js:8` `run()`: emails receipts for orders that don't have one yet. (read)
+
+## Main modules
+
+| Path | What it's for | Called by |
+|---|---|---|
+| `routes/orders.js` | Checks the request, then calls checkout | `server.js` (read) |
+| `services/checkout.js` | Prices the cart, charges the card, saves the order | `routes/orders.js` (read) |
+| `db/orders.js` | Reads and writes the orders table | checkout, receipts job (read) |
+
+## One path: placing an order
+
+1. `routes/orders.js:21` `createOrder()` checks the request body. (read)
+2. `services/checkout.js:14` `priceCart()` adds up the total. (read)
+3. `services/checkout.js:40` `charge()` calls the payment provider. A declined card gets a 402. (read)
+4. `db/orders.js:9` `insertOrder()` saves the order. (read)
+5. `jobs/receipts.js:8` `run()` picks it up later and emails the receipt. (inferred: both use the `receipt_sent` column, and I found no direct call)
+
+## Flowchart
+
+```mermaid
+flowchart TD
+    S1["1. createOrder()<br/>routes/orders.js:21"] --> S2["2. priceCart()<br/>services/checkout.js:14"]
+    S2 --> S3["3. charge()<br/>services/checkout.js:40"]
+    S3 -->|"paid"| S4["4. insertOrder()<br/>db/orders.js:9"]
+    S3 -->|"declined"| E["Return 402"]
+    S4 -.->|"inferred"| S5["5. run()<br/>jobs/receipts.js:8"]
+```
+
+## Danger spots
+
+- `services/checkout.js:40`: charges the card before the order is saved. If the save fails, the customer has paid and there is no order. (read)
+- `jobs/receipts.js:8`: sends email to real customers. (read)
+- I found no tests for `services/checkout.js`. (read)
+
+## Not sure
+
+- What runs `jobs/receipts.js`, and how often. There is no crontab in the repo. (unknown)
+- I didn't read `admin/`. (unknown)
+````
+
+![MarsDawn on a Mac with TOUR.md open, Markdown source on the left and the drawn order flowchart on the right.](https://marsdawn.southern-light.dev/assets/screens/tour-en-2360.png)
+
+Any viewer that draws Mermaid will do. On a Mac, MarsDawn can show the source and the drawn flowchart side by side (⌘2), and when a diagram won't draw, the preview shows [Mermaid's error message](/mermaid-preview-mac/).
+
+One thing that stops a chart from drawing is parentheses in an unquoted label: `A[createOrder()]` fails, `A["createOrder()"]` works. To start a flowchart of your own, use the [flowchart template](/templates/flowchart/).
+
+## 2. Check it against the code
+
+1. In git: run `git status` again. The only new thing should be `TOUR.md`.
+2. Read "Not sure" first. That's where the map is blank.
+3. Print every line the tour cites (from the project root, in a Unix shell):
+
+   ```sh
+   grep -oE '`[^` ]+:[0-9]+`' TOUR.md | tr -d '`' | sort -u | while IFS=: read -r f n; do printf '%s:%s  %s\n' "$f" "$n" "$(sed -n "${n}p" "$f")"; done
+   ```
+
+   A missing file, a blank line or a line that doesn't match the claim means that section is unchecked. Have the agent redo it.
+4. Walk the one path in the source, in order. Does each step really lead to the next? Are branches or error returns missing? Search for other callers: `grep -rn "priceCart" .`
+5. Look at the flowchart. For every solid arrow, you should be able to point to the line that makes that step happen next. If you can't, treat it as a guess.
+6. Once this path holds up, move to the next entry point. When you find a mistake, have the agent fix `TOUR.md`, so the copy you keep is the corrected one.
+
+## 3. Spot the guesses
+
+"(read)" is the agent's own label, not proof, so spot-check those too. Look harder when you see:
+
+- A cited line that doesn't contain the function it names.
+- Words like "probably", "likely", "typically" or "should".
+- A description that only repeats the name: "`UserManager` manages users."
+- A tidy explanation with no line number.
+- Calls routed through event names, strings, reflection or config. Ask: "Which line makes this call?"
+
+## Before you change anything
+
+Once the tour matches the code, ask for a plan before any edit, and [review the plan](/reviewing-agent-plans/) before it runs.
+
+## Next
+
+- How to read what your agent writes: [Reading what your agent hands back](/reading-agent-output/).
+- Using Claude Code on a Mac: [Let the agent open what it wrote](/claude-code-markdown-viewer/).
 
 ---
 
@@ -4089,6 +4222,8 @@ Exported with `marsdawn export flowchart.md`. The free command-line tool renders
 Draw the flow for [the process] in flowchart.md, using the template at https://marsdawn.southern-light.dev/templates/flowchart/flowchart.md. Keep one numbered step per node, in the same order. When it's written, run marsdawn open flowchart.md.
 ```
 
+Charting code you didn't write? [Have the agent write a tour first](/understand-legacy-codebase/).
+
 ## Share it as a PDF
 
 `marsdawn export flowchart.md` — the diagram is drawn into the PDF.
@@ -4224,6 +4359,7 @@ After you have read it, use Edit ▸ Copy for AI (⌃⌥⌘C) to hand the path a
 - [Install and flags](/cli/skill/)
 - [Files sidebar](/markdown-folder-viewer-mac/)
 - [Which .md files to read first](/too-many-markdown-files/)
+- [Map an old codebase first](/understand-legacy-codebase/)
 - [All features](/features/)
 
 ---
@@ -5240,6 +5376,7 @@ Mermaid 畫不出一張圖時，預覽會顯示那張圖的原始碼，下方附
 - 從一張已經能畫出來的圖開始：[流程圖範本](/zh-hant/templates/flowchart/)。
 - 輸出：[列印與 PDF](/zh-hant/pdf/)；從腳本輸出，請看[命令列工具](/zh-hant/cli/)。
 - 不確定怎麼打開檔案？請看[Mac 怎麼開 md 檔](/zh-hant/view-markdown-on-mac/)。
+- 用流程圖看懂舊程式：[叫 agent 寫一份導覽](/zh-hant/understand-legacy-codebase/)。
 
 ## 在你的 Mac 上試試
 
@@ -6995,6 +7132,7 @@ brew install redtear1115/tap/marsdawn
 - 不同類型的 agent 會交給你什麼文件：[四種 agent 設計模式，各自會交給你什麼文件](/zh-hant/agent-design-patterns/)。
 - 六篇更深入的筆記，談打造 agent 的人實際說了什麼：[編者的閱讀筆記](/zh-hant/reading-notes/)。
 - 檔案多到讀不完：[先讀哪幾份](/zh-hant/too-many-markdown-files/)。
+- 要讀的是整個舊專案：[先叫 agent 寫導覽](/zh-hant/understand-legacy-codebase/)。
 
 ## 資料來源
 
@@ -7191,6 +7329,7 @@ brew install redtear1115/tap/marsdawn
 - Chip Huyen 的 read-only／write action 分類，更深入的一篇：[Chip Huyen 的 read-only／write action 分類，核准前為什麼要看它](/zh-hant/reading-notes/chip-huyen-agents/)
 - Andrew Ng 自己怎麼幫設計模式排序，更深入的一篇：[Andrew Ng 自己幫四種設計模式的可預測程度排序](/zh-hant/reading-notes/andrew-ng-design-patterns/)
 - 檔案多到讀不完：[先讀哪幾份](/zh-hant/too-many-markdown-files/)。
+- 計畫要動的是你還不熟的舊程式：[接手舊專案，先叫 agent 寫導覽](/zh-hant/understand-legacy-codebase/)。
 
 ## 資料來源
 
@@ -7287,6 +7426,136 @@ agent 不一定每次都照做。少了這幾段的，先退回去補，再讀�
 - [讀懂 agent 交回來的 Markdown](/zh-hant/reading-agent-output/)
 - [為什麼 AI 寫的東西還是需要人讀過](/zh-hant/reviewing-ai-output/)
 - [agent skill](/zh-hant/claude-code-markdown-viewer/)
+
+---
+
+## 用 AI agent 接手舊專案
+
+Source: https://marsdawn.southern-light.dev/zh-hant/understand-legacy-codebase/
+
+# 接手舊專案？先叫 agent 寫導覽，別急著改
+
+接手舊專案，不管是別人留下的，還是自己很久沒碰的，第一件事不是叫 agent 修東西。先叫它寫一份導覽：進入點、主要模組、一條資料怎麼走、哪裡危險、哪裡它不確定，寫成一個 Markdown 檔，附一張 Mermaid 流程圖。然後你拿這份導覽去對原始碼。
+
+## 丟提示詞之前
+
+- 專案裡有 `CLAUDE.md` 或 `AGENTS.md` 的話，先打開看。Claude Code 每次開工都會讀 `CLAUDE.md`，Codex 動手前會讀 `AGENTS.md`；舊的指示可能讓 agent 做出你沒料到的事。
+- 專案有用 git 的話，先跑 `git status`，記下哪些本來就改過。
+
+## 1. 先要導覽，不要修改
+
+```
+我要接手這個專案。不要修改、搬移或刪除任何檔案，不要安裝任何東西。要執行 app、測試或腳本之前，先問我。你只能寫一個檔案：TOUR.md。
+
+讀完程式後寫 TOUR.md，分這幾節：
+
+1. 這是做什麼的：最多三行。
+2. 進入點：程式從哪些地方開始跑（伺服器、命令列指令、cron、queue worker），每個附位置和函式名稱。
+3. 主要模組：一個模組一列：路徑、用途、誰呼叫它。
+4. 一條路徑走到底：挑最重要的進入點，從輸入一步一步追到資料存下來。每一步附位置和函式名稱。
+5. 這條路徑的 Mermaid 流程圖：一步一個節點，編號和上面一樣。所有標籤都用雙引號包起來。推測的連線畫虛線。
+6. 危險的地方：會刪資料、做 migration、寄東西、付款的程式；共用的全域狀態；重要但沒有測試的部分。
+7. 不確定：所有猜的地方、追不下去的呼叫、沒讀的部分。
+
+位置一律寫成 `路徑:行號`，用反引號包起來。沒打開過的行號不要引用。每個說法都要標：打開程式看過的寫（讀過），從名稱、註解或文件猜的寫（推測），查不出來的寫（不知道）。註解或 README 和程式對不上時，直接寫出來。不要把金鑰、密碼或個資抄進檔案。
+```
+
+專案很大的話，一次只要一個資料夾或一條路徑。導覽短一點，你才查得完。
+
+## 拿到的東西大概長這樣
+
+虛構的商店後端：
+
+````markdown
+# 導覽：shop-backend
+
+## 這是做什麼的
+
+接收網路商店的訂單、刷卡扣款、寄收據。
+
+## 進入點
+
+- `server.js:12` `start()`：啟動 HTTP 伺服器。（讀過）
+- `jobs/receipts.js:8` `run()`：幫還沒收到收據的訂單寄收據。（讀過）
+
+## 主要模組
+
+| 路徑 | 用途 | 誰呼叫它 |
+|---|---|---|
+| `routes/orders.js` | 檢查請求，再呼叫結帳 | `server.js`（讀過） |
+| `services/checkout.js` | 算金額、扣款、存訂單 | `routes/orders.js`（讀過） |
+| `db/orders.js` | 讀寫訂單資料表 | 結帳、收據排程（讀過） |
+
+## 一條路徑：下訂單
+
+1. `routes/orders.js:21` `createOrder()` 檢查請求內容。（讀過）
+2. `services/checkout.js:14` `priceCart()` 加總金額。（讀過）
+3. `services/checkout.js:40` `charge()` 呼叫金流服務。刷卡被拒就回 402。（讀過）
+4. `db/orders.js:9` `insertOrder()` 存訂單。（讀過）
+5. `jobs/receipts.js:8` `run()` 之後撿到這筆訂單，寄出收據。（推測：兩邊都用 `receipt_sent` 欄位，沒找到直接呼叫）
+
+## 流程圖
+
+```mermaid
+flowchart TD
+    S1["1. createOrder()<br/>routes/orders.js:21"] --> S2["2. priceCart()<br/>services/checkout.js:14"]
+    S2 --> S3["3. charge()<br/>services/checkout.js:40"]
+    S3 -->|"扣款成功"| S4["4. insertOrder()<br/>db/orders.js:9"]
+    S3 -->|"刷卡被拒"| E["回傳 402"]
+    S4 -.->|"推測"| S5["5. run()<br/>jobs/receipts.js:8"]
+```
+
+## 危險的地方
+
+- `services/checkout.js:40`：先扣款才存訂單。存檔失敗的話，客人付了錢卻沒有訂單。（讀過）
+- `jobs/receipts.js:8`：會寄信給真的客人。（讀過）
+- 沒找到 `services/checkout.js` 的測試。（讀過）
+
+## 不確定
+
+- 誰在執行 `jobs/receipts.js`、多久一次。專案裡沒有 crontab。（不知道）
+- `admin/` 沒有讀。（不知道）
+````
+
+![Mac 上的 MarsDawn 打開 TOUR.md，左邊是 Markdown 原始碼，右邊是畫好的下單流程圖。](https://marsdawn.southern-light.dev/assets/screens/tour-zh-hant-2360.png)
+
+畫得出 Mermaid 的工具都能看這份導覽。在 Mac 上，MarsDawn 可以把原始碼和畫好的流程圖並排（⌘2）；圖畫不出來時，預覽會顯示 [Mermaid 的錯誤訊息](/zh-hant/mermaid-preview-mac/)。
+
+圖畫不出來的一種原因，是標籤裡有括號卻沒加引號：`A[createOrder()]` 會失敗，`A["createOrder()"]` 才行。想自己起一張流程圖，可以從[流程圖範本](/zh-hant/templates/flowchart/)開始。
+
+## 2. 拿去對原始碼
+
+1. 有用 git：再跑一次 `git status`。比起剛才，只該多一個 `TOUR.md`。
+2. 先讀「不確定」那一節。那是地圖上空白的地方。
+3. 把導覽引用的每一行印出來（在專案根目錄的 Unix shell 裡跑）：
+
+   ```sh
+   grep -oE '`[^` ]+:[0-9]+`' TOUR.md | tr -d '`' | sort -u | while IFS=: read -r f n; do printf '%s:%s  %s\n' "$f" "$n" "$(sed -n "${n}p" "$f")"; done
+   ```
+
+   檔案不存在、那行是空的，或內容和導覽說的對不上，那一節就當作沒查過，叫 agent 重做。
+4. 在原始碼裡照順序走那一條路徑。每一步真的會走到下一步嗎？有沒有漏掉分支或錯誤回傳？還有誰在呼叫同一個函式，用搜尋找：`grep -rn "priceCart" .`
+5. 看流程圖。每一條實線箭頭，你都要指得出是哪一行讓它走到下一步。指不出來的，當作猜的。
+6. 這條走通了，再換下一個進入點。發現錯的地方叫 agent 改 `TOUR.md`，留下來的才是改對的版本。
+
+## 3. 抓出猜的和寫錯的
+
+（讀過）是 agent 自己標的，不是證明，一樣要抽查。看到這些要特別小心：
+
+- 引用的那一行裡，沒有它說的函式。
+- 「應該」「可能」「通常」「看起來」這類字眼。
+- 說明只是把名字再講一次：「`UserManager` 負責管理使用者」。
+- 講得很順，但沒有附行號。
+- 透過事件名稱、字串、reflection 或設定檔轉接的呼叫。直接問：「是哪一行呼叫的？」
+
+## 要改之前
+
+導覽對得上了，要改程式之前，先叫 agent 交一份計畫，[花五分鐘審過](/zh-hant/reviewing-agent-plans/)再放行。
+
+## 接下來
+
+- agent 交回來的文件怎麼讀：[讀懂 agent 交回來的 Markdown](/zh-hant/reading-agent-output/)。
+- 在 Mac 上用 Claude Code：[讓 agent 寫完，直接打開給你看](/zh-hant/claude-code-markdown-viewer/)。
 
 ---
 
@@ -8314,6 +8583,8 @@ flowchart LR
 用 https://marsdawn.southern-light.dev/zh-hant/templates/flowchart/flowchart.md 這份範本，把［流程］畫進 flowchart.md。每個節點對應一個編號步驟，順序相同。寫好之後執行 marsdawn open flowchart.md。
 ```
 
+要畫的是別人寫的舊程式？[先叫 agent 寫一份導覽](/zh-hant/understand-legacy-codebase/)。
+
 ## 輸出 PDF 分享
 
 `marsdawn export flowchart.md`：流程圖會畫進 PDF 裡。
@@ -8449,6 +8720,7 @@ brew install redtear1115/tap/marsdawn && marsdawn skill --install
 - [安裝與旗標](/zh-hant/cli/skill/)
 - [「檔案」側邊欄](/zh-hant/markdown-folder-viewer-mac/)
 - [一堆 .md，先讀哪幾份](/zh-hant/too-many-markdown-files/)
+- [接手舊專案，先寫導覽](/zh-hant/understand-legacy-codebase/)
 - [所有功能](/zh-hant/features/)
 
 ---
@@ -9456,6 +9728,7 @@ Mermaid 画不出一张图时，预览会显示那张图的源代码，下方附
 - 从一张已经能画出来的图开始：[流程图模板](/zh-hans/templates/flowchart/)。
 - 导出：[打印与 PDF](/zh-hans/pdf/)；从脚本导出，请看[命令行工具](/zh-hans/cli/)。
 - 不确定怎么打开文件？请看[Mac 上怎么打开 md 文件](/zh-hans/view-markdown-on-mac/)。
+- 用流程图看懂旧代码：[叫代理写一份导览](/zh-hans/understand-legacy-codebase/)。
 
 ## 在你的 Mac 上试试
 
@@ -11148,6 +11421,7 @@ brew install redtear1115/tap/marsdawn
 - 不同类型的代理会交给你什么文件：[四种代理设计模式，各自会交给你什么文件](/zh-hans/agent-design-patterns/)。
 - 六篇更深入的笔记，谈打造代理的人实际说了什么：[编者的阅读笔记](/zh-hans/reading-notes/)。
 - 文件多到读不完：[先读哪几份](/zh-hans/too-many-markdown-files/)。
+- 要读的是整个旧项目：[先叫代理写导览](/zh-hans/understand-legacy-codebase/)。
 
 ## 资料来源
 
@@ -11344,6 +11618,7 @@ brew install redtear1115/tap/marsdawn
 - Chip Huyen 的 read-only／write action 分类，更深入的一篇：[Chip Huyen 的 read-only／write action 分类，核准前为什么要看它](/zh-hans/reading-notes/chip-huyen-agents/)
 - Andrew Ng 自己怎么帮设计模式排序，更深入的一篇：[Andrew Ng 自己帮四种设计模式的可预测程度排序](/zh-hans/reading-notes/andrew-ng-design-patterns/)
 - 文件多到读不完：[先读哪几份](/zh-hans/too-many-markdown-files/)。
+- 计划要改的是你还不熟的旧代码：[接手旧项目，先叫代理写导览](/zh-hans/understand-legacy-codebase/)。
 
 ## 资料来源
 
@@ -11440,6 +11715,136 @@ find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec grep -HniE '�
 - [读懂代理交回来的 Markdown](/zh-hans/reading-agent-output/)
 - [为什么 AI 写的东西还是需要人读过](/zh-hans/reviewing-ai-output/)
 - [代理技能](/zh-hans/claude-code-markdown-viewer/)
+
+---
+
+## 用 AI 代理接手旧项目
+
+Source: https://marsdawn.southern-light.dev/zh-hans/understand-legacy-codebase/
+
+# 接手旧项目？先叫代理写导览，别急着改
+
+接手旧项目，不管是别人留下的，还是自己很久没碰的，第一件事不是叫代理修东西。先叫它写一份导览：入口点、主要模块、一条数据怎么走、哪里危险、哪里它不确定，写成一个 Markdown 文件，附一张 Mermaid 流程图。然后你拿这份导览去对源代码。
+
+## 发提示词之前
+
+- 项目里有 `CLAUDE.md` 或 `AGENTS.md` 的话，先打开看。Claude Code 每次开工都会读 `CLAUDE.md`，Codex 动手前会读 `AGENTS.md`；旧的指示可能让代理做出你没料到的事。
+- 项目用了 git 的话，先运行 `git status`，记下哪些本来就改过。
+
+## 1. 先要导览，不要修改
+
+```
+我要接手这个项目。不要修改、移动或删除任何文件，不要安装任何东西。要运行应用、测试或脚本之前，先问我。你只能写一个文件：TOUR.md。
+
+读完代码后写 TOUR.md，分这几节：
+
+1. 这是做什么的：最多三行。
+2. 入口点：程序从哪些地方开始运行（服务器、命令行命令、cron、queue worker），每个附位置和函数名。
+3. 主要模块：一个模块一行：路径、用途、谁调用它。
+4. 一条路径走到底：挑最重要的入口点，从输入一步一步追到数据存下来。每一步附位置和函数名。
+5. 这条路径的 Mermaid 流程图：一步一个节点，编号和上面一样。所有标签都用英文双引号（"）括起来。推测的连线画虚线。
+6. 危险的地方：会删数据、做 migration、对外发送、付款的代码；共享的全局状态；重要但没有测试的部分。
+7. 不确定：所有猜的地方、追不下去的调用、没读的部分。
+
+位置一律写成 `路径:行号`，用反引号括起来。没打开过的行号不要引用。每个说法都要标：打开代码看过的写（读过），从名称、注释或文档猜的写（推测），查不出来的写（不知道）。注释或 README 和代码对不上时，直接写出来。不要把密钥、密码或个人信息抄进文件。
+```
+
+项目很大的话，一次只要一个文件夹或一条路径。导览短一点，你才查得完。
+
+## 拿到的东西大概长这样
+
+虚构的商店后端：
+
+````markdown
+# 导览：shop-backend
+
+## 这是做什么的
+
+接收网店订单、刷卡扣款、发收据。
+
+## 入口点
+
+- `server.js:12` `start()`：启动 HTTP 服务器。（读过）
+- `jobs/receipts.js:8` `run()`：给还没收到收据的订单发收据。（读过）
+
+## 主要模块
+
+| 路径 | 用途 | 谁调用它 |
+|---|---|---|
+| `routes/orders.js` | 检查请求，再调用结账 | `server.js`（读过） |
+| `services/checkout.js` | 算金额、扣款、保存订单 | `routes/orders.js`（读过） |
+| `db/orders.js` | 读写订单表 | 结账、收据任务（读过） |
+
+## 一条路径：下订单
+
+1. `routes/orders.js:21` `createOrder()` 检查请求内容。（读过）
+2. `services/checkout.js:14` `priceCart()` 合计金额。（读过）
+3. `services/checkout.js:40` `charge()` 调用支付服务。刷卡被拒就返回 402。（读过）
+4. `db/orders.js:9` `insertOrder()` 保存订单。（读过）
+5. `jobs/receipts.js:8` `run()` 之后捡到这笔订单，发出收据。（推测：两边都用 `receipt_sent` 字段，没找到直接调用）
+
+## 流程图
+
+```mermaid
+flowchart TD
+    S1["1. createOrder()<br/>routes/orders.js:21"] --> S2["2. priceCart()<br/>services/checkout.js:14"]
+    S2 --> S3["3. charge()<br/>services/checkout.js:40"]
+    S3 -->|"扣款成功"| S4["4. insertOrder()<br/>db/orders.js:9"]
+    S3 -->|"刷卡被拒"| E["返回 402"]
+    S4 -.->|"推测"| S5["5. run()<br/>jobs/receipts.js:8"]
+```
+
+## 危险的地方
+
+- `services/checkout.js:40`：先扣款才保存订单。保存失败的话，客户付了钱却没有订单。（读过）
+- `jobs/receipts.js:8`：会给真实客户发邮件。（读过）
+- 没找到 `services/checkout.js` 的测试。（读过）
+
+## 不确定
+
+- 谁在运行 `jobs/receipts.js`、多久一次。项目里没有 crontab。（不知道）
+- `admin/` 没有读。（不知道）
+````
+
+![Mac 上的 MarsDawn 打开 TOUR.md，左边是 Markdown 源代码，右边是画好的下单流程图。](https://marsdawn.southern-light.dev/assets/screens/tour-en-2360.png)
+
+能画 Mermaid 的工具都能看这份导览。在 Mac 上，MarsDawn 可以把源代码和画好的流程图并排显示（⌘2）；图画不出来时，预览会显示 [Mermaid 的错误信息](/zh-hans/mermaid-preview-mac/)。
+
+图画不出来的一种原因，是标签里有括号却没加引号：`A[createOrder()]` 会失败，`A["createOrder()"]` 才行。想自己起一张流程图，可以从[流程图模板](/zh-hans/templates/flowchart/)开始。
+
+## 2. 拿去对源代码
+
+1. 用了 git 的话：再运行一次 `git status`。和刚才比，只该多一个 `TOUR.md`。
+2. 先读“不确定”那一节。那是地图上空白的地方。
+3. 把导览引用的每一行打印出来（在项目根目录的 Unix shell 里运行）：
+
+   ```sh
+   grep -oE '`[^` ]+:[0-9]+`' TOUR.md | tr -d '`' | sort -u | while IFS=: read -r f n; do printf '%s:%s  %s\n' "$f" "$n" "$(sed -n "${n}p" "$f")"; done
+   ```
+
+   文件不存在、那一行是空的，或内容和导览说的对不上，那一节就当作没查过，叫代理重做。
+4. 在源代码里照顺序走那一条路径。每一步真的会走到下一步吗？有没有漏掉分支或错误返回？还有谁在调用同一个函数，用搜索找：`grep -rn "priceCart" .`
+5. 看流程图。每一条实线箭头，你都要指得出是哪一行让它走到下一步。指不出来的，当作猜的。
+6. 这条走通了，再换下一个入口点。发现错的地方叫代理改 `TOUR.md`，留下来的才是改对的版本。
+
+## 3. 抓出猜的和写错的
+
+（读过）是代理自己标的，不是证明，一样要抽查。看到这些要特别小心：
+
+- 引用的那一行里，没有它说的函数。
+- “应该”“可能”“通常”“看起来”这类字眼。
+- 说明只是把名字再讲一遍：“`UserManager` 负责管理用户”。
+- 讲得很顺，但没有附行号。
+- 通过事件名、字符串、反射或配置文件转接的调用。直接问：“是哪一行调用的？”
+
+## 要改之前
+
+导览对得上了，要改代码之前，先叫代理交一份计划，[花五分钟审完](/zh-hans/reviewing-agent-plans/)再放行。
+
+## 接下来
+
+- 代理交回来的文档怎么读：[读懂代理交回来的 Markdown](/zh-hans/reading-agent-output/)。
+- 在 Mac 上用 Claude Code：[让代理写完，直接打开给你看](/zh-hans/claude-code-markdown-viewer/)。
 
 ---
 
@@ -12467,6 +12872,8 @@ flowchart LR
 用 https://marsdawn.southern-light.dev/zh-hans/templates/flowchart/flowchart.md 这份模板，把［流程］画进 flowchart.md。每个节点对应一个编号步骤，顺序相同。写好之后运行 marsdawn open flowchart.md。
 ```
 
+要画的是别人写的旧代码？[先叫代理写一份导览](/zh-hans/understand-legacy-codebase/)。
+
 ## 导出 PDF 分享
 
 `marsdawn export flowchart.md`：流程图会画进 PDF 里。
@@ -12602,6 +13009,7 @@ brew install redtear1115/tap/marsdawn && marsdawn skill --install
 - [安装与选项](/zh-hans/cli/skill/)
 - [“文件”边栏](/zh-hans/markdown-folder-viewer-mac/)
 - [一堆 .md，先读哪几份](/zh-hans/too-many-markdown-files/)
+- [接手旧项目，先写导览](/zh-hans/understand-legacy-codebase/)
 - [所有功能](/zh-hans/features/)
 
 ---
@@ -13609,6 +14017,7 @@ Mermaid が図を描画できないとき、プレビューにはその図のソ
 - すでに描画できる図から始める：[フローチャートテンプレート](/ja/templates/flowchart/)。
 - 書き出す：[プリントと PDF](/ja/pdf/)。スクリプトから書き出すなら[コマンドライン](/ja/cli/)。
 - ファイルの開き方がわからない？[Mac で .md ファイルを開く方法](/ja/view-markdown-on-mac/)をご覧ください。
+- 古いコードを読む助けになるフローチャート：[エージェントにコードの地図を作らせる](/ja/understand-legacy-codebase/)。
 
 ## Mac で試す
 
@@ -15301,6 +15710,7 @@ brew install redtear1115/tap/marsdawn
 - エージェントの種類ごとに、どんな文書が返ってくるか：[4 つのエージェント設計パターンと、それぞれが返す文書](/ja/agent-design-patterns/)。
 - エージェントを作る人たちが実際に何を語っているか、6 本の長めのノート：[編集者の読書ノート](/ja/reading-notes/)。
 - ファイルが多くて読みきれないときは：[どの .md から読むか](/ja/too-many-markdown-files/)。
+- 相手がファイル 1 つではなくコードベース全体なら：[まずエージェントに案内書を書かせる](/ja/understand-legacy-codebase/)。
 
 ## 出典
 
@@ -15497,6 +15907,7 @@ brew install redtear1115/tap/marsdawn
 - Chip Huyen の read-only／write action という分け方を、より詳しく：[Chip Huyen の read-only／write action という分け方、承認する前になぜ大事か](/ja/reading-notes/chip-huyen-agents/)
 - Andrew Ng が自分の設計パターンをどうランク付けしているか、より詳しく：[Andrew Ng が自分の設計パターンを予測可能性で自らランク付けする](/ja/reading-notes/andrew-ng-design-patterns/)
 - ファイルが多くて読みきれないときは：[どの .md から読むか](/ja/too-many-markdown-files/)。
+- 計画が、まだよく知らないコードに手を入れるなら：[まず地図を作る](/ja/understand-legacy-codebase/)。
 
 ## 出典
 
@@ -15593,6 +16004,136 @@ Mac の MarsDawn なら、エージェントの作業フォルダをサイドバ
 - [エージェントが返してくるものを読む](/ja/reading-agent-output/)
 - [なぜ AI の出力には、今も人の目が必要なのか](/ja/reviewing-ai-output/)
 - [エージェントスキル](/ja/claude-code-markdown-viewer/)
+
+---
+
+## AI エージェントでレガシーコードを理解する
+
+Source: https://marsdawn.southern-light.dev/ja/understand-legacy-codebase/
+
+# 古いコードを引き継いだら、変更の前にまず地図を。
+
+他人が残したものでも、何年も前に自分で書いたものでも、古いプロジェクトを引き継いだとき、最初にエージェントに頼むのは修正ではない。まず案内書を書かせる。エントリポイント、主なモジュール、データが通る経路を 1 本、危険な箇所、エージェントが確信を持てない点を、Mermaid フローチャートを添えた Markdown ファイル 1 つにまとめてもらう。それから、その案内書をコードと突き合わせる。
+
+## 最初のプロンプトの前に
+
+- プロジェクトに `CLAUDE.md` や `AGENTS.md` があれば、先に開いて読む。Claude Code はセッションを始めるたびに `CLAUDE.md` を読み、Codex は作業を始める前に `AGENTS.md` を読む。古い指示がエージェントを思わぬ方向へ連れていくことがある。
+- プロジェクトを git で管理しているなら、`git status` を実行し、すでに変更されているものを控えておく。
+
+## 1. 頼むのは変更ではなく、案内書
+
+```
+このプロジェクトを引き継ぎます。ファイルの編集、移動、削除はしないでください。何もインストールしないでください。アプリ、テスト、スクリプトを実行する前に、必ず私に確認してください。書き込んでよいファイルは TOUR.md だけです。
+
+コードを読んで、次の節からなる TOUR.md を書いてください。
+
+1. 何をするものか：3 行以内。
+2. エントリポイント：実行が始まるすべての場所（サーバー、CLI コマンド、cron ジョブ、queue worker）。それぞれに場所と関数名を付ける。
+3. 主なモジュール：1 モジュールにつき 1 行。パス、役割、呼び出し元。
+4. 1 本の経路を最初から最後まで：いちばん重要なエントリポイントを選び、入力から結果の保存まで順に追う。各ステップに場所と関数名を付ける。
+5. その経路の Mermaid フローチャート：1 ステップにつき 1 ノード、番号は上の一覧に合わせる。ラベルはすべて半角の二重引用符（"）で囲む。推測したつながりは破線の矢印にする。
+6. 危険な箇所：削除、マイグレーション、送信、支払いをするコード。共有されるグローバルな状態。重要なのにテストがない部分。
+7. 不確かな点：推測した内容、追いきれなかった呼び出し、読んでいない部分をすべて。
+
+場所はすべて `パス:行番号` の形で、バッククォートで囲んでください。開いて見ていない行は引用しないでください。記述ごとに印を付けてください。コードを開いて確かめたなら（コード確認）、名前、コメント、ドキュメントから推し量ったなら（推測）、分からなければ（不明）です。コメントや README がコードと食い違う場合は、そう書いてください。鍵、パスワード、個人情報はファイルに書き写さないでください。
+```
+
+大きなプロジェクトでは、一度に頼むのはフォルダ 1 つか経路 1 本にする。案内書が短ければ、最後まで確かめられる。
+
+## こんなものが返ってくる
+
+架空のショップのバックエンドの例：
+
+````markdown
+# 案内：shop-backend
+
+## 何をするものか
+
+ウェブショップの注文を受け、カードに請求し、領収書をメールで送る。
+
+## エントリポイント
+
+- `server.js:12` `start()`：HTTP サーバーを起動する。（コード確認）
+- `jobs/receipts.js:8` `run()`：領収書をまだ送っていない注文に、領収書をメールする。（コード確認）
+
+## 主なモジュール
+
+| パス | 役割 | 呼び出し元 |
+|---|---|---|
+| `routes/orders.js` | リクエストを検査して、決済処理を呼ぶ | `server.js`（コード確認） |
+| `services/checkout.js` | 金額を計算し、カードに請求し、注文を保存する | `routes/orders.js`（コード確認） |
+| `db/orders.js` | 注文テーブルを読み書きする | 決済処理、領収書ジョブ（コード確認） |
+
+## 1 本の経路：注文する
+
+1. `routes/orders.js:21` `createOrder()` がリクエスト本文を検査する。（コード確認）
+2. `services/checkout.js:14` `priceCart()` が合計金額を出す。（コード確認）
+3. `services/checkout.js:40` `charge()` が決済サービスを呼ぶ。カードが拒否されると 402 を返す。（コード確認）
+4. `db/orders.js:9` `insertOrder()` が注文を保存する。（コード確認）
+5. `jobs/receipts.js:8` `run()` があとでその注文を拾い、領収書を送る。（推測：どちらも `receipt_sent` 列を使うが、直接の呼び出しは見つからなかった）
+
+## フローチャート
+
+```mermaid
+flowchart TD
+    S1["1. createOrder()<br/>routes/orders.js:21"] --> S2["2. priceCart()<br/>services/checkout.js:14"]
+    S2 --> S3["3. charge()<br/>services/checkout.js:40"]
+    S3 -->|"決済成功"| S4["4. insertOrder()<br/>db/orders.js:9"]
+    S3 -->|"カード拒否"| E["402 を返す"]
+    S4 -.->|"推測"| S5["5. run()<br/>jobs/receipts.js:8"]
+```
+
+## 危険な箇所
+
+- `services/checkout.js:40`：注文を保存する前にカードに請求する。保存に失敗すると、客は支払ったのに注文が残らない。（コード確認）
+- `jobs/receipts.js:8`：実際の顧客にメールを送る。（コード確認）
+- `services/checkout.js` のテストは見つからなかった。（コード確認）
+
+## 不確かな点
+
+- `jobs/receipts.js` を何が、どのくらいの頻度で実行するのか。リポジトリに crontab はない。（不明）
+- `admin/` は読んでいない。（不明）
+````
+
+![Mac の MarsDawn で TOUR.md を開いた画面。左に Markdown のソース、右に描画された注文のフローチャート。](https://marsdawn.southern-light.dev/assets/screens/tour-en-2360.png)
+
+Mermaid を描画できるビューアなら、どれでも読める。Mac の MarsDawn なら、ソースと描画されたフローチャートを左右に並べて表示でき（⌘2）、図が描画できないときは、プレビューに [Mermaid のエラーメッセージ](/ja/mermaid-preview-mac/)が表示される。
+
+図が描画できない原因のひとつは、引用符で囲んでいないラベル内の丸かっこだ。`A[createOrder()]` は失敗し、`A["createOrder()"]` なら通る。自分でフローチャートを書き始めるなら、[フローチャートテンプレート](/ja/templates/flowchart/)が使える。
+
+## 2. コードと突き合わせる
+
+1. git の場合：もう一度 `git status` を実行する。増えているのは `TOUR.md` だけのはずだ。
+2. 最初に「不確かな点」を読む。そこが地図の空白だ。
+3. 案内書が引用している行をすべて出力する（プロジェクトのルートで、Unix シェルから）：
+
+   ```sh
+   grep -oE '`[^` ]+:[0-9]+`' TOUR.md | tr -d '`' | sort -u | while IFS=: read -r f n; do printf '%s:%s  %s\n' "$f" "$n" "$(sed -n "${n}p" "$f")"; done
+   ```
+
+   ファイルがない、行が空、行の中身が説明と合わない。そういう節は未確認とみなし、エージェントに書き直させる。
+4. その 1 本の経路を、ソース上で順にたどる。各ステップは本当に次へつながっているか。分岐やエラー時の戻りが抜けていないか。ほかの呼び出し元は検索して探す：`grep -rn "priceCart" .`
+5. フローチャートを見る。実線の矢印はどれも、次のステップを実際に起こしている行を指せるはずだ。指せないものは推測として扱う。
+6. この経路が確かめられたら、次のエントリポイントへ。間違いを見つけたら、エージェントに `TOUR.md` を直させる。そうすれば、手元に残るのは訂正済みの版になる。
+
+## 3. 推測と誤りを見抜く
+
+（コード確認）はエージェントが自分で付けた印で、証拠ではない。そこも抜き取りで確かめる。次のようなものには特に注意する：
+
+- 引用された行に、挙げられた関数がない。
+- 「おそらく」「たぶん」「一般的には」「はずだ」といった言葉。
+- 名前を言い換えただけの説明：「`UserManager` はユーザーを管理する」。
+- 筋は通っているのに、行番号がない説明。
+- イベント名、文字列、リフレクション、設定を経由する呼び出し。こう聞く：「この呼び出しをしているのはどの行ですか？」
+
+## 何かを変える前に
+
+案内書がコードと合ったら、編集の前に計画を出してもらい、実行させる前に[計画をレビューする](/ja/reviewing-agent-plans/)。
+
+## 次に
+
+- エージェントが書いたものの読み方：[エージェントが返してくるものを読む](/ja/reading-agent-output/)。
+- Mac で Claude Code を使うなら：[エージェントが書いたものを、変わった行で開く](/ja/claude-code-markdown-viewer/)。
 
 ---
 
@@ -16619,6 +17160,8 @@ flowchart LR
 https://marsdawn.southern-light.dev/ja/templates/flowchart/flowchart.md のテンプレートを使って、［プロセス］のフローを flowchart.md に描いてください。ノードごとに番号付きのステップをひとつ、同じ順番で書いてください。書き終えたら marsdawn open flowchart.md を実行してください。
 ```
 
+描きたいのが、自分で書いていないコードなら：[まずエージェントに案内書を書かせる](/ja/understand-legacy-codebase/)。
+
 ## PDF で共有する
 
 `marsdawn export flowchart.md`：図は PDF に描き込まれます。
@@ -16754,6 +17297,7 @@ brew install redtear1115/tap/marsdawn && marsdawn skill --install
 - [インストールとオプション](/ja/cli/skill/)
 - [「ファイル」サイドバー](/ja/markdown-folder-viewer-mac/)
 - [どの .md から先に読むか](/ja/too-many-markdown-files/)
+- [古いコードは、まず地図づくりから](/ja/understand-legacy-codebase/)
 - [すべての機能](/ja/features/)
 
 ---
@@ -17762,6 +18306,7 @@ Wenn Mermaid ein Diagramm nicht zeichnen kann, zeigt die Vorschau den Quelltext 
 - Beginne mit einem Diagramm, das schon funktioniert: die [Flussdiagramm-Vorlage](/de/templates/flowchart/).
 - Exportiere es: [Drucken und PDF](/de/pdf/), oder aus einem Skript, [Befehlszeile](/de/cli/).
 - Unsicher, wie du die Datei öffnest? [So öffnest du .md-Dateien auf dem Mac](/de/view-markdown-on-mac/).
+- Ein Flussdiagramm, das beim Lesen von altem Code hilft: [Lass deinen Agenten die Codebasis kartieren](/de/understand-legacy-codebase/).
 
 ## Probiere es auf deinem Mac aus
 
@@ -19459,6 +20004,7 @@ Es exportiert Markdown ohne die App als PDF, und mit `marsdawn open` kann dein A
 - Die Checkliste oben, Schritt für Schritt mit einem Beispiel: [Einen Agentenplan in fünf Minuten prüfen](/de/reviewing-agent-plans/).
 - Welche Dokumente verschiedene Arten von Agenten dir übergeben: [Vier Agenten-Entwurfsmuster und die Dokumente, die jedes dir übergibt](/de/agent-design-patterns/).
 - Mehr Dateien, als du lesen kannst: [welche .md-Dateien du zuerst liest](/de/too-many-markdown-files/).
+- Eine ganze Codebasis statt einer Datei vor dir: [Lass den Agenten zuerst eine Tour schreiben](/de/understand-legacy-codebase/).
 
 ## Quellen
 
@@ -19649,6 +20195,7 @@ Es exportiert Markdown ohne die App als PDF.
 - Warum Agenten ihre Pläne überhaupt offenlegen: [Anthropic sagt, Agenten sollen transparent sein. Wer liest, was sie offenlegen?](/de/agent-transparency/)
 - Pläne sind nicht das Einzige, was Agenten zurückgeben: [Vier Agenten-Entwurfsmuster und die Dokumente, die jedes dir übergibt](/de/agent-design-patterns/).
 - Mehr Dateien, als du lesen kannst: [welche .md-Dateien du zuerst liest](/de/too-many-markdown-files/).
+- Der Plan fasst Code an, den du noch nicht kennst? [Erst die Codebasis kartieren](/de/understand-legacy-codebase/).
 
 ## Quellen
 
@@ -19745,6 +20292,136 @@ Auf dem Mac kann MarsDawn den Arbeitsordner deines Agenten in einer Seitenleiste
 - [Lesen, was dein Agent zurückgibt](/de/reading-agent-output/)
 - [Warum KI-Ausgaben immer noch menschliche Leser brauchen](/de/reviewing-ai-output/)
 - [Agent-Skill](/de/claude-code-markdown-viewer/)
+
+---
+
+## Legacy-Code mit einem KI-Agenten verstehen
+
+Source: https://marsdawn.southern-light.dev/de/understand-legacy-codebase/
+
+# Alten Code geerbt? Erst die Karte, dann die Änderungen.
+
+Du übernimmst ein altes Projekt, von jemand anderem oder von dir selbst vor Jahren? Bitte deinen Agenten nicht als Erstes, etwas zu reparieren. Bitte ihn zuerst um eine Tour durch den Code: Einstiegspunkte, wichtigste Module, einen Weg durch die Daten, Gefahrenstellen und alles, wobei er unsicher ist, in einer Markdown-Datei mit einem Mermaid-Flussdiagramm. Dann prüfe diese Tour am Code.
+
+## Vor dem ersten Prompt
+
+- Hat das Projekt eine `CLAUDE.md` oder `AGENTS.md`, öffne sie zuerst. Claude Code liest `CLAUDE.md` zu Beginn jeder Sitzung, und Codex liest `AGENTS.md`, bevor es mit der Arbeit anfängt. Eine alte Anweisung kann deinen Agenten also in eine Richtung schicken, mit der du nicht gerechnet hast.
+- Liegt das Projekt in git, führe `git status` aus und notiere, was schon geändert ist.
+
+## 1. Um eine Tour bitten, nicht um Änderungen
+
+```
+Ich übernehme dieses Projekt. Bearbeite, verschiebe oder lösche keine Datei und installiere nichts. Starte weder die App noch Tests oder Skripte, ohne mich vorher zu fragen. Die einzige Datei, die du schreibst, ist TOUR.md.
+
+Lies den Code und schreibe TOUR.md mit diesen Abschnitten:
+
+1. Was es macht: höchstens drei Zeilen.
+2. Einstiegspunkte: jede Stelle, an der die Ausführung beginnt (Server, CLI-Befehle, Cronjobs, Queue-Worker), jeweils mit Fundstelle und Funktionsname.
+3. Wichtigste Module: je eine Zeile: Pfad, wofür es da ist, wer es aufruft.
+4. Ein Weg von Anfang bis Ende: Nimm den wichtigsten Einstiegspunkt und folge ihm Schritt für Schritt, von der Eingabe bis zum gespeicherten Ergebnis. Jeder Schritt nennt Fundstelle und Funktion.
+5. Ein Mermaid-Flussdiagramm dieses Weges: ein Knoten pro Schritt, nummeriert wie in der Liste oben. Setze jede Beschriftung in gerade doppelte Anführungszeichen ("). Zeichne vermutete Verbindungen als gestrichelte Pfeile.
+6. Gefahrenstellen: Code, der löscht, migriert, versendet oder bezahlt; gemeinsamer globaler Zustand; alles Wichtige ohne Tests.
+7. Unsicher: jede Vermutung, jeder Aufruf, dem du nicht folgen konntest, und jeder Teil, den du nicht gelesen hast.
+
+Schreibe jede Fundstelle als `Pfad:Zeile` in Backticks. Zitiere keine Zeile, die du nicht geöffnet hast. Markiere jede Aussage mit (gelesen), wenn du den Code geöffnet hast, mit (vermutet), wenn sie aus Namen, Kommentaren oder Dokumentation stammt, oder mit (unbekannt). Wo Kommentare oder die README dem Code widersprechen, sag es. Kopiere keine Schlüssel, Passwörter oder personenbezogenen Daten in die Datei.
+```
+
+Bei einem großen Projekt bitte immer nur um einen Ordner oder einen Weg. Eine kürzere Tour kannst du auch zu Ende prüfen.
+
+## Was du zurückbekommen solltest
+
+Ein erfundenes Shop-Backend:
+
+````markdown
+# Tour: shop-backend
+
+## Was es macht
+
+Nimmt Bestellungen aus dem Webshop an, belastet die Karte und mailt einen Beleg.
+
+## Einstiegspunkte
+
+- `server.js:12` `start()`: startet den HTTP-Server. (gelesen)
+- `jobs/receipts.js:8` `run()`: mailt Belege für Bestellungen, die noch keinen haben. (gelesen)
+
+## Wichtigste Module
+
+| Pfad | Wofür es da ist | Aufgerufen von |
+|---|---|---|
+| `routes/orders.js` | Prüft die Anfrage und ruft dann den Checkout auf | `server.js` (gelesen) |
+| `services/checkout.js` | Berechnet den Warenkorb, belastet die Karte, speichert die Bestellung | `routes/orders.js` (gelesen) |
+| `db/orders.js` | Liest und schreibt die Bestelltabelle | Checkout, Beleg-Job (gelesen) |
+
+## Ein Weg: eine Bestellung aufgeben
+
+1. `routes/orders.js:21` `createOrder()` prüft den Inhalt der Anfrage. (gelesen)
+2. `services/checkout.js:14` `priceCart()` rechnet die Summe aus. (gelesen)
+3. `services/checkout.js:40` `charge()` ruft den Zahlungsanbieter auf. Eine abgelehnte Karte ergibt 402. (gelesen)
+4. `db/orders.js:9` `insertOrder()` speichert die Bestellung. (gelesen)
+5. `jobs/receipts.js:8` `run()` greift sie später auf und mailt den Beleg. (vermutet: Beide nutzen die Spalte `receipt_sent`, einen direkten Aufruf habe ich nicht gefunden)
+
+## Flussdiagramm
+
+```mermaid
+flowchart TD
+    S1["1. createOrder()<br/>routes/orders.js:21"] --> S2["2. priceCart()<br/>services/checkout.js:14"]
+    S2 --> S3["3. charge()<br/>services/checkout.js:40"]
+    S3 -->|"bezahlt"| S4["4. insertOrder()<br/>db/orders.js:9"]
+    S3 -->|"abgelehnt"| E["402 zurückgeben"]
+    S4 -.->|"vermutet"| S5["5. run()<br/>jobs/receipts.js:8"]
+```
+
+## Gefahrenstellen
+
+- `services/checkout.js:40`: belastet die Karte, bevor die Bestellung gespeichert ist. Schlägt das Speichern fehl, ist das Geld abgebucht, aber es gibt keine Bestellung. (gelesen)
+- `jobs/receipts.js:8`: schickt E-Mails an echte Kunden. (gelesen)
+- Für `services/checkout.js` habe ich keine Tests gefunden. (gelesen)
+
+## Unsicher
+
+- Was `jobs/receipts.js` ausführt, und wie oft. Im Repository gibt es keine Crontab. (unbekannt)
+- `admin/` habe ich nicht gelesen. (unbekannt)
+````
+
+![MarsDawn auf einem Mac mit geöffneter TOUR.md: links der Markdown-Quelltext, rechts das gezeichnete Flussdiagramm der Bestellung.](https://marsdawn.southern-light.dev/assets/screens/tour-en-2360.png)
+
+Jeder Viewer, der Mermaid zeichnet, reicht aus. Auf dem Mac kann MarsDawn den Quelltext und das gezeichnete Flussdiagramm nebeneinander zeigen (⌘2), und wenn sich ein Diagramm nicht zeichnen lässt, zeigt die Vorschau [die Fehlermeldung von Mermaid](/de/mermaid-preview-mac/).
+
+Ein möglicher Grund, warum ein Diagramm nicht gezeichnet wird, sind Klammern in einer Beschriftung ohne Anführungszeichen: `A[createOrder()]` schlägt fehl, `A["createOrder()"]` funktioniert. Für ein eigenes Flussdiagramm fang mit der [Flussdiagramm-Vorlage](/de/templates/flowchart/) an.
+
+## 2. Am Code prüfen
+
+1. Mit git: Führe `git status` noch einmal aus. Neu sein sollte nur `TOUR.md`.
+2. Lies zuerst „Unsicher“. Dort ist die Karte noch leer.
+3. Gib jede Zeile aus, die die Tour zitiert (vom Projektstamm aus, in einer Unix-Shell):
+
+   ```sh
+   grep -oE '`[^` ]+:[0-9]+`' TOUR.md | tr -d '`' | sort -u | while IFS=: read -r f n; do printf '%s:%s  %s\n' "$f" "$n" "$(sed -n "${n}p" "$f")"; done
+   ```
+
+   Eine fehlende Datei, eine leere Zeile oder eine Zeile, die nicht zur Aussage passt, bedeutet: Der Abschnitt ist ungeprüft. Lass ihn vom Agenten neu schreiben.
+4. Geh den einen Weg im Quelltext der Reihe nach durch. Führt jeder Schritt wirklich zum nächsten? Fehlen Verzweigungen oder Fehlerrückgaben? Such nach weiteren Aufrufern: `grep -rn "priceCart" .`
+5. Sieh dir das Flussdiagramm an. Bei jedem durchgezogenen Pfeil solltest du auf die Zeile zeigen können, die den nächsten Schritt auslöst. Geht das nicht, behandle ihn als Vermutung.
+6. Hält dieser Weg der Prüfung stand, nimm den nächsten Einstiegspunkt. Findest du einen Fehler, lass den Agenten `TOUR.md` korrigieren, damit du am Ende die berichtigte Fassung behältst.
+
+## 3. Vermutungen erkennen
+
+„(gelesen)“ ist die Markierung des Agenten selbst, kein Beweis. Prüf also auch davon Stichproben. Schau genauer hin, wenn du Folgendes siehst:
+
+- Eine zitierte Zeile, in der die genannte Funktion gar nicht vorkommt.
+- Wörter wie „wahrscheinlich“, „vermutlich“, „typischerweise“ oder „sollte“.
+- Eine Beschreibung, die nur den Namen wiederholt: „`UserManager` verwaltet Benutzer.“
+- Eine runde Erklärung ohne Zeilennummer.
+- Aufrufe, die über Ereignisnamen, Strings, Reflection oder Konfiguration laufen. Frag: „Welche Zeile macht diesen Aufruf?“
+
+## Bevor du etwas änderst
+
+Wenn die Tour zum Code passt, lass dir vor jeder Änderung einen Plan geben und [prüfe den Plan](/de/reviewing-agent-plans/), bevor er läuft.
+
+## Weiter
+
+- Wie du liest, was dein Agent schreibt: [Lesen, was dein Agent zurückgibt](/de/reading-agent-output/).
+- Claude Code auf dem Mac: [Lass den Agenten öffnen, was er geschrieben hat](/de/claude-code-markdown-viewer/).
 
 ---
 
@@ -20712,6 +21389,8 @@ Exportiert mit `marsdawn export flowchart.md`. Das kostenlose Befehlszeilenwerkz
 Zeichne den Ablauf für [den Prozess] in flowchart.md und nutze dafür die Vorlage unter https://marsdawn.southern-light.dev/de/templates/flowchart/flowchart.md. Ein nummerierter Schritt pro Knoten, in derselben Reihenfolge. Wenn du fertig bist, führe marsdawn open flowchart.md aus.
 ```
 
+Du zeichnest Code, den du nicht geschrieben hast? [Lass den Agenten zuerst eine Tour schreiben](/de/understand-legacy-codebase/).
+
 ## Als PDF teilen
 
 `marsdawn export flowchart.md` – das Diagramm wird ins PDF gezeichnet.
@@ -20847,6 +21526,7 @@ Wenn du es gelesen hast, gib Pfad und Zeile mit Bearbeiten ▸ Für KI kopieren 
 - [Installation und Optionen](/de/cli/skill/)
 - [Dateien-Seitenleiste](/de/markdown-folder-viewer-mac/)
 - [Welche .md-Dateien du zuerst liest](/de/too-many-markdown-files/)
+- [Erst den alten Code kartieren](/de/understand-legacy-codebase/)
 - [Alle Funktionen](/de/features/)
 
 ---
@@ -21855,6 +22535,7 @@ Si Mermaid ne peut pas dessiner un diagramme, l’aperçu affiche la source du d
 - Partez d’un diagramme qui fonctionne déjà : le [modèle d’organigramme](/fr/templates/flowchart/).
 - Exportez-le : [Imprimer et PDF](/fr/pdf/), ou depuis un script, [Ligne de commande](/fr/cli/).
 - Vous ne savez pas comment ouvrir le fichier ? [Ouvrir un fichier .md sur Mac](/fr/view-markdown-on-mac/).
+- Un organigramme qui aide à lire du vieux code : [faites cartographier la base de code par votre agent](/fr/understand-legacy-codebase/).
 
 ## Essayez-le sur votre Mac
 
@@ -23552,6 +24233,7 @@ Il exporte le Markdown en PDF sans l’app, et `marsdawn open` permet à votre a
 - La liste ci-dessus, étape par étape avec un exemple : [Relire le plan d’un agent en cinq minutes](/fr/reviewing-agent-plans/).
 - Quels documents vous remettent les différents types d’agents : [Quatre modèles de conception d’agents et les documents que chacun vous remet](/fr/agent-design-patterns/).
 - Plus de fichiers que vous ne pouvez en lire : [quels fichiers .md lire d’abord](/fr/too-many-markdown-files/).
+- Devant vous, toute une base de code et non un seul fichier : [faites d’abord écrire une visite guidée par l’agent](/fr/understand-legacy-codebase/).
 
 ## Sources
 
@@ -23742,6 +24424,7 @@ Il exporte le Markdown en PDF sans l’app.
 - Pourquoi les agents exposent leurs plans : [Anthropic veut des agents transparents. Mais qui lit ce qu’ils exposent ?](/fr/agent-transparency/)
 - Les plans ne sont pas la seule chose que rendent les agents : [Quatre modèles de conception d’agents et les documents que chacun vous remet](/fr/agent-design-patterns/).
 - Plus de fichiers que vous ne pouvez en lire : [quels fichiers .md lire d’abord](/fr/too-many-markdown-files/).
+- Le plan touche du code que vous ne connaissez pas encore ? [Commencez par cartographier la base de code](/fr/understand-legacy-codebase/).
 
 ## Sources
 
@@ -23838,6 +24521,136 @@ Sur un Mac, MarsDawn peut ouvrir le dossier de travail de votre agent dans une b
 - [Lire ce que votre agent vous rend](/fr/reading-agent-output/)
 - [Pourquoi ce que produit l’IA a toujours besoin d’un lecteur humain](/fr/reviewing-ai-output/)
 - [Skill d’agent](/fr/claude-code-markdown-viewer/)
+
+---
+
+## Comprendre un code hérité avec un agent IA
+
+Source: https://marsdawn.southern-light.dev/fr/understand-legacy-codebase/
+
+# Vous héritez d’un vieux code ? La carte avant les changements.
+
+Vous reprenez un ancien projet, celui de quelqu’un d’autre ou le vôtre d’il y a des années ? Ne commencez pas par demander à votre agent de réparer quoi que ce soit. Demandez-lui d’abord une visite guidée : les points d’entrée, les principaux modules, un chemin à travers les données, les zones dangereuses et ce dont il n’est pas sûr, dans un seul fichier Markdown avec un organigramme Mermaid. Puis vérifiez cette visite dans le code.
+
+## Avant le premier prompt
+
+- Si le projet a un `CLAUDE.md` ou un `AGENTS.md`, ouvrez-le d’abord. Claude Code lit `CLAUDE.md` au début de chaque session et Codex lit `AGENTS.md` avant de commencer à travailler : une vieille consigne peut envoyer votre agent là où vous ne l’attendiez pas.
+- Si le projet est sous git, lancez `git status` et notez ce qui est déjà modifié.
+
+## 1. Demander une visite guidée, pas une modification
+
+```
+Je reprends ce projet. Ne modifie, ne déplace et ne supprime aucun fichier, et n’installe rien. Ne lance ni l’application, ni les tests, ni des scripts sans me le demander d’abord. Le seul fichier que tu écris est TOUR.md.
+
+Lis le code et écris TOUR.md avec ces sections :
+
+1. Ce que ça fait : trois lignes au maximum.
+2. Points d’entrée : tous les endroits où l’exécution commence (serveurs, commandes CLI, tâches cron, workers de file d’attente), chacun avec son emplacement et le nom de la fonction.
+3. Modules principaux : une ligne chacun : chemin, à quoi il sert, qui l’appelle.
+4. Un chemin de bout en bout : choisis le point d’entrée le plus important et suis-le pas à pas, de la donnée reçue au résultat enregistré. Chaque étape donne son emplacement et sa fonction.
+5. Un organigramme Mermaid de ce chemin : un nœud par étape, numéroté comme dans la liste ci-dessus. Mets chaque libellé entre guillemets droits ("). Trace les liens déduits en flèches pointillées.
+6. Zones dangereuses : le code qui supprime, migre, envoie ou paie ; l’état global partagé ; tout ce qui est important et sans tests.
+7. Incertitudes : chaque supposition, chaque appel que tu n’as pas pu suivre et chaque partie que tu n’as pas lue.
+
+Écris chaque emplacement sous la forme `chemin:ligne`, entre backticks. Ne cite pas une ligne que tu n’as pas ouverte. Marque chaque affirmation (lu) si tu as ouvert le code, (déduit) si elle vient des noms, des commentaires ou de la documentation, ou (inconnu). Quand les commentaires ou le README contredisent le code, dis-le. Ne recopie ni clés, ni mots de passe, ni données personnelles dans le fichier.
+```
+
+Sur un gros projet, demandez un dossier ou un chemin à la fois. Une visite plus courte, c’est une visite que vous pouvez vérifier jusqu’au bout.
+
+## Ce que vous devriez obtenir
+
+Un backend de boutique inventé :
+
+````markdown
+# Visite guidée : shop-backend
+
+## Ce que ça fait
+
+Reçoit les commandes de la boutique en ligne, débite la carte et envoie un reçu par e-mail.
+
+## Points d’entrée
+
+- `server.js:12` `start()` : démarre le serveur HTTP. (lu)
+- `jobs/receipts.js:8` `run()` : envoie par e-mail les reçus des commandes qui n’en ont pas encore. (lu)
+
+## Modules principaux
+
+| Chemin | À quoi il sert | Appelé par |
+|---|---|---|
+| `routes/orders.js` | Vérifie la requête, puis appelle le paiement | `server.js` (lu) |
+| `services/checkout.js` | Calcule le panier, débite la carte, enregistre la commande | `routes/orders.js` (lu) |
+| `db/orders.js` | Lit et écrit la table des commandes | paiement, tâche des reçus (lu) |
+
+## Un chemin : passer une commande
+
+1. `routes/orders.js:21` `createOrder()` vérifie le corps de la requête. (lu)
+2. `services/checkout.js:14` `priceCart()` additionne le total. (lu)
+3. `services/checkout.js:40` `charge()` appelle le prestataire de paiement. Une carte refusée donne un 402. (lu)
+4. `db/orders.js:9` `insertOrder()` enregistre la commande. (lu)
+5. `jobs/receipts.js:8` `run()` la récupère plus tard et envoie le reçu. (déduit : les deux utilisent la colonne `receipt_sent`, et je n’ai trouvé aucun appel direct)
+
+## Organigramme
+
+```mermaid
+flowchart TD
+    S1["1. createOrder()<br/>routes/orders.js:21"] --> S2["2. priceCart()<br/>services/checkout.js:14"]
+    S2 --> S3["3. charge()<br/>services/checkout.js:40"]
+    S3 -->|"payé"| S4["4. insertOrder()<br/>db/orders.js:9"]
+    S3 -->|"refusé"| E["Renvoyer 402"]
+    S4 -.->|"déduit"| S5["5. run()<br/>jobs/receipts.js:8"]
+```
+
+## Zones dangereuses
+
+- `services/checkout.js:40` : débite la carte avant que la commande soit enregistrée. Si l’enregistrement échoue, le client a payé et il n’y a pas de commande. (lu)
+- `jobs/receipts.js:8` : envoie des e-mails à de vrais clients. (lu)
+- Je n’ai trouvé aucun test pour `services/checkout.js`. (lu)
+
+## Incertitudes
+
+- Ce qui lance `jobs/receipts.js`, et à quelle fréquence. Il n’y a pas de crontab dans le dépôt. (inconnu)
+- Je n’ai pas lu `admin/`. (inconnu)
+````
+
+![MarsDawn sur un Mac avec TOUR.md ouvert : la source Markdown à gauche, l’organigramme de la commande dessiné à droite.](https://marsdawn.southern-light.dev/assets/screens/tour-en-2360.png)
+
+N’importe quelle visionneuse qui dessine Mermaid fera l’affaire. Sur Mac, MarsDawn peut afficher la source et l’organigramme dessiné côte à côte (⌘2), et quand un diagramme ne se dessine pas, l’aperçu affiche [le message d’erreur de Mermaid](/fr/mermaid-preview-mac/).
+
+L’une des causes qui empêchent un organigramme de se dessiner : des parenthèses dans un libellé sans guillemets. `A[createOrder()]` échoue, `A["createOrder()"]` fonctionne. Pour écrire votre propre organigramme, partez du [modèle d’organigramme](/fr/templates/flowchart/).
+
+## 2. Vérifier dans le code
+
+1. Sous git : relancez `git status`. La seule nouveauté devrait être `TOUR.md`.
+2. Lisez d’abord « Incertitudes ». C’est là que la carte est blanche.
+3. Affichez chaque ligne que la visite cite (depuis la racine du projet, dans un shell Unix) :
+
+   ```sh
+   grep -oE '`[^` ]+:[0-9]+`' TOUR.md | tr -d '`' | sort -u | while IFS=: read -r f n; do printf '%s:%s  %s\n' "$f" "$n" "$(sed -n "${n}p" "$f")"; done
+   ```
+
+   Un fichier introuvable, une ligne vide ou une ligne qui ne correspond pas à l’affirmation : la section n’est pas vérifiée. Faites-la refaire par l’agent.
+4. Parcourez ce chemin dans le code source, dans l’ordre. Chaque étape mène-t-elle vraiment à la suivante ? Manque-t-il des branches ou des retours d’erreur ? Cherchez les autres appelants : `grep -rn "priceCart" .`
+5. Regardez l’organigramme. Pour chaque flèche pleine, vous devez pouvoir montrer la ligne qui déclenche l’étape suivante. Sinon, considérez que c’est une supposition.
+6. Une fois ce chemin validé, passez au point d’entrée suivant. Quand vous trouvez une erreur, faites corriger `TOUR.md` par l’agent, pour que la version conservée soit la bonne.
+
+## 3. Repérer les suppositions
+
+« (lu) » est une étiquette posée par l’agent lui-même, pas une preuve : vérifiez-en aussi quelques-unes. Redoublez d’attention devant :
+
+- Une ligne citée qui ne contient pas la fonction annoncée.
+- Des mots comme « probablement », « sans doute », « généralement » ou « devrait ».
+- Une description qui ne fait que répéter le nom : « `UserManager` gère les utilisateurs. »
+- Une explication bien tournée, mais sans numéro de ligne.
+- Des appels qui passent par des noms d’événements, des chaînes, la réflexion ou la configuration. Demandez : « Quelle ligne fait cet appel ? »
+
+## Avant de changer quoi que ce soit
+
+Quand la visite correspond au code, demandez un plan avant toute modification, et [relisez le plan](/fr/reviewing-agent-plans/) avant son exécution.
+
+## Pour aller plus loin
+
+- Comment lire ce qu’écrit votre agent : [Lire ce que votre agent vous rend](/fr/reading-agent-output/).
+- Claude Code sur Mac : [Laissez l’agent ouvrir ce qu’il a écrit](/fr/claude-code-markdown-viewer/).
 
 ---
 
@@ -24805,6 +25618,8 @@ Exporté avec `marsdawn export flowchart.md`. L’outil en ligne de commande gra
 Dessine le flux de [le processus] dans flowchart.md, à partir du modèle disponible à https://marsdawn.southern-light.dev/fr/templates/flowchart/flowchart.md. Une étape numérotée par nœud, dans le même ordre. Une fois que c’est écrit, lance marsdawn open flowchart.md.
 ```
 
+Vous dessinez du code que vous n’avez pas écrit ? [Faites d’abord écrire une visite guidée par l’agent](/fr/understand-legacy-codebase/).
+
 ## Le partager en PDF
 
 `marsdawn export flowchart.md` : le diagramme est dessiné dans le PDF.
@@ -24940,6 +25755,7 @@ Après l’avoir lu, utilisez Édition ▸ Copier pour l’IA (⌃⌥⌘C) pour 
 - [Installation et options](/fr/cli/skill/)
 - [Barre latérale Fichiers](/fr/markdown-folder-viewer-mac/)
 - [Quels fichiers .md lire d’abord](/fr/too-many-markdown-files/)
+- [D’abord, cartographier l’ancien code](/fr/understand-legacy-codebase/)
 - [Toutes les fonctionnalités](/fr/features/)
 
 ---
@@ -25948,6 +26764,7 @@ Si Mermaid no puede dibujar un diagrama, la vista previa muestra el código del 
 - Empieza con un diagrama que ya funciona: la [plantilla de diagrama de flujo](/es/templates/flowchart/).
 - Expórtalo: [Imprimir y PDF](/es/pdf/), o desde un script, [Línea de comandos](/es/cli/).
 - ¿No sabes cómo abrir el archivo? [Cómo abrir archivos .md en Mac](/es/view-markdown-on-mac/).
+- Un diagrama de flujo que ayuda a leer código antiguo: [haz que tu agente trace el mapa del código](/es/understand-legacy-codebase/).
 
 ## Pruébalo en tu Mac
 
@@ -27645,6 +28462,7 @@ Exporta Markdown a PDF sin la app, y `marsdawn open` le permite a tu agente abri
 - La lista de arriba, paso a paso con un ejemplo: [Revisar el plan de un agente en cinco minutos](/es/reviewing-agent-plans/).
 - Qué documentos te entregan los distintos tipos de agentes: [Cuatro patrones de diseño de agentes y los documentos que te entrega cada uno](/es/agent-design-patterns/).
 - Más archivos de los que puedes leer: [qué archivos .md leer primero](/es/too-many-markdown-files/).
+- Si tienes delante todo un proyecto y no un solo archivo: [haz que el agente escriba primero un recorrido](/es/understand-legacy-codebase/).
 
 ## Fuentes
 
@@ -27835,6 +28653,7 @@ Exporta Markdown a PDF sin la app.
 - Por qué los agentes exponen sus planes: [Anthropic quiere agentes transparentes. ¿Quién lee lo que exponen?](/es/agent-transparency/)
 - Los planes no son lo único que entregan los agentes: [Cuatro patrones de diseño de agentes y los documentos que te entrega cada uno](/es/agent-design-patterns/).
 - Más archivos de los que puedes leer: [qué archivos .md leer primero](/es/too-many-markdown-files/).
+- ¿El plan toca código que aún no conoces? [Primero haz el mapa del código](/es/understand-legacy-codebase/).
 
 ## Fuentes
 
@@ -27931,6 +28750,136 @@ En un Mac, MarsDawn puede abrir la carpeta de trabajo de tu agente en una barra 
 - [Leer lo que te devuelve tu agente](/es/reading-agent-output/)
 - [Por qué lo que genera la IA todavía necesita un lector humano](/es/reviewing-ai-output/)
 - [Skill de agente](/es/claude-code-markdown-viewer/)
+
+---
+
+## Entender código heredado con un agente de IA
+
+Source: https://marsdawn.southern-light.dev/es/understand-legacy-codebase/
+
+# ¿Heredaste código antiguo? Primero el mapa, luego los cambios.
+
+¿Te toca un proyecto antiguo, de otra persona o tuyo de hace años? No empieces pidiéndole a tu agente que arregle cosas. Pídele primero un recorrido: puntos de entrada, módulos principales, un camino a través de los datos, zonas de peligro y lo que no tiene claro, en un solo archivo Markdown con un diagrama de flujo Mermaid. Después, comprueba ese recorrido contra el código.
+
+## Antes del primer prompt
+
+- Si el proyecto tiene un `CLAUDE.md` o un `AGENTS.md`, ábrelo primero. Claude Code lee `CLAUDE.md` al comienzo de cada sesión y Codex lee `AGENTS.md` antes de empezar a trabajar, así que una instrucción vieja puede llevar a tu agente adonde no esperabas.
+- Si el proyecto está en git, ejecuta `git status` y anota lo que ya está modificado.
+
+## 1. Pide un recorrido, no un cambio
+
+```
+Voy a hacerme cargo de este proyecto. No edites, muevas ni borres ningún archivo, y no instales nada. No ejecutes la aplicación, las pruebas ni scripts sin preguntarme antes. El único archivo que escribes es TOUR.md.
+
+Lee el código y escribe TOUR.md con estas secciones:
+
+1. Qué hace: tres líneas como máximo.
+2. Puntos de entrada: todos los lugares donde empieza la ejecución (servidores, comandos de CLI, tareas cron, workers de colas), cada uno con su ubicación y el nombre de la función.
+3. Módulos principales: una fila para cada uno: ruta, para qué sirve, quién lo llama.
+4. Un camino de principio a fin: elige el punto de entrada más importante y síguelo paso a paso, desde los datos que entran hasta el resultado guardado. Cada paso indica su ubicación y su función.
+5. Un diagrama de flujo Mermaid de ese camino: un nodo por paso, numerado como la lista de arriba. Pon cada etiqueta entre comillas dobles rectas ("). Dibuja los enlaces deducidos con flechas discontinuas.
+6. Zonas de peligro: código que borra, migra, envía o paga; estado global compartido; todo lo importante que no tiene pruebas.
+7. Dudas: cada suposición, cada llamada que no pudiste seguir y cada parte que no leíste.
+
+Escribe cada ubicación como `ruta:línea`, entre acentos graves. No cites una línea que no hayas abierto. Marca cada afirmación con (leído) si abriste el código, (deducido) si sale de nombres, comentarios o documentación, o (desconocido). Cuando los comentarios o el README contradigan el código, dilo. No copies claves, contraseñas ni datos personales en el archivo.
+```
+
+En un proyecto grande, pide una carpeta o un camino cada vez. Un recorrido más corto es uno que puedes terminar de comprobar.
+
+## Lo que deberías recibir
+
+El backend de una tienda inventada:
+
+````markdown
+# Recorrido: shop-backend
+
+## Qué hace
+
+Recibe los pedidos de la tienda web, cobra en la tarjeta y envía el recibo por correo.
+
+## Puntos de entrada
+
+- `server.js:12` `start()`: arranca el servidor HTTP. (leído)
+- `jobs/receipts.js:8` `run()`: envía por correo los recibos de los pedidos que aún no lo tienen. (leído)
+
+## Módulos principales
+
+| Ruta | Para qué sirve | Quién lo llama |
+|---|---|---|
+| `routes/orders.js` | Revisa la solicitud y llama al cobro | `server.js` (leído) |
+| `services/checkout.js` | Calcula el carrito, cobra en la tarjeta, guarda el pedido | `routes/orders.js` (leído) |
+| `db/orders.js` | Lee y escribe la tabla de pedidos | cobro, tarea de recibos (leído) |
+
+## Un camino: hacer un pedido
+
+1. `routes/orders.js:21` `createOrder()` revisa el cuerpo de la solicitud. (leído)
+2. `services/checkout.js:14` `priceCart()` suma el total. (leído)
+3. `services/checkout.js:40` `charge()` llama al proveedor de pagos. Una tarjeta rechazada recibe un 402. (leído)
+4. `db/orders.js:9` `insertOrder()` guarda el pedido. (leído)
+5. `jobs/receipts.js:8` `run()` lo recoge más tarde y envía el recibo. (deducido: ambos usan la columna `receipt_sent`, y no encontré ninguna llamada directa)
+
+## Diagrama de flujo
+
+```mermaid
+flowchart TD
+    S1["1. createOrder()<br/>routes/orders.js:21"] --> S2["2. priceCart()<br/>services/checkout.js:14"]
+    S2 --> S3["3. charge()<br/>services/checkout.js:40"]
+    S3 -->|"cobrado"| S4["4. insertOrder()<br/>db/orders.js:9"]
+    S3 -->|"rechazado"| E["Devolver 402"]
+    S4 -.->|"deducido"| S5["5. run()<br/>jobs/receipts.js:8"]
+```
+
+## Zonas de peligro
+
+- `services/checkout.js:40`: cobra en la tarjeta antes de guardar el pedido. Si falla el guardado, el cliente ya pagó y no hay pedido. (leído)
+- `jobs/receipts.js:8`: envía correos a clientes reales. (leído)
+- No encontré pruebas de `services/checkout.js`. (leído)
+
+## Dudas
+
+- Qué ejecuta `jobs/receipts.js`, y cada cuánto. No hay crontab en el repositorio. (desconocido)
+- No leí `admin/`. (desconocido)
+````
+
+![MarsDawn en una Mac con TOUR.md abierto: el código Markdown a la izquierda y el diagrama de flujo del pedido dibujado a la derecha.](https://marsdawn.southern-light.dev/assets/screens/tour-en-2360.png)
+
+Sirve cualquier visor que dibuje Mermaid. En la Mac, MarsDawn puede mostrar el código fuente y el diagrama de flujo dibujado lado a lado (⌘2), y cuando un diagrama no se puede dibujar, la vista previa muestra [el mensaje de error de Mermaid](/es/mermaid-preview-mac/).
+
+Una de las cosas que impiden dibujar un diagrama son los paréntesis en una etiqueta sin comillas: `A[createOrder()]` falla, `A["createOrder()"]` funciona. Para empezar tu propio diagrama de flujo, usa la [plantilla de diagrama de flujo](/es/templates/flowchart/).
+
+## 2. Compruébalo contra el código
+
+1. Con git: ejecuta `git status` otra vez. Lo único nuevo debería ser `TOUR.md`.
+2. Lee primero «Dudas». Ahí es donde el mapa está en blanco.
+3. Imprime cada línea que cita el recorrido (desde la raíz del proyecto, en una shell de Unix):
+
+   ```sh
+   grep -oE '`[^` ]+:[0-9]+`' TOUR.md | tr -d '`' | sort -u | while IFS=: read -r f n; do printf '%s:%s  %s\n' "$f" "$n" "$(sed -n "${n}p" "$f")"; done
+   ```
+
+   Un archivo que no existe, una línea en blanco o una línea que no cuadra con la afirmación significan que esa sección está sin comprobar. Haz que el agente la rehaga.
+4. Recorre ese camino en el código, en orden. ¿Cada paso lleva de verdad al siguiente? ¿Faltan ramas o retornos de error? Busca quién más llama a la misma función: `grep -rn "priceCart" .`
+5. Mira el diagrama de flujo. En cada flecha continua deberías poder señalar la línea que hace que ocurra el paso siguiente. Si no puedes, trátala como una suposición.
+6. Cuando este camino se sostenga, pasa al siguiente punto de entrada. Cuando encuentres un error, haz que el agente corrija `TOUR.md`, para que la copia que conserves sea la corregida.
+
+## 3. Detecta las suposiciones
+
+«(leído)» es la etiqueta que pone el propio agente, no una prueba, así que revisa algunas de esas también. Mira con más cuidado cuando veas:
+
+- Una línea citada que no contiene la función que nombra.
+- Palabras como «probablemente», «seguramente», «normalmente» o «debería».
+- Una descripción que solo repite el nombre: «`UserManager` gestiona usuarios».
+- Una explicación muy redonda, pero sin número de línea.
+- Llamadas que pasan por nombres de eventos, cadenas, reflexión o configuración. Pregunta: «¿Qué línea hace esta llamada?».
+
+## Antes de cambiar nada
+
+Cuando el recorrido coincida con el código, pide un plan antes de cualquier edición y [revisa el plan](/es/reviewing-agent-plans/) antes de que se ejecute.
+
+## Siguiente
+
+- Cómo leer lo que escribe tu agente: [Leer lo que te devuelve tu agente](/es/reading-agent-output/).
+- Claude Code en la Mac: [Deja que el agente abra lo que escribió](/es/claude-code-markdown-viewer/).
 
 ---
 
@@ -28898,6 +29847,8 @@ Exportada con `marsdawn export flowchart.md`. La herramienta de línea de comand
 Dibuja el flujo de [el proceso] en flowchart.md, usando la plantilla de https://marsdawn.southern-light.dev/es/templates/flowchart/flowchart.md. Un paso numerado por nodo, en el mismo orden. Cuando esté escrito, ejecuta marsdawn open flowchart.md.
 ```
 
+¿Vas a diagramar código que no escribiste? [Haz que el agente escriba primero un recorrido](/es/understand-legacy-codebase/).
+
 ## Compártela en PDF
 
 `marsdawn export flowchart.md`: el diagrama se dibuja dentro del PDF.
@@ -29033,6 +29984,7 @@ Cuando lo hayas leído, usa Edición ▸ Copiar para IA (⌃⌥⌘C) para devolv
 - [Instalación y opciones](/es/cli/skill/)
 - [Barra lateral Archivos](/es/markdown-folder-viewer-mac/)
 - [Qué archivos .md leer primero](/es/too-many-markdown-files/)
+- [Primero, el mapa del código antiguo](/es/understand-legacy-codebase/)
 - [Todas las funciones](/es/features/)
 
 ---
@@ -30041,6 +30993,7 @@ Mermaid가 다이어그램을 그리지 못하면, 미리보기에 그 다이어
 - 이미 잘 그려지는 다이어그램에서 시작하기: [순서도 템플릿](/ko/templates/flowchart/).
 - 내보내기: [프린트 및 PDF](/ko/pdf/). 스크립트에서 내보내려면 [명령줄](/ko/cli/).
 - 파일을 어떻게 여는지 모르겠다면? [Mac에서 .md 파일 여는 방법](/ko/view-markdown-on-mac/).
+- 오래된 코드를 읽는 데 도움이 되는 순서도: [에이전트에게 코드 지도를 그리게 하기](/ko/understand-legacy-codebase/).
 
 ## Mac에서 사용해 보세요
 
@@ -31738,6 +32691,7 @@ brew install redtear1115/tap/marsdawn
 - 위 체크리스트를 예시와 함께 단계별로: [에이전트의 계획을 5분 만에 검토하기](/ko/reviewing-agent-plans/).
 - 여러 종류의 에이전트가 건네는 문서: [네 가지 에이전트 설계 패턴과 각각이 건네는 문서](/ko/agent-design-patterns/).
 - 읽을 파일이 너무 많다면: [어떤 .md부터 읽을까](/ko/too-many-markdown-files/).
+- 파일 하나가 아니라 코드베이스 전체를 읽어야 한다면: [에이전트에게 안내서부터 쓰게 하기](/ko/understand-legacy-codebase/).
 
 ## 출처
 
@@ -31928,6 +32882,7 @@ brew install redtear1115/tap/marsdawn
 - 에이전트가 계획을 드러내는 이유: [Anthropic은 투명한 에이전트를 원합니다. 그런데 드러낸 것은 누가 읽을까요?](/ko/agent-transparency/)
 - 에이전트가 넘기는 것은 계획만이 아닙니다: [에이전트 디자인 패턴 네 가지와 각각이 넘기는 문서](/ko/agent-design-patterns/)
 - 읽을 파일이 너무 많다면: [어떤 .md부터 읽을까](/ko/too-many-markdown-files/)
+- 계획이 아직 잘 모르는 코드를 건드린다면: [코드 지도부터 만들기](/ko/understand-legacy-codebase/)
 
 ## 출처
 
@@ -32024,6 +32979,136 @@ Mac에서 MarsDawn은 에이전트의 작업 폴더를 사이드바에 열 수 �
 - [에이전트가 돌려준 결과 읽기](/ko/reading-agent-output/)
 - [AI의 결과물에 여전히 사람 독자가 필요한 이유](/ko/reviewing-ai-output/)
 - [에이전트 스킬](/ko/claude-code-markdown-viewer/)
+
+---
+
+## AI 에이전트로 레거시 코드 파악하기
+
+Source: https://marsdawn.southern-light.dev/ko/understand-legacy-codebase/
+
+# 오래된 코드를 넘겨받았나요? 고치기 전에 지도부터.
+
+남이 남긴 것이든 몇 년 전에 직접 만든 것이든, 오래된 프로젝트를 넘겨받았다면 에이전트에게 고쳐 달라는 말부터 하지 마세요. 먼저 안내서를 써 달라고 하세요. 진입점, 주요 모듈, 데이터가 지나가는 경로 하나, 위험한 곳, 에이전트가 확신하지 못하는 부분을 Mermaid 순서도와 함께 Markdown 파일 하나에 담게 합니다. 그런 다음 그 안내서를 코드와 대조하세요.
+
+## 첫 프롬프트를 보내기 전에
+
+- 프로젝트에 `CLAUDE.md`나 `AGENTS.md`가 있으면 먼저 열어 보세요. Claude Code는 세션을 시작할 때마다 `CLAUDE.md`를 읽고, Codex는 작업을 시작하기 전에 `AGENTS.md`를 읽습니다. 오래된 지시 때문에 에이전트가 예상 밖의 일을 할 수 있습니다.
+- git을 쓰는 프로젝트라면 `git status`를 실행해, 이미 바뀌어 있는 것을 적어 두세요.
+
+## 1. 수정이 아니라 안내서를 요청하기
+
+```
+이 프로젝트를 넘겨받았습니다. 어떤 파일도 수정, 이동, 삭제하지 말고, 아무것도 설치하지 마세요. 앱, 테스트, 스크립트는 실행하기 전에 먼저 저에게 물어보세요. 작성해도 되는 파일은 TOUR.md 하나뿐입니다.
+
+코드를 읽고 다음 절로 구성된 TOUR.md를 써 주세요.
+
+1. 무엇을 하는 프로젝트인지: 세 줄 이내.
+2. 진입점: 실행이 시작되는 모든 곳(서버, CLI 명령, cron 작업, queue worker). 각각 위치와 함수 이름을 적습니다.
+3. 주요 모듈: 모듈마다 한 행씩. 경로, 용도, 호출하는 곳.
+4. 경로 하나를 끝까지: 가장 중요한 진입점을 골라 입력부터 결과 저장까지 단계별로 따라갑니다. 단계마다 위치와 함수를 적습니다.
+5. 그 경로의 Mermaid 순서도: 단계마다 노드 하나, 번호는 위 목록과 맞춥니다. 모든 레이블은 큰따옴표(")로 감쌉니다. 추정한 연결은 점선 화살표로 그립니다.
+6. 위험한 곳: 삭제, 마이그레이션, 전송, 결제를 하는 코드. 공유하는 전역 상태. 중요한데 테스트가 없는 부분.
+7. 확실하지 않은 것: 모든 추측, 끝까지 따라가지 못한 호출, 읽지 않은 부분.
+
+모든 위치는 `경로:줄번호` 형식으로 백틱 안에 적어 주세요. 열어 보지 않은 줄은 인용하지 마세요. 설명마다 표시를 붙여 주세요. 코드를 열어 확인했으면 (코드 확인), 이름이나 주석, 문서를 보고 짐작했으면 (추정), 알 수 없으면 (알 수 없음)입니다. 주석이나 README가 코드와 다르면 그렇다고 적어 주세요. 키, 비밀번호, 개인정보는 파일에 옮겨 적지 마세요.
+```
+
+프로젝트가 크다면 한 번에 폴더 하나나 경로 하나만 요청하세요. 안내서가 짧아야 끝까지 확인할 수 있습니다.
+
+## 이런 결과를 받게 됩니다
+
+가상의 쇼핑몰 백엔드입니다.
+
+````markdown
+# 안내서: shop-backend
+
+## 무엇을 하는 프로젝트인지
+
+웹 쇼핑몰의 주문을 받아 카드를 결제하고 영수증을 이메일로 보냅니다.
+
+## 진입점
+
+- `server.js:12` `start()`: HTTP 서버를 시작합니다. (코드 확인)
+- `jobs/receipts.js:8` `run()`: 아직 영수증을 받지 못한 주문에 영수증을 이메일로 보냅니다. (코드 확인)
+
+## 주요 모듈
+
+| 경로 | 용도 | 호출하는 곳 |
+|---|---|---|
+| `routes/orders.js` | 요청을 검사한 뒤 결제 처리를 호출 | `server.js` (코드 확인) |
+| `services/checkout.js` | 금액 계산, 카드 결제, 주문 저장 | `routes/orders.js` (코드 확인) |
+| `db/orders.js` | 주문 테이블 읽기와 쓰기 | 결제 처리, 영수증 작업 (코드 확인) |
+
+## 경로 하나: 주문하기
+
+1. `routes/orders.js:21` `createOrder()`가 요청 본문을 검사합니다. (코드 확인)
+2. `services/checkout.js:14` `priceCart()`가 합계를 계산합니다. (코드 확인)
+3. `services/checkout.js:40` `charge()`가 결제 서비스를 호출합니다. 카드가 거절되면 402를 반환합니다. (코드 확인)
+4. `db/orders.js:9` `insertOrder()`가 주문을 저장합니다. (코드 확인)
+5. `jobs/receipts.js:8` `run()`이 나중에 그 주문을 가져가 영수증을 보냅니다. (추정: 둘 다 `receipt_sent` 열을 쓰지만, 직접 호출하는 곳은 찾지 못했습니다)
+
+## 순서도
+
+```mermaid
+flowchart TD
+    S1["1. createOrder()<br/>routes/orders.js:21"] --> S2["2. priceCart()<br/>services/checkout.js:14"]
+    S2 --> S3["3. charge()<br/>services/checkout.js:40"]
+    S3 -->|"결제 성공"| S4["4. insertOrder()<br/>db/orders.js:9"]
+    S3 -->|"카드 거절"| E["402 반환"]
+    S4 -.->|"추정"| S5["5. run()<br/>jobs/receipts.js:8"]
+```
+
+## 위험한 곳
+
+- `services/checkout.js:40`: 주문을 저장하기 전에 카드를 결제합니다. 저장에 실패하면 고객은 돈을 냈는데 주문이 없게 됩니다. (코드 확인)
+- `jobs/receipts.js:8`: 실제 고객에게 이메일을 보냅니다. (코드 확인)
+- `services/checkout.js`의 테스트는 찾지 못했습니다. (코드 확인)
+
+## 확실하지 않은 것
+
+- 무엇이 `jobs/receipts.js`를 얼마나 자주 실행하는지 모릅니다. 저장소에 crontab이 없습니다. (알 수 없음)
+- `admin/`은 읽지 않았습니다. (알 수 없음)
+````
+
+![Mac의 MarsDawn에서 TOUR.md를 연 화면. 왼쪽에는 Markdown 소스, 오른쪽에는 그려진 주문 순서도.](https://marsdawn.southern-light.dev/assets/screens/tour-en-2360.png)
+
+Mermaid를 그리는 뷰어라면 무엇이든 괜찮습니다. Mac에서 MarsDawn은 소스와 그려진 순서도를 나란히 보여 줄 수 있고(⌘2), 다이어그램이 그려지지 않으면 미리보기에 [Mermaid의 오류 메시지](/ko/mermaid-preview-mac/)가 표시됩니다.
+
+순서도가 그려지지 않는 원인 중 하나는 따옴표 없는 레이블 안의 괄호입니다. `A[createOrder()]`는 실패하고 `A["createOrder()"]`는 됩니다. 직접 순서도를 만들어 보려면 [순서도 템플릿](/ko/templates/flowchart/)에서 시작하세요.
+
+## 2. 코드와 대조하기
+
+1. git을 쓴다면: `git status`를 다시 실행하세요. 새로 생긴 것은 `TOUR.md` 하나여야 합니다.
+2. “확실하지 않은 것”부터 읽으세요. 지도에서 비어 있는 곳입니다.
+3. 안내서가 인용한 줄을 모두 출력하세요(프로젝트 루트에서, Unix 셸로 실행).
+
+   ```sh
+   grep -oE '`[^` ]+:[0-9]+`' TOUR.md | tr -d '`' | sort -u | while IFS=: read -r f n; do printf '%s:%s  %s\n' "$f" "$n" "$(sed -n "${n}p" "$f")"; done
+   ```
+
+   파일이 없거나, 빈 줄이거나, 줄 내용이 설명과 다르면 그 절은 확인되지 않은 것입니다. 에이전트에게 다시 쓰게 하세요.
+4. 소스에서 그 경로 하나를 순서대로 따라가세요. 각 단계가 정말 다음 단계로 이어지나요? 빠진 분기나 오류 반환은 없나요? 다른 호출부는 검색으로 찾으세요: `grep -rn "priceCart" .`
+5. 순서도를 보세요. 실선 화살표마다, 다음 단계를 실제로 일어나게 하는 줄을 짚을 수 있어야 합니다. 짚을 수 없으면 추측으로 간주하세요.
+6. 이 경로가 확인되면 다음 진입점으로 넘어가세요. 틀린 곳을 찾으면 에이전트에게 `TOUR.md`를 고치게 해서, 남는 파일이 바로잡은 버전이 되도록 하세요.
+
+## 3. 추측 찾아내기
+
+“(코드 확인)”은 에이전트가 스스로 붙인 표시일 뿐 증거가 아니니, 그것도 몇 개 골라 확인하세요. 다음이 보이면 더 꼼꼼히 보세요.
+
+- 인용한 줄에, 말한 함수가 없습니다.
+- “아마”, “일 것이다”, “보통”, “보인다” 같은 표현이 있습니다.
+- 설명이 이름을 되풀이할 뿐입니다: “`UserManager`는 사용자를 관리합니다.”
+- 말은 매끄러운데 줄 번호가 없습니다.
+- 이벤트 이름, 문자열, 리플렉션, 설정 파일을 거치는 호출입니다. 이렇게 물으세요: “이 호출은 어느 줄에서 하나요?”
+
+## 무엇이든 바꾸기 전에
+
+안내서가 코드와 맞으면, 수정하기 전에 먼저 계획을 받고, 실행되기 전에 [계획을 검토하세요](/ko/reviewing-agent-plans/).
+
+## 다음
+
+- 에이전트가 써 온 글 읽는 법: [에이전트가 돌려준 결과 읽기](/ko/reading-agent-output/).
+- Mac에서 Claude Code를 쓴다면: [에이전트가 쓴 것을, 바뀐 줄에서 엽니다](/ko/claude-code-markdown-viewer/).
 
 ---
 
@@ -32991,6 +34076,8 @@ flowchart LR
 https://marsdawn.southern-light.dev/ko/templates/flowchart/flowchart.md 템플릿을 사용해 [프로세스]의 흐름을 flowchart.md에 그려 주세요. 노드마다 번호 붙은 단계를 하나씩, 같은 순서로 적어 주세요. 다 쓰면 marsdawn open flowchart.md를 실행해 주세요.
 ```
 
+직접 쓰지 않은 코드를 그려야 하나요? [에이전트에게 안내서부터 쓰게 하세요](/ko/understand-legacy-codebase/).
+
 ## PDF로 공유하기
 
 `marsdawn export flowchart.md`: 다이어그램이 PDF 안에 그려집니다.
@@ -33126,6 +34213,7 @@ brew install redtear1115/tap/marsdawn && marsdawn skill --install
 - [설치와 옵션](/ko/cli/skill/)
 - [파일 사이드바](/ko/markdown-folder-viewer-mac/)
 - [어떤 .md 파일부터 읽을까](/ko/too-many-markdown-files/)
+- [오래된 코드는 지도부터](/ko/understand-legacy-codebase/)
 - [모든 기능](/ko/features/)
 
 ---

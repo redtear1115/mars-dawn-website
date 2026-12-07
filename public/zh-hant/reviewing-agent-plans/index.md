@@ -95,6 +95,7 @@ brew install redtear1115/tap/marsdawn
 - Chip Huyen 的 read-only／write action 分類，更深入的一篇：[Chip Huyen 的 read-only／write action 分類，核准前為什麼要看它](/zh-hant/reading-notes/chip-huyen-agents/)
 - Andrew Ng 自己怎麼幫設計模式排序，更深入的一篇：[Andrew Ng 自己幫四種設計模式的可預測程度排序](/zh-hant/reading-notes/andrew-ng-design-patterns/)
 - 檔案多到讀不完：[先讀哪幾份](/zh-hant/too-many-markdown-files/)。
+- 計畫要動的是你還不熟的舊程式：[接手舊專案，先叫 agent 寫導覽](/zh-hant/understand-legacy-codebase/)。
 
 ## 資料來源
 
@@ -136,6 +137,7 @@ brew install redtear1115/tap/marsdawn
 - [讀懂 agent 交回來的 Markdown](https://marsdawn.southern-light.dev/zh-hant/reading-agent-output/index.md): AI agent 把工作成果交成 Markdown：計畫、規格、進度報告。做 agent 的人怎麼談檢查點和失敗、這些產出為什麼難讀，以及五分鐘審完一份計畫的檢查清單。
 - [agent 的透明](https://marsdawn.southern-light.dev/zh-hant/agent-transparency/index.md): Anthropic 談打造 agent 的指南要求透明：把規劃步驟攤開來。它說了什麼、沒說什麼，以及為什麼這些步驟最後多半變成一份要有人讀的 Markdown。
 - [AI 一天交出一堆 .md，先讀哪幾份](https://marsdawn.southern-light.dev/zh-hant/too-many-markdown-files/index.md): agent 一天丟來一堆 .md，讀不完？照順序來：先看等你回答的，再看會改程式或資料的，然後是說做完的。附 30 秒分流法和交件格式。
+- [用 AI agent 接手舊專案](https://marsdawn.southern-light.dev/zh-hant/understand-legacy-codebase/index.md): 讓 agent 改舊專案之前，先叫它寫一份 Markdown 導覽和 Mermaid 流程圖。附可直接複製的提示詞、範例導覽，以及怎麼抓出猜的和寫錯的地方。
 - [agent 設計模式](https://marsdawn.southern-light.dev/zh-hant/agent-design-patterns/index.md): Andrew Ng 提出的四種 agent 設計模式：reflection、tool use、planning、multi-agent collaboration，以及每一種通常會交回什麼要你讀的文件。
 - [我們怎麼測試](https://marsdawn.southern-light.dev/zh-hant/how-we-test/index.md): 同一個測試，在一台 Mac 通過、在另一台失敗。產品沒壞，是測試讀到了螢幕的色彩。我們怎麼一層一層地測試，以及你也能照做的四個習慣。
 - [更新紀錄](https://marsdawn.southern-light.dev/zh-hant/changelog/index.md): MarsDawn App 與免費的 marsdawn 命令列工具，每個版本改了什麼。
