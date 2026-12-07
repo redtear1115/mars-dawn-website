@@ -2,7 +2,7 @@
 
 Comment MarsDawn, l’app Markdown pour Mac, iPhone et iPad, traite vos informations.
 
-Dernière mise à jour : 2026-12-04
+Dernière mise à jour : 2026-12-07
 
 > **Par défaut, l’app MarsDawn ne collecte aucune donnée vous concernant.** Il n’y a ni compte, ni publicité. Les statistiques d’utilisation facultatives restent désactivées tant que vous ne choisissez pas *Partager*, et vos documents et vos réglages restent sur vos appareils.
 
@@ -60,7 +60,7 @@ Du 26 octobre au 8 novembre 2026, MarsDawn a mené un court sondage sur Google F
 
 MarsDawn fonctionne entièrement hors ligne. L’app ne se connecte à Internet **que si vous le choisissez**, pour un document qui fait référence au web ou pour la galerie de thèmes. Pour les documents :
 
-- **Documents Markdown.** Les images web sont bloquées par défaut. Elles ne se chargent qu’après un clic sur *Charger les images* dans l’aperçu, ou si vous activez *Charger automatiquement les images distantes* dans les Réglages. Rien d’autre de ce à quoi un document Markdown fait référence n’est chargé depuis le web.
+- **Documents Markdown.** Les images web sont bloquées par défaut. Elles ne se chargent qu’après un clic sur *Charger les images* dans l’aperçu ou le choix de *Présentation › Charger les images web*, ou si vous activez *Charger automatiquement les images distantes* dans les Réglages. Les télécharger dans le dossier du document est une commande distincte, décrite plus bas. Rien d’autre de ce à quoi un document Markdown fait référence n’est chargé depuis le web.
 - **Documents HTML.** Un document HTML s’ouvre de façon statique : son code ne s’exécute pas et rien n’est chargé depuis le web. Si un document contient du code exécutable, vous pouvez choisir *Présentation › Exécuter ce document* pour ce document. Son code s’exécute alors jusqu’à ce que vous l’arrêtiez, que le document se recharge ou que vous fermiez la fenêtre. Ce choix n’est jamais mémorisé, et ce n’est pas un réglage. Pendant l’exécution, le document peut envoyer des données sur le réseau, et lire les images, feuilles de style, polices et médias de son dossier et des dossiers qu’il contient. Le code exécuté peut inclure du code que le document télécharge depuis des sites https. Ce code n’est pas dans le fichier et peut changer à tout moment. Ces sites voient la requête, comme tout site web. Le code provenant d’adresses http ne s’exécute pas.
 
 MarsDawn charge le contenu web uniquement en https. Une adresse en http simple n’est jamais chargée, quel que soit le réglage, et MarsDawn ne la réécrit pas en https. Dans un document Markdown, l’aperçu affiche un espace réservé à sa place.
@@ -68,6 +68,8 @@ MarsDawn charge le contenu web uniquement en https. Une adresse en http simple n
 Lorsqu’un contenu web se charge, votre Mac le demande directement aux serveurs qui l’hébergent. Comme pour toute requête web, ces serveurs voient alors votre adresse IP et ce qui a été demandé. Le développeur de MarsDawn ne reçoit aucune de ces informations.
 
 Les liens sur lesquels vous cliquez dans l’aperçu s’ouvrent dans votre navigateur web par défaut, selon les pratiques de confidentialité de ce navigateur. L’audio et la vidéo ne se lancent jamais d’eux-mêmes.
+
+Si vous choisissez *Édition › Télécharger les images web dans le dossier du document…* (sur Mac, à partir de la version 1.2.4) et cliquez sur *Télécharger* dans la fenêtre qui liste les hôtes, MarsDawn télécharge les images web en https liées dans votre document Markdown directement depuis les sites qui les hébergent, sans passer par un serveur MarsDawn. Chaque image est demandée à l’adresse indiquée dans le document. MarsDawn suit jusqu’à trois redirections, uniquement vers des adresses https ; une redirection peut mener à un hôte qui ne figurait pas dans la liste. Cette commande ne télécharge rien tant que vous n’avez pas cliqué sur *Télécharger*. MarsDawn n’ajoute à la requête ni compte, ni cookie, ni mot de passe enregistré, ni identifiant, ni autre donnée de document, et ne se connecte à aucun site. La requête indique que l’app est MarsDawn ; comme pour toute requête web, les serveurs qu’elle atteint voient votre adresse IP et ce qui a été demandé. Les images téléchargées sont enregistrées dans un dossier `assets` à côté du document, et leurs liens dans le document sont modifiés pour pointer vers ces fichiers.
 
 Si vous ouvrez *Réglages › Apparence › Obtenir plus de thèmes…*, choisissez *Rechercher des mises à jour de thèmes* ou installez ou mettez à jour un thème, MarsDawn télécharge la liste des thèmes, les aperçus et les fichiers de thème depuis marsdawn.southern-light.dev. Les thèmes ne se mettent à jour automatiquement que pendant ces téléchargements, jamais en arrière-plan. La requête ne contient ni compte, ni identifiant, ni cookie, ni donnée de document ; comme pour toute requête web, notre hébergeur Cloudflare voit votre adresse IP et les fichiers demandés. *Signaler le thème…* n’envoie aucune requête depuis l’app : cette action ouvre seulement un lien GitHub ou e-mail dans votre navigateur ou votre app de messagerie.
 
