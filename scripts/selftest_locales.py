@@ -29,7 +29,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from check_locales import EN_ONLY_SLUGS
+from check_locales import EN_ONLY_SLUGS, EN_ZH_HANT_ONLY_SLUGS
 
 REPO = Path(__file__).resolve().parent.parent
 LOCALE = "de"
@@ -215,17 +215,29 @@ def run() -> int:
         built = tree_hash(pub)
         en_pages = sorted(p.parent.relative_to(pub) for p in pub.rglob("index.html")
                           if p.relative_to(pub).parts[0] not in ("zh-hant", "zh-hans", "ja", "de", "assets"))
-        translated_pages = [p for p in en_pages if p.as_posix() not in EN_ONLY_SLUGS]
+        partial_slugs = (*EN_ONLY_SLUGS, *EN_ZH_HANT_ONLY_SLUGS)
+        translated_pages = [p for p in en_pages if p.as_posix() not in partial_slugs]
         r.expect(all((pub / "de" / p / "index.html").is_file() for p in translated_pages)
                  and len(translated_pages) == EXPECTED_PAGE_COUNT,
                  f"all {EXPECTED_PAGE_COUNT} translated pages exist under /de/ with the same slugs")
-        en_only_pages = {pub / slug / "index.html" for slug in EN_ONLY_SLUGS}
-        for slug in EN_ONLY_SLUGS:
+        partial_pages = {pub / slug / "index.html" for slug in partial_slugs}
+        partial_pages.update(pub / "zh-hant" / slug / "index.html" for slug in EN_ZH_HANT_ONLY_SLUGS)
+        for slug in partial_slugs:
             page = pub / slug / "index.html"
             r.expect(page.is_file() and not (pub / "de" / slug).exists(),
                      f"{slug} exists in en and is absent under /de/")
             r.expect(page.is_file() and all(t not in page.read_text(encoding="utf-8") for t in ("lang-more", "lang-sep")),
                      f"{slug} has no More group or narrow separator")
+        for slug in EN_ZH_HANT_ONLY_SLUGS:
+            page = pub / "zh-hant" / slug / "index.html"
+            r.expect(page.is_file() and not (pub / "zh-hans" / slug).exists() and not (pub / "ja" / slug).exists(),
+                     f"{slug} exists in zh-hant and is absent under /zh-hans/ and /ja/")
+            undo = remove(page)
+            for check in ("check_invariants.py", "check_locales.py"):
+                out = sh(scratch, f"scripts/{check}")
+                r.expect(out.returncode != 0 and re.search(rf"zh-hant is missing /?{slug}/index.html", out.stdout),
+                         f"{check} requires the zh-hant {slug} page", out.stdout[-800:])
+            undo()
         sh(scratch, "scripts/build_pages.py")
         r.expect(tree_hash(pub) == built, "a second build changes nothing")
         home = (pub / "de" / "index.html").read_text(encoding="utf-8")
@@ -242,7 +254,7 @@ def run() -> int:
         for check in checks:
             out = sh(scratch, "scripts/" + check[0], *check[1:])
             r.expect(out.returncode == 0, "passes on it: " + " ".join(check), out.stdout[-800:] + out.stderr[-800:])
-        pages = sorted(set(pub.rglob("index.html")) - en_only_pages)
+        pages = sorted(set(pub.rglob("index.html")) - partial_pages)
         only_de = 0
         for q in pages:
             text = q.read_text(encoding="utf-8")

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6812925073">
+<script>window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+try {
+  if (localStorage.getItem('md-consent') === 'accepted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+  }
+} catch (e) {}</script>
+<script>(function(w,d,s,l,i){
+  var mdInternal = false;
+  try {
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  } catch (e) {}
+  if (mdInternal || w.location.hostname !== 'marsdawn.southern-light.dev' || w.navigator.webdriver === true) return;
+  w[l] = w[l] || [];
+  w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 一天交出一堆 .md，先讀哪幾份 · MarsDawn</title>
+<meta name="description" content="agent 一天丟來一堆 .md，讀不完？照順序來：先看等你回答的，再看會改程式或資料的，然後是說做完的。附 30 秒分流法和交件格式。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="en" href="https://marsdawn.southern-light.dev/too-many-markdown-files/">
+<link rel="alternate" hreflang="zh-Hant" href="https://marsdawn.southern-light.dev/zh-hant/too-many-markdown-files/">
+<link rel="alternate" hreflang="x-default" href="https://marsdawn.southern-light.dev/too-many-markdown-files/">
+<link rel="canonical" href="https://marsdawn.southern-light.dev/zh-hant/too-many-markdown-files/">
+<link rel="alternate" type="text/markdown" href="/zh-hant/too-many-markdown-files/index.md">
+<meta property="og:title" content="AI 一天交出一堆 .md，先讀哪幾份 · MarsDawn">
+<meta property="og:description" content="agent 一天丟來一堆 .md，讀不完？照順序來：先看等你回答的，再看會改程式或資料的，然後是說做完的。附 30 秒分流法和交件格式。">
+<meta property="og:url" content="https://marsdawn.southern-light.dev/zh-hant/too-many-markdown-files/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MarsDawn. Claim the map. Read the dawn. Markdown for humans who steer agentic work.">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MarsDawn", "item": "https://marsdawn.southern-light.dev/zh-hant/"}, {"@type": "ListItem", "position": 2, "name": "AI 一天交出一堆 .md，先讀哪幾份", "item": "https://marsdawn.southern-light.dev/zh-hant/too-many-markdown-files/"}]}</script>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="/zh-hant/" aria-label="MarsDawn 首頁">
+    <img src="/assets/icon-192.png" alt="" width="40" height="40">
+    <strong>MarsDawn</strong>
+  </a>
+  <nav class="site-nav" aria-label="主要導覽">
+    <ul class="site-nav-wide">
+      <li><a href="/zh-hant/features/">功能</a></li>
+      <li><a href="/zh-hant/cli/">Agent</a></li>
+      <li><a href="/zh-hant/themes/">主題</a></li>
+      <li><a href="/zh-hant/vs/">比較</a></li>
+      <li><a href="/zh-hant/support/">支援</a></li>
+    </ul>
+    <details class="site-nav-narrow">
+      <summary>選單</summary>
+      <ul>
+        <li><a href="/zh-hant/features/">功能</a></li>
+        <li><a href="/zh-hant/cli/">Agent</a></li>
+        <li><a href="/zh-hant/themes/">主題</a></li>
+        <li><a href="/zh-hant/vs/">比較</a></li>
+        <li><a href="/zh-hant/support/">支援</a></li>
+      </ul>
+    </details>
+  </nav>
+  <nav class="lang" aria-label="語言">
+  <div class="lang-wide">
+    <ul>
+      <li><a href="/too-many-markdown-files/" hreflang="en" lang="en">English</a></li>
+      <li><a href="/zh-hant/too-many-markdown-files/" hreflang="zh-Hant" aria-current="true" lang="zh-Hant">繁體中文</a></li>
+    </ul>
+  </div>
+  <details class="lang-narrow">
+    <summary>繁中</summary>
+    <div class="lang-panel">
+      <ul>
+        <li><a href="/too-many-markdown-files/" hreflang="en" lang="en">English</a></li>
+        <li><a href="/zh-hant/too-many-markdown-files/" hreflang="zh-Hant" aria-current="true" lang="zh-Hant">繁體中文</a></li>
+      </ul>
+    </div>
+  </details>
+  </nav>
+</header>
+<main id="main">
+<section class="intro">
+  <h1>AI 一天交出一堆 .md，先讀哪幾份？</h1>
+  <p>計畫、規格、進度報告、研究摘要、交接筆記。到了下午已經十份，每一份看起來都很重要。其實不是。分法是問一句：這份不讀，會怎樣？</p>
+</section>
+<div class="summary"><p><strong>先讀等你回答的，再讀即將改到程式或資料的，然後是說自己做完的。其他的看結論就好，有些根本不用打開。</strong></p></div>
+<h2 id="the-reading-order">照這個順序讀</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="the-reading-order"><table class="compare">
+<thead><tr><th scope="col">順序</th><th scope="col">哪一種</th><th scope="col">怎麼認</th><th scope="col">讀多少</th></tr></thead>
+<tbody>
+  <tr><th scope="row">1</th><td data-label="哪一種"><span class="cell">等你回答</span></td><td data-label="怎麼認"><span class="cell">有問題要你答、要你在選項裡挑一個、寫著「請確認」或「卡住了」</span></td><td data-label="讀多少"><span class="cell">讀問題、選項，和選項依據的事實。現在就回。</span></td></tr>
+  <tr><th scope="row">2</th><td data-label="哪一種"><span class="cell">即將改到程式或資料</span></td><td data-label="怎麼認"><span class="cell">步驟還沒執行的計畫，例如資料庫遷移</span></td><td data-label="讀多少"><span class="cell">執行前讀完所有步驟，做了就回不去的先看。</span></td></tr>
+  <tr><th scope="row">3</th><td data-label="哪一種"><span class="cell">說自己做完了</span></td><td data-label="怎麼認"><span class="cell">寫著「完成」「測試全過」「已修正」，而且你要合併它，或接著往下做</span></td><td data-label="讀多少"><span class="cell">讀結論，再挑一個宣稱自己查。</span></td></tr>
+  <tr><th scope="row">4</th><td data-label="哪一種"><span class="cell">只是讓你知道</span></td><td data-label="怎麼認"><span class="cell">研究、比較、進度更新</span></td><td data-label="讀多少"><span class="cell">看結論。用到時再回來讀。</span></td></tr>
+  <tr><th scope="row">5</th><td data-label="哪一種"><span class="cell">已經過期，或本來就不是給你看的</span></td><td data-label="怎麼認"><span class="cell">計畫的舊版本、agent 的暫存筆記、log</span></td><td data-label="讀多少"><span class="cell">不讀。</span></td></tr>
+</tbody>
+</table></div>
+<p>一份檔案符合兩列時，算順序在前面的那一列。進度報告最後問一句「要繼續嗎？」，它就是第 1 類。</p>
+<p>排到前面的是一份計畫時，怎麼審看〈<a href="/zh-hant/reviewing-agent-plans/">五分鐘審完一份 agent 計畫</a>〉。</p>
+<h2 id="thirty-seconds-per-file">每份先花 30 秒</h2>
+<p>細讀之前，只看四個地方：</p>
+<ol>
+  <li><strong>標題和小標。</strong> 這是哪一種文件？</li>
+  <li><strong>結論。</strong> 開頭和結尾都找不到，就請 agent 補上再讀。</li>
+  <li><strong>有沒有要你回答的問題。</strong> 檔尾也要看。</li>
+  <li><strong>會動到什麼。</strong> 檔案路徑、指令，以及任何刪除、遷移、部署、寄出、付款的動作。</li>
+</ol>
+<p>看完給它一個順序，換下一份。分類的時候先不要開始審。</p>
+<p>在終端機裡，三個指令可以把過去 24 小時改過的檔案先掃一遍：</p>
+<pre tabindex="0" role="region" aria-labelledby="thirty-seconds-per-file"><code># 檔案清單，新的在前
+find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec ls -t {} +
+
+# 可能在問你事情的行
+find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec grep -HniE '請確認|決定|同意|approv|confirm|decide|blocked' {} +
+
+# 可能做了就回不去的行
+find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec grep -HniE '刪除|遷移|部署|寄出|付款|發佈|delete|drop|migrat|force|deploy|publish' {} +</code></pre>
+<p>關鍵字會漏。沒搜到，不代表這份沒問題。</p>
+<h2 id="skipping-is-fine-approving-unread-isn-t">可以不讀，但不能沒讀就放行</h2>
+<ul>
+  <li>計畫還沒看，就叫 agent 先停著。你沒回話不等於同意。</li>
+  <li>只看了結論，就是還沒查過。轉給別人時要講清楚。</li>
+</ul>
+<h2 id="make-the-next-batch-easier-to-sort">讓下一批好分一點</h2>
+<p>把這段貼進 agent 會讀的指示檔（Claude Code 是 <code>CLAUDE.md</code>，Codex 是 <code>AGENTS.md</code>）：</p>
+<pre tabindex="0" role="region" aria-labelledby="make-the-next-batch-easier-to-sort"><code>寫給我讀的 Markdown 檔：
+- 開頭先寫「要你決定的事」：每個問題、選項、你的建議，以及我沒回覆時你會怎麼做。沒有的話寫「沒有要決定的事」。
+- 接著寫「結論」，最多三行。
+- 再寫「會改到什麼」：檔案、資料、指令。做了就回不去的要標出來，等我同意才執行。
+- 寫清楚你查過什麼、沒查什麼。
+- 一件事一份檔案。要改就改原本那份，不要另開新檔；真的要換新檔，在舊檔第一行寫「已由 &lt;檔名&gt; 取代」。</code></pre>
+<p>agent 不一定每次都照做。少了這幾段的，先退回去補，再讀。</p>
+<h2 id="when-the-pile-comes-from-a-colleague">同事丟來一大份 AI 寫的文件</h2>
+<p>打開之前先問三件事：</p>
+<ol>
+  <li>你要我決定什麼？</li>
+  <li>哪些部分你自己讀過、查過？</li>
+  <li>我該從哪裡開始看？</li>
+</ol>
+<p>第一題答不出來，這份就還不到給人審的時候。</p>
+<p>在 Mac 上，MarsDawn 可以把 agent 的工作資料夾打開在側邊欄，檔案能依修改日期排序、新的在前：〈<a href="/zh-hant/markdown-folder-viewer-mac/">把 agent 的工作資料夾放在手邊</a>〉。</p>
+<h2 id="next">接下來</h2>
+<ul>
+  <li><a href="/zh-hant/reviewing-agent-plans/">五分鐘審完一份 agent 計畫</a></li>
+  <li><a href="/zh-hant/reading-agent-output/">讀懂 agent 交回來的 Markdown</a></li>
+  <li><a href="/zh-hant/reviewing-ai-output/">為什麼 AI 寫的東西還是需要人讀過</a></li>
+  <li><a href="/zh-hant/claude-code-markdown-viewer/">agent skill</a></li>
+</ul>
+</main>
+<footer class="footer">
+  <nav class="footer-nav" aria-label="網站導覽">
+    <h2 class="footer-nav-title">網站導覽</h2>
+    <section aria-labelledby="footer-product">
+      <h3 id="footer-product">產品</h3>
+      <ul>
+        <li><a href="/zh-hant/features/">功能一覽</a></li>
+        <li><a href="/zh-hant/quicklook/">Markdown 快速查看</a></li>
+        <li><a href="/zh-hant/native/">為 Mac 而做</a></li>
+        <li><a href="/zh-hant/pdf/">列印與 PDF</a></li>
+        <li><a href="/zh-hant/limits/">MarsDawn 做不到的事</a></li>
+        <li><a href="/zh-hant/pay-once/">免費試用，買一次就好</a></li>
+        <li><a href="/zh-hant/yours/">你寫的內容留在你的 Mac 上</a></li>
+        <li><a href="/zh-hant/changelog/">更新紀錄</a></li>
+        <li><a href="/zh-hant/roadmap/">路線圖</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-agents">
+      <h3 id="footer-agents">Agent 與命令列</h3>
+      <ul>
+        <li><a href="/zh-hant/cli/">命令列工具</a></li>
+        <li><a href="/zh-hant/cli/agents/">給 AI agent 的 marsdawn 參考</a></li>
+        <li><a href="/zh-hant/cli/mcp/">MCP 伺服器</a></li>
+        <li><a href="/zh-hant/cli/skill/">給 agent 的 skill</a></li>
+        <li><a href="/zh-hant/agent-transparency/">agent 的透明</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-guides">
+      <h3 id="footer-guides">教學</h3>
+      <ul>
+        <li><a href="/zh-hant/view-markdown-on-mac/">Mac 怎麼開 md 檔</a></li>
+        <li><a href="/zh-hant/markdown-to-pdf/">Markdown 轉 PDF</a></li>
+        <li><a href="/zh-hant/mermaid-preview-mac/">在 Mac 上預覽 Mermaid</a></li>
+        <li><a href="/zh-hant/reading-agent-output/">讀懂 agent 交回來的 Markdown</a></li>
+        <li><a href="/zh-hant/reviewing-ai-output/">為什麼 AI 寫的東西還是需要人讀過</a></li>
+        <li><a href="/zh-hant/reviewing-agent-plans/">審 agent 計畫</a></li>
+        <li><a href="/zh-hant/token-efficient-review/">節省 token 的審閱方式</a></li>
+        <li><a href="/zh-hant/sharing-exported-pdfs/">分享輸出的 PDF</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-compare">
+      <h3 id="footer-compare">比較</h3>
+      <ul>
+        <li><a href="/zh-hant/vs/">MarsDawn 比較：VS Code 預覽、Obsidian、QLMarkdown、LynxOffice</a></li>
+        <li><a href="/zh-hant/vs/macmd-viewer/">MacMD Viewer 對比 MarsDawn</a></li>
+        <li><a href="/zh-hant/vs/markdown-preview-tools/">在別處看 Markdown，對比 MarsDawn</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-themes">
+      <h3 id="footer-themes">主題</h3>
+      <ul>
+        <li><a href="/zh-hant/themes/">主題</a></li>
+        <li><a href="/zh-hant/themes/gallery/">主題庫</a></li>
+        <li><a href="/zh-hant/themes/new/">打造一個主題</a></li>
+        <li><a href="/zh-hant/themes/agents/">和 agent 一起做主題</a></li>
+        <li><a href="/zh-hant/templates/">範本</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-support">
+      <h3 id="footer-support">支援與法律</h3>
+      <ul>
+        <li><a href="/zh-hant/support/">支援</a></li>
+        <li><a href="/zh-hant/privacy/">隱私權政策</a></li>
+        <li><button type="button" id="consent-settings-link" class="footer-link-btn">Cookie 設定</button></li>
+      </ul>
+    </section>
+  </nav>
+  <p class="footer-meta"><span>Markdown 的新黎明。</span> <span>MarsDawn 已在 <a href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-too-many-markdown-files&amp;mt=8">Mac App Store</a> 上架。</span> <span class="footer-origin">© 2026 · MADE IN TAIWAN</span></p>
+  <p class="footer-legal">Apple、Apple 標誌、Mac、iPhone、iPad 和 iCloud 是 Apple Inc. 在美國及其他國家和地區註冊的商標。App Store 和 Mac App Store 是 Apple Inc. 的服務標誌。</p>
+</footer>
+</div>
+<div id="consent-banner" class="consent-banner" role="region" aria-label="Cookie 同意設定" hidden>
+  <p>本站使用分析用 cookie，按下「接受」前不會啟用。</p>
+  <div class="consent-actions">
+    <button type="button" id="consent-decline" class="consent-btn">拒絕</button>
+    <button type="button" id="consent-accept" class="consent-btn">接受</button>
+  </div>
+</div>
+</body>
+</html>
