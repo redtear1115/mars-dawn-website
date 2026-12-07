@@ -10,7 +10,7 @@ Then, and only then, the built site must have all of this, and each rule fails w
 
 - parity:   every en page, its Markdown twin and the 404 page exist under /<l>/ with the same slug;
             and the other way round, a complete locale has been built. The two English-only PDF
-            answers are exempt from localized file and sitemap parity when absent;
+            answers and the en/zh-hant reading-order answer are exempt from planned locale parity when absent;
 - unlisted: a locale that is NOT complete leaves no trace: no /<l>/ folder, no hreflang for it, no
             link into it, nothing in the sitemap or llms.txt. This is what keeps English (or half a
             translation) from going live under a German URL;
@@ -41,6 +41,7 @@ BASE_URL = "https://marsdawn.southern-light.dev"
 BASE_PREFIXES = ("zh-hant", "zh-hans", "ja")
 PLANNED = ("de", "fr", "es", "ko")
 EN_ONLY_SLUGS = ("markdown-blank-pdf", "markdown-tables-code-pdf")
+EN_ZH_HANT_ONLY_SLUGS = ("too-many-markdown-files",)
 CASES = ("spec", "flowchart", "meeting-notes")
 
 
@@ -70,6 +71,13 @@ def check(root: Path, public: Path) -> list:
     sitemap = set(indexnow_urls.sitemap_urls(public))
     legal = root / "content" / "legal"
     manifest = (legal / "manifest.json").read_text(encoding="utf-8") if (legal / "manifest.json").is_file() else ""
+    for slug in EN_ZH_HANT_ONLY_SLUGS:
+        for name in ("index.html", "index.md"):
+            if not (public / "zh-hant" / slug / name).is_file():
+                problems.append(f"parity: zh-hant is missing /{slug}/{name}")
+        url = f"{BASE_URL}/zh-hant/{slug}/"
+        if url not in sitemap:
+            problems.append(f"sitemap: {url} is not in the sitemap")
     for locale in PLANNED:
         folder = public / locale
         built = folder.is_dir()
@@ -87,7 +95,7 @@ def check(root: Path, public: Path) -> list:
             problems.append(f"parity: {locale} is complete (COMPLETE = True in scripts/copy_{locale}.py) but public/{locale}/ has no pages: run scripts/build_pages.py")
             continue
         for slug in slugs:
-            if slug in EN_ONLY_SLUGS and not (folder / slug / "index.html").is_file():
+            if slug in (*EN_ONLY_SLUGS, *EN_ZH_HANT_ONLY_SLUGS) and not (folder / slug / "index.html").is_file():
                 continue
             url = f"/{slug}/" if slug else "/"
             for name in ("index.html", "index.md"):
