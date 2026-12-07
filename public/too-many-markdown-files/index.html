@@ -42,6 +42,12 @@ try {
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" hreflang="en" href="https://marsdawn.southern-light.dev/too-many-markdown-files/">
 <link rel="alternate" hreflang="zh-Hant" href="https://marsdawn.southern-light.dev/zh-hant/too-many-markdown-files/">
+<link rel="alternate" hreflang="zh-Hans" href="https://marsdawn.southern-light.dev/zh-hans/too-many-markdown-files/">
+<link rel="alternate" hreflang="ja" href="https://marsdawn.southern-light.dev/ja/too-many-markdown-files/">
+<link rel="alternate" hreflang="de" href="https://marsdawn.southern-light.dev/de/too-many-markdown-files/">
+<link rel="alternate" hreflang="fr" href="https://marsdawn.southern-light.dev/fr/too-many-markdown-files/">
+<link rel="alternate" hreflang="es" href="https://marsdawn.southern-light.dev/es/too-many-markdown-files/">
+<link rel="alternate" hreflang="ko" href="https://marsdawn.southern-light.dev/ko/too-many-markdown-files/">
 <link rel="alternate" hreflang="x-default" href="https://marsdawn.southern-light.dev/too-many-markdown-files/">
 <link rel="canonical" href="https://marsdawn.southern-light.dev/too-many-markdown-files/">
 <link rel="alternate" type="text/markdown" href="/too-many-markdown-files/index.md">
@@ -90,7 +96,18 @@ try {
     <ul>
       <li><a href="/too-many-markdown-files/" hreflang="en" aria-current="true" lang="en">English</a></li>
       <li><a href="/zh-hant/too-many-markdown-files/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+      <li><a href="/ja/too-many-markdown-files/" hreflang="ja" lang="ja">日本語</a></li>
+      <li><a href="/zh-hans/too-many-markdown-files/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
     </ul>
+    <details class="lang-more">
+      <summary>More</summary>
+      <ul>
+        <li><a href="/de/too-many-markdown-files/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/too-many-markdown-files/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/too-many-markdown-files/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/too-many-markdown-files/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </details>
   </div>
   <details class="lang-narrow">
     <summary>EN</summary>
@@ -98,6 +115,15 @@ try {
       <ul>
         <li><a href="/too-many-markdown-files/" hreflang="en" aria-current="true" lang="en">English</a></li>
         <li><a href="/zh-hant/too-many-markdown-files/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+        <li><a href="/ja/too-many-markdown-files/" hreflang="ja" lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/too-many-markdown-files/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+      </ul>
+      <hr class="lang-sep">
+      <ul>
+        <li><a href="/de/too-many-markdown-files/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/too-many-markdown-files/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/too-many-markdown-files/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/too-many-markdown-files/" hreflang="ko" lang="ko">한국어</a></li>
       </ul>
     </div>
   </details>
@@ -136,7 +162,7 @@ try {
 find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec ls -t {} +
 
 # lines that may be asking you something
-find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec grep -HniE 'approv|confirm|decide|blocked' {} +
+find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec grep -HniE 'approv|confirm|decid|decision|blocked' {} +
 
 # lines that may be hard to undo
 find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec grep -HniE 'delete|drop|migrat|force|deploy|publish' {} +</code></pre>

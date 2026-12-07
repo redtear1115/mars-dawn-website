@@ -29,11 +29,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-from check_locales import EN_ONLY_SLUGS, EN_ZH_HANT_ONLY_SLUGS
+from check_locales import EN_ONLY_SLUGS
 
 REPO = Path(__file__).resolve().parent.parent
 LOCALE = "de"
-EXPECTED_PAGE_COUNT = 50
+EXPECTED_PAGE_COUNT = 51
 
 
 def sh(scratch: Path, *args, check=False) -> subprocess.CompletedProcess:
@@ -215,29 +215,17 @@ def run() -> int:
         built = tree_hash(pub)
         en_pages = sorted(p.parent.relative_to(pub) for p in pub.rglob("index.html")
                           if p.relative_to(pub).parts[0] not in ("zh-hant", "zh-hans", "ja", "de", "assets"))
-        partial_slugs = (*EN_ONLY_SLUGS, *EN_ZH_HANT_ONLY_SLUGS)
-        translated_pages = [p for p in en_pages if p.as_posix() not in partial_slugs]
+        translated_pages = [p for p in en_pages if p.as_posix() not in EN_ONLY_SLUGS]
         r.expect(all((pub / "de" / p / "index.html").is_file() for p in translated_pages)
                  and len(translated_pages) == EXPECTED_PAGE_COUNT,
                  f"all {EXPECTED_PAGE_COUNT} translated pages exist under /de/ with the same slugs")
-        partial_pages = {pub / slug / "index.html" for slug in partial_slugs}
-        partial_pages.update(pub / "zh-hant" / slug / "index.html" for slug in EN_ZH_HANT_ONLY_SLUGS)
-        for slug in partial_slugs:
+        en_only_pages = {pub / slug / "index.html" for slug in EN_ONLY_SLUGS}
+        for slug in EN_ONLY_SLUGS:
             page = pub / slug / "index.html"
             r.expect(page.is_file() and not (pub / "de" / slug).exists(),
                      f"{slug} exists in en and is absent under /de/")
             r.expect(page.is_file() and all(t not in page.read_text(encoding="utf-8") for t in ("lang-more", "lang-sep")),
                      f"{slug} has no More group or narrow separator")
-        for slug in EN_ZH_HANT_ONLY_SLUGS:
-            page = pub / "zh-hant" / slug / "index.html"
-            r.expect(page.is_file() and not (pub / "zh-hans" / slug).exists() and not (pub / "ja" / slug).exists(),
-                     f"{slug} exists in zh-hant and is absent under /zh-hans/ and /ja/")
-            undo = remove(page)
-            for check in ("check_invariants.py", "check_locales.py"):
-                out = sh(scratch, f"scripts/{check}")
-                r.expect(out.returncode != 0 and re.search(rf"zh-hant is missing /?{slug}/index.html", out.stdout),
-                         f"{check} requires the zh-hant {slug} page", out.stdout[-800:])
-            undo()
         sh(scratch, "scripts/build_pages.py")
         r.expect(tree_hash(pub) == built, "a second build changes nothing")
         home = (pub / "de" / "index.html").read_text(encoding="utf-8")
@@ -254,7 +242,7 @@ def run() -> int:
         for check in checks:
             out = sh(scratch, "scripts/" + check[0], *check[1:])
             r.expect(out.returncode == 0, "passes on it: " + " ".join(check), out.stdout[-800:] + out.stderr[-800:])
-        pages = sorted(set(pub.rglob("index.html")) - partial_pages)
+        pages = sorted(set(pub.rglob("index.html")) - en_only_pages)
         only_de = 0
         for q in pages:
             text = q.read_text(encoding="utf-8")
@@ -291,6 +279,7 @@ def run() -> int:
         loc_plants = [
             ("parity", "a missing page", lambda: remove(de / "pdf" / "index.html"), "de is missing /pdf/"),
             ("parity", "a missing Markdown twin", lambda: remove(de / "pdf" / "index.md"), "de is missing /pdf/index.md"),
+            ("parity", "a missing base-locale page", lambda: remove(pub / "zh-hant" / "pdf" / "index.html"), "zh-hant is missing /pdf/"),
             ("parity", "a missing 404", lambda: remove(de / "404.html"), "de is missing 404.html"),
             ("parity", "an extra page", lambda: _write(de / "extra" / "index.html", "x"), "de has /extra/"),
             ("legal", "a missing source", lambda: remove(scratch / "content" / "legal" / "privacy.de.md"), "content/legal/privacy.de.md is missing"),
@@ -300,7 +289,7 @@ def run() -> int:
             ("copy", "an empty title", lambda: edit(de / "pdf" / "index.html", lambda s: re.sub(r"<title>.*?</title>", "<title></title>", s, count=1, flags=re.S)), "/de/pdf/ has no title text"),
             ("assets", "a missing image", lambda: remove(pub / "assets" / "templates" / "flowchart-de.png"), "flowchart-de.png is missing"),
             ("sitemap", "a page left out of the sitemap", lambda: edit(pub / "sitemap.xml", lambda s: re.sub(r"<url>\s*<loc>[^<]*/de/pdf/</loc>.*?</url>", "", s, count=1, flags=re.S)), "/de/pdf/ is not in the sitemap"),
-            ("parity", "complete but never built", lambda: _move(de, pub / "de.gone"), "de is complete"),
+            ("parity", "complete but never built", lambda: _move(de, scratch / "de.gone"), "de is complete"),
             ("unlisted", "built but not complete", lambda: edit(copy_path, lambda s: s.replace("COMPLETE = True", "COMPLETE = False", 1)), "de is not complete"),
             ("unlisted", "a stray page for a locale that isn't", lambda: _write(pub / "ko" / "index.html", "<html lang=\"ko\"></html>"), "ko is not complete"),
             ("unlisted", "a link into a locale that isn't", lambda: edit(pub / "pdf" / "index.html", lambda s: s.replace("</main>", '<a href="/fr/pdf/">x</a></main>', 1)), "mentions fr, which is not complete"),

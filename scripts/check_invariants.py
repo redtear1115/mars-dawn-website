@@ -86,7 +86,6 @@ BUILD_PAGES = ROOT / "scripts" / "build_pages.py"
 
 PREFIX = {"zh-hant/": "zh-hant", "zh-hans/": "zh-hans", "ja/": "ja", "de/": "de", "fr/": "fr", "es/": "es", "ko/": "ko"}
 EN_ONLY_SLUGS = ("markdown-blank-pdf", "markdown-tables-code-pdf")
-EN_ZH_HANT_ONLY_SLUGS = ("too-many-markdown-files",)
 NEW_LOCALES = ("de", "fr", "es", "ko")  # served only once their copy is complete (scripts/locales.py)
 
 # The footer's Mac App Store line, per locale, in either phase: (before launch, after launch).
@@ -421,8 +420,7 @@ def main():
     for locale, slugs in by_locale.items():
         if locale == "en" or (locale in NEW_LOCALES and not slugs):
             continue  # de, fr, es and ko are either all there or not built; check_locales.py says which
-        exempt = EN_ONLY_SLUGS if locale == "zh-hant" else (*EN_ONLY_SLUGS, *EN_ZH_HANT_ONLY_SLUGS)
-        for missing in sorted(by_locale["en"] - slugs - {f"{slug}/index.html" for slug in exempt}):
+        for missing in sorted(by_locale["en"] - slugs - {f"{slug}/index.html" for slug in EN_ONLY_SLUGS}):
             problems.append(f"{locale} is missing {missing}, which en has")
         for extra in sorted(slugs - by_locale["en"]):
             problems.append(f"{locale} has {extra}, which en doesn't")
