@@ -41,6 +41,7 @@ from cli254 import data as cli254_data  # noqa: E402
 from copy445 import data as copy445_data  # noqa: E402
 from copy454 import data as copy454_data  # noqa: E402
 from copy455 import data as copy455_data  # noqa: E402
+from copy456 import data as copy456_data  # noqa: E402
 from copy364 import data as copy364_data  # noqa: E402
 from copy278 import data as copy278_data  # noqa: E402
 from copy369 import data as copy369_data  # noqa: E402
@@ -6594,7 +6595,7 @@ def page_markdown(pages: dict, locale: str, slug: str) -> str:
         html_to_markdown(page["body"]).rstrip(),
     ])
 
-PAGE_ORDER = ["index", "features", "yours", "pay-once", "pdf", "native", "limits", "support", "privacy", "view-markdown-on-mac", "mermaid-preview-mac", "quicklook", "copy-for-ai", "from-hackmd", "markdown-to-pdf", *EN_ONLY_SLUGS, "vs", "vs/macmd-viewer", "best-markdown-viewer-mac", "cli", "cli/agents", "cli/skill",
+PAGE_ORDER = ["index", "features", "yours", "pay-once", "pdf", "native", "limits", "support", "privacy", "view-markdown-on-mac", "mermaid-preview-mac", copy456_data.SLUG, "quicklook", "copy-for-ai", "from-hackmd", "markdown-to-pdf", *EN_ONLY_SLUGS, "vs", "vs/macmd-viewer", "best-markdown-viewer-mac", "cli", "cli/agents", "cli/skill",
               "cli/mcp", "token-efficient-review", "vs/markdown-preview-tools", "themes", "themes/new", "themes/agents", "themes/gallery", "sharing-exported-pdfs", "reviewing-ai-output",
               "reading-agent-output", "agent-transparency", "reviewing-agent-plans", copy454_data.SLUG, copy455_data.SLUG, "agent-design-patterns", "how-we-test", "changelog", "roadmap",
               "reading-notes", "reading-notes/anthropic-building-effective-agents", "reading-notes/chip-huyen-agents", "reading-notes/lilian-weng-llm-agents", "reading-notes/harrison-chase-what-is-an-agent", "reading-notes/langchain-what-is-an-agent", "reading-notes/andrew-ng-design-patterns",
@@ -6790,9 +6791,9 @@ def apply_reading_order_backlinks(pages: dict) -> dict:
     return pages
 
 
-def legacy_tour_figure(locale: str, alt: str) -> tuple:
+def split_view_figure(locale: str, alt: str, asset: str) -> tuple:
     capture = "zh-hant" if locale == "zh-hant" else "en"
-    stem = f"/assets/screens/tour-{capture}"
+    stem = f"/assets/screens/{asset}-{capture}"
     src = f"{stem}-2360.png"
     sizes = "(min-width: 992px) 57rem, calc(100vw - 52px)"
     html = f"""<figure class="shot">
@@ -6815,7 +6816,7 @@ def legacy_tour_page(locale: str, copy: dict) -> dict:
     ]
     markdown = [f'# {copy["h1"]}\n\n{lede}\n\n']
     placeholder, = re.finditer(rf"^{copy455_data.FIGURE.pattern}$", body, re.M)
-    shot_html, shot_md = legacy_tour_figure(locale, placeholder["alt"].removeprefix(" "))
+    shot_html, shot_md = split_view_figure(locale, placeholder["alt"].removeprefix(" "), "tour")
     for text, code in copy455_data.chunks(body):
         if code is not None:
             html.append(f"<pre><code>{xml_escape(code)}</code></pre>")
@@ -6887,6 +6888,109 @@ def apply_legacy_tour_backlinks(pages: dict) -> dict:
     return pages
 
 
+_MATH_INLINE = re.compile(r"`([^`]+)`|\[([^\]]+)\]\(([^ )]+)\)|(\*\*)")
+
+
+def math_inline(text: str) -> str:
+    parts = []
+    end = 0
+    bold = False
+    for match in _MATH_INLINE.finditer(text):
+        parts.append(xml_escape(text[end:match.start()]))
+        code, label, href, marker = match.groups()
+        if code is not None:
+            parts.append(f"<code>{xml_escape(code)}</code>")
+        elif marker:
+            parts.append("</strong>" if bold else "<strong>")
+            bold = not bold
+        else:
+            parts.append(f'<a href="{_attr(href)}">{xml_escape(label)}</a>')
+        end = match.end()
+    assert not bold, f"unclosed bold in math copy: {text}"
+    return "".join(parts) + xml_escape(text[end:])
+
+
+def math_preview_table(block: str) -> str:
+    header, separator, *rows = block.splitlines()
+    assert separator == "|---|---|"
+
+    def render_row(row, tag):
+        cells = [math_inline(cell.strip(" ")) for cell in row[1:-1].split("|")]
+        assert len(cells) == 2
+        return "<tr>" + "".join(f"<{tag}>{cell}</{tag}>" for cell in cells) + "</tr>"
+
+    return ("<table>\n<thead>" + render_row(header, "th") + "</thead>\n<tbody>\n"
+            + "\n".join(render_row(row, "td") for row in rows) + "\n</tbody>\n</table>")
+
+
+def math_preview_page(locale: str, copy: dict) -> dict:
+    lede, body = copy["body"].split("\n\n", 1)
+    html = [
+        f'<section class="intro">\n  <h1>{math_inline(copy["h1"])}</h1>\n'
+        f'  <p>{math_inline(lede)}</p>\n</section>',
+    ]
+    markdown = [f'# {copy["h1"]}\n\n{lede}\n\n']
+    placeholder, = re.finditer(rf"^{copy456_data.FIGURE.pattern}$", body, re.M)
+    shot_html, shot_md = split_view_figure(locale, placeholder["alt"].removeprefix(" "), "math")
+    for text, code in copy456_data.chunks(body):
+        if code is not None:
+            html.append(f'<pre tabindex="0"><code>{xml_escape(code)}</code></pre>')
+            markdown.append(text)
+            continue
+        for block in text.strip("\n").split("\n\n"):
+            if not block:
+                continue
+            if block.startswith("### "):
+                html.append(f"<h2>{math_inline(block[4:])}</h2>")
+            elif block == placeholder[0]:
+                html.append(shot_html)
+            elif block.startswith("- "):
+                items = "\n".join(f"  <li>{math_inline(line[2:])}</li>" for line in block.splitlines())
+                html.append(f"<ul>\n{items}\n</ul>")
+            elif block.startswith("|"):
+                html.append(math_preview_table(block))
+            else:
+                html.append(f"<p>{math_inline(block)}</p>")
+        text = re.sub(r"^### ", "## ", text, flags=re.M)
+        markdown.append(text.replace(placeholder[0], shot_md))
+
+    return {
+        "title": _attr(f'{copy["title"]} · MarsDawn'), "description": _attr(copy["description"]),
+        "body": "\n".join(html), "markdown": "".join(markdown) + "\n",
+        "llms": copy["llms"], "label": copy["label"],
+    }
+
+
+def apply_math_preview_backlinks(pages: dict) -> dict:
+    for locale, links in copy456_data.BACKLINKS.items():
+        if (locale, copy456_data.SLUG) not in pages:
+            continue
+        for slug, copy in links.items():
+            page = pages[locale, slug]
+            body = page["body"]
+            sentence = math_inline(copy)
+            if slug == "features":
+                href = page_path(locale, "reviewing-ai-output")
+                anchor, = re.finditer(rf'^<p class="more"><a href="{re.escape(href)}">[^\n]+</a></p>\n', body, re.M)
+                at = anchor.end()
+                addition = f'<p class="more">{sentence}</p>\n'
+            elif slug == "cli":
+                before, export, _ = _cli254_section(body, "<h3>marsdawn export</h3>", f"{locale}/cli")
+                at = len(before) + len(export.rstrip("\n")) + 1
+                addition = f"<p>{sentence}</p>\n"
+            elif slug == "pdf":
+                # The copy about what appears on the page ends before the traits navigation.
+                at = len(body.rstrip("\n"))
+                addition = f"\n<p>{sentence}</p>"
+            else:
+                assert slug in ("markdown-to-pdf", "view-markdown-on-mac"), slug
+                next_section = body.rindex("<h2")
+                at = body.index("</ul>", next_section)
+                addition = f"  <li>{sentence}</li>\n"
+            pages[locale, slug] = {**page, "body": body[:at] + addition + body[at:]}
+    return pages
+
+
 def _base_pages() -> dict:
     merged = dict(PAGES)
     merged.update(THEME_SIM_PAGES)
@@ -6943,7 +7047,9 @@ def all_pages() -> dict:
                    for locale in LOCALES})
     merged.update({(locale, copy455_data.SLUG): legacy_tour_page(locale, copy455_data.PAGES[locale])
                    for locale in LOCALES})
-    return apply_legacy_tour_backlinks(apply_reading_order_backlinks(merged))
+    merged.update({(locale, copy456_data.SLUG): math_preview_page(locale, copy456_data.PAGES[locale])
+                   for locale in LOCALES})
+    return apply_math_preview_backlinks(apply_legacy_tour_backlinks(apply_reading_order_backlinks(merged)))
 
 
 # --- Search and answer-engine copy (scripts/promo130/data.py) ---------------------------------

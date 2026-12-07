@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6812925073">
+<script>window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+try {
+  if (localStorage.getItem('md-consent') === 'accepted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+  }
+} catch (e) {}</script>
+<script>(function(w,d,s,l,i){
+  var mdInternal = false;
+  try {
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  } catch (e) {}
+  if (mdInternal || w.location.hostname !== 'marsdawn.southern-light.dev' || w.navigator.webdriver === true) return;
+  w[l] = w[l] || [];
+  w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown math on a Mac: preview KaTeX written with $ and $$ · MarsDawn</title>
+<meta name="description" content="Write math in Markdown with $ and $$ and see it drawn on your Mac. What works, what \( \) turns into, and a prompt to fix your agent&#x27;s file.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="en" href="https://marsdawn.southern-light.dev/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="zh-Hant" href="https://marsdawn.southern-light.dev/zh-hant/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="zh-Hans" href="https://marsdawn.southern-light.dev/zh-hans/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="ja" href="https://marsdawn.southern-light.dev/ja/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="de" href="https://marsdawn.southern-light.dev/de/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="fr" href="https://marsdawn.southern-light.dev/fr/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="es" href="https://marsdawn.southern-light.dev/es/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="ko" href="https://marsdawn.southern-light.dev/ko/markdown-math-preview-mac/">
+<link rel="alternate" hreflang="x-default" href="https://marsdawn.southern-light.dev/markdown-math-preview-mac/">
+<link rel="canonical" href="https://marsdawn.southern-light.dev/markdown-math-preview-mac/">
+<link rel="alternate" type="text/markdown" href="/markdown-math-preview-mac/index.md">
+<meta property="og:title" content="Markdown math on a Mac: preview KaTeX written with $ and $$ · MarsDawn">
+<meta property="og:description" content="Write math in Markdown with $ and $$ and see it drawn on your Mac. What works, what \( \) turns into, and a prompt to fix your agent&#x27;s file.">
+<meta property="og:url" content="https://marsdawn.southern-light.dev/markdown-math-preview-mac/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MarsDawn. Claim the map. Read the dawn. Markdown for humans who steer agentic work.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MarsDawn", "item": "https://marsdawn.southern-light.dev/"}, {"@type": "ListItem", "position": 2, "name": "Markdown math on Mac", "item": "https://marsdawn.southern-light.dev/markdown-math-preview-mac/"}]}</script>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="/" aria-label="MarsDawn home">
+    <img src="/assets/icon-192.png" alt="" width="40" height="40">
+    <strong>MarsDawn</strong>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <ul class="site-nav-wide">
+      <li><a href="/features/">Features</a></li>
+      <li><a href="/cli/">For agents</a></li>
+      <li><a href="/themes/">Themes</a></li>
+      <li><a href="/vs/">Compare</a></li>
+      <li><a href="/support/">Support</a></li>
+    </ul>
+    <details class="site-nav-narrow">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="/features/">Features</a></li>
+        <li><a href="/cli/">For agents</a></li>
+        <li><a href="/themes/">Themes</a></li>
+        <li><a href="/vs/">Compare</a></li>
+        <li><a href="/support/">Support</a></li>
+      </ul>
+    </details>
+  </nav>
+  <nav class="lang" aria-label="Language">
+  <div class="lang-wide">
+    <ul>
+      <li><a href="/markdown-math-preview-mac/" hreflang="en" aria-current="true" lang="en">English</a></li>
+      <li><a href="/zh-hant/markdown-math-preview-mac/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+      <li><a href="/ja/markdown-math-preview-mac/" hreflang="ja" lang="ja">日本語</a></li>
+      <li><a href="/zh-hans/markdown-math-preview-mac/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+    </ul>
+    <details class="lang-more">
+      <summary>More</summary>
+      <ul>
+        <li><a href="/de/markdown-math-preview-mac/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/markdown-math-preview-mac/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/markdown-math-preview-mac/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/markdown-math-preview-mac/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </details>
+  </div>
+  <details class="lang-narrow">
+    <summary>EN</summary>
+    <div class="lang-panel">
+      <ul>
+        <li><a href="/markdown-math-preview-mac/" hreflang="en" aria-current="true" lang="en">English</a></li>
+        <li><a href="/zh-hant/markdown-math-preview-mac/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+        <li><a href="/ja/markdown-math-preview-mac/" hreflang="ja" lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/markdown-math-preview-mac/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+      </ul>
+      <hr class="lang-sep">
+      <ul>
+        <li><a href="/de/markdown-math-preview-mac/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/markdown-math-preview-mac/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/markdown-math-preview-mac/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/markdown-math-preview-mac/" hreflang="ko" lang="ko">한국어</a></li>
+      </ul>
+    </div>
+  </details>
+  </nav>
+</header>
+<main id="main">
+<section class="intro">
+  <h1>Markdown math, drawn on your Mac.</h1>
+  <p>Write inline math as <code>$…$</code> and display math as <code>$$…$$</code>. MarsDawn draws it with KaTeX. <code>\(…\)</code> and <code>\[…\]</code> are <strong>not</strong> drawn as math.</p>
+</section>
+<h2 id="write-it-like-this">Write it like this</h2>
+<pre tabindex="0"><code>Euler's identity is $e^{i\pi} + 1 = 0$. A circle's area is $A = \pi r^2$.
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
+$$
+
+$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
+
+$$
+\begin{aligned}
+(a+b)^2 &amp;= a^2 + 2ab + b^2 \\
+(a-b)^2 &amp;= a^2 - 2ab + b^2
+\end{aligned}
+$$
+
+$$
+|x| = \begin{cases} x &amp; \text{if } x \ge 0 \\ -x &amp; \text{if } x &lt; 0 \end{cases}
+$$
+
+```math
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+```</code></pre>
+<figure class="shot">
+  <div class="shot-frame"><div class="shot-canvas">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="/assets/screens/math-en-dark-800.png 800w, /assets/screens/math-en-dark-2360.png 2360w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)">
+      <img src="/assets/screens/math-en-2360.png" srcset="/assets/screens/math-en-800.png 800w, /assets/screens/math-en-2360.png 2360w" sizes="(min-width: 992px) 57rem, calc(100vw - 52px)" width="2360" height="1688" loading="lazy" alt="MarsDawn on a Mac, Markdown source with dollar-sign math on the left and the drawn formulas on the right.">
+    </picture>
+  </div></div>
+</figure>
+<ul>
+  <li>Inline: no space just inside the <code>$</code> signs, and the whole expression on one line.</li>
+  <li>Display: a <code>$$</code> block that spans several lines needs a blank line before and after it.</li>
+  <li>A code block marked <code>math</code> is drawn as display math too.</li>
+  <li>Math works in table cells and headings.</li>
+  <li>A <code>$</code> inside code is left alone. To be sure of a literal dollar sign, write <code>\$</code>.</li>
+</ul>
+<h2 id="where-it-s-drawn">Where it's drawn</h2>
+<ul>
+  <li><strong>Mac preview.</strong> Open the file and the formulas sit next to the source (⌘2).</li>
+  <li><strong>Quick Look.</strong> Select the file in Finder and press Space.</li>
+  <li><strong>PDF from the app.</strong> File ▸ Export as PDF… draws the formulas into the page.</li>
+  <li><strong>Command line.</strong> The free <code>marsdawn export</code> tool draws them too and doesn't need the app: <code>marsdawn export notes.md</code>. It needs macOS 15 or later.</li>
+  <li><strong>iPhone and iPad.</strong> Open the file in MarsDawn and the page you read has the formulas drawn. MarsDawn there reads files; it doesn't edit them.</li>
+</ul>
+<h2 id="if-your-agent-wrote-or">If your agent wrote <code>\(…\)</code> or <code>\[…\]</code></h2>
+<p>Some agents write math this way. MarsDawn doesn't draw these two forms, so you see brackets and raw TeX:</p>
+<table>
+<thead><tr><th>In the file</th><th>On screen</th></tr></thead>
+<tbody>
+<tr><td><code>\(a^2 + b^2\)</code></td><td><code>(a^2 + b^2)</code></td></tr>
+<tr><td><code>\[ \int_0^1 x \, dx \]</code></td><td><code>[ \int_0^1 x , dx ]</code></td></tr>
+</tbody>
+</table>
+<p>Support for these two forms is tracked in <a href="https://github.com/redtear1115/mars-dawn-kit/issues/309">mars-dawn-kit#309</a>. It's in the backlog with no date. For now, have your agent rewrite them. Paste this:</p>
+<pre tabindex="0"><code>Rewrite all the math in this Markdown file to use dollar signs:
+- \(x\) becomes $x$, with no space just inside the dollar signs, on one line.
+- \[x\] becomes a display block: $$ on its own line, the formula, $$ on its own line, with a blank line before and after the block.
+- Don't put a multi-line $$ block inside a list item or a quote.
+- Inside a block, leave no blank lines, don't start any line with "+ " or "- ", and don't put = on a line by itself.
+- Write a dollar sign that means money as \$.
+Leave code blocks and everything else unchanged.</code></pre>
+<h2 id="used-and-still-see-source">Used <code>$</code> and still see source?</h2>
+<ul>
+  <li>Text sits directly above or below a multi-line <code>$$</code> block: add a blank line.</li>
+  <li>There's a blank line inside the block: remove it.</li>
+  <li>A multi-line block is inside a list item or quote: move it out, or write it as one line of <code>$$…$$</code>.</li>
+  <li>A line in the block starts with "+ " or "- ", or is just <code>=</code>: join it to the line above.</li>
+  <li>Inline <code>$…$</code> is split over two lines, or written <code>$ x $</code>: keep it on one line and drop the inner spaces.</li>
+  <li><code>\begin{align}</code> has no <code>$$</code> around it: wrap it.</li>
+</ul>
+<h2 id="what-katex-can-do-here">What KaTeX can do here</h2>
+<p><a href="https://katex.org/docs/support_table">KaTeX's support table</a> is the reference, with these differences:</p>
+<ul>
+  <li>Chemistry commands <code>\ce</code> and <code>\pu</code> need an extension that MarsDawn doesn't include.</li>
+  <li>Link and image commands inside a formula (<code>\href</code>, <code>\url</code>, <code>\includegraphics</code>) are turned off.</li>
+  <li>A macro defined with <code>\gdef</code> doesn't carry over to the next formula.</li>
+</ul>
+<p>A misspelled command shows in red, and when KaTeX can't parse a formula you see its source in red. In a Markdown file over about 256 KB, formulas stay as source.</p>
+<h2 id="next">Next</h2>
+<ul>
+  <li>Handing someone a PDF: <a href="/pdf/">Print &amp; PDF</a>, or from a command, <a href="/markdown-to-pdf/">Markdown to PDF</a>.</li>
+  <li>Options for scripts and agents: <a href="/cli/">Command Line</a>.</li>
+  <li>Not sure how to open the file? <a href="/view-markdown-on-mac/">How to open .md files on Mac</a>.</li>
+  <li>Everything else MarsDawn does: <a href="/features/">Features</a>.</li>
+</ul>
+<h2 id="try-it-on-your-mac">Try it on your Mac</h2>
+<p>MarsDawn is free to download. Try everything for 14 days, then unlock it once for USD 4.99. No subscription, no account. It needs macOS 26 or later.</p>
+<p><a class="store-badge" href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-markdown-math-preview-mac&amp;mt=8"><img src="/assets/badges/app-store-en.svg" width="120" height="40" alt="Download on the App Store"></a></p>
+</main>
+<footer class="footer">
+  <nav class="footer-nav" aria-label="Site navigation">
+    <h2 class="footer-nav-title">Site navigation</h2>
+    <section aria-labelledby="footer-product">
+      <h3 id="footer-product">Product</h3>
+      <ul>
+        <li><a href="/features/">Features</a></li>
+        <li><a href="/quicklook/">Quick Look for Markdown</a></li>
+        <li><a href="/native/">A Mac app</a></li>
+        <li><a href="/pdf/">Print &amp; PDF</a></li>
+        <li><a href="/limits/">What MarsDawn doesn't do</a></li>
+        <li><a href="/pay-once/">Try free, pay once</a></li>
+        <li><a href="/yours/">Your writing stays on your Mac</a></li>
+        <li><a href="/changelog/">Changelog</a></li>
+        <li><a href="/roadmap/">Roadmap</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-agents">
+      <h3 id="footer-agents">For agents &amp; CLI</h3>
+      <ul>
+        <li><a href="/cli/">Command Line</a></li>
+        <li><a href="/cli/agents/">marsdawn for agents</a></li>
+        <li><a href="/cli/mcp/">MCP server</a></li>
+        <li><a href="/cli/skill/">Agent skill</a></li>
+        <li><a href="/agent-transparency/">Agent transparency</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-guides">
+      <h3 id="footer-guides">Guides</h3>
+      <ul>
+        <li><a href="/view-markdown-on-mac/">How to open .md files on Mac</a></li>
+        <li><a href="/markdown-to-pdf/">Markdown to PDF</a></li>
+        <li><a href="/mermaid-preview-mac/">Mermaid preview on Mac</a></li>
+        <li><a href="/reading-agent-output/">Reading what your agent hands back</a></li>
+        <li><a href="/reviewing-ai-output/">Why AI output still needs a human reader</a></li>
+        <li><a href="/reviewing-agent-plans/">Reviewing an agent plan</a></li>
+        <li><a href="/token-efficient-review/">Token-efficient review</a></li>
+        <li><a href="/sharing-exported-pdfs/">Sharing exported PDFs</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-compare">
+      <h3 id="footer-compare">Compare</h3>
+      <ul>
+        <li><a href="/vs/">MarsDawn compared: VS Code preview, Obsidian, QLMarkdown, LynxOffice</a></li>
+        <li><a href="/vs/macmd-viewer/">MacMD Viewer vs. MarsDawn</a></li>
+        <li><a href="/vs/markdown-preview-tools/">Viewing Markdown elsewhere vs. MarsDawn</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-themes">
+      <h3 id="footer-themes">Themes</h3>
+      <ul>
+        <li><a href="/themes/">Themes</a></li>
+        <li><a href="/themes/gallery/">Theme gallery</a></li>
+        <li><a href="/themes/new/">Build a theme</a></li>
+        <li><a href="/themes/agents/">Make a theme with your agent</a></li>
+        <li><a href="/templates/">Templates</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-support">
+      <h3 id="footer-support">Support &amp; legal</h3>
+      <ul>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><button type="button" id="consent-settings-link" class="footer-link-btn">Cookie settings</button></li>
+      </ul>
+    </section>
+  </nav>
+  <p class="footer-meta"><span>A new dawn for Markdown.</span> <span>MarsDawn is on the <a href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-markdown-math-preview-mac&amp;mt=8">Mac App Store</a>.</span> <span class="footer-origin">© 2026 · MADE IN TAIWAN</span></p>
+  <p class="footer-legal">Apple, the Apple logo, Mac, iPhone, iPad and iCloud are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store and Mac App Store are service marks of Apple Inc.</p>
+</footer>
+</div>
+<div id="consent-banner" class="consent-banner" role="region" aria-label="Cookie consent" hidden>
+  <p>We use analytics cookies. They stay off unless you accept.</p>
+  <div class="consent-actions">
+    <button type="button" id="consent-decline" class="consent-btn">Decline</button>
+    <button type="button" id="consent-accept" class="consent-btn">Accept</button>
+  </div>
+</div>
+</body>
+</html>
