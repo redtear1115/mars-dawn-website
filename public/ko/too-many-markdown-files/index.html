@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="apple-itunes-app" content="app-id=6812925073">
+<script>window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+try {
+  if (localStorage.getItem('md-consent') === 'accepted') {
+    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+  }
+} catch (e) {}</script>
+<script>(function(w,d,s,l,i){
+  var mdInternal = false;
+  try {
+    var internalParam = new URLSearchParams(w.location.search).get('md-internal');
+    mdInternal = internalParam === '1' || internalParam === '0';
+    if (internalParam === '1') localStorage.setItem('md-internal', '1');
+    else if (internalParam === '0') localStorage.removeItem('md-internal');
+    else mdInternal = localStorage.getItem('md-internal') !== null;
+  } catch (e) {}
+  if (mdInternal || w.location.hostname !== 'marsdawn.southern-light.dev' || w.navigator.webdriver === true) return;
+  w[l] = w[l] || [];
+  w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+  j.async = true;
+  j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+  f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 에이전트의 .md가 너무 많을 때, 무엇부터 읽을까 · MarsDawn</title>
+<meta name="description" content="에이전트가 하루 동안 쏟아낸 .md 파일을 읽는 순서입니다. 내 답을 기다리는 것, 코드나 데이터를 바꾸는 것, 끝났다고 하는 것, 그리고 건너뛰어도 되는 것.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" hreflang="en" href="https://marsdawn.southern-light.dev/too-many-markdown-files/">
+<link rel="alternate" hreflang="zh-Hant" href="https://marsdawn.southern-light.dev/zh-hant/too-many-markdown-files/">
+<link rel="alternate" hreflang="zh-Hans" href="https://marsdawn.southern-light.dev/zh-hans/too-many-markdown-files/">
+<link rel="alternate" hreflang="ja" href="https://marsdawn.southern-light.dev/ja/too-many-markdown-files/">
+<link rel="alternate" hreflang="de" href="https://marsdawn.southern-light.dev/de/too-many-markdown-files/">
+<link rel="alternate" hreflang="fr" href="https://marsdawn.southern-light.dev/fr/too-many-markdown-files/">
+<link rel="alternate" hreflang="es" href="https://marsdawn.southern-light.dev/es/too-many-markdown-files/">
+<link rel="alternate" hreflang="ko" href="https://marsdawn.southern-light.dev/ko/too-many-markdown-files/">
+<link rel="alternate" hreflang="x-default" href="https://marsdawn.southern-light.dev/too-many-markdown-files/">
+<link rel="canonical" href="https://marsdawn.southern-light.dev/ko/too-many-markdown-files/">
+<link rel="alternate" type="text/markdown" href="/ko/too-many-markdown-files/index.md">
+<meta property="og:title" content="AI 에이전트의 .md가 너무 많을 때, 무엇부터 읽을까 · MarsDawn">
+<meta property="og:description" content="에이전트가 하루 동안 쏟아낸 .md 파일을 읽는 순서입니다. 내 답을 기다리는 것, 코드나 데이터를 바꾸는 것, 끝났다고 하는 것, 그리고 건너뛰어도 되는 것.">
+<meta property="og:url" content="https://marsdawn.southern-light.dev/ko/too-many-markdown-files/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MarsDawn. Claim the map. Read the dawn. Markdown for humans who steer agentic work.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MarsDawn", "item": "https://marsdawn.southern-light.dev/ko/"}, {"@type": "ListItem", "position": 2, "name": "AI 에이전트의 .md가 너무 많을 때, 무엇부터 읽을까", "item": "https://marsdawn.southern-light.dev/ko/too-many-markdown-files/"}]}</script>
+<script src="/assets/consent.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="page">
+<header class="masthead">
+  <a class="brand" href="/ko/" aria-label="MarsDawn 홈">
+    <img src="/assets/icon-192.png" alt="" width="40" height="40">
+    <strong>MarsDawn</strong>
+  </a>
+  <nav class="site-nav" aria-label="주요 탐색">
+    <ul class="site-nav-wide">
+      <li><a href="/ko/features/">기능</a></li>
+      <li><a href="/ko/cli/">에이전트</a></li>
+      <li><a href="/ko/themes/">테마</a></li>
+      <li><a href="/ko/vs/">비교</a></li>
+      <li><a href="/ko/support/">지원</a></li>
+    </ul>
+    <details class="site-nav-narrow">
+      <summary>메뉴</summary>
+      <ul>
+        <li><a href="/ko/features/">기능</a></li>
+        <li><a href="/ko/cli/">에이전트</a></li>
+        <li><a href="/ko/themes/">테마</a></li>
+        <li><a href="/ko/vs/">비교</a></li>
+        <li><a href="/ko/support/">지원</a></li>
+      </ul>
+    </details>
+  </nav>
+  <nav class="lang" aria-label="언어">
+  <div class="lang-wide">
+    <ul>
+      <li><a href="/too-many-markdown-files/" hreflang="en" lang="en">English</a></li>
+      <li><a href="/zh-hant/too-many-markdown-files/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+      <li><a href="/ja/too-many-markdown-files/" hreflang="ja" lang="ja">日本語</a></li>
+      <li><a href="/zh-hans/too-many-markdown-files/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+    </ul>
+    <details class="lang-more">
+      <summary lang="ko">한국어</summary>
+      <ul>
+        <li><a href="/de/too-many-markdown-files/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/too-many-markdown-files/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/too-many-markdown-files/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/too-many-markdown-files/" hreflang="ko" aria-current="true" lang="ko">한국어</a></li>
+      </ul>
+    </details>
+  </div>
+  <details class="lang-narrow">
+    <summary>KO</summary>
+    <div class="lang-panel">
+      <ul>
+        <li><a href="/too-many-markdown-files/" hreflang="en" lang="en">English</a></li>
+        <li><a href="/zh-hant/too-many-markdown-files/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+        <li><a href="/ja/too-many-markdown-files/" hreflang="ja" lang="ja">日本語</a></li>
+        <li><a href="/zh-hans/too-many-markdown-files/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+      </ul>
+      <hr class="lang-sep">
+      <ul>
+        <li><a href="/de/too-many-markdown-files/" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="/fr/too-many-markdown-files/" hreflang="fr" lang="fr">Français</a></li>
+        <li><a href="/es/too-many-markdown-files/" hreflang="es" lang="es">Español</a></li>
+        <li><a href="/ko/too-many-markdown-files/" hreflang="ko" aria-current="true" lang="ko">한국어</a></li>
+      </ul>
+    </div>
+  </details>
+  </nav>
+</header>
+<main id="main">
+<section class="intro">
+  <h1>에이전트가 보낸 .md가 너무 많나요? 이것부터 읽으세요.</h1>
+  <p>계획, 명세, 진행 보고, 조사 요약, 인수인계 메모. 오후가 되면 열 개가 쌓이고, 전부 중요해 보입니다. 하지만 중요도가 같지는 않습니다. 질문 하나로 나누세요. 이걸 안 읽으면 무슨 일이 생길까?</p>
+</section>
+<div class="summary"><p><strong>먼저 내 답을 기다리는 것, 다음은 코드나 데이터를 곧 바꿀 것, 그다음은 끝났다고 하는 것을 읽으세요. 나머지는 결론이면 충분하고, 열지 않아도 되는 파일도 있습니다.</strong></p></div>
+<h2 id="the-reading-order">읽는 순서</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="the-reading-order"><table class="compare">
+<thead><tr><th scope="col">순서</th><th scope="col">어떤 파일</th><th scope="col">알아보는 법</th><th scope="col">얼마나 읽을까</th></tr></thead>
+<tbody>
+  <tr><th scope="row">1</th><td data-label="어떤 파일"><span class="cell">내 답을 기다림</span></td><td data-label="알아보는 법"><span class="cell">질문이 있거나, 선택지 중에서 고르라고 하거나, “확인해 주세요”, “막혔습니다”라고 적혀 있음</span></td><td data-label="얼마나 읽을까"><span class="cell">질문과 선택지, 그 근거가 되는 사실을 읽습니다. 바로 답하세요.</span></td></tr>
+  <tr><th scope="row">2</th><td data-label="어떤 파일"><span class="cell">코드나 데이터를 곧 바꿈</span></td><td data-label="알아보는 법"><span class="cell">아직 실행하지 않은 단계가 있는 계획(예: 마이그레이션)</span></td><td data-label="얼마나 읽을까"><span class="cell">실행 전에 모든 단계를 읽습니다. 되돌릴 수 없는 것부터.</span></td></tr>
+  <tr><th scope="row">3</th><td data-label="어떤 파일"><span class="cell">끝났다고 함</span></td><td data-label="알아보는 법"><span class="cell">“완료”, “테스트 모두 통과”, “수정함”이라고 되어 있고, 곧 병합하거나 그 위에서 작업을 이어 갈 참</span></td><td data-label="얼마나 읽을까"><span class="cell">결론을 읽고, 주장 하나를 직접 확인합니다.</span></td></tr>
+  <tr><th scope="row">4</th><td data-label="어떤 파일"><span class="cell">알려 주기만 함</span></td><td data-label="알아보는 법"><span class="cell">조사, 비교, 진행 상황</span></td><td data-label="얼마나 읽을까"><span class="cell">결론만 읽습니다. 나머지는 필요할 때 다시 봅니다.</span></td></tr>
+  <tr><th scope="row">5</th><td data-label="어떤 파일"><span class="cell">오래됐거나, 애초에 나더러 읽으라고 쓴 것이 아님</span></td><td data-label="알아보는 법"><span class="cell">계획의 이전 버전, 에이전트의 임시 메모, 로그</span></td><td data-label="얼마나 읽을까"><span class="cell">읽지 않습니다.</span></td></tr>
+</tbody>
+</table></div>
+<p>한 파일이 두 줄에 해당하면 위쪽 줄로 칩니다. “계속 진행할까요?”로 끝나는 진행 보고는 1번입니다.</p>
+<p>계획이 맨 위에 올라왔다면 검토 방법은 여기에 있습니다: <a href="/ko/reviewing-agent-plans/">에이전트의 계획을 5분 안에 검토하는 법</a>.</p>
+<h2 id="thirty-seconds-per-file">파일마다 30초</h2>
+<p>전부 읽기 전에 네 곳만 보세요.</p>
+<ol>
+  <li><strong>제목과 소제목.</strong> 어떤 종류의 파일인가요?</li>
+  <li><strong>결론.</strong> 맨 위에도 맨 아래에도 없으면, 더 읽기 전에 에이전트에게 써 달라고 하세요.</li>
+  <li><strong>나에게 묻는 질문.</strong> 파일 끝도 확인하세요.</li>
+  <li><strong>무엇을 건드리는지.</strong> 파일 경로, 명령어, 그리고 삭제, 마이그레이션, 배포, 전송, 결제를 하는 모든 것.</li>
+</ol>
+<p>순서를 매기고 다음 파일로 넘어가세요. 분류하는 동안에는 검토를 시작하지 마세요.</p>
+<p>터미널에서는 명령 세 개로 지난 24시간 동안 바뀐 파일을 먼저 훑을 수 있습니다.</p>
+<pre tabindex="0" role="region" aria-labelledby="thirty-seconds-per-file"><code># 파일 목록, 최신 순
+find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec ls -t {} +
+
+# 나에게 뭔가 묻는 것일 수 있는 줄
+find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec grep -HniE '확인해|확인 부탁|결정|승인|approv|confirm|decid|decision|blocked' {} +
+
+# 되돌리기 어려울 수 있는 줄
+find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec grep -HniE '삭제|마이그레이션|배포|전송|발송|결제|게시|delete|drop|migrat|force|deploy|publish' {} +</code></pre>
+<p>키워드 검색은 놓치는 것이 있습니다. 검색에 걸리지 않았다고 안전한 파일은 아닙니다.</p>
+<h2 id="skipping-is-fine-approving-unread-isn-t">건너뛰는 건 괜찮습니다. 읽지 않고 승인하는 건 안 됩니다.</h2>
+<ul>
+  <li>계획을 아직 읽지 않았다면 에이전트에게 기다리라고 하세요. 침묵은 승인이 아닙니다.</li>
+  <li>결론만 읽었다면 작업을 확인한 것이 아닙니다. 다른 사람에게 넘길 때 그렇다고 말하세요.</li>
+</ul>
+<h2 id="make-the-next-batch-easier-to-sort">다음번에는 분류하기 쉽게</h2>
+<p>아래 내용을 에이전트가 읽는 지침 파일에 붙여 넣으세요(Claude Code는 <code>CLAUDE.md</code>, Codex는 <code>AGENTS.md</code>).</p>
+<pre tabindex="0" role="region" aria-labelledby="make-the-next-batch-easier-to-sort"><code>내가 읽을 Markdown 파일을 쓸 때는:
+- 맨 앞에 “결정이 필요한 것”을 쓰세요. 질문마다 선택지, 추천안, 내가 답하지 않으면 어떻게 할지를 적습니다. 없으면 “결정할 것 없음”이라고 쓰세요.
+- 그다음에 “결론”을 세 줄 이내로 쓰세요.
+- 이어서 “바뀌는 것”을 쓰세요: 파일, 데이터, 명령. 되돌릴 수 없는 것은 표시하고, 내가 승인하기 전에는 실행하지 마세요.
+- 무엇을 확인했고 무엇을 확인하지 않았는지 밝히세요.
+- 작업 하나에 파일 하나. 새로 만들지 말고 그 파일을 고치세요. 꼭 다른 파일로 바꿔야 한다면 이전 파일 첫 줄에 “대체 파일: &lt;파일명&gt;”이라고 쓰세요.</code></pre>
+<p>에이전트가 매번 지키지는 않습니다. 이 항목들이 빠져 있으면 읽기 전에 돌려보내세요.</p>
+<h2 id="when-the-pile-comes-from-a-colleague">동료가 긴 문서를 보내왔다면</h2>
+<p>AI가 쓴 긴 문서를 검토해 달라고 받았다면, 열기 전에 세 가지를 물어보세요.</p>
+<ol>
+  <li>제가 무엇을 결정하면 되나요?</li>
+  <li>직접 읽고 확인하신 부분은 어디인가요?</li>
+  <li>어디부터 보면 되나요?</li>
+</ol>
+<p>첫 번째 질문에 답이 없으면, 아직 검토를 맡길 단계가 아닙니다.</p>
+<p>Mac에서 MarsDawn은 에이전트의 작업 폴더를 사이드바에 열 수 있고, 파일을 수정일 기준 최신 순으로 정렬할 수 있습니다: <a href="/ko/markdown-folder-viewer-mac/">에이전트의 작업 폴더를 옆에 둡니다</a>.</p>
+<h2 id="next">다음</h2>
+<ul>
+  <li><a href="/ko/reviewing-agent-plans/">에이전트의 계획을 5분 안에 검토하는 법</a></li>
+  <li><a href="/ko/reading-agent-output/">에이전트가 돌려준 결과 읽기</a></li>
+  <li><a href="/ko/reviewing-ai-output/">AI의 결과물에 여전히 사람 독자가 필요한 이유</a></li>
+  <li><a href="/ko/claude-code-markdown-viewer/">에이전트 스킬</a></li>
+</ul>
+</main>
+<footer class="footer">
+  <nav class="footer-nav" aria-label="사이트 탐색">
+    <h2 class="footer-nav-title">사이트 탐색</h2>
+    <section aria-labelledby="footer-product">
+      <h3 id="footer-product">제품</h3>
+      <ul>
+        <li><a href="/ko/features/">기능 한눈에 보기</a></li>
+        <li><a href="/ko/quicklook/">Markdown 훑어보기</a></li>
+        <li><a href="/ko/native/">Mac 앱</a></li>
+        <li><a href="/ko/pdf/">프린트 및 PDF</a></li>
+        <li><a href="/ko/limits/">MarsDawn이 하지 않는 일</a></li>
+        <li><a href="/ko/pay-once/">무료로 체험하고, 한 번만 구입</a></li>
+        <li><a href="/ko/yours/">내 글은 내 Mac에</a></li>
+        <li><a href="/ko/changelog/">변경 내역</a></li>
+        <li><a href="/ko/roadmap/">로드맵</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-agents">
+      <h3 id="footer-agents">에이전트와 CLI</h3>
+      <ul>
+        <li><a href="/ko/cli/">명령줄</a></li>
+        <li><a href="/ko/cli/agents/">에이전트를 위한 marsdawn</a></li>
+        <li><a href="/ko/cli/mcp/">MCP 서버</a></li>
+        <li><a href="/ko/cli/skill/">에이전트 스킬</a></li>
+        <li><a href="/ko/agent-transparency/">에이전트의 투명성</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-guides">
+      <h3 id="footer-guides">가이드</h3>
+      <ul>
+        <li><a href="/ko/view-markdown-on-mac/">Mac에서 .md 파일 여는 방법</a></li>
+        <li><a href="/ko/markdown-to-pdf/">Markdown을 PDF로</a></li>
+        <li><a href="/ko/mermaid-preview-mac/">Mac에서 Mermaid 미리보기</a></li>
+        <li><a href="/ko/reading-agent-output/">에이전트가 돌려준 결과 읽기</a></li>
+        <li><a href="/ko/reviewing-ai-output/">AI가 만든 결과물에 여전히 사람의 읽기가 필요한 이유</a></li>
+        <li><a href="/ko/reviewing-agent-plans/">에이전트의 계획 검토하기</a></li>
+        <li><a href="/ko/token-efficient-review/">토큰을 아끼는 검토</a></li>
+        <li><a href="/ko/sharing-exported-pdfs/">내보낸 PDF 공유하기</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-compare">
+      <h3 id="footer-compare">비교</h3>
+      <ul>
+        <li><a href="/ko/vs/">MarsDawn 비교: VS Code 미리보기, Obsidian, QLMarkdown, LynxOffice</a></li>
+        <li><a href="/ko/vs/macmd-viewer/">MacMD Viewer와 MarsDawn 비교</a></li>
+        <li><a href="/ko/vs/markdown-preview-tools/">다른 도구로 Markdown 보기와 MarsDawn 비교</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-themes">
+      <h3 id="footer-themes">테마</h3>
+      <ul>
+        <li><a href="/ko/themes/">테마</a></li>
+        <li><a href="/ko/themes/gallery/">테마 갤러리</a></li>
+        <li><a href="/ko/themes/new/">테마 만들기</a></li>
+        <li><a href="/ko/themes/agents/">에이전트와 함께 테마 만들기</a></li>
+        <li><a href="/ko/templates/">템플릿</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="footer-support">
+      <h3 id="footer-support">지원 및 법적 정보</h3>
+      <ul>
+        <li><a href="/ko/support/">지원</a></li>
+        <li><a href="/ko/privacy/">개인정보 처리방침</a></li>
+        <li><button type="button" id="consent-settings-link" class="footer-link-btn">쿠키 설정</button></li>
+      </ul>
+    </section>
+  </nav>
+  <p class="footer-meta"><span>Markdown의 새로운 새벽.</span> <span>MarsDawn은 <a href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-too-many-markdown-files&amp;mt=8">Mac App Store</a>에서 구입할 수 있습니다.</span> <span class="footer-origin">© 2026 · MADE IN TAIWAN</span></p>
+  <p class="footer-legal">Apple, Apple 로고, Mac, iPhone, iPad 및 iCloud는 미국 및 기타 국가와 지역에서 등록된 Apple Inc.의 상표입니다. App Store 및 Mac App Store는 Apple Inc.의 서비스 마크입니다.</p>
+</footer>
+</div>
+<div id="consent-banner" class="consent-banner" role="region" aria-label="쿠키 동의" hidden>
+  <p>분석 쿠키를 사용합니다. 수락하기 전에는 꺼져 있습니다.</p>
+  <div class="consent-actions">
+    <button type="button" id="consent-decline" class="consent-btn">거부</button>
+    <button type="button" id="consent-accept" class="consent-btn">수락</button>
+  </div>
+</div>
+</body>
+</html>

@@ -2024,7 +2024,6 @@ _INSTALL = "brew install redtear1115/tap/marsdawn"
 _SKILL_URL = f"{BASE_URL}/cli/skill/SKILL.md"
 
 EN_ONLY_SLUGS = ("markdown-blank-pdf", "markdown-tables-code-pdf")
-EN_ZH_HANT_ONLY_SLUGS = (copy454_data.SLUG,)
 
 # The store-link class keeps render() from replacing the approved link text with a badge.
 EN_ONLY_PAGES = {
@@ -5608,7 +5607,7 @@ def _make_k(locale: str) -> SimpleNamespace:
 def _merge_locale(locale: str, module) -> None:
     t = module.build(_make_k(locale))
     t["ui"] = {**t["ui"], **templates_pages.UI_LABELS[locale]}
-    assert set(t["ui"]) == set(UI["en"]) - set((*EN_ONLY_SLUGS, *EN_ZH_HANT_ONLY_SLUGS)), f"{locale}: UI keys differ from en"
+    assert set(t["ui"]) == set(UI["en"]) - set(EN_ONLY_SLUGS), f"{locale}: UI keys differ from en"
     UI[locale] = t["ui"]
     STORE_CHIP[locale] = t["store_chip"]
     t["schema_notes"] = {**t["schema_notes"], **cli254_data.DATA[locale]["schema_notes"]}
@@ -5627,7 +5626,7 @@ def _merge_locale(locale: str, module) -> None:
         assert len(text["callouts"]) == len(fig["callouts"]), f"{locale}/{slug}: callout count differs"
         for (_, _, _, label), translated in zip(fig["callouts"], text["callouts"]):
             label[locale] = translated
-    assert t["pages"] and set(t["pages"]) <= set(PAGE_ORDER) - set((*EN_ONLY_SLUGS, *EN_ZH_HANT_ONLY_SLUGS)), f"{locale}: unknown pages"
+    assert t["pages"] and set(t["pages"]) <= set(PAGE_ORDER) - set(EN_ONLY_SLUGS), f"{locale}: unknown pages"
     for slug, page in t["pages"].items():
         assert ("intro" in page) == ("intro" in all_pages_en()[slug]), f"{locale}/{slug}: intro shape differs"
         EXTRA_PAGES[(locale, slug)] = page
@@ -6596,10 +6595,10 @@ def page_markdown(pages: dict, locale: str, slug: str) -> str:
 
 PAGE_ORDER = ["index", "features", "yours", "pay-once", "pdf", "native", "limits", "support", "privacy", "view-markdown-on-mac", "mermaid-preview-mac", "quicklook", "copy-for-ai", "from-hackmd", "markdown-to-pdf", *EN_ONLY_SLUGS, "vs", "vs/macmd-viewer", "best-markdown-viewer-mac", "cli", "cli/agents", "cli/skill",
               "cli/mcp", "token-efficient-review", "vs/markdown-preview-tools", "themes", "themes/new", "themes/agents", "themes/gallery", "sharing-exported-pdfs", "reviewing-ai-output",
-              "reading-agent-output", "agent-transparency", "reviewing-agent-plans", *EN_ZH_HANT_ONLY_SLUGS, "agent-design-patterns", "how-we-test", "changelog", "roadmap",
+              "reading-agent-output", "agent-transparency", "reviewing-agent-plans", copy454_data.SLUG, "agent-design-patterns", "how-we-test", "changelog", "roadmap",
               "reading-notes", "reading-notes/anthropic-building-effective-agents", "reading-notes/chip-huyen-agents", "reading-notes/lilian-weng-llm-agents", "reading-notes/harrison-chase-what-is-an-agent", "reading-notes/langchain-what-is-an-agent", "reading-notes/andrew-ng-design-patterns",
               *templates_pages.SLUGS]
-SLUG_TO_UI_KEY = {**{slug: slug for slug in (*EN_ONLY_SLUGS, *EN_ZH_HANT_ONLY_SLUGS)}, "index": "home", "features": "features", "support": "support", "privacy": "privacy", "cli": "cli", "cli/agents": "agents",
+SLUG_TO_UI_KEY = {**{slug: slug for slug in EN_ONLY_SLUGS}, "index": "home", "features": "features", "support": "support", "privacy": "privacy", "cli": "cli", "cli/agents": "agents",
                   "markdown-to-pdf": "markdown-to-pdf", "view-markdown-on-mac": "view-markdown-on-mac", "mermaid-preview-mac": "mermaid-preview-mac", "quicklook": "quicklook", "copy-for-ai": "copy-for-ai", "from-hackmd": "from-hackmd", "cli/skill": "skill",
                   "yours": "yours", "pay-once": "pay-once", "pdf": "pdf", "native": "native", "limits": "limits",
                   "vs": "vs", "vs/macmd-viewer": "vs-macmd-viewer", "best-markdown-viewer-mac": "best-markdown-viewer-mac",
@@ -6750,15 +6749,27 @@ def reading_order_page(copy: dict) -> dict:
             html.append(f"<p>{reading_order_inline(block)}</p>")
     return {
         "title": _attr(f'{copy["title"]} · MarsDawn'), "description": _attr(copy["description"]),
-        "body": "\n".join(html), "markdown": "\n\n".join(markdown) + "\n", "llms": copy["llms"],
+        "body": "\n".join(html), "markdown": "\n\n".join(markdown) + "\n",
+        "llms": copy["llms"], "label": copy["label"],
     }
 
 
 def apply_reading_order_backlinks(pages: dict) -> dict:
-    for locale, links in copy454_data.BACKLINKS.items():
-        for slug, copy, before_features in links:
+    next_anchors = {
+        "reading-agent-output": "reviewing-ai-output",
+        "reviewing-agent-plans": "reading-agent-output",
+        "reviewing-ai-output": "how-we-test",
+    }
+    for locale in LOCALES:
+        for slug, copy, before_features in copy454_data.BACKLINKS[locale]:
             page = pages[locale, slug]
-            next_list, = re.finditer(r"<h2>(?:Next|接下來)</h2>\s*<ul>\n(.*?)</ul>", page["body"], re.S)
+            # The list has a shared link even where the heading varies by translation.
+            anchor_slug = "features" if before_features else next_anchors[slug]
+            href = f'href="{page_path(locale, anchor_slug)}"'
+            candidates = re.finditer(r"<h2>[^<]+</h2>\s*<ul>\n(.*?)</ul>", page["body"], re.S)
+            matches = [match for match in candidates if href in match[1]]
+            assert len(matches) == 1, f"{locale}/{slug}: expected one Next list containing {href}"
+            next_list, = matches
             items = next_list[1]
             if before_features:
                 anchor, = re.finditer(rf'^<li><a href="{page_path(locale, "features")}">', items, re.M)
@@ -6787,8 +6798,6 @@ def _base_pages() -> dict:
     merged.update(AGENT_PAGES)
     merged.update(START_PAGES)
     merged.update(EN_ONLY_PAGES)
-    merged.update({(locale, copy454_data.SLUG): reading_order_page(copy)
-                   for locale, copy in copy454_data.PAGES.items()})
     merged.update(SKILL_PAGES)
     merged.update(TRAIT_PAGES)
     merged.update(features_pages())
@@ -6831,6 +6840,9 @@ def all_pages() -> dict:
             merged[(locale, slug)] = {**page, "body": body}
     merged = apply_feature_pages(apply_from_hackmd(apply_copy_for_ai(apply_copy363(apply_copy369_pdf_pages(apply_app_changelog(apply_cli254(
         apply_best228(apply_promo130(apply_seo_copy(merged))))))))))
+    # This page has its own copy sources, independent of the locale modules.
+    merged.update({(locale, copy454_data.SLUG): reading_order_page(copy454_data.PAGES[locale])
+                   for locale in LOCALES})
     return apply_reading_order_backlinks(merged)
 
 
@@ -8178,7 +8190,10 @@ def breadcrumb_data(locale: str, slug: str, page: dict) -> dict:
         parent = "/".join(parts[:depth])
         if has_page(locale, parent) and parent in SLUG_TO_UI_KEY:
             trail.append((ui[SLUG_TO_UI_KEY[parent]], page_path(locale, parent)))
-    label = ui[SLUG_TO_UI_KEY[slug]] if slug in SLUG_TO_UI_KEY else _plain(page["title"]).removesuffix(" · MarsDawn")
+    if slug in SLUG_TO_UI_KEY:
+        label = ui[SLUG_TO_UI_KEY[slug]]
+    else:
+        label = page.get("label", _plain(page["title"]).removesuffix(" · MarsDawn"))
     trail.append((label, page_path(locale, slug)))
     return {
         "@context": "https://schema.org",
@@ -8623,7 +8638,8 @@ def build_twin(pages: dict, locale: str, slug: str) -> str:
     lines = [body.rstrip(), "", f"## {UI[locale]['more']}", ""]
     for other in others:
         page = pages[(locale, other)]
-        lines.append(f"- [{UI[locale][SLUG_TO_UI_KEY[other]]}]({abs_url(md_path(locale, other))}): "
+        label = page["label"] if "label" in page else UI[locale][SLUG_TO_UI_KEY[other]]
+        lines.append(f"- [{label}]({abs_url(md_path(locale, other))}): "
                      f"{html_unescape(page['description'])}")
     for other_locale in locales_with(slug):
         if other_locale == locale:
@@ -8696,7 +8712,7 @@ def build_llms_full(pages: dict) -> str:
             if slug == "themes/gallery" or (locale, slug) not in pages:
                 continue
             page = pages[(locale, slug)]
-            label = (page["llms"].split("](", 1)[0][3:] if slug in copy445_data.SLUGS
+            label = (page["llms"].split("](", 1)[0][3:] if "llms" in page
                      else UI[locale][SLUG_TO_UI_KEY[slug]])
             url = abs_url(page_path(locale, slug))
             body_md = page_markdown(pages, locale, slug)
@@ -8861,10 +8877,10 @@ def _merge_tables(locale: str, t: dict) -> None:
 def en_reference() -> dict:
     """What a copy module's build(k) returns, with en's words: the shape and the non-empty strings
     a complete locale must match."""
-    en_pages = {slug: page for slug, page in all_pages_en().items() if slug not in (*templates_pages.SLUGS, *EN_ONLY_SLUGS, *EN_ZH_HANT_ONLY_SLUGS)}
+    en_pages = {slug: page for slug, page in all_pages_en().items() if slug not in (*templates_pages.SLUGS, *EN_ONLY_SLUGS)}
     return {
         # The templates' outline labels travel in tables["templates"]["ui_labels"], not in ui.
-        "ui": {key: value for key, value in UI["en"].items() if key not in templates_pages.UI_LABELS["en"] and key not in ("quicklook", "vs", *EN_ONLY_SLUGS, *EN_ZH_HANT_ONLY_SLUGS)},
+        "ui": {key: value for key, value in UI["en"].items() if key not in templates_pages.UI_LABELS["en"] and key not in ("quicklook", "vs", *EN_ONLY_SLUGS)},
         "store_chip": STORE_CHIP["en"], "schema_notes": SCHEMA_NOTES["en"], "example_plan": EXAMPLE_PLAN["en"],
         "trait_link": TRAIT_LINK["en"], "trait_nav_heading": TRAIT_NAV_HEADING["en"],
         "figure_list_label": FIGURE_LIST_LABEL["en"],
@@ -8928,10 +8944,6 @@ def merge_planned_locale(locale: str) -> None:
 for _locale in ENABLED:
     if _locale in locales.PLANNED:
         merge_planned_locale(_locale)
-
-
-for _answer_locale, _answer_copy in copy454_data.PAGES.items():
-    UI[_answer_locale][copy454_data.SLUG] = _answer_copy["label"]
 
 
 def hero_copy(locale: str = "en") -> tuple:

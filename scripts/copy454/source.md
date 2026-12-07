@@ -53,7 +53,7 @@
 find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec ls -t {} +
 
 # 可能在問你事情的行
-find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec grep -HniE '請確認|決定|同意|approv|confirm|decide|blocked' {} +
+find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec grep -HniE '請確認|決定|同意|approv|confirm|decid|decision|blocked' {} +
 
 # 可能做了就回不去的行
 find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec grep -HniE '刪除|遷移|部署|寄出|付款|發佈|delete|drop|migrat|force|deploy|publish' {} +
@@ -146,7 +146,7 @@ In a terminal, three commands give you a first pass over what changed in the las
 find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec ls -t {} +
 
 # lines that may be asking you something
-find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec grep -HniE 'approv|confirm|decide|blocked' {} +
+find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec grep -HniE 'approv|confirm|decid|decision|blocked' {} +
 
 # lines that may be hard to undo
 find . -name '*.md' -mtime -1 -not -path '*/node_modules/*' -exec grep -HniE 'delete|drop|migrat|force|deploy|publish' {} +
