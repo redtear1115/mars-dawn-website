@@ -5026,10 +5026,6 @@ def open_md_page(copy: dict) -> dict:
     return rich_pages.open_md_page(copy, LISTING_URL, BREW_TAP_INSTALL)
 
 
-OPEN_MD_JA_OLD_DESCRIPTION = ("Mac で .md ファイルを開く方法：ダブルクリック、標準のアプリの設定、Finder のクイックルック。"
-                              "AI エージェントが書いた .md は、MarsDawn でレンダリングして読めます。")
-
-
 def open_md_page_ja(copy: dict) -> dict:
     """Render the approved Quick Look article (#464) from its Markdown."""
     h1, lede, *blocks = copy["markdown"].rstrip("\n").split("\n\n")
@@ -8879,11 +8875,8 @@ def build_twin(pages: dict, locale: str, slug: str) -> str:
         if other_locale == locale:
             continue
         page = pages[(other_locale, slug)]
-        description = page["description"]
-        if (other_locale, slug) == ("ja", "view-markdown-on-mac"):
-            description = OPEN_MD_JA_OLD_DESCRIPTION  # #464 leaves the other locales' files unchanged
         lines.append(f"- [{LOCALES[other_locale]['label']}]({abs_url(md_path(other_locale, slug))}): "
-                     f"{html_unescape(description)}")
+                     f"{html_unescape(page['description'])}")
     return "\n".join(lines).rstrip() + "\n"
 
 
