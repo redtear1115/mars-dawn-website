@@ -5026,6 +5026,28 @@ def open_md_page(copy: dict) -> dict:
     return rich_pages.open_md_page(copy, LISTING_URL, BREW_TAP_INSTALL)
 
 
+def open_md_page_ja(copy: dict) -> dict:
+    """Render the approved Quick Look article (#464) from its Markdown."""
+    h1, lede, *blocks = copy["markdown"].rstrip("\n").split("\n\n")
+    html = [
+        f'<section class="intro">\n  <h1>{rich_pages.md_inline(h1[2:])}</h1>\n'
+        f'  <p>{rich_pages.md_inline(lede)}</p>\n</section>',
+    ]
+    for block in blocks:
+        if block.startswith("### "):
+            html.append(f"<h3>{xml_escape(block[4:])}</h3>")
+        elif block.startswith("## "):
+            html.append(f"<h2>{rich_pages.md_inline(block[3:])}</h2>")
+        elif block.startswith("|"):
+            head, _, *rows = [list(map(rich_pages.md_inline, copy454_data.table_cells(line)))
+                              for line in block.splitlines()]
+            html.append(promo_table_html(head, rows, "compare"))
+        else:
+            html.append(rich_pages.md_blocks(block))
+    return {"title": rich_pages.attr(copy["title"]),
+            "description": rich_pages.attr(copy["description"]), "body": "\n".join(html)}
+
+
 def mermaid_page(copy: dict) -> dict:
     problems = shape_problems(MERMAID["en"], copy)
     assert not problems, "/mermaid-preview-mac/ copy differs in shape from en: " + "; ".join(problems)
@@ -5600,7 +5622,7 @@ def _make_k(locale: str) -> SimpleNamespace:
         render_legal_body=render_legal_body,
         theme_agents_page=lambda copy: theme_agents.page(LOCALES[locale]["root"], copy),
         features_page=lambda copy: features_page(copy, locale),
-        open_md_page=open_md_page, mermaid_page=mermaid_page,
+        open_md_page=open_md_page_ja if locale == "ja" else open_md_page, mermaid_page=mermaid_page,
         vs_macmd_page=vs_macmd_page, vs_compare=vs_compare,
         set_skill_install=lambda html: SKILL_INSTALL_HTML.__setitem__(locale, html),
     )
@@ -6966,6 +6988,8 @@ def apply_math_preview_backlinks(pages: dict) -> dict:
         if (locale, copy456_data.SLUG) not in pages:
             continue
         for slug, copy in links.items():
+            if (locale, slug) == ("ja", "view-markdown-on-mac"):
+                continue  # The approved article already links to the math preview page.
             page = pages[locale, slug]
             body = page["body"]
             sentence = math_inline(copy)
