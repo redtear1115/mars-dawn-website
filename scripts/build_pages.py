@@ -46,6 +46,7 @@ from copy364 import data as copy364_data  # noqa: E402
 from copy278 import data as copy278_data  # noqa: E402
 from copy369 import data as copy369_data  # noqa: E402
 from copy336 import data as copy336_data  # noqa: E402
+from copy465 import data as copy465_data  # noqa: E402
 from copy363 import data as copy363_data  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -5026,6 +5027,28 @@ def open_md_page(copy: dict) -> dict:
     return rich_pages.open_md_page(copy, LISTING_URL, BREW_TAP_INSTALL)
 
 
+def open_md_page_ja(copy: dict) -> dict:
+    """Render the approved Quick Look article (#464) from its Markdown."""
+    h1, lede, *blocks = copy["markdown"].rstrip("\n").split("\n\n")
+    html = [
+        f'<section class="intro">\n  <h1>{rich_pages.md_inline(h1[2:])}</h1>\n'
+        f'  <p>{rich_pages.md_inline(lede)}</p>\n</section>',
+    ]
+    for block in blocks:
+        if block.startswith("### "):
+            html.append(f"<h3>{xml_escape(block[4:])}</h3>")
+        elif block.startswith("## "):
+            html.append(f"<h2>{rich_pages.md_inline(block[3:])}</h2>")
+        elif block.startswith("|"):
+            head, _, *rows = [list(map(rich_pages.md_inline, copy454_data.table_cells(line)))
+                              for line in block.splitlines()]
+            html.append(promo_table_html(head, rows, "compare"))
+        else:
+            html.append(rich_pages.md_blocks(block))
+    return {"title": rich_pages.attr(copy["title"]),
+            "description": rich_pages.attr(copy["description"]), "body": "\n".join(html)}
+
+
 def mermaid_page(copy: dict) -> dict:
     problems = shape_problems(MERMAID["en"], copy)
     assert not problems, "/mermaid-preview-mac/ copy differs in shape from en: " + "; ".join(problems)
@@ -5600,7 +5623,7 @@ def _make_k(locale: str) -> SimpleNamespace:
         render_legal_body=render_legal_body,
         theme_agents_page=lambda copy: theme_agents.page(LOCALES[locale]["root"], copy),
         features_page=lambda copy: features_page(copy, locale),
-        open_md_page=open_md_page, mermaid_page=mermaid_page,
+        open_md_page=open_md_page_ja if locale == "ja" else open_md_page, mermaid_page=mermaid_page,
         vs_macmd_page=vs_macmd_page, vs_compare=vs_compare,
         set_skill_install=lambda html: SKILL_INSTALL_HTML.__setitem__(locale, html),
     )
@@ -6966,6 +6989,8 @@ def apply_math_preview_backlinks(pages: dict) -> dict:
         if (locale, copy456_data.SLUG) not in pages:
             continue
         for slug, copy in links.items():
+            if (locale, slug) == ("ja", "view-markdown-on-mac"):
+                continue  # The approved article already links to the math preview page.
             page = pages[locale, slug]
             body = page["body"]
             sentence = math_inline(copy)
@@ -7412,15 +7437,16 @@ def apply_promo130(merged: dict) -> dict:
 BEST228_SLUG = "best-markdown-viewer-mac"
 
 
-def best228_table_html(d: dict) -> str:
+def best228_table_html(d: dict, *, label_id: str = "comparison", header_ids: bool = True) -> str:
     cols = d["cols"]
+    ids = [f' id="col-{col}"' if header_ids else "" for col in cols]
     head = f'<th scope="col">{d["head"][0]}</th>' + "".join(
-        f'<th scope="col" id="col-{col}">{cell}</th>' for col, cell in zip(cols, d["head"][1:]))
+        f'<th scope="col"{attr}>{cell}</th>' for attr, cell in zip(ids, d["head"][1:]))
     body = "\n".join(
         f'<tr id="cmp-{app["slug"]}"><th scope="row">{row[0]}</th>'
         + "".join(f'<td data-col="{col}">{cell}</td>' for col, cell in zip(cols, row[1:])) + "</tr>"
         for app, row in zip(d["apps"], d["rows"]))
-    return (f'<div class="table-scroll compare-scroll" tabindex="0" role="region" aria-labelledby="comparison">\n'
+    return (f'<div class="table-scroll compare-scroll" tabindex="0" role="region" aria-labelledby="{label_id}">\n'
             f'<table class="compare">\n<thead><tr>{head}</tr></thead>\n<tbody>\n{body}\n</tbody>\n</table>\n</div>')
 
 
@@ -7459,11 +7485,15 @@ def apply_best228(merged: dict) -> dict:
     for locale in LOCALES:
         if (locale, "vs") not in out:
             continue
-        d = best_data.DATA[locale]
-        if locale == "zh-hant":
-            d = copy336_data.merge(d)  # #336: this one locale's page is the Markdown-reader page (scripts/copy336)
-        UI[locale].setdefault(BEST228_SLUG, _plain(d["h1"]))
-        out[(locale, BEST228_SLUG)] = best228_page(locale, d)
+        if locale == "ja":
+            UI[locale][BEST228_SLUG] = copy465_data.LINK_TEXT
+            out[(locale, BEST228_SLUG)] = copy465_data.page(best228_table_html)
+        else:
+            d = best_data.DATA[locale]
+            if locale == "zh-hant":
+                d = copy336_data.merge(d)  # #336: this one locale's page is the Markdown-reader page (scripts/copy336)
+            UI[locale].setdefault(BEST228_SLUG, _plain(d["h1"]))
+            out[(locale, BEST228_SLUG)] = best228_page(locale, d)
         hub = out[(locale, "vs")]
         head, sep, tail = hub["body"].rpartition("</ul>")
         assert sep and not tail.strip(), f"{locale}/vs: the body does not end with its link list"

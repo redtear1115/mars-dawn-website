@@ -35,8 +35,8 @@ try {
   f.parentNode.insertBefore(j, f);
 })(window, document, 'script', 'dataLayer', 'GTM-KCC7FDWZ');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mac で .md ファイルを開く方法：ダブルクリック、標準アプリ、クイックルック · MarsDawn</title>
-<meta name="description" content="Mac で .md ファイルを開く方法：ダブルクリック、標準のアプリの設定、Finder のクイックルック。AI エージェントが書いた .md は、MarsDawn でレンダリングして読めます。">
+<title>Mac の md ファイルの開き方：スペースキーでサクッと見る（Markdown プレビュー） · MarsDawn</title>
+<meta name="description" content="生成AIが書いた .md をサクッと確認するなら、クイックルック（Quick Look、Finderでスペースキー）。Mac で Markdown をプレビューする 3 ステップと、QLMarkdown（無料）と MarsDawn の使い分けを紹介します。">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="/assets/favicon-64.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -51,8 +51,8 @@ try {
 <link rel="alternate" hreflang="x-default" href="https://marsdawn.southern-light.dev/view-markdown-on-mac/">
 <link rel="canonical" href="https://marsdawn.southern-light.dev/ja/view-markdown-on-mac/">
 <link rel="alternate" type="text/markdown" href="/ja/view-markdown-on-mac/index.md">
-<meta property="og:title" content="Mac で .md ファイルを開く方法：ダブルクリック、標準アプリ、クイックルック · MarsDawn">
-<meta property="og:description" content="Mac で .md ファイルを開く方法：ダブルクリック、標準のアプリの設定、Finder のクイックルック。AI エージェントが書いた .md は、MarsDawn でレンダリングして読めます。">
+<meta property="og:title" content="Mac の md ファイルの開き方：スペースキーでサクッと見る（Markdown プレビュー） · MarsDawn">
+<meta property="og:description" content="生成AIが書いた .md をサクッと確認するなら、クイックルック（Quick Look、Finderでスペースキー）。Mac で Markdown をプレビューする 3 ステップと、QLMarkdown（無料）と MarsDawn の使い分けを紹介します。">
 <meta property="og:url" content="https://marsdawn.southern-light.dev/ja/view-markdown-on-mac/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://marsdawn.southern-light.dev/assets/og-en.png">
@@ -62,7 +62,7 @@ try {
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MarsDawn", "item": "https://marsdawn.southern-light.dev/ja/"}, {"@type": "ListItem", "position": 2, "name": "Mac で .md ファイルを開く方法", "item": "https://marsdawn.southern-light.dev/ja/view-markdown-on-mac/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": ".md ファイルとは？", "acceptedAnswer": {"@type": "Answer", "text": ".md ファイルは、Markdown で書かれたプレーンテキストのファイルです。Markdown は簡単な文字でテキストに印を付ける書き方で、# は見出し、** で囲むと太字、縦線は表のセルになります。拡張子 .markdown、.mdown、.mkd、.mkdn も同じものです。開発者は README やドキュメントに使い、AI エージェントも計画やレポートを .md ファイルで返してくることがよくあります。"}}, {"@type": "Question", "name": ".md ファイルがプレーンテキストで開き、# や ** だらけなのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "もともとプレーンテキストで、プレーンテキストエディタはそのまま表示するからです。ファイルに問題はありません。見出し、太字、表、図を見るには、Markdown をレンダリングするアプリで開いてください。MarsDawn では、レンダリングされたページがソースの隣に表示されます。"}}, {"@type": "Question", "name": "開くと文字化けするのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "文字化けは、たいていファイルが UTF-8 以外の文字エンコーディングで保存されていて、開いたアプリが推測を誤ったために起こります。対処は、UTF-8 のコピーを保存することです。MarsDawn は UTF-8 ではないプレーンテキストファイルを読み取り専用で開き、ウインドウ上部のバーに読み込んだエンコーディングを表示します。そこにある「UTF-8 で別名保存…」、または「ファイル ▸ 別名で保存…」（⌥⇧⌘S）で、編集できる UTF-8 のコピーを書き出せます。"}}, {"@type": "Question", "name": ".md ファイルを PDF にできる？", "acceptedAnswer": {"@type": "Answer", "text": "できます。MarsDawn で「ファイル ▸ PDF として書き出す…」（⌥⌘E）または「ファイル ▸ プリント…」を選ぶと、ページ分けされ、図が描画され、コードはハイライトされたまま、テーマのライトの配色で出力されます。アプリがなくても、無料の marsdawn export コマンドラインツールで同じ PDF を作れます：marsdawn export notes.md。プリントと PDFとMarkdown から PDF へをご覧ください。"}}, {"@type": "Question", "name": "AI エージェントが書いた .md ファイルも開ける？", "acceptedAnswer": {"@type": "Answer", "text": "はい、MarsDawn はそのために作られています。ファイルを開いて、レンダリングされたページをソースの隣で読みます。エージェントが修正したら、もう一度開きます。エージェントが marsdawn open plan.md を実行して、MarsDawn でファイルを開いてくれることもできます。エージェントが返してくるものを読むをご覧ください。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": ".md ファイルとは？", "acceptedAnswer": {"@type": "Answer", "text": ".md ファイルは、Markdown で書かれたプレーンテキストのファイルです。Markdown は簡単な文字でテキストに印を付ける書き方で、# は見出し、** で囲むと太字、縦線は表のセルになります。拡張子 .markdown、.mdown、.mkd、.mkdn も同じものです。開発者は README やドキュメントに使い、生成AIや AI エージェントも計画やレポートを .md ファイルで返してくることがよくあります。"}}, {"@type": "Question", "name": "プレビューで # や ** がそのまま表示されるのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": ".md はプレーンテキストなので、整えて表示する仕組みがないと記号がそのまま見えます。ファイルに問題はありません。Markdown に対応したクイックルック機能拡張を入れるか、Markdown をレンダリングするアプリで開いてください。"}}, {"@type": "Question", "name": "Finder の「プレビュー」と MarsDawn のライブプレビューは何が違う？", "acceptedAnswer": {"@type": "Answer", "text": "Finder の「プレビュー」は、ファイルを選んでスペースキーを押すクイックルックのことで、中身を確認するためのものです。ライブプレビューは MarsDawn のウインドウでソースの隣に表示され、編集するとすぐに更新されます。"}}, {"@type": "Question", "name": "MarsDawn のクイックルックは有料？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。機能拡張はアプリに含まれていて、無料トライアル中も、終了後も使えます。トライアル後に MarsDawn のアプリで読んだり編集したりするには、一度だけのロック解除（¥800）が必要です。"}}, {"@type": "Question", "name": "開くと文字化けするのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "文字化けは、たいていファイルが UTF-8 以外の文字エンコーディングで保存されていて、開いたアプリが推測を誤ったために起こります。対処は、UTF-8 のコピーを保存することです。MarsDawn は UTF-8 ではないプレーンテキストファイルを読み取り専用で開き、ウインドウ上部のバーに読み込んだエンコーディングを表示します。そこにある「UTF-8 で別名保存…」、または「ファイル ▸ 別名で保存…」（⌥⇧⌘S）で、編集できる UTF-8 のコピーを書き出せます。"}}, {"@type": "Question", "name": ".md ファイルを PDF にできる？", "acceptedAnswer": {"@type": "Answer", "text": "できます。MarsDawn で「ファイル ▸ PDF として書き出す…」（⌥⌘E）または「ファイル ▸ プリント…」を選ぶと、ページ分けされ、図が描画され、コードはハイライトされたまま、テーマのライトの配色で出力されます。アプリがなくても、無料の marsdawn export コマンドラインツールで同じ PDF を作れます：marsdawn export notes.md。プリントと PDFとMarkdown から PDF へをご覧ください。"}}, {"@type": "Question", "name": "AI エージェントが書いた .md ファイルも開ける？", "acceptedAnswer": {"@type": "Answer", "text": "はい、MarsDawn はそのために作られています。ファイルを開いて、レンダリングされたページをソースの隣で読みます。エージェントが修正したら、もう一度開きます。エージェントが marsdawn open plan.md を実行して、MarsDawn でファイルを開いてくれることもできます。エージェントが返してくるものを読むをご覧ください。"}}]}</script>
 <script src="/assets/consent.js" defer></script>
 </head>
 <body>
@@ -132,46 +132,70 @@ try {
 </header>
 <main id="main">
 <section class="intro">
-  <h1>Mac で .md ファイルを開く方法。</h1>
-  <p>ダブルクリックすれば開きます。テキストエディタで開いて、見出しや太字ではなく <code>#</code> や <code>**</code> が見えても、ファイルは壊れていません。<code>.md</code> ファイルはプレーンテキストで、そのエディタは文字をそのまま表示しているだけです。Markdown をレンダリングするアプリ（たとえば MarsDawn）で開き、そのアプリを標準に設定すれば、以後すべての <code>.md</code> ファイルがそこで開きます。</p>
+  <h1>Mac の .md ファイルは、スペースキーでサクッと見る。</h1>
+  <p>生成AI時代は、README も計画書もレポートも <code>.md</code> で届きます。中身を確かめたいだけなら、アプリを立ち上げる必要はありません。使うのは macOS のクイックルック（Quick Look、Finderでスペースキー）。ファイルを選んで、キーを1回押すだけです。</p>
 </section>
-<p><code>.md</code> ファイルはプレーンテキストです。見出し、太字、表、図は記号で書かれています。見出しには <code>#</code>、太字は <code>**</code> で囲む、表はパイプで区切る、図は <code>mermaid</code> コードブロックといった具合です。プレーンテキストエディタで開くと、これらの記号がそのまま見えます。作者の意図どおりにページを読むには、何かがそれをレンダリングする必要があります。</p>
-<h2 id="open-a-md-file-on-your-mac">Mac で .md ファイルを開く</h2>
+<p><code>#</code> や <code>**</code> がそのまま並んで読みにくいときは、Markdown に対応したクイックルック機能拡張を入れましょう。無料の QLMarkdown でも MarsDawn でも、整ったページで読めるようになります。ファイルは壊れていません。<code>.md</code> はプレーンテキストなので、記号がそのまま見えているだけです。</p>
+<h2>スペースキーでプレビューする 3 ステップ</h2>
 <ol>
-  <li><strong>ファイルをダブルクリックする。</strong> Mac が <code>.md</code> に設定しているアプリで開きます。Markdown のアプリがなければ、たいていプレーンテキストエディタで、整ったページではなく記号が見えます。</li>
-  <li><strong>アプリを自分で選ぶ。</strong> Control キーを押しながらファイルをクリックし、「このアプリケーションで開く」からアプリを選びます。または「ファイル ▸ 情報を見る」（⌘I）を選び、「このアプリケーションで開く:」でアプリを選んで「すべてを変更…」をクリックすると、同じ種類のファイルがすべてそのアプリで開きます。MarsDawn は <code>.md</code>、<code>.markdown</code>、<code>.mdown</code>、<code>.mkd</code>、<code>.mkdn</code> のファイルを開けます。</li>
-  <li><strong>開かずにプレビューする。</strong> Finder でファイルを選んでスペースキーを押します。MarsDawn をインストールしていれば、クイックルックにレンダリングされたページが表示され、図も含まれます。</li>
+  <li><strong>クイックルック機能拡張を入れる。</strong> どちらか一方で大丈夫です。MarsDawn は Mac App Store から入れます（機能拡張はアプリに含まれています。macOS 26 以降）。QLMarkdown は GitHub の配布ページか <code>brew install --cask qlmarkdown</code> で入れて、一度アプリを起動します。</li>
+  <li><strong>Finder で <code>.md</code> ファイルを選ぶ。</strong> ダブルクリックはせず、1回クリックするだけです。</li>
+  <li><strong>スペースキーを押す。</strong> 見出し、太字、表が整った形で表示されます。もう一度スペースキーを押すと閉じます。</li>
 </ol>
-<h2 id="read-it-in-marsdawn">MarsDawn で読む</h2>
-<p>MarsDawn は Mac 向けの Markdown エディタです。Mac App Store から無料でダウンロードでき、14日間すべての機能を試したあと、USD 4.99 の一度きりの購入でロックを解除できます。サブスクリプションもアカウントもありません。macOS 26 以降が必要です。</p>
+<h2>QLMarkdown と MarsDawn の違い</h2>
+<p>どちらもスペースキーのプレビューを整えてくれます。違いは、見たあとに何をしたいかです。</p>
+<div class="table-scroll"><table class="compare">
+<thead><tr><th scope="col">項目</th><th scope="col">QLMarkdown</th><th scope="col">MarsDawn</th></tr></thead>
+<tbody>
+  <tr><th scope="row">クイックルックの料金</th><td data-label="QLMarkdown"><span class="cell">無料（オープンソース）</span></td><td data-label="MarsDawn"><span class="cell">無料（ロックを解除していなくても使えます）</span></td></tr>
+  <tr><th scope="row">アプリの料金</th><td data-label="QLMarkdown"><span class="cell">無料</span></td><td data-label="MarsDawn"><span class="cell">14日間無料トライアルのあと、¥800（買い切り）</span></td></tr>
+  <tr><th scope="row">アプリで読む・直す</th><td data-label="QLMarkdown"><span class="cell">開発元は、単体のエディタやビューアとしての利用は想定していないと説明しています</span></td><td data-label="MarsDawn"><span class="cell">ソースとライブプレビューを並べて編集できます</span></td></tr>
+  <tr><th scope="row">見た目の調整</th><td data-label="QLMarkdown"><span class="cell">CSS テーマや表示オプションを細かく設定できます</span></td><td data-label="MarsDawn"><span class="cell">MarsDawn で選んだテーマがクイックルックにも反映されます</span></td></tr>
+  <tr><th scope="row">対応する macOS</th><td data-label="QLMarkdown"><span class="cell">12 以降</span></td><td data-label="MarsDawn"><span class="cell">26 以降</span></td></tr>
+  <tr><th scope="row">iPhone・iPad</th><td data-label="QLMarkdown"><span class="cell">なし（Mac 用）</span></td><td data-label="MarsDawn"><span class="cell">閲覧用の版があります</span></td></tr>
+</tbody>
+</table></div>
+<p>QLMarkdown の内容は、公式の GitHub ページ（バージョン 1.5.7）と Homebrew の情報によるものです（2026年12月8日時点）。</p>
+<h2>どちらを選ぶ？</h2>
+<p><strong>QLMarkdown が向いている人：</strong> クイックルックの表示だけあれば十分な人。CSS で見た目を作り込みたい人。macOS 26 より前の Mac を使っている人。</p>
+<p><strong>MarsDawn が向いている人：</strong> スペースキーで確認したあと、気になった箇所をアプリで開いて直したい人。ソースと整ったページを見比べながら読みたい人。</p>
+<h2>MarsDawn でじっくり読む</h2>
+<p>MarsDawn は Mac 向けの Markdown エディタで、画面の表示は日本語に対応しています。<code>.md</code> ファイルを開くと、ソースの隣のライブプレビューで整ったページを読めます。Finder のプレビューはサクッと確認するため、ライブプレビューは読みながら直すためのものです。</p>
+<ul>
+  <li>入力すると同時にライブプレビューが更新され、2つのペインは一緒にスクロールします。</li>
+  <li>ライブプレビューには <a href="/ja/mermaid-preview-mac/">Mermaid</a> の図が描画され、コードブロックはハイライトされます。</li>
+  <li>直したい箇所は、隣のソースでそのまま編集できます。</li>
+</ul>
+<p>Mac App Store から無料でダウンロードできます。14日間無料トライアルのあと、ロック解除は ¥800 の買い切りで、サブスクリプションではありません。macOS 26 以降が必要です。閲覧用の iPhone・iPad 版もあります。</p>
 <p><a class="store-badge" href="https://apps.apple.com/app/apple-store/id6812925073?pt=128976951&amp;ct=web-view-markdown-on-mac&amp;mt=8"><img src="/assets/badges/app-store-ja.svg" width="109" height="40" alt="App Storeからダウンロード"></a></p>
 <p>ターミナルを使う場合は、<a href="/ja/cli/#mac-app">Homebrew と mas でインストールする方法</a>もあります。</p>
-<p><code>.md</code> ファイルを開くと、ソースの隣でレンダリングされたページを読めます。</p>
-<ul>
-  <li>入力すると同時にプレビューが更新され、2つのペインは一緒にスクロールします。</li>
-  <li><a href="/ja/mermaid-preview-mac/">Mermaid</a> のフローチャートとシーケンス図がプレビューに描画され、コードブロックはハイライトされます。</li>
-  <li>何かを変更したいときは、ソースがすぐそこにあります。MarsDawn はビューアだけでなくエディタでもあります。</li>
-</ul>
-<p>もしそのファイルを AI エージェントが書いたなら、これはまさに MarsDawn が想定しているループです。エージェントが書き、あなたがレンダリングされたページを読み、エージェントが修正します。<a href="/ja/">ホームページ</a>と、エージェントにファイルを開かせる方法については<a href="/ja/cli/agents/">AI エージェント向け marsdawn</a>をご覧ください。その読み方がなぜ重要か、計画をどうレビューするかは、<a href="/ja/reading-agent-output/">「エージェントが返してくるものを読む」</a>と<a href="/ja/reviewing-agent-plans/">「エージェントの計画を 5 分でレビューする」</a>にあります。</p>
-<h2 id="without-the-app-turn-it-into-a-pdf">アプリなしで：PDF に変換する</h2>
-<p>無料の <code>marsdawn</code> コマンドラインツールは、Markdown ファイルをどの Mac でも開ける PDF にレンダリングします。表、数式、Mermaid 図、ハイライトされたコードはすべてレンダリングされ、MarsDawn アプリすら含め、他に何もインストールする必要はありません。</p>
-<pre tabindex="0" role="region" aria-labelledby="without-the-app-turn-it-into-a-pdf"><code>brew tap redtear1115/tap && brew install marsdawn
-marsdawn export notes.md
-open notes.pdf</code></pre>
-<p><code>export</code> は Markdown ファイルの隣に <code>notes.pdf</code> を書き出し、<code>open</code> はそれをあなたの PDF ビューアで表示します。macOS 15 以降が必要です。実際に書き出したページを使った解説は、<a href="/ja/markdown-to-pdf/">Markdown から PDF へ</a>にあります。</p>
-<h2 id="questions">よくある質問</h2>
+<p>Markdown を PDF にしたいだけなら、無料のコマンドラインツール <code>marsdawn</code> が使えます（macOS 15 以降）。<code>brew tap redtear1115/tap &amp;&amp; brew install marsdawn</code> で入るのはコマンドラインツールだけで、アプリは含まれません。使い方は<a href="/ja/markdown-to-pdf/">Markdown から PDF へ</a>をご覧ください。</p>
+<h2>ダブルクリックで開くアプリを変える</h2>
+<p>スペースキーで見るだけでなく、アプリで開きたいときは、Finder で開くアプリを指定します。</p>
+<ol>
+  <li><strong>今回だけ選ぶ。</strong> Control キーを押しながらファイルをクリックし、「このアプリケーションで開く」からアプリを選びます。</li>
+  <li><strong>いつも同じアプリで開く。</strong> 「ファイル ▸ 情報を見る」（⌘I）を選び、「このアプリケーションで開く:」でアプリを選んで「すべてを変更…」をクリックします。MarsDawn は <code>.md</code>、<code>.markdown</code>、<code>.mdown</code>、<code>.mkd</code>、<code>.mkdn</code> のファイルを開けます。</li>
+</ol>
+<h2>よくある質問</h2>
 <h3>.md ファイルとは？</h3>
-<p><code>.md</code> ファイルは、Markdown で書かれたプレーンテキストのファイルです。Markdown は簡単な文字でテキストに印を付ける書き方で、<code>#</code> は見出し、<code>**</code> で囲むと太字、縦線は表のセルになります。拡張子 <code>.markdown</code>、<code>.mdown</code>、<code>.mkd</code>、<code>.mkdn</code> も同じものです。開発者は README やドキュメントに使い、AI エージェントも計画やレポートを <code>.md</code> ファイルで返してくることがよくあります。</p>
-<h3>.md ファイルがプレーンテキストで開き、# や ** だらけなのはなぜ？</h3>
-<p>もともとプレーンテキストで、プレーンテキストエディタはそのまま表示するからです。ファイルに問題はありません。見出し、太字、表、図を見るには、Markdown をレンダリングするアプリで開いてください。MarsDawn では、レンダリングされたページがソースの隣に表示されます。</p>
+<p><code>.md</code> ファイルは、Markdown で書かれたプレーンテキストのファイルです。Markdown は簡単な文字でテキストに印を付ける書き方で、<code>#</code> は見出し、<code>**</code> で囲むと太字、縦線は表のセルになります。拡張子 <code>.markdown</code>、<code>.mdown</code>、<code>.mkd</code>、<code>.mkdn</code> も同じものです。開発者は README やドキュメントに使い、生成AIや AI エージェントも計画やレポートを <code>.md</code> ファイルで返してくることがよくあります。</p>
+<h3>プレビューで # や ** がそのまま表示されるのはなぜ？</h3>
+<p><code>.md</code> はプレーンテキストなので、整えて表示する仕組みがないと記号がそのまま見えます。ファイルに問題はありません。Markdown に対応したクイックルック機能拡張を入れるか、Markdown をレンダリングするアプリで開いてください。</p>
+<h3>Finder の「プレビュー」と MarsDawn のライブプレビューは何が違う？</h3>
+<p>Finder の「プレビュー」は、ファイルを選んでスペースキーを押すクイックルックのことで、中身を確認するためのものです。ライブプレビューは MarsDawn のウインドウでソースの隣に表示され、編集するとすぐに更新されます。</p>
+<h3>MarsDawn のクイックルックは有料？</h3>
+<p>いいえ。機能拡張はアプリに含まれていて、無料トライアル中も、終了後も使えます。トライアル後に MarsDawn のアプリで読んだり編集したりするには、一度だけのロック解除（¥800）が必要です。</p>
 <h3>開くと文字化けするのはなぜ？</h3>
 <p>文字化けは、たいていファイルが UTF-8 以外の文字エンコーディングで保存されていて、開いたアプリが推測を誤ったために起こります。対処は、UTF-8 のコピーを保存することです。MarsDawn は UTF-8 ではないプレーンテキストファイルを読み取り専用で開き、ウインドウ上部のバーに読み込んだエンコーディングを表示します。そこにある「UTF-8 で別名保存…」、または「ファイル ▸ 別名で保存…」（⌥⇧⌘S）で、編集できる UTF-8 のコピーを書き出せます。</p>
 <h3>.md ファイルを PDF にできる？</h3>
 <p>できます。MarsDawn で「ファイル ▸ PDF として書き出す…」（⌥⌘E）または「ファイル ▸ プリント…」を選ぶと、ページ分けされ、図が描画され、コードはハイライトされたまま、テーマのライトの配色で出力されます。アプリがなくても、無料の <code>marsdawn export</code> コマンドラインツールで同じ PDF を作れます：<code>marsdawn export notes.md</code>。<a href="/ja/pdf/">プリントと PDF</a>と<a href="/ja/markdown-to-pdf/">Markdown から PDF へ</a>をご覧ください。</p>
 <h3>AI エージェントが書いた .md ファイルも開ける？</h3>
 <p>はい、MarsDawn はそのために作られています。ファイルを開いて、レンダリングされたページをソースの隣で読みます。エージェントが修正したら、もう一度開きます。エージェントが <code>marsdawn open plan.md</code> を実行して、MarsDawn でファイルを開いてくれることもできます。<a href="/ja/reading-agent-output/">エージェントが返してくるものを読む</a>をご覧ください。</p>
-<h2 id="next">次に</h2>
+<h2>次に</h2>
 <ul>
+  <li>クイックルックについて詳しく：<a href="/ja/quicklook/">Markdown のクイックルック</a>。</li>
+  <li>ほかのビューアと比べる：<a href="/ja/best-markdown-viewer-mac/">Mac向けMarkdownビューアのおすすめ8選</a>。</li>
+  <li>エージェントの出力を確認する：<a href="/ja/reviewing-agent-plans/">エージェントの計画をレビューする</a>、<a href="/ja/cli/agents/">AI エージェント向け marsdawn</a>。</li>
   <li>コマンドラインツールのすべてのオプション：<a href="/ja/cli/">コマンドライン</a>。</li>
   <li>MarsDawn ができないこと：<a href="/ja/limits/">一覧はこちら</a>。</li>
   <li>HackMD に保存しているノート：<a href="/ja/from-hackmd/">HackMD から Mac へ</a>。</li>
