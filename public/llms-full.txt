@@ -326,6 +326,8 @@ Math written in KaTeX syntax is drawn in the preview and in Quick Look, and come
 
 [Why AI output still needs a human reader](/reviewing-ai-output/)
 
+[Markdown math: what draws and what doesn't](/markdown-math-preview-mac/)
+
 ## Themes, PDF and print
 
 ### Four themes, light and dark
@@ -592,6 +594,8 @@ The free [marsdawn command-line tool](/cli/) uses the same exporter, so scripts 
 PDF came out blank? See what to check: [Markdown editor exports a blank PDF: what to check](/markdown-blank-pdf/).
 
 Exporting Markdown with tables and code highlighting: [Exporting Markdown tables and highlighted code to PDF](/markdown-tables-code-pdf/).
+
+Math in your file? [Check how it's written](/markdown-math-preview-mac/) before you export.
 ---
 
 ## A Mac app
@@ -930,6 +934,7 @@ On a Mac, choose File ▸ Open… (⌘O) in MarsDawn, or double-click the `.md` 
 - Reading Markdown in VS Code, a browser or Claude Desktop instead: [how they compare](/vs/markdown-preview-tools/).
 - Notes you keep on HackMD: [Move from HackMD to your Mac](/from-hackmd/).
 - Diagrams in a Markdown file: [Mermaid preview on Mac](/mermaid-preview-mac/).
+- File has formulas in it? [Markdown math on a Mac](/markdown-math-preview-mac/).
 
 ---
 
@@ -983,6 +988,112 @@ If Mermaid can't draw a diagram, the preview shows the diagram's source with the
 - Export it: [Print & PDF](/pdf/), or from a script, [Command Line](/cli/).
 - Not sure how to open the file? [How to open .md files on Mac](/view-markdown-on-mac/).
 - A flowchart that helps you read old code: [have your agent map the codebase](/understand-legacy-codebase/).
+
+## Try it on your Mac
+
+MarsDawn is free to download. Try everything for 14 days, then unlock it once for USD 4.99. No subscription, no account. It needs macOS 26 or later.
+
+[Download and try it free](https://apps.apple.com/app/id6812925073)
+
+---
+
+## Markdown math on Mac
+
+Source: https://marsdawn.southern-light.dev/markdown-math-preview-mac/
+
+# Markdown math, drawn on your Mac.
+
+Write inline math as `$…$` and display math as `$$…$$`. MarsDawn draws it with KaTeX. `\(…\)` and `\[…\]` are **not** drawn as math.
+
+## Write it like this
+
+````markdown
+Euler's identity is $e^{i\pi} + 1 = 0$. A circle's area is $A = \pi r^2$.
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
+$$
+
+$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
+
+$$
+\begin{aligned}
+(a+b)^2 &= a^2 + 2ab + b^2 \\
+(a-b)^2 &= a^2 - 2ab + b^2
+\end{aligned}
+$$
+
+$$
+|x| = \begin{cases} x & \text{if } x \ge 0 \\ -x & \text{if } x < 0 \end{cases}
+$$
+
+```math
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+```
+````
+
+![MarsDawn on a Mac, Markdown source with dollar-sign math on the left and the drawn formulas on the right.](https://marsdawn.southern-light.dev/assets/screens/math-en-2360.png)
+
+- Inline: no space just inside the `$` signs, and the whole expression on one line.
+- Display: a `$$` block that spans several lines needs a blank line before and after it.
+- A code block marked `math` is drawn as display math too.
+- Math works in table cells and headings.
+- A `$` inside code is left alone. To be sure of a literal dollar sign, write `\$`.
+
+## Where it's drawn
+
+- **Mac preview.** Open the file and the formulas sit next to the source (⌘2).
+- **Quick Look.** Select the file in Finder and press Space.
+- **PDF from the app.** File ▸ Export as PDF… draws the formulas into the page.
+- **Command line.** The free `marsdawn export` tool draws them too and doesn't need the app: `marsdawn export notes.md`. It needs macOS 15 or later.
+- **iPhone and iPad.** Open the file in MarsDawn and the page you read has the formulas drawn. MarsDawn there reads files; it doesn't edit them.
+
+## If your agent wrote `\(…\)` or `\[…\]`
+
+Some agents write math this way. MarsDawn doesn't draw these two forms, so you see brackets and raw TeX:
+
+| In the file | On screen |
+|---|---|
+| `\(a^2 + b^2\)` | `(a^2 + b^2)` |
+| `\[ \int_0^1 x \, dx \]` | `[ \int_0^1 x , dx ]` |
+
+Support for these two forms is tracked in [mars-dawn-kit#309](https://github.com/redtear1115/mars-dawn-kit/issues/309). It's in the backlog with no date. For now, have your agent rewrite them. Paste this:
+
+```
+Rewrite all the math in this Markdown file to use dollar signs:
+- \(x\) becomes $x$, with no space just inside the dollar signs, on one line.
+- \[x\] becomes a display block: $$ on its own line, the formula, $$ on its own line, with a blank line before and after the block.
+- Don't put a multi-line $$ block inside a list item or a quote.
+- Inside a block, leave no blank lines, don't start any line with "+ " or "- ", and don't put = on a line by itself.
+- Write a dollar sign that means money as \$.
+Leave code blocks and everything else unchanged.
+```
+
+## Used `$` and still see source?
+
+- Text sits directly above or below a multi-line `$$` block: add a blank line.
+- There's a blank line inside the block: remove it.
+- A multi-line block is inside a list item or quote: move it out, or write it as one line of `$$…$$`.
+- A line in the block starts with "+ " or "- ", or is just `=`: join it to the line above.
+- Inline `$…$` is split over two lines, or written `$ x $`: keep it on one line and drop the inner spaces.
+- `\begin{align}` has no `$$` around it: wrap it.
+
+## What KaTeX can do here
+
+[KaTeX's support table](https://katex.org/docs/support_table) is the reference, with these differences:
+
+- Chemistry commands `\ce` and `\pu` need an extension that MarsDawn doesn't include.
+- Link and image commands inside a formula (`\href`, `\url`, `\includegraphics`) are turned off.
+- A macro defined with `\gdef` doesn't carry over to the next formula.
+
+A misspelled command shows in red, and when KaTeX can't parse a formula you see its source in red. In a Markdown file over about 256 KB, formulas stay as source.
+
+## Next
+
+- Handing someone a PDF: [Print & PDF](/pdf/), or from a command, [Markdown to PDF](/markdown-to-pdf/).
+- Options for scripts and agents: [Command Line](/cli/).
+- Not sure how to open the file? [How to open .md files on Mac](/view-markdown-on-mac/).
+- Everything else MarsDawn does: [Features](/features/).
 
 ## Try it on your Mac
 
@@ -1291,6 +1402,7 @@ marsdawn export plan.md --theme classic --paper letter -o handout.pdf
 - Handing the PDF to someone who doesn't use Markdown: [sharing a PDF](/sharing-exported-pdfs/).
 - PDF came out blank? See what to check: [Markdown editor exports a blank PDF: what to check](/markdown-blank-pdf/).
 - Exporting Markdown with tables and code highlighting: [Exporting Markdown tables and highlighted code to PDF](/markdown-tables-code-pdf/).
+- Formulas showing as source? [How to write math in Markdown](/markdown-math-preview-mac/).
 
 ---
 
@@ -1803,6 +1915,8 @@ marsdawn export notes.md -o notes.pdf --theme classic --paper a4
 - A file over 16 MiB isn't exported: `export` exits 5 and writes nothing.
 
 `--breaks` was added in marsdawn 0.7.0, `--layout` and `--toc-title` in 0.7.1, the name `handbook` in 0.7.2, and `handout` in 0.7.3. The 0.7.1 name, `manual`, still works.
+
+Math uses `$…$` and `$$…$$`; `\(…\)` isn't drawn: [Markdown math](/markdown-math-preview-mac/).
 
 ### marsdawn theme
 
@@ -4736,6 +4850,8 @@ App 介面有英文、繁體中文、簡體中文、日文、德文、法文、�
 
 [為什麼 AI 寫的東西還是需要人讀過](/zh-hant/reviewing-ai-output/)
 
+[Markdown 數學公式：哪些寫法畫得出來](/zh-hant/markdown-math-preview-mac/)
+
 ## 主題、PDF 和列印
 
 ### 四種主題，各有淺色和深色
@@ -4998,6 +5114,8 @@ MarsDawn 能把 Markdown 列印，或儲存為 PDF，使用主題的淺色配色
 iPhone 和 iPad 從 1.0.2 版起可列印 Markdown 文件。
 
 免費的 [marsdawn 命令列工具](/zh-hant/cli/)用同一套輸出程式，腳本、agent 也能用。
+
+文件裡有數學式？輸出前先[確認寫法](/zh-hant/markdown-math-preview-mac/)。
 ---
 
 ## 為 Mac 而做
@@ -5324,6 +5442,7 @@ open notes.pdf
 - 改用 VS Code、瀏覽器或 Claude Desktop 看 Markdown：[比較一下](/zh-hant/vs/markdown-preview-tools/)。
 - 放在 HackMD 的筆記：[從 HackMD 搬到 Mac](/zh-hant/from-hackmd/)。
 - Markdown 檔裡的圖表：[在 Mac 上預覽 Mermaid](/zh-hant/mermaid-preview-mac/)。
+- 檔案裡有數學公式：[在 Mac 上看 Markdown 數學公式](/zh-hant/markdown-math-preview-mac/)。
 
 ---
 
@@ -5377,6 +5496,112 @@ Mermaid 畫不出一張圖時，預覽會顯示那張圖的原始碼，下方附
 - 輸出：[列印與 PDF](/zh-hant/pdf/)；從腳本輸出，請看[命令列工具](/zh-hant/cli/)。
 - 不確定怎麼打開檔案？請看[Mac 怎麼開 md 檔](/zh-hant/view-markdown-on-mac/)。
 - 用流程圖看懂舊程式：[叫 agent 寫一份導覽](/zh-hant/understand-legacy-codebase/)。
+
+## 在你的 Mac 上試試
+
+MarsDawn 可以免費下載。先免費試用 14 天，之後花 USD 4.99 解鎖一次就好。沒有訂閱，也不需要帳號。需要 macOS 26 以上。
+
+[立刻下載試用](https://apps.apple.com/app/id6812925073)
+
+---
+
+## Markdown 數學公式
+
+Source: https://marsdawn.southern-light.dev/zh-hant/markdown-math-preview-mac/
+
+# 在 Mac 上看 Markdown 的數學公式。
+
+行內的數學式寫成 `$…$`，獨立一行的寫成 `$$…$$`。MarsDawn 用 KaTeX 把它畫出來。`\(…\)` 和 `\[…\]` 目前**不會**畫成數學式。
+
+## 這樣寫
+
+````markdown
+歐拉恆等式是 $e^{i\pi} + 1 = 0$。圓面積是 $A = \pi r^2$。
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
+$$
+
+$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
+
+$$
+\begin{aligned}
+(a+b)^2 &= a^2 + 2ab + b^2 \\
+(a-b)^2 &= a^2 - 2ab + b^2
+\end{aligned}
+$$
+
+$$
+|x| = \begin{cases} x & \text{if } x \ge 0 \\ -x & \text{if } x < 0 \end{cases}
+$$
+
+```math
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+```
+````
+
+![Mac 上的 MarsDawn，左邊是用錢字號寫數學式的 Markdown 原始碼，右邊是畫好的數學式。](https://marsdawn.southern-light.dev/assets/screens/math-zh-hant-2360.png)
+
+- 行內：`$` 的內側不要留空格，整個式子寫在同一行。
+- 獨立：`$$` 區塊如果分成多行，前後都要空一行。
+- 標記為 `math` 的程式碼區塊也會畫成獨立的數學式。
+- 表格儲存格和標題裡也可以寫。
+- 程式碼裡的 `$` 不會被當成數學式。要確保顯示的是錢字號，寫 `\$`。
+
+## 會畫在哪裡
+
+- **Mac 預覽。** 打開檔案，數學式就在原始碼旁邊（⌘2）。
+- **快速查看。** 在 Finder 選取檔案按空白鍵。
+- **App 輸出的 PDF。** 「檔案 ▸ 輸出為 PDF⋯」會把數學式畫進頁面。
+- **命令列。** 免費的 `marsdawn export` 工具也會畫，不需要 App：`marsdawn export notes.md`。需要 macOS 15 以上。
+- **iPhone 和 iPad。** 在 MarsDawn 裡打開檔案，讀到的頁面會畫出數學式。iPhone 和 iPad 版只能讀，不能編輯。
+
+## agent 寫了 `\(…\)` 或 `\[…\]` 的話
+
+有些 agent 會用這兩種寫法。MarsDawn 目前畫不出來，畫面上看到的是括號和原本的 TeX 指令：
+
+| 檔案裡寫的 | 畫面上看到的 |
+|---|---|
+| `\(a^2 + b^2\)` | `(a^2 + b^2)` |
+| `\[ \int_0^1 x \, dx \]` | `[ \int_0^1 x , dx ]` |
+
+支援這兩種寫法記在 [mars-dawn-kit#309](https://github.com/redtear1115/mars-dawn-kit/issues/309)，目前在待辦清單，還沒排時間。現在的做法是請 agent 改寫。把這段貼給它：
+
+```
+把這份 Markdown 裡的數學式全部改成錢字號寫法：
+- \(x\) 這種寫法改成 $x$：$ 內側不留空格，整個式子寫在同一行。
+- \[x\] 這種寫法改成獨立區塊：$$ 單獨一行、式子、$$ 單獨一行，區塊前後各空一行。
+- 多行的 $$ 區塊不要放在清單項目或引言裡。
+- 區塊裡不要有空行，任何一行都不要用「+ 」或「- 」開頭，也不要有只寫 = 的一行。
+- 要顯示金額的錢字號寫成 \$。
+程式碼區塊和其他內容不要動。
+```
+
+## 寫對了 `$` 卻還是看到原始碼
+
+- 多行 `$$` 區塊的上一行或下一行緊接著文字：空一行。
+- 區塊裡面有空行：拿掉。
+- 多行區塊放在清單項目或引言裡：移出來，或整個寫成一行 `$$…$$`。
+- 區塊裡某一行用「+ 」或「- 」開頭，或只有一個 `=`：把它接到上一行。
+- 行內 `$…$` 斷成兩行，或寫成 `$ x $`：寫在同一行，拿掉內側空格。
+- `\begin{align}` 外面沒有 `$$`：包起來。
+
+## KaTeX 哪些可以用
+
+指令以 [KaTeX 支援列表](https://katex.org/docs/support_table)為準，但有幾個不同：
+
+- 化學式的 `\ce`、`\pu` 要另外的擴充，MarsDawn 沒有內建。
+- 式子裡的連結和圖片指令（`\href`、`\url`、`\includegraphics`）是關掉的。
+- 用 `\gdef` 定義的巨集不會帶到下一個式子。
+
+打錯的指令會用紅字顯示；KaTeX 看不懂整個式子時，會用紅字顯示原始碼。超過約 256 KB 的 Markdown 檔，數學式會維持原始碼。
+
+## 接下來
+
+- 要給別人 PDF：[列印與 PDF](/zh-hant/pdf/)；從指令轉檔：[Markdown 轉 PDF](/zh-hant/markdown-to-pdf/)。
+- 腳本或 agent 要用的選項：[命令列工具](/zh-hant/cli/)。
+- 還不知道怎麼打開 `.md`：[Mac 怎麼開 md 檔](/zh-hant/view-markdown-on-mac/)。
+- 其他功能：[功能一覽](/zh-hant/features/)。
 
 ## 在你的 Mac 上試試
 
@@ -5683,6 +5908,7 @@ marsdawn export plan.md --theme classic --paper letter -o handout.pdf
 - 讓寫程式的 agent 幫你做這件事：執行 `marsdawn skill --install` 來加上 [marsdawn 的 agent skill](/zh-hant/cli/skill/)。
 - 四種預覽主題，以及 PDF 輸出接下來的規劃：[預覽主題與 PDF 輸出](/zh-hant/themes/)。
 - 把 PDF 交給不寫 Markdown 的人：[分享 PDF](/zh-hant/sharing-exported-pdfs/)。
+- 數學式只顯示原始碼？[Markdown 數學公式怎麼寫](/zh-hant/markdown-math-preview-mac/)。
 
 ---
 
@@ -6125,6 +6351,8 @@ marsdawn export notes.md -o notes.pdf --theme classic --paper a4
 - 超過 16 MiB 的檔案不會輸出：`export` 以代碼 5 結束，不寫出任何檔案。
 
 `--breaks` 從 marsdawn 0.7.0 開始提供，`--layout` 和 `--toc-title` 從 0.7.1 開始，`handbook` 這個名稱從 0.7.2 開始，`handout` 從 0.7.3 開始。0.7.1 的舊名稱 `manual` 仍可使用。
+
+數學式用 `$…$` 和 `$$…$$`，`\(…\)` 畫不出來：[Markdown 數學公式](/zh-hant/markdown-math-preview-mac/)。
 
 ### marsdawn theme
 
@@ -9089,6 +9317,8 @@ App 界面有英文、繁体中文、简体中文、日文、德文、法文、�
 
 [为什么 AI 写的东西还是需要人读过](/zh-hans/reviewing-ai-output/)
 
+[Markdown 数学公式：哪些写法画得出来](/zh-hans/markdown-math-preview-mac/)
+
 ## 主题、PDF 和打印
 
 ### 四种主题，各有浅色和深色
@@ -9351,6 +9581,8 @@ MarsDawn 能把 Markdown 打印，或存储为 PDF，使用主题的浅色配色
 iPhone 和 iPad 从 1.0.2 版起可打印 Markdown 文稿。
 
 免费的 [marsdawn 命令行工具](/zh-hans/cli/)用同一套导出程序，脚本和 AI 代理也能用。
+
+文稿里有公式？导出前先[确认写法](/zh-hans/markdown-math-preview-mac/)。
 ---
 
 ## 为 Mac 而做
@@ -9676,6 +9908,7 @@ open notes.pdf
 - MarsDawn 做不到的事：[这份清单](/zh-hans/limits/)。
 - 放在 HackMD 的笔记：[从 HackMD 搬到 Mac](/zh-hans/from-hackmd/)。
 - Markdown 文件里的图表：[在 Mac 上预览 Mermaid](/zh-hans/mermaid-preview-mac/)。
+- 文件里有数学公式：[在 Mac 上看 Markdown 数学公式](/zh-hans/markdown-math-preview-mac/)。
 
 ---
 
@@ -9729,6 +9962,112 @@ Mermaid 画不出一张图时，预览会显示那张图的源代码，下方附
 - 导出：[打印与 PDF](/zh-hans/pdf/)；从脚本导出，请看[命令行工具](/zh-hans/cli/)。
 - 不确定怎么打开文件？请看[Mac 上怎么打开 md 文件](/zh-hans/view-markdown-on-mac/)。
 - 用流程图看懂旧代码：[叫代理写一份导览](/zh-hans/understand-legacy-codebase/)。
+
+## 在你的 Mac 上试试
+
+MarsDawn 可以免费下载。先免费试用 14 天，之后花 USD 4.99 解锁一次就好。没有订阅，也不需要账户。需要 macOS 26 以上。
+
+[立即下载试用](https://apps.apple.com/app/id6812925073)
+
+---
+
+## Markdown 数学公式
+
+Source: https://marsdawn.southern-light.dev/zh-hans/markdown-math-preview-mac/
+
+# 在 Mac 上看 Markdown 的数学公式。
+
+行内公式写成 `$…$`，独立一行的写成 `$$…$$`。MarsDawn 用 KaTeX 把它画出来。`\(…\)` 和 `\[…\]` 目前**不会**画成公式。
+
+## 这样写
+
+````markdown
+欧拉恒等式是 $e^{i\pi} + 1 = 0$。圆面积是 $A = \pi r^2$。
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
+$$
+
+$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
+
+$$
+\begin{aligned}
+(a+b)^2 &= a^2 + 2ab + b^2 \\
+(a-b)^2 &= a^2 - 2ab + b^2
+\end{aligned}
+$$
+
+$$
+|x| = \begin{cases} x & \text{if } x \ge 0 \\ -x & \text{if } x < 0 \end{cases}
+$$
+
+```math
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+```
+````
+
+![Mac 上的 MarsDawn，左边是用美元符号写公式的 Markdown 源代码，右边是画好的公式。](https://marsdawn.southern-light.dev/assets/screens/math-en-2360.png)
+
+- 行内：`$` 的内侧不要留空格，整个公式写在同一行。
+- 独立：`$$` 区块如果分成多行，前后都要空一行。
+- 标记为 `math` 的代码块也会画成独立公式。
+- 表格单元格和标题里也可以写。
+- 代码里的 `$` 不会被当成公式。要确保显示的是美元符号，写 `\$`。
+
+## 会画在哪里
+
+- **Mac 预览。** 打开文件，公式就在源代码旁边（⌘2）。
+- **快速查看。** 在访达中选中文件按空格键。
+- **App 导出的 PDF。** “文件 ▸ 导出为 PDF…”会把公式画进页面。
+- **命令行。** 免费的 `marsdawn export` 工具也会画，不需要 App：`marsdawn export notes.md`。需要 macOS 15 以上。
+- **iPhone 和 iPad。** 在 MarsDawn 里打开文件，读到的页面会画出公式。iPhone 和 iPad 版只能阅读，不能编辑。
+
+## 代理写了 `\(…\)` 或 `\[…\]` 的话
+
+有些代理会用这两种写法。MarsDawn 目前画不出来，画面上看到的是括号和原本的 TeX 命令：
+
+| 文件里写的 | 画面上看到的 |
+|---|---|
+| `\(a^2 + b^2\)` | `(a^2 + b^2)` |
+| `\[ \int_0^1 x \, dx \]` | `[ \int_0^1 x , dx ]` |
+
+支持这两种写法记录在 [mars-dawn-kit#309](https://github.com/redtear1115/mars-dawn-kit/issues/309)，目前在待办列表里，还没排时间。现在的办法是让代理改写。把这段贴给它：
+
+```
+把这份 Markdown 里的数学公式全部改成美元符号写法：
+- \(x\) 这种写法改成 $x$：$ 内侧不留空格，整个公式写在同一行。
+- \[x\] 这种写法改成独立区块：$$ 单独一行、公式、$$ 单独一行，区块前后各空一行。
+- 多行的 $$ 区块不要放在列表项或引用里。
+- 区块里不要有空行，任何一行都不要用“+ ”或“- ”开头，也不要有只写 = 的一行。
+- 表示金额的美元符号写成 \$。
+代码块和其他内容不要动。
+```
+
+## 写对了 `$` 却还是看到源代码
+
+- 多行 `$$` 区块的上一行或下一行紧挨着文字：空一行。
+- 区块里面有空行：删掉。
+- 多行区块放在列表项或引用里：移出来，或整个写成一行 `$$…$$`。
+- 区块里某一行用“+ ”或“- ”开头，或只有一个 `=`：把它接到上一行。
+- 行内 `$…$` 断成两行，或写成 `$ x $`：写在同一行，去掉内侧空格。
+- `\begin{align}` 外面没有 `$$`：包起来。
+
+## KaTeX 哪些可以用
+
+命令以 [KaTeX 支持列表](https://katex.org/docs/support_table)为准，但有几处不同：
+
+- 化学式的 `\ce`、`\pu` 需要另外的扩展，MarsDawn 没有内置。
+- 公式里的链接和图片命令（`\href`、`\url`、`\includegraphics`）是关闭的。
+- 用 `\gdef` 定义的宏不会带到下一个公式。
+
+打错的命令会用红字显示；KaTeX 看不懂整个公式时，会用红字显示源代码。超过约 256 KB 的 Markdown 文件，公式会保持源代码。
+
+## 接下来
+
+- 要给别人 PDF：[打印与 PDF](/zh-hans/pdf/)；用命令转换：[Markdown 转 PDF](/zh-hans/markdown-to-pdf/)。
+- 脚本或代理要用的选项：[命令行工具](/zh-hans/cli/)。
+- 还不知道怎么打开 `.md`：[Mac 上怎么打开 md 文件](/zh-hans/view-markdown-on-mac/)。
+- 其他功能：[功能一览](/zh-hans/features/)。
 
 ## 在你的 Mac 上试试
 
@@ -10032,6 +10371,7 @@ marsdawn export plan.md --theme classic --paper letter -o handout.pdf
 - 在 MarsDawn App 里，“文件 ▸ 打印…”会先预览同样的布局，再打印或存储：[打印与 PDF](/zh-hans/pdf/)。
 - 所有选项和它输出的 JSON：[命令行工具](/zh-hans/cli/)。
 - 让写程序的代理帮你做这件事：运行 `marsdawn skill --install` 来加上 [marsdawn 的代理技能](/zh-hans/cli/skill/)。
+- 公式只显示源代码？[Markdown 数学公式怎么写](/zh-hans/markdown-math-preview-mac/)。
 
 ---
 
@@ -10420,6 +10760,8 @@ marsdawn export notes.md -o notes.pdf --theme classic --paper a4
 - 超过 16 MiB 的文件不会导出：`export` 以代码 5 结束，不写出任何文件。
 
 `--breaks` 从 marsdawn 0.7.0 开始提供，`--layout` 和 `--toc-title` 从 0.7.1 开始，`handbook` 这个值从 0.7.2 开始，`handout` 从 0.7.3 开始。0.7.1 的旧值 `manual` 仍可使用。
+
+数学公式用 `$…$` 和 `$$…$$`，`\(…\)` 画不出来：[Markdown 数学公式](/zh-hans/markdown-math-preview-mac/)。
 
 ### marsdawn theme
 
@@ -13378,6 +13720,8 @@ KaTeX の構文で書いた数式は、プレビューとクイックルック�
 
 [AI の出力を人が確認する理由](/ja/reviewing-ai-output/)
 
+[Markdown の数式：描画できる書き方とできない書き方](/ja/markdown-math-preview-mac/)
+
 ## テーマ、PDF、プリント
 
 ### 4つのテーマ、ライトとダーク
@@ -13640,6 +13984,8 @@ MarsDawn なら、Markdown をプリントしたり PDF として保存したり
 iPhone と iPad では、バージョン 1.0.2 以降で Markdown 書類をプリントできます。
 
 無料の[marsdawn コマンドラインツール](/ja/cli/)は同じ書き出しエンジンを使い、スクリプトや AI エージェントも同じ PDF です。
+
+書類に数式がある？書き出す前に[書き方を確認](/ja/markdown-math-preview-mac/)してください。
 ---
 
 ## Mac アプリ
@@ -13965,6 +14311,7 @@ open notes.pdf
 - MarsDawn ができないこと：[一覧はこちら](/ja/limits/)。
 - HackMD に保存しているノート：[HackMD から Mac へ](/ja/from-hackmd/)。
 - Markdown ファイルの中の図：[Mac で Mermaid をプレビューする](/ja/mermaid-preview-mac/)。
+- ファイルに数式がある場合：[Mac で Markdown の数式を見る](/ja/markdown-math-preview-mac/)。
 
 ---
 
@@ -14018,6 +14365,112 @@ Mermaid が図を描画できないとき、プレビューにはその図のソ
 - 書き出す：[プリントと PDF](/ja/pdf/)。スクリプトから書き出すなら[コマンドライン](/ja/cli/)。
 - ファイルの開き方がわからない？[Mac で .md ファイルを開く方法](/ja/view-markdown-on-mac/)をご覧ください。
 - 古いコードを読む助けになるフローチャート：[エージェントにコードの地図を作らせる](/ja/understand-legacy-codebase/)。
+
+## Mac で試す
+
+MarsDawn は無料でダウンロードできます。14 日間すべての機能を試したあと、USD 4.99 の一度きりの購入でロックを解除できます。サブスクリプションもアカウントもありません。macOS 26 以降が必要です。
+
+[今すぐダウンロードして試す](https://apps.apple.com/app/id6812925073)
+
+---
+
+## Mac で Markdown の数式
+
+Source: https://marsdawn.southern-light.dev/ja/markdown-math-preview-mac/
+
+# Markdown の数式を、Mac で描画。
+
+インラインの数式は `$…$`、独立した行に置くディスプレイ数式は `$$…$$` で書きます。MarsDawn はそれを KaTeX で描画します。`\(…\)` と `\[…\]` は数式として**描画されません**。
+
+## 書き方
+
+````markdown
+オイラーの等式は $e^{i\pi} + 1 = 0$ です。円の面積は $A = \pi r^2$ です。
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
+$$
+
+$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
+
+$$
+\begin{aligned}
+(a+b)^2 &= a^2 + 2ab + b^2 \\
+(a-b)^2 &= a^2 - 2ab + b^2
+\end{aligned}
+$$
+
+$$
+|x| = \begin{cases} x & \text{if } x \ge 0 \\ -x & \text{if } x < 0 \end{cases}
+$$
+
+```math
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+```
+````
+
+![Mac の MarsDawn。左にドル記号で数式を書いた Markdown のソース、右に描画された数式。](https://marsdawn.southern-light.dev/assets/screens/math-en-2360.png)
+
+- インライン：`$` のすぐ内側に空白を入れず、式全体を 1 行に書きます。
+- ディスプレイ：複数行にわたる `$$` ブロックは、前後に空行が必要です。
+- `math` を指定したコードブロックも、ディスプレイ数式として描画されます。
+- 表のセルや見出しの中でも数式を使えます。
+- コード内の `$` は数式になりません。確実にドル記号として表示したいときは `\$` と書きます。
+
+## 描画される場所
+
+- **Mac のプレビュー。** ファイルを開くと、数式がソースの隣に表示されます（⌘2）。
+- **クイックルック。** Finder でファイルを選んでスペースキーを押します。
+- **アプリから書き出す PDF。** 「ファイル ▸ PDF として書き出す…」で、数式がページに描き込まれます。
+- **コマンドライン。** 無料の `marsdawn export` ツールでも描画でき、アプリは不要です：`marsdawn export notes.md`。macOS 15 以降が必要です。
+- **iPhone と iPad。** MarsDawn でファイルを開くと、表示されるページに数式が描画されます。iPhone と iPad の MarsDawn は閲覧専用で、編集はできません。
+
+## エージェントが `\(…\)` や `\[…\]` で書いてきたら
+
+この書き方を使うエージェントもあります。MarsDawn はこの 2 つを描画しないため、かっこと TeX のコマンドがそのまま見えます。
+
+| ファイル内の記述 | 画面の表示 |
+|---|---|
+| `\(a^2 + b^2\)` | `(a^2 + b^2)` |
+| `\[ \int_0^1 x \, dx \]` | `[ \int_0^1 x , dx ]` |
+
+この 2 つの書き方への対応は [mars-dawn-kit#309](https://github.com/redtear1115/mars-dawn-kit/issues/309) で管理しています。現在はバックログにあり、時期は未定です。今のところは、エージェントに書き直してもらってください。次の文を貼り付けます。
+
+```
+この Markdown ファイルの数式を、すべてドル記号を使う書き方に直してください。
+- \(x\) は $x$ にする。ドル記号のすぐ内側に空白を入れず、1 行に書く。
+- \[x\] はディスプレイ数式のブロックにする。$$ だけの行、数式、$$ だけの行の順に書き、ブロックの前後に空行を 1 つずつ入れる。
+- 複数行の $$ ブロックを、リスト項目や引用の中に置かない。
+- ブロック内に空行を入れない。どの行も「+ 」や「- 」で始めない。= だけの行を作らない。
+- 金額を表すドル記号は \$ と書く。
+コードブロックなど、ほかの部分は変更しないでください。
+```
+
+## `$` で書いたのにソースのままのとき
+
+- 複数行の `$$` ブロックのすぐ上か下に本文がある：空行を入れます。
+- ブロックの中に空行がある：削除します。
+- 複数行のブロックがリスト項目や引用の中にある：外に出すか、`$$…$$` を 1 行で書きます。
+- ブロック内に「+ 」や「- 」で始まる行や、`=` だけの行がある：前の行につなげます。
+- インラインの `$…$` が 2 行に分かれている、または `$ x $` と書いている：1 行にまとめ、内側の空白を取ります。
+- `\begin{align}` が `$$` で囲まれていない：`$$` で囲みます。
+
+## 使える KaTeX の範囲
+
+基本は [KaTeX の対応表](https://katex.org/docs/support_table)のとおりですが、次の点が異なります。
+
+- 化学式の `\ce`、`\pu` には拡張機能が必要で、MarsDawn には含まれていません。
+- 数式内のリンクや画像のコマンド（`\href`、`\url`、`\includegraphics`）は無効です。
+- `\gdef` で定義したマクロは、次の数式には引き継がれません。
+
+つづりを間違えたコマンドは赤字で表示され、KaTeX が数式を解析できないときは、そのソースが赤字で表示されます。約 256 KB を超える Markdown ファイルでは、数式はソースのままになります。
+
+## 次に
+
+- PDF を人に渡す：[プリントと PDF](/ja/pdf/)。コマンドで変換するなら [Markdown から PDF へ](/ja/markdown-to-pdf/)。
+- スクリプトやエージェント向けのオプション：[コマンドライン](/ja/cli/)。
+- ファイルの開き方がわからない？[Mac で .md ファイルを開く方法](/ja/view-markdown-on-mac/)をご覧ください。
+- MarsDawn のそのほかの機能：[機能一覧](/ja/features/)。
 
 ## Mac で試す
 
@@ -14321,6 +14774,7 @@ marsdawn export plan.md --theme classic --paper letter -o handout.pdf
 - MarsDawn アプリでは、「ファイル ▸ プリント…」で同じレイアウトをプレビューしてから、プリントまたは保存できます：[プリントと PDF](/ja/pdf/)。
 - すべてのオプションと出力される JSON：[コマンドライン](/ja/cli/)。
 - コーディングエージェントにこれをやらせるには、`marsdawn skill --install` を実行して[marsdawn のエージェントスキル](/ja/cli/skill/)を追加してください。
+- 数式がソースのまま表示される？[Markdown で数式を書く方法](/ja/markdown-math-preview-mac/)。
 
 ---
 
@@ -14709,6 +15163,8 @@ marsdawn export notes.md -o notes.pdf --theme classic --paper a4
 - 16 MiB を超えるファイルは書き出しません。`export` はコード 5 で終了し、何も書き出しません。
 
 `--breaks` は marsdawn 0.7.0 で、`--layout` と `--toc-title` は 0.7.1 で、`handbook` という名前は 0.7.2 で、`handout` は 0.7.3 で追加されました。0.7.1 の名前 `manual` も使えます。
+
+数式は `$…$` と `$$…$$` で書きます。`\(…\)` は描画されません：[Markdown の数式](/ja/markdown-math-preview-mac/)。
 
 ### marsdawn theme
 
@@ -17666,6 +18122,8 @@ In KaTeX-Syntax geschriebene Formeln werden in der Vorschau und in der Übersich
 
 [Warum KI-Ergebnisse weiterhin einen menschlichen Leser brauchen](/de/reviewing-ai-output/)
 
+[Markdown-Formeln: was gezeichnet wird und was nicht](/de/markdown-math-preview-mac/)
+
 ## Themes, PDF und Druck
 
 ### Vier Themes, hell und dunkel
@@ -17928,6 +18386,8 @@ Jedes Layout lässt sich drucken oder als PDF sichern.
 Auf iPhone und iPad kannst du ab Version 1.0.2 ein Markdown-Dokument drucken.
 
 Das kostenlose [Befehlszeilenprogramm marsdawn](/de/cli/) verwendet denselben Exporter, sodass Skripte und KI-Agenten dasselbe PDF erhalten.
+
+Formeln in deiner Datei? [Prüf die Schreibweise](/de/markdown-math-preview-mac/), bevor du exportierst.
 ---
 
 ## Eine Mac-App
@@ -18254,6 +18714,7 @@ Ja, dafür ist MarsDawn gebaut. Öffne die Datei und lies die gerenderte Seite n
 - Markdown stattdessen in VS Code, im Browser oder in Claude Desktop lesen: [der Vergleich](/de/vs/markdown-preview-tools/).
 - Notizen, die auf HackMD liegen: [Von HackMD auf den Mac](/de/from-hackmd/).
 - Diagramme in einer Markdown-Datei: [Mermaid-Vorschau auf dem Mac](/de/mermaid-preview-mac/).
+- Formeln in der Datei? [Markdown-Formeln auf dem Mac](/de/markdown-math-preview-mac/).
 
 ---
 
@@ -18307,6 +18768,112 @@ Wenn Mermaid ein Diagramm nicht zeichnen kann, zeigt die Vorschau den Quelltext 
 - Exportiere es: [Drucken und PDF](/de/pdf/), oder aus einem Skript, [Befehlszeile](/de/cli/).
 - Unsicher, wie du die Datei öffnest? [So öffnest du .md-Dateien auf dem Mac](/de/view-markdown-on-mac/).
 - Ein Flussdiagramm, das beim Lesen von altem Code hilft: [Lass deinen Agenten die Codebasis kartieren](/de/understand-legacy-codebase/).
+
+## Probiere es auf deinem Mac aus
+
+MarsDawn ist kostenlos erhältlich. Teste alles 14 Tage lang und schalte es dann einmalig für 4,99 USD frei. Kein Abo, kein Konto. Es braucht macOS 26 oder neuer.
+
+[Jetzt laden und testen](https://apps.apple.com/app/id6812925073)
+
+---
+
+## Markdown-Formeln auf dem Mac
+
+Source: https://marsdawn.southern-light.dev/de/markdown-math-preview-mac/
+
+# Markdown-Formeln, auf deinem Mac gezeichnet.
+
+Formeln im Fließtext schreibst du als `$…$`, abgesetzte Formeln als `$$…$$`. MarsDawn zeichnet sie mit KaTeX. `\(…\)` und `\[…\]` werden **nicht** als Formeln gezeichnet.
+
+## So schreibst du sie
+
+````markdown
+Die eulersche Identität lautet $e^{i\pi} + 1 = 0$. Die Fläche eines Kreises ist $A = \pi r^2$.
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
+$$
+
+$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
+
+$$
+\begin{aligned}
+(a+b)^2 &= a^2 + 2ab + b^2 \\
+(a-b)^2 &= a^2 - 2ab + b^2
+\end{aligned}
+$$
+
+$$
+|x| = \begin{cases} x & \text{if } x \ge 0 \\ -x & \text{if } x < 0 \end{cases}
+$$
+
+```math
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+```
+````
+
+![MarsDawn auf einem Mac, links Markdown-Quelltext mit Formeln in Dollarzeichen, rechts die gezeichneten Formeln.](https://marsdawn.southern-light.dev/assets/screens/math-en-2360.png)
+
+- Im Fließtext: kein Leerzeichen direkt innerhalb der `$`-Zeichen, und der ganze Ausdruck steht in einer Zeile.
+- Abgesetzt: Ein `$$`-Block über mehrere Zeilen braucht davor und danach eine Leerzeile.
+- Auch ein Codeblock mit der Kennzeichnung `math` wird als abgesetzte Formel gezeichnet.
+- Formeln funktionieren auch in Tabellenzellen und Überschriften.
+- Ein `$` in Code bleibt unangetastet. Für ein sicheres Dollarzeichen schreibst du `\$`.
+
+## Wo die Formeln gezeichnet werden
+
+- **In der Mac-Vorschau.** Öffne die Datei, und die Formeln stehen neben dem Quelltext (⌘2).
+- **In der Übersicht.** Wähle die Datei im Finder aus und drücke die Leertaste.
+- **Im PDF aus der App.** „Ablage ▸ Als PDF exportieren …“ zeichnet die Formeln in die Seite.
+- **Von der Befehlszeile.** Auch das kostenlose Werkzeug `marsdawn export` zeichnet sie und braucht die App nicht: `marsdawn export notes.md`. Es braucht macOS 15 oder neuer.
+- **Auf iPhone und iPad.** Öffne die Datei in MarsDawn, und auf der Seite, die du liest, sind die Formeln gezeichnet. Dort liest MarsDawn Dateien nur, bearbeiten kannst du sie nicht.
+
+## Wenn dein Agent `\(…\)` oder `\[…\]` geschrieben hat
+
+Manche Agenten schreiben Formeln so. MarsDawn zeichnet diese beiden Formen nicht, du siehst also Klammern und rohes TeX:
+
+| In der Datei | Auf dem Bildschirm |
+|---|---|
+| `\(a^2 + b^2\)` | `(a^2 + b^2)` |
+| `\[ \int_0^1 x \, dx \]` | `[ \int_0^1 x , dx ]` |
+
+Die Unterstützung für diese beiden Formen wird in [mars-dawn-kit#309](https://github.com/redtear1115/mars-dawn-kit/issues/309) verfolgt. Sie steht im Backlog, ohne Termin. Lass deinen Agenten die Formeln vorerst umschreiben. Füge das ein:
+
+```
+Schreib alle Formeln in dieser Markdown-Datei auf Dollarzeichen um:
+- Aus \(x\) wird $x$, ohne Leerzeichen direkt innerhalb der Dollarzeichen, in einer Zeile.
+- Aus \[x\] wird ein abgesetzter Block: $$ in einer eigenen Zeile, die Formel, $$ in einer eigenen Zeile, mit einer Leerzeile vor und nach dem Block.
+- Setz keinen mehrzeiligen $$-Block in einen Listenpunkt oder ein Zitat.
+- Im Block keine Leerzeilen, keine Zeile mit „+“ oder „-“ und folgendem Leerzeichen beginnen und kein = allein in eine Zeile setzen.
+- Ein Dollarzeichen, das Geld meint, schreibst du als \$.
+Codeblöcke und alles andere bleiben unverändert.
+```
+
+## `$` verwendet und trotzdem nur Quelltext?
+
+- Direkt über oder unter einem mehrzeiligen `$$`-Block steht Text: Füge eine Leerzeile ein.
+- Im Block ist eine Leerzeile: Entferne sie.
+- Ein mehrzeiliger Block steht in einem Listenpunkt oder Zitat: Zieh ihn heraus oder schreib ihn als einzeiliges `$$…$$`.
+- Eine Zeile im Block beginnt mit „+“ oder „-“ und folgendem Leerzeichen oder besteht nur aus `=`: Häng sie an die Zeile darüber.
+- Ein `$…$` im Fließtext ist auf zwei Zeilen verteilt oder als `$ x $` geschrieben: Schreib es in eine Zeile und lösch die inneren Leerzeichen.
+- Um `\begin{align}` fehlt das `$$`: Setz es drumherum.
+
+## Was KaTeX hier kann
+
+Maßgeblich ist die [Funktionstabelle von KaTeX](https://katex.org/docs/support_table), mit diesen Unterschieden:
+
+- Die Chemiebefehle `\ce` und `\pu` brauchen eine Erweiterung, die MarsDawn nicht mitbringt.
+- Link- und Bildbefehle in einer Formel (`\href`, `\url`, `\includegraphics`) sind abgeschaltet.
+- Ein mit `\gdef` definiertes Makro gilt nicht mehr in der nächsten Formel.
+
+Ein falsch geschriebener Befehl erscheint in Rot, und wenn KaTeX eine Formel nicht lesen kann, siehst du ihren Quelltext in Rot. In einer Markdown-Datei über etwa 256 KB bleiben Formeln Quelltext.
+
+## Weiter
+
+- Du willst jemandem ein PDF geben: [Drucken und PDF](/de/pdf/), oder per Befehl [Markdown in PDF](/de/markdown-to-pdf/).
+- Optionen für Skripte und Agenten: [Befehlszeile](/de/cli/).
+- Unsicher, wie du die Datei öffnest? [So öffnest du .md-Dateien auf dem Mac](/de/view-markdown-on-mac/).
+- Alles andere, was MarsDawn kann: [Funktionen](/de/features/).
 
 ## Probiere es auf deinem Mac aus
 
@@ -18612,6 +19179,7 @@ marsdawn export plan.md --theme classic --paper letter -o handout.pdf
 - Damit ein Coding-Agent das für dich erledigt, führe `marsdawn skill --install` aus, um [den marsdawn-Agent-Skill](/de/cli/skill/) hinzuzufügen.
 - Alle vier Vorschauthemen und wohin sich der PDF-Export entwickelt: [Vorschauthemen und PDF-Export](/de/themes/).
 - Das PDF an jemanden weitergeben, der kein Markdown nutzt: [ein PDF teilen](/de/sharing-exported-pdfs/).
+- Formeln erscheinen als Quelltext? [So schreibst du Formeln in Markdown](/de/markdown-math-preview-mac/).
 
 ---
 
@@ -19001,6 +19569,8 @@ marsdawn export notes.md -o notes.pdf --theme classic --paper a4
 - Eine Datei über 16 MiB wird nicht exportiert: `export` endet mit Code 5 und schreibt nichts.
 
 `--breaks` kam mit marsdawn 0.7.0 hinzu, `--layout` und `--toc-title` mit 0.7.1, der Wert `handbook` mit 0.7.2, der Wert `handout` mit 0.7.3. Der alte Wert aus 0.7.1, `manual`, funktioniert weiterhin.
+
+Formeln stehen in `$…$` und `$$…$$`; `\(…\)` wird nicht gezeichnet: [Markdown-Formeln](/de/markdown-math-preview-mac/).
 
 ### marsdawn theme
 
@@ -21895,6 +22465,8 @@ Les formules écrites en syntaxe KaTeX sont dessinées dans l’aperçu et dans 
 
 [Pourquoi ce que produit l’IA a encore besoin d’un lecteur humain](/fr/reviewing-ai-output/)
 
+[Formules Markdown : ce qui est dessiné et ce qui ne l’est pas](/fr/markdown-math-preview-mac/)
+
 ## Thèmes, PDF et impression
 
 ### Quatre thèmes, clairs et sombres
@@ -22157,6 +22729,8 @@ Chaque disposition peut être imprimée ou enregistrée en PDF.
 Sur iPhone et iPad, vous pouvez imprimer un document Markdown à partir de la version 1.0.2.
 
 L’[outil en ligne de commande marsdawn](/fr/cli/), gratuit, utilise le même moteur d’export : scripts et agents IA obtiennent le même PDF.
+
+Des formules dans votre fichier ? [Vérifiez leur écriture](/fr/markdown-math-preview-mac/) avant d’exporter.
 ---
 
 ## Une app Mac
@@ -22483,6 +23057,7 @@ Oui, c’est pour cela que MarsDawn est conçu. Ouvrez le fichier et lisez la pa
 - Lire du Markdown plutôt dans VS Code, un navigateur ou Claude Desktop : [la comparaison](/fr/vs/markdown-preview-tools/).
 - Les notes que vous gardez sur HackMD : [Passer de HackMD à votre Mac](/fr/from-hackmd/).
 - Les diagrammes dans un fichier Markdown : [Aperçu Mermaid sur Mac](/fr/mermaid-preview-mac/).
+- Le fichier contient des formules ? [Formules Markdown sur Mac](/fr/markdown-math-preview-mac/).
 
 ---
 
@@ -22536,6 +23111,112 @@ Si Mermaid ne peut pas dessiner un diagramme, l’aperçu affiche la source du d
 - Exportez-le : [Imprimer et PDF](/fr/pdf/), ou depuis un script, [Ligne de commande](/fr/cli/).
 - Vous ne savez pas comment ouvrir le fichier ? [Ouvrir un fichier .md sur Mac](/fr/view-markdown-on-mac/).
 - Un organigramme qui aide à lire du vieux code : [faites cartographier la base de code par votre agent](/fr/understand-legacy-codebase/).
+
+## Essayez-le sur votre Mac
+
+MarsDawn se télécharge gratuitement. Essayez tout pendant 14 jours, puis déverrouillez-le une fois pour 4,99 USD. Sans abonnement, sans compte. macOS 26 ou version ultérieure est requis.
+
+[Télécharger et essayer](https://apps.apple.com/app/id6812925073)
+
+---
+
+## Formules Markdown sur Mac
+
+Source: https://marsdawn.southern-light.dev/fr/markdown-math-preview-mac/
+
+# Les formules Markdown, dessinées sur votre Mac.
+
+Écrivez les formules en ligne avec `$…$` et les formules en bloc avec `$$…$$`. MarsDawn les dessine avec KaTeX. `\(…\)` et `\[…\]` ne sont **pas** dessinés comme des formules.
+
+## Écrivez-les ainsi
+
+````markdown
+L’identité d’Euler s’écrit $e^{i\pi} + 1 = 0$. L’aire d’un disque est $A = \pi r^2$.
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
+$$
+
+$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
+
+$$
+\begin{aligned}
+(a+b)^2 &= a^2 + 2ab + b^2 \\
+(a-b)^2 &= a^2 - 2ab + b^2
+\end{aligned}
+$$
+
+$$
+|x| = \begin{cases} x & \text{if } x \ge 0 \\ -x & \text{if } x < 0 \end{cases}
+$$
+
+```math
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+```
+````
+
+![MarsDawn sur un Mac, à gauche la source Markdown avec des formules entre signes dollar, à droite les formules dessinées.](https://marsdawn.southern-light.dev/assets/screens/math-en-2360.png)
+
+- En ligne : pas d’espace juste à l’intérieur des signes `$`, et toute l’expression sur une seule ligne.
+- En bloc : un bloc `$$` de plusieurs lignes a besoin d’une ligne vide avant et après.
+- Un bloc de code marqué `math` est lui aussi dessiné comme une formule en bloc.
+- Les formules fonctionnent dans les cellules de tableau et les titres.
+- Un `$` dans du code reste tel quel. Pour être sûr d’obtenir un signe dollar, écrivez `\$`.
+
+## Où elles sont dessinées
+
+- **Dans l’aperçu sur Mac.** Ouvrez le fichier et les formules apparaissent à côté de la source (⌘2).
+- **Dans Coup d’œil.** Sélectionnez le fichier dans le Finder et appuyez sur la barre d’espace.
+- **Dans le PDF de l’app.** « Fichier ▸ Exporter au format PDF… » dessine les formules dans la page.
+- **En ligne de commande.** L’outil gratuit `marsdawn export` les dessine aussi, sans avoir besoin de l’app : `marsdawn export notes.md`. Il nécessite macOS 15 ou version ultérieure.
+- **Sur iPhone et iPad.** Ouvrez le fichier dans MarsDawn : sur la page que vous lisez, les formules sont dessinées. Sur ces appareils, MarsDawn lit les fichiers sans les modifier.
+
+## Si votre agent a écrit `\(…\)` ou `\[…\]`
+
+Certains agents écrivent les formules ainsi. MarsDawn ne dessine pas ces deux formes : vous voyez donc des parenthèses ou des crochets, et du TeX brut.
+
+| Dans le fichier | À l’écran |
+|---|---|
+| `\(a^2 + b^2\)` | `(a^2 + b^2)` |
+| `\[ \int_0^1 x \, dx \]` | `[ \int_0^1 x , dx ]` |
+
+La prise en charge de ces deux formes est suivie dans [mars-dawn-kit#309](https://github.com/redtear1115/mars-dawn-kit/issues/309). Elle est dans le backlog, sans date. En attendant, faites réécrire les formules par votre agent. Collez ceci :
+
+```
+Réécris toutes les formules de ce fichier Markdown avec des signes dollar :
+- \(x\) devient $x$, sans espace juste à l’intérieur des signes dollar, sur une seule ligne.
+- \[x\] devient un bloc : $$ seul sur sa ligne, la formule, $$ seul sur sa ligne, avec une ligne vide avant et après le bloc.
+- Ne place pas de bloc $$ de plusieurs lignes dans un élément de liste ou une citation.
+- Dans un bloc : aucune ligne vide, aucune ligne commençant par « + » ou « - » suivi d’une espace, et pas de = seul sur une ligne.
+- Un signe dollar qui désigne de l’argent s’écrit \$.
+Ne change rien aux blocs de code ni au reste.
+```
+
+## Vous avez utilisé `$` et vous voyez toujours la source ?
+
+- Du texte touche le dessus ou le dessous d’un bloc `$$` de plusieurs lignes : ajoutez une ligne vide.
+- Le bloc contient une ligne vide : supprimez-la.
+- Un bloc de plusieurs lignes se trouve dans un élément de liste ou une citation : sortez-le, ou écrivez-le en un `$$…$$` d’une seule ligne.
+- Une ligne du bloc commence par « + » ou « - » suivi d’une espace, ou se réduit à `=` : rattachez-la à la ligne du dessus.
+- Un `$…$` en ligne est coupé sur deux lignes, ou écrit `$ x $` : gardez-le sur une ligne et retirez les espaces intérieures.
+- `\begin{align}` n’est pas entouré de `$$` : ajoutez-les.
+
+## Ce que KaTeX sait faire ici
+
+La référence est le [tableau des fonctions de KaTeX](https://katex.org/docs/support_table), avec ces différences :
+
+- Les commandes de chimie `\ce` et `\pu` demandent une extension que MarsDawn n’inclut pas.
+- Les commandes de lien et d’image dans une formule (`\href`, `\url`, `\includegraphics`) sont désactivées.
+- Une macro définie avec `\gdef` n’est pas conservée pour la formule suivante.
+
+Une commande mal orthographiée s’affiche en rouge, et quand KaTeX ne peut pas analyser une formule, vous voyez sa source en rouge. Dans un fichier Markdown de plus de 256 Ko environ, les formules restent à l’état de source.
+
+## Pour aller plus loin
+
+- Vous remettez un PDF à quelqu’un : [Imprimer et PDF](/fr/pdf/), ou depuis une commande, [Markdown en PDF](/fr/markdown-to-pdf/).
+- Les options pour les scripts et les agents : [Ligne de commande](/fr/cli/).
+- Vous ne savez pas comment ouvrir le fichier ? [Ouvrir un fichier .md sur Mac](/fr/view-markdown-on-mac/).
+- Tout ce que MarsDawn fait d’autre : [Fonctionnalités](/fr/features/).
 
 ## Essayez-le sur votre Mac
 
@@ -22841,6 +23522,7 @@ marsdawn export plan.md --theme classic --paper letter -o handout.pdf
 - Pour qu’un agent de code le fasse à votre place, exécutez `marsdawn skill --install` pour ajouter [la skill d’agent marsdawn](/fr/cli/skill/).
 - Les quatre thèmes d’aperçu, et la direction que prend l’export PDF : [thèmes d’aperçu et export PDF](/fr/themes/).
 - Remettre le PDF à quelqu’un qui n’utilise pas Markdown : [partager un PDF](/fr/sharing-exported-pdfs/).
+- Les formules s’affichent en source ? [Écrire des formules en Markdown](/fr/markdown-math-preview-mac/).
 
 ---
 
@@ -23230,6 +23912,8 @@ marsdawn export notes.md -o notes.pdf --theme classic --paper a4
 - Un fichier de plus de 16 Mio n’est pas exporté : `export` se termine avec le code 5 et n’écrit rien.
 
 `--breaks` est arrivé avec marsdawn 0.7.0, `--layout` et `--toc-title` avec la 0.7.1, la valeur `handbook` avec la 0.7.2, et la valeur `handout` avec la 0.7.3. L’ancienne valeur de la 0.7.1, `manual`, fonctionne toujours.
+
+Les formules s’écrivent avec `$…$` et `$$…$$` ; `\(…\)` n’est pas dessiné : [Formules en Markdown](/fr/markdown-math-preview-mac/).
 
 ### marsdawn theme
 
@@ -26124,6 +26808,8 @@ Las fórmulas escritas en sintaxis KaTeX se dibujan en la vista previa y en Vist
 
 [Por qué lo que produce la IA todavía necesita un lector humano](/es/reviewing-ai-output/)
 
+[Fórmulas en Markdown: qué se dibuja y qué no](/es/markdown-math-preview-mac/)
+
 ## Temas, PDF e impresión
 
 ### Cuatro temas, claros y oscuros
@@ -26386,6 +27072,8 @@ Todas las disposiciones se pueden imprimir o guardar como PDF.
 En iPhone y iPad, desde la versión 1.0.2 se puede imprimir un documento Markdown.
 
 La [herramienta de línea de comandos marsdawn](/es/cli/), gratuita, usa el mismo exportador, así que scripts y agentes de IA obtienen el mismo PDF.
+
+¿Tu archivo tiene fórmulas? [Revisa cómo están escritas](/es/markdown-math-preview-mac/) antes de exportar.
 ---
 
 ## Una app para Mac
@@ -26712,6 +27400,7 @@ Sí, para eso está hecho MarsDawn. Abre el archivo y lee la página renderizada
 - Leer Markdown en VS Code, un navegador o Claude Desktop: [cómo se comparan](/es/vs/markdown-preview-tools/).
 - Notas que guardas en HackMD: [Pasar de HackMD a tu Mac](/es/from-hackmd/).
 - Diagramas en un archivo Markdown: [Vista previa de Mermaid en Mac](/es/mermaid-preview-mac/).
+- ¿El archivo tiene fórmulas? [Fórmulas de Markdown en Mac](/es/markdown-math-preview-mac/).
 
 ---
 
@@ -26765,6 +27454,112 @@ Si Mermaid no puede dibujar un diagrama, la vista previa muestra el código del 
 - Expórtalo: [Imprimir y PDF](/es/pdf/), o desde un script, [Línea de comandos](/es/cli/).
 - ¿No sabes cómo abrir el archivo? [Cómo abrir archivos .md en Mac](/es/view-markdown-on-mac/).
 - Un diagrama de flujo que ayuda a leer código antiguo: [haz que tu agente trace el mapa del código](/es/understand-legacy-codebase/).
+
+## Pruébalo en tu Mac
+
+MarsDawn se descarga gratis. Prueba todo durante 14 días y desbloquéalo una sola vez por 4,99 USD. Sin suscripción y sin cuenta. Requiere macOS 26 o posterior.
+
+[Descárgala y pruébala](https://apps.apple.com/app/id6812925073)
+
+---
+
+## Fórmulas de Markdown en Mac
+
+Source: https://marsdawn.southern-light.dev/es/markdown-math-preview-mac/
+
+# Fórmulas de Markdown, dibujadas en tu Mac.
+
+Escribe las fórmulas en línea como `$…$` y las fórmulas en bloque como `$$…$$`. MarsDawn las dibuja con KaTeX. `\(…\)` y `\[…\]` **no** se dibujan como fórmulas.
+
+## Escríbelas así
+
+````markdown
+La identidad de Euler es $e^{i\pi} + 1 = 0$. El área de un círculo es $A = \pi r^2$.
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
+$$
+
+$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
+
+$$
+\begin{aligned}
+(a+b)^2 &= a^2 + 2ab + b^2 \\
+(a-b)^2 &= a^2 - 2ab + b^2
+\end{aligned}
+$$
+
+$$
+|x| = \begin{cases} x & \text{if } x \ge 0 \\ -x & \text{if } x < 0 \end{cases}
+$$
+
+```math
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+```
+````
+
+![MarsDawn en un Mac, a la izquierda el código Markdown con fórmulas entre signos de dólar y a la derecha las fórmulas dibujadas.](https://marsdawn.southern-light.dev/assets/screens/math-en-2360.png)
+
+- En línea: sin espacio justo por dentro de los signos `$`, y toda la expresión en una sola línea.
+- En bloque: un bloque `$$` de varias líneas necesita una línea en blanco antes y otra después.
+- Un bloque de código marcado como `math` también se dibuja como fórmula en bloque.
+- Las fórmulas funcionan en celdas de tabla y en encabezados.
+- Un `$` dentro de código se deja tal cual. Para asegurarte de que salga un signo de dólar, escribe `\$`.
+
+## Dónde se dibujan
+
+- **En la vista previa del Mac.** Abre el archivo y las fórmulas aparecen junto al código fuente (⌘2).
+- **En Vista Rápida.** Selecciona el archivo en el Finder y pulsa la barra espaciadora.
+- **En el PDF de la app.** «Archivo ▸ Exportar como PDF…» dibuja las fórmulas en la página.
+- **Desde la línea de comandos.** La herramienta gratuita `marsdawn export` también las dibuja y no necesita la app: `marsdawn export notes.md`. Requiere macOS 15 o posterior.
+- **En iPhone y iPad.** Abre el archivo en MarsDawn y verás las fórmulas dibujadas en la página que lees. Allí MarsDawn lee archivos, pero no los edita.
+
+## Si tu agente escribió `\(…\)` o `\[…\]`
+
+Algunos agentes escriben así las fórmulas. MarsDawn no dibuja estas dos formas, así que ves paréntesis o corchetes y TeX sin procesar:
+
+| En el archivo | En pantalla |
+|---|---|
+| `\(a^2 + b^2\)` | `(a^2 + b^2)` |
+| `\[ \int_0^1 x \, dx \]` | `[ \int_0^1 x , dx ]` |
+
+La compatibilidad con estas dos formas se sigue en [mars-dawn-kit#309](https://github.com/redtear1115/mars-dawn-kit/issues/309). Está en el backlog, sin fecha. Por ahora, pide a tu agente que las reescriba. Pega esto:
+
+```
+Reescribe todas las fórmulas de este archivo Markdown con signos de dólar:
+- \(x\) pasa a ser $x$, sin espacio justo por dentro de los signos de dólar y en una sola línea.
+- \[x\] pasa a ser un bloque: $$ solo en una línea, la fórmula, $$ solo en una línea, con una línea en blanco antes y después del bloque.
+- No metas un bloque $$ de varias líneas dentro de un elemento de lista ni de una cita.
+- Dentro de un bloque no dejes líneas en blanco, no empieces ninguna línea con «+» o «-» seguido de un espacio y no pongas = solo en una línea.
+- Un signo de dólar que signifique dinero se escribe \$.
+No cambies los bloques de código ni nada más.
+```
+
+## ¿Usaste `$` y sigues viendo el código?
+
+- Hay texto pegado justo encima o debajo de un bloque `$$` de varias líneas: añade una línea en blanco.
+- Hay una línea en blanco dentro del bloque: quítala.
+- Un bloque de varias líneas está dentro de un elemento de lista o de una cita: sácalo, o escríbelo como `$$…$$` en una sola línea.
+- Una línea del bloque empieza con «+» o «-» seguido de un espacio, o es solo `=`: únela a la línea de arriba.
+- Un `$…$` en línea está partido en dos líneas o escrito como `$ x $`: déjalo en una línea y quita los espacios interiores.
+- `\begin{align}` no tiene `$$` alrededor: envuélvelo.
+
+## Lo que KaTeX puede hacer aquí
+
+La referencia es la [tabla de funciones de KaTeX](https://katex.org/docs/support_table), con estas diferencias:
+
+- Los comandos de química `\ce` y `\pu` necesitan una extensión que MarsDawn no incluye.
+- Los comandos de enlace e imagen dentro de una fórmula (`\href`, `\url`, `\includegraphics`) están desactivados.
+- Una macro definida con `\gdef` no pasa a la fórmula siguiente.
+
+Un comando mal escrito aparece en rojo, y cuando KaTeX no puede interpretar una fórmula, ves su código en rojo. En un archivo Markdown de más de unos 256 KB, las fórmulas se quedan como código.
+
+## Siguiente
+
+- Si vas a entregar un PDF: [Imprimir y PDF](/es/pdf/), o desde un comando, [Markdown a PDF](/es/markdown-to-pdf/).
+- Opciones para scripts y agentes: [Línea de comandos](/es/cli/).
+- ¿No sabes cómo abrir el archivo? [Cómo abrir archivos .md en Mac](/es/view-markdown-on-mac/).
+- Todo lo demás que hace MarsDawn: [Funciones](/es/features/).
 
 ## Pruébalo en tu Mac
 
@@ -27070,6 +27865,7 @@ marsdawn export plan.md --theme classic --paper letter -o handout.pdf
 - Para que un agente de programación lo haga por ti, ejecuta `marsdawn skill --install` para agregar [la skill de agente de marsdawn](/es/cli/skill/).
 - Los cuatro temas de vista previa y hacia dónde va la exportación a PDF: [temas de vista previa y exportación a PDF](/es/themes/).
 - Entregar el PDF a alguien que no usa Markdown: [compartir un PDF](/es/sharing-exported-pdfs/).
+- ¿Las fórmulas salen como código? [Cómo escribir fórmulas en Markdown](/es/markdown-math-preview-mac/).
 
 ---
 
@@ -27459,6 +28255,8 @@ marsdawn export notes.md -o notes.pdf --theme classic --paper a4
 - Un archivo de más de 16 MiB no se exporta: `export` termina con el código 5 y no escribe nada.
 
 `--breaks` llegó con marsdawn 0.7.0, `--layout` y `--toc-title` con la 0.7.1, el valor `handbook` con la 0.7.2, y el valor `handout` con la 0.7.3. El valor anterior de la 0.7.1, `manual`, sigue funcionando.
+
+Las fórmulas van con `$…$` y `$$…$$`; `\(…\)` no se dibuja: [Fórmulas en Markdown](/es/markdown-math-preview-mac/).
 
 ### marsdawn theme
 
@@ -30353,6 +31151,8 @@ KaTeX 구문으로 쓴 수식은 미리보기와 훑어보기에 그려지고, �
 
 [AI가 만든 결과물에 여전히 사람의 읽기가 필요한 이유](/ko/reviewing-ai-output/)
 
+[Markdown 수식: 그려지는 표기와 그려지지 않는 표기](/ko/markdown-math-preview-mac/)
+
 ## 테마, PDF, 프린트
 
 ### 네 가지 테마, 라이트와 다크
@@ -30615,6 +31415,8 @@ MarsDawn은 Markdown을 프린트하거나 PDF로 저장합니다. 테마의 라
 iPhone과 iPad에서는 1.0.2 버전부터 Markdown 문서를 프린트할 수 있습니다.
 
 무료 [marsdawn 명령줄 도구](/ko/cli/)는 같은 내보내기 엔진이라 스크립트·AI 에이전트도 같은 PDF를 얻습니다.
+
+문서에 수식이 있나요? 내보내기 전에 [표기를 확인](/ko/markdown-math-preview-mac/)하세요.
 ---
 
 ## Mac 앱
@@ -30941,6 +31743,7 @@ open notes.pdf
 - VS Code, 브라우저, Claude Desktop에서 Markdown을 읽는 경우: [비교해 보기](/ko/vs/markdown-preview-tools/).
 - HackMD에 보관 중인 노트: [HackMD에서 Mac으로](/ko/from-hackmd/).
 - Markdown 파일 속 다이어그램: [Mac에서 Mermaid 미리보기](/ko/mermaid-preview-mac/).
+- 파일에 수식이 있다면: [Mac에서 Markdown 수식 보기](/ko/markdown-math-preview-mac/).
 
 ---
 
@@ -30994,6 +31797,112 @@ Mermaid가 다이어그램을 그리지 못하면, 미리보기에 그 다이어
 - 내보내기: [프린트 및 PDF](/ko/pdf/). 스크립트에서 내보내려면 [명령줄](/ko/cli/).
 - 파일을 어떻게 여는지 모르겠다면? [Mac에서 .md 파일 여는 방법](/ko/view-markdown-on-mac/).
 - 오래된 코드를 읽는 데 도움이 되는 순서도: [에이전트에게 코드 지도를 그리게 하기](/ko/understand-legacy-codebase/).
+
+## Mac에서 사용해 보세요
+
+MarsDawn은 무료로 다운로드할 수 있습니다. 14일 동안 모든 기능을 체험한 뒤 USD 4.99에 한 번만 잠금 해제하세요. 구독도, 계정도 없습니다. macOS 26 이상이 필요합니다.
+
+[지금 다운로드하고 체험하기](https://apps.apple.com/app/id6812925073)
+
+---
+
+## Mac에서 Markdown 수식
+
+Source: https://marsdawn.southern-light.dev/ko/markdown-math-preview-mac/
+
+# Markdown 수식을 Mac에서 그려서 보세요.
+
+인라인 수식은 `$…$`로, 별도 줄에 두는 디스플레이 수식은 `$$…$$`로 씁니다. MarsDawn은 이를 KaTeX로 그립니다. `\(…\)`와 `\[…\]`는 수식으로 **그려지지 않습니다**.
+
+## 이렇게 쓰세요
+
+````markdown
+오일러 항등식은 $e^{i\pi} + 1 = 0$입니다. 원의 넓이는 $A = \pi r^2$입니다.
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}
+$$
+
+$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
+
+$$
+\begin{aligned}
+(a+b)^2 &= a^2 + 2ab + b^2 \\
+(a-b)^2 &= a^2 - 2ab + b^2
+\end{aligned}
+$$
+
+$$
+|x| = \begin{cases} x & \text{if } x \ge 0 \\ -x & \text{if } x < 0 \end{cases}
+$$
+
+```math
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+```
+````
+
+![Mac의 MarsDawn. 왼쪽에는 달러 기호로 수식을 쓴 Markdown 소스, 오른쪽에는 그려진 수식.](https://marsdawn.southern-light.dev/assets/screens/math-en-2360.png)
+
+- 인라인: `$` 바로 안쪽에 공백을 두지 말고, 식 전체를 한 줄에 씁니다.
+- 디스플레이: 여러 줄에 걸친 `$$` 블록은 앞뒤에 빈 줄이 하나씩 필요합니다.
+- `math`로 표시한 코드 블록도 디스플레이 수식으로 그려집니다.
+- 표의 셀과 제목 안에서도 수식을 쓸 수 있습니다.
+- 코드 안의 `$`는 수식으로 처리하지 않습니다. 확실히 달러 기호로 보이게 하려면 `\$`라고 씁니다.
+
+## 수식이 그려지는 곳
+
+- **Mac 미리보기.** 파일을 열면 수식이 소스 옆에 나타납니다(⌘2).
+- **훑어보기.** Finder에서 파일을 선택하고 스페이스 바를 누릅니다.
+- **앱에서 내보낸 PDF.** “파일 ▸ PDF로 내보내기…”는 수식을 페이지에 그려 넣습니다.
+- **명령줄.** 무료 `marsdawn export` 도구도 수식을 그리며 앱은 필요 없습니다: `marsdawn export notes.md`. macOS 15 이상이 필요합니다.
+- **iPhone과 iPad.** MarsDawn에서 파일을 열면 읽는 페이지에 수식이 그려져 있습니다. iPhone과 iPad의 MarsDawn은 읽기 전용이라 편집할 수 없습니다.
+
+## 에이전트가 `\(…\)`나 `\[…\]`로 썼다면
+
+수식을 이렇게 쓰는 에이전트도 있습니다. MarsDawn은 이 두 표기를 그리지 않으므로 괄호와 TeX 명령이 그대로 보입니다.
+
+| 파일에 쓴 것 | 화면에 보이는 것 |
+|---|---|
+| `\(a^2 + b^2\)` | `(a^2 + b^2)` |
+| `\[ \int_0^1 x \, dx \]` | `[ \int_0^1 x , dx ]` |
+
+두 표기의 지원은 [mars-dawn-kit#309](https://github.com/redtear1115/mars-dawn-kit/issues/309)에서 관리합니다. 백로그에 있고 일정은 정해지지 않았습니다. 지금은 에이전트에게 고쳐 쓰게 하세요. 아래 내용을 붙여 넣으면 됩니다.
+
+```
+이 Markdown 파일의 수식을 모두 달러 기호 표기로 바꿔 주세요.
+- \(x\)는 $x$로 바꿉니다. 달러 기호 바로 안쪽에 공백을 두지 않고 한 줄에 씁니다.
+- \[x\]는 디스플레이 블록으로 바꿉니다. $$ 한 줄, 수식, $$ 한 줄 순서로 쓰고, 블록 앞뒤에 빈 줄을 하나씩 둡니다.
+- 여러 줄짜리 $$ 블록은 목록 항목이나 인용문 안에 넣지 않습니다.
+- 블록 안에는 빈 줄을 두지 않고, 어떤 줄도 “+ ”나 “- ”로 시작하지 않으며, =만 있는 줄을 만들지 않습니다.
+- 금액을 뜻하는 달러 기호는 \$로 씁니다.
+코드 블록과 나머지 내용은 그대로 두세요.
+```
+
+## `$`로 썼는데도 소스가 보이나요?
+
+- 여러 줄 `$$` 블록 바로 위나 아래에 글이 붙어 있음: 빈 줄을 넣으세요.
+- 블록 안에 빈 줄이 있음: 지우세요.
+- 여러 줄 블록이 목록 항목이나 인용문 안에 있음: 밖으로 빼거나 `$$…$$` 한 줄로 쓰세요.
+- 블록 안의 어떤 줄이 “+ ”나 “- ”로 시작하거나 `=`만 있음: 윗줄에 붙이세요.
+- 인라인 `$…$`가 두 줄로 나뉘었거나 `$ x $`처럼 씀: 한 줄에 쓰고 안쪽 공백을 지우세요.
+- `\begin{align}`을 `$$`로 감싸지 않음: 감싸 주세요.
+
+## 여기서 쓸 수 있는 KaTeX
+
+[KaTeX 지원 표](https://katex.org/docs/support_table)가 기준이며, 다음 점이 다릅니다.
+
+- 화학식 명령 `\ce`와 `\pu`는 확장 기능이 필요한데, MarsDawn에는 들어 있지 않습니다.
+- 수식 안의 링크와 이미지 명령(`\href`, `\url`, `\includegraphics`)은 꺼져 있습니다.
+- `\gdef`로 정의한 매크로는 다음 수식으로 이어지지 않습니다.
+
+철자가 틀린 명령은 빨간색으로 표시되고, KaTeX가 수식을 해석하지 못하면 소스가 빨간색으로 보입니다. 약 256 KB가 넘는 Markdown 파일에서는 수식이 소스 그대로 남습니다.
+
+## 다음
+
+- PDF를 누군가에게 건네야 한다면: [프린트 및 PDF](/ko/pdf/). 명령으로 변환하려면 [Markdown을 PDF로](/ko/markdown-to-pdf/).
+- 스크립트와 에이전트를 위한 옵션: [명령줄](/ko/cli/).
+- 파일을 어떻게 여는지 모르겠다면? [Mac에서 .md 파일 여는 방법](/ko/view-markdown-on-mac/).
+- MarsDawn의 다른 기능: [기능 한눈에 보기](/ko/features/).
 
 ## Mac에서 사용해 보세요
 
@@ -31299,6 +32208,7 @@ marsdawn export plan.md --theme classic --paper letter -o handout.pdf
 - 코딩 에이전트가 이 일을 대신하게 하려면 `marsdawn skill --install`을 실행해 [marsdawn 에이전트 스킬](/ko/cli/skill/)을 추가하세요.
 - 네 가지 미리보기 테마와 PDF 내보내기의 방향: [미리보기 테마와 PDF 내보내기](/ko/themes/).
 - Markdown을 쓰지 않는 사람에게 PDF 전달하기: [PDF 공유하기](/ko/sharing-exported-pdfs/).
+- 수식이 소스 그대로 보이나요? [Markdown에서 수식 쓰는 법](/ko/markdown-math-preview-mac/).
 
 ---
 
@@ -31688,6 +32598,8 @@ marsdawn export notes.md -o notes.pdf --theme classic --paper a4
 - 16MiB를 넘는 파일은 내보내지 않습니다. `export`는 코드 5로 종료하며 아무것도 쓰지 않습니다.
 
 `--breaks`는 marsdawn 0.7.0에서, `--layout`과 `--toc-title`은 0.7.1에서, `handbook` 값은 0.7.2에서, `handout` 값은 0.7.3에서 추가되었습니다. 0.7.1의 이전 값 `manual`도 계속 쓸 수 있습니다.
+
+수식은 `$…$`와 `$$…$$`를 씁니다. `\(…\)`는 그려지지 않습니다: [Markdown 수식](/ko/markdown-math-preview-mac/).
 
 ### marsdawn theme
 
