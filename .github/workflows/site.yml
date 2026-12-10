@@ -31,6 +31,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # Compare Ruff counts per file and rule with the committed baseline.
+      # --self-test plants a violation first and fails unless the ratchet catches it.
+      - name: "Ruff: no new lint violations"
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ruff-venv"
+          "$RUNNER_TEMP/ruff-venv/bin/python" -m pip install ruff==0.17.6
+          export PATH="$RUNNER_TEMP/ruff-venv/bin:$PATH"
+          python3 scripts/lint_ratchet.py --self-test
+          python3 scripts/lint_ratchet.py
       - name: Regenerated pages match the commit
         run: |
           python3 scripts/build_pages.py >/dev/null

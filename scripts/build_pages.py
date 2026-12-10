@@ -2230,7 +2230,7 @@ SKILL_PAGES = {
     ("en", "cli/skill"): {
         "title": "A coding-agent skill for Markdown to PDF · MarsDawn",
         "description": "One file your coding agent loads to open Markdown it wrote in MarsDawn for your review, and to install marsdawn, export Markdown to PDF and read the JSON result.",
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Let your agent show you what it wrote, and make the PDF.</h1>
   <p>This skill is one Markdown file. It teaches a coding agent to open a document it wrote in MarsDawn for you to review, and to install <code>marsdawn</code>, check that it works, export a document to PDF and read the result.</p>
@@ -2257,7 +2257,7 @@ SKILL_PAGES = {
     ("zh-hant", "cli/skill"): {
         "title": "讓寫程式的 agent 把 Markdown 轉 PDF 的 skill · MarsDawn",
         "description": "一個檔案，讓寫程式的 agent 把自己寫的 Markdown 在 MarsDawn 裡打開給你審閱，也學會安裝 marsdawn、把 Markdown 輸出成 PDF，並讀懂 JSON 結果。",
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>讓 agent 把寫好的文件拿給你看，也幫你做出 PDF。</h1>
   <p>這個 skill 是一個 Markdown 檔案。它教寫程式的 agent 把自己寫的文件在 MarsDawn 裡打開給你審閱，也教它安裝 <code>marsdawn</code>、確認它能用、把文件輸出成 PDF 並讀懂結果。</p>
@@ -3654,7 +3654,7 @@ READING_NOTES_PAGES = {
     ("en", "reading-notes"): {
         "title": "Editor's reading notes · MarsDawn",
         "description": "Six short notes on what the people building AI agents actually argue — Anthropic, Chip Huyen, Lilian Weng, Harrison Chase, LangChain and Andrew Ng — and what each one means for the person who has to read what such an agent hands back.",
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Editor's reading notes</h1>
   <p>Six people have written about how AI agents work: what they're built from, what makes a system &#8220;agentic,&#8221; which design patterns hold up in practice and which don't yet. None of them wrote about reading what an agent hands back, and none of them mention MarsDawn or recommend any Markdown tool. We read each piece on its own terms, marked clearly where our own reading starts, and asked one question of every source: what document tends to land in your folder because of this, and where does MarsDawn help with reading it?</p>
@@ -3942,7 +3942,7 @@ a plan waiting for a go-ahead, or a handoff between agents that hasn't been test
     ("zh-hant", "reading-notes"): {
         "title": "編者的閱讀筆記 · MarsDawn",
         "description": "六篇短筆記，談打造 AI agent 的人實際主張了什麼——Anthropic、Chip Huyen、Lilian Weng、Harrison Chase、LangChain 與 Andrew Ng——以及這些主張對「要讀 agent 交回來的東西」的人分別意味著什麼。",
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>編者的閱讀筆記</h1>
   <p>有六個人寫過 AI agent 是怎麼運作的：agent 是什麼組成的、什麼樣才算「agentic」、哪些設計模式真的撐得住、哪些還不成熟。他們都沒有寫過「怎麼讀 agent 交回來的東西」，也都沒有提到 MarsDawn 或推薦任何 Markdown 工具。我們照每篇文章自己的脈絡去讀，清楚標出我們自己的解讀從哪裡開始，然後對每個來源問同一個問題：因為這篇文章講的東西，最後會有什麼檔案落進你的資料夾？讀那份檔案的時候，MarsDawn 幫得上什麼忙？</p>

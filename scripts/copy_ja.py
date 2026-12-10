@@ -580,14 +580,14 @@ def build(k) -> dict:
     pages['index'] = {
         "title": 'MarsDawn：ライブプレビュー搭載、Mac 向け Markdown エディタ',
         "description": 'エージェント開発の舵を取る人のための Markdown。ライブプレビュー、Mermaid 図、PDF 書き出しに対応したネイティブ Mac 向けエディタです。Mac App Store で配信中です。',
-        "intro": f"""
+        "intro": """
 <section class="intro hero">
   <p class="kicker">ビルダーのためのフロンティアツール</p>
   <h1><span>地図を手に。</span><span>夜明けを読む。</span></h1>
   <p>エージェント開発の舵を取る人のための Markdown。</p>
 </section>
 """,
-        "body": f"""
+        "body": """
 <h2 class="loop-title">エージェントが書いた Markdown を読む。</h2>
 <ol class="loop-steps">
   <li><strong>エージェントが書く。</strong>あなたのコーディングエージェントやライティングアシスタントが Markdown の下書きを作ります。README、仕様書、メモなど。</li>
@@ -600,13 +600,13 @@ def build(k) -> dict:
     pages['yours'] = {
         "title": 'アカウントもクラウドも不要な Mac 向け Markdown エディタ · MarsDawn',
         "description": 'MarsDawn にはアカウントも同期もクラウドもありません。Markdown 文書はあなたの Mac 上に、選んだファイルとフォルダの中に残ります。',
-        "intro": f"""
+        "intro": """
 <section class="intro">
   <h1>あなたの文章は、あなたの Mac に残ります。</h1>
   <p>MarsDawn にはアカウントも同期もクラウドもありません。ファイルを開いて、あなたが書き、選んだ場所に保存します。</p>
 </section>
 """,
-        "body": f"""
+        "body": """
 <h2>それが意味すること</h2>
 <ul>
   <li>登録もサインインも必要なアカウントはありません。</li>
@@ -621,13 +621,13 @@ def build(k) -> dict:
     pages['pay-once'] = {
         "title": '無料で試して、一度だけ購入 · MarsDawn',
         "description": 'MarsDawn は無料でダウンロードできます。14日間すべての機能を試したあと、USD 4.99 の一度だけの購入でロックを解除できます。サブスクリプションもアカウントも不要です。',
-        "intro": f"""
+        "intro": """
 <section class="intro">
   <h1>すべて試してから、一度だけ支払う。</h1>
   <p>MarsDawn は無料でダウンロードできます。14日間のトライアルを始めればすべての機能が使えます。その後も使い続けるには、USD 4.99 の一度きりの購入でロックが解除されます。サブスクリプションもアカウントもありません。</p>
 </section>
 """,
-        "body": f"""
+        "body": """
 <h2>仕組み</h2>
 <ol class="loop-steps">
   <li><strong>無料でダウンロード。</strong> MarsDawn は Mac App Store から無料でダウンロードできます。</li>
@@ -655,13 +655,13 @@ def build(k) -> dict:
     pages['pdf'] = {
         "title": 'Mac で Markdown をプリント、PDF として保存 · MarsDawn',
         "description": 'Mac でプレビューしてから、Markdown をプリントまたは PDF として保存。書類・ハンドブック・配布資料の3つのレイアウトで、図やコードの色も保たれます。',
-        "intro": f"""
+        "intro": """
 <section class="intro">
   <h1>プリント、または PDF として保存</h1>
   <p>MarsDawn なら、Markdown をプリントしたり PDF として保存したりできます。テーマのライトカラーを使い、先にページをプレビューしてレイアウトを選べます。</p>
 </section>
 """,
-        "body": f"""
+        "body": """
 <h2>まずプレビュー、それから決める</h2>
 <ol class="loop-steps">
   <li><strong>プレビューを開く。</strong>「ファイル」▸「プリント…」または「PDF として書き出す…」で、「プリントと書き出し」が開きます。</li>
@@ -697,7 +697,7 @@ def build(k) -> dict:
     pages['native'] = {
         "title": 'Mac 向けネイティブ Markdown アプリ：タブ、クイックルック · MarsDawn',
         "description": '本物の Mac アプリである Markdown エディタ。ネイティブなウインドウとタブ、自動保存、バージョン履歴、Finder のクイックルック、Mac らしく動くテキストエディタ。',
-        "intro": f"""
+        "intro": """
 <section class="intro">
   <h1>Mac 自身のパーツで作られています。</h1>
   <p>ウインドウ、タブ、メニュー、テキストエディタはすべて Mac 自身のものです。レンダリングされたページは、Safari を動かしているエンジンである WebKit が描画します。</p>
@@ -729,13 +729,13 @@ def build(k) -> dict:
     pages['limits'] = {
         "title": "MarsDawn ができないこと · MarsDawn",
         "description": '同期なし、iPhone・iPad では編集不可、プラグインなし、アカウントなし。テーマは変更できますが、カスタム CSS は使えません。購入前に知っておいてください。',
-        "intro": f"""
+        "intro": """
 <section class="intro">
   <h1>MarsDawn ができないこと。</h1>
   <p>いくつかの機能は意図的に省かれています。必要な機能があれば、購入したあとより今知っておくほうがいいはずです。</p>
 </section>
 """,
-        "body": f"""
+        "body": """
 <h2>省かれているもの</h2>
 <h3>デバイスと使う人</h3>
 <ul>
@@ -1073,7 +1073,7 @@ swift build -c release --product marsdawn
     pages['cli/skill'] = {
         "title": 'Markdown から PDF へのコーディングエージェント用スキル · MarsDawn',
         "description": 'コーディングエージェントが読み込む1つのファイルです。自分が書いた Markdown を MarsDawn で開いてあなたに確認してもらう方法と、marsdawn のインストール、Markdown の PDF への書き出し、JSON の結果の読み取りを教えます。',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>書いたものをエージェントに見せてもらい、PDF も作ってもらう。</h1>
   <p>このスキルは1つの Markdown ファイルです。コーディングエージェントに、自分が書いた文書を MarsDawn で開いてあなたに確認してもらう方法と、<code>marsdawn</code> のインストール方法、動作確認の方法、文書を PDF に書き出す方法、結果の読み方を教えます。</p>
@@ -1746,7 +1746,7 @@ plan.md:6: nothing about keeping old links working. Add a step for that, and a w
     pages['changelog'] = {
         "title": '更新履歴 · MarsDawn',
         "description": '無料の marsdawn コマンドラインツールの変更点です。',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>更新履歴</h1>
   <p>無料の marsdawn コマンドラインツールの変更点です。Mac App Store 版の MarsDawn は、そのバージョン自身について書くことがある場合だけ、ここに載せます。0.5.1 より前のバージョンは載せていません。</p>
@@ -1802,7 +1802,7 @@ plan.md:6: nothing about keeping old links working. Add a step for that, and a w
     pages['reading-notes'] = {
         "title": "編集者の読書ノート · MarsDawn",
         "description": "AI エージェントを作っている人たちが実際に何を主張しているかを見る、6 本の短いノート——Anthropic、Chip Huyen、Lilian Weng、Harrison Chase、LangChain、Andrew Ng——それぞれが、エージェントの返してきたものを読む人にとって何を意味するか。",
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>編集者の読書ノート</h1>
   <p>AI エージェントがどう動くかについて、6 人がそれぞれ書いている：エージェントが何でできているか、何が「agentic」と呼べるのか、どの設計パターンが実際に通用し、どれがまだ未成熟か。誰も「エージェントの返してきたものをどう読むか」については書いていないし、誰も MarsDawn には触れておらず、Markdown ツールを勧めてもいない。私たちはそれぞれの記事をその文脈のまま読み、私たち自身の解釈がどこから始まるかをはっきり示したうえで、どの出典にも同じ問いを立てた：この記事の内容から、あなたのフォルダにはどんなファイルが落ちてくるのか、そしてそれを読むとき MarsDawn は何の役に立つのか。</p>

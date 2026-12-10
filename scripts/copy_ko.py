@@ -1133,7 +1133,7 @@ swift build -c release --product marsdawn
     pages['cli/skill'] = {
         "title": 'Markdown을 PDF로 만드는 코딩 에이전트 스킬 · MarsDawn',
         "description": '코딩 에이전트가 불러오는 파일 하나로, 에이전트가 쓴 Markdown을 MarsDawn에서 열어 검토하게 하고, marsdawn을 설치해 Markdown을 PDF로 내보내고 JSON 결과를 읽게 합니다.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>에이전트가 쓴 글을 직접 보여 주고, PDF도 만들게 하세요.</h1>
   <p>이 스킬은 Markdown 파일 하나입니다. 코딩 에이전트에게 자신이 쓴 문서를 MarsDawn에서 열어 여러분이 검토하게 하는 법, 그리고 <code>marsdawn</code>을 설치하고, 동작을 확인하고, 문서를 PDF로 내보내고, 결과를 읽는 법을 가르칩니다.</p>
@@ -1161,7 +1161,7 @@ swift build -c release --product marsdawn
     pages['cli/mcp'] = {
         "title": 'marsdawn을 호출하는 세 가지 방법: CLI, 스킬 파일, MCP 서버 · MarsDawn',
         "description": 'marsdawn에는 자체 AI 모델이 없으므로 어떤 에이전트가 Markdown을 썼는지는 상관없습니다. CLI, 스킬 파일, MCP 서버 marsdawn-mcp 중 어디서 호출하든 세 가지 모두 같은 내보내기를 실행합니다.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>marsdawn을 호출하는 세 가지 방법.</h1>
   <p>MarsDawn에는 자체 AI 모델이 없습니다. Markdown을 쓰는 것이 아니라 검토하려고 만든 앱이므로, 어떤 에이전트나 모델이 파일을 만들었는지는 상관없습니다. 에이전트나 스크립트가 <code>marsdawn</code>을 호출하는 방법은 세 가지이며, 세 가지 모두 결국 같은 <code>export</code>를 실행합니다.</p>
@@ -1206,7 +1206,7 @@ swift build -c release --product marsdawn
     pages['vs/markdown-preview-tools'] = {
         "title": '다른 도구로 Markdown 보기와 MarsDawn 비교 · MarsDawn',
         "description": 'VS Code의 기본 미리보기, 브라우저 확장 프로그램, Claude Desktop의 파일 미리보기에서 Markdown을 읽는 것과 MarsDawn을 비교합니다. 각각 무엇을 렌더링하는지, 파일 하나를 여는 데 무엇이 필요한지 살펴보세요.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>다른 도구로 Markdown 보기와 MarsDawn.</h1>
   <p>VS Code, 브라우저, Claude Desktop이 이미 열려 있다면 Markdown 파일을 잠깐 볼 때 그중 하나를 쓰는 것도 자연스럽습니다. 각각이 실제로 무엇을 렌더링하는지, 거기까지 가는 데 무엇이 드는지를 같은 파일을 MarsDawn에서 여는 것과 비교해 보세요.</p>
@@ -1350,7 +1350,7 @@ swift build -c release --product marsdawn
     pages['token-efficient-review'] = {
         "title": '에이전트의 토큰을 쓰지 않고 MarsDawn의 결과 검토하기 · MarsDawn',
         "description": '렌더링된 페이지는 사람이 MarsDawn에서 검토하며, 에이전트의 컨텍스트로 다시 읽어 들이지 않습니다. 도구 호출은 렌더링된 내용이 아니라 간결한 JSON 결과를 돌려주므로 호출 자체도 부담이 적습니다.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>에이전트의 토큰을 쓰지 않고 검토하세요.</h1>
   <p>이 반복 과정에서는 서로 다른 두 가지가 저렴하게 유지됩니다. 에이전트가 도구를 호출하고 돌려받는 것, 그리고 결과가 제대로 나왔는지 확인하는 데 드는 것입니다.</p>
@@ -1384,7 +1384,7 @@ swift build -c release --product marsdawn
     pages['sharing-exported-pdfs'] = {
         "title": 'Markdown을 가르치지 않고 에이전트가 쓴 글 공유하기 · MarsDawn',
         "description": '에이전트가 쓴 Markdown을 PDF로 내보내, Markdown을 읽지 않고 아무것도 설치하지 않을 동료에게 전달하세요. 문법도, 앱도, 계정도 없이 열립니다.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Markdown 말고 PDF를 건네세요.</h1>
   <p>에이전트가 문서를 끝내고, 여러분이 검토하고 고친 다음, 엔지니어링 밖의 누군가도 읽어야 할 때가 있습니다. 관리자, 고객, 다른 팀 사람 같은 경우입니다. 그들은 <code>##</code>이나 세로 막대로 만든 표가 무슨 뜻인지 알 필요가 없습니다. PDF로 내보내서 그것을 건네세요.</p>
@@ -1419,7 +1419,7 @@ swift build -c release --product marsdawn
     pages['reviewing-ai-output'] = {
         "title": 'AI의 결과물에 여전히 사람 독자가 필요한 이유 · MarsDawn',
         "description": 'AI가 쓴 Markdown은 보자마자 믿을 것이 아니라 사람이 이해해야 합니다. MarsDawn은 렌더링된 페이지를 원본 옆에 두고 Mermaid 다이어그램과 KaTeX 수식을 그려 주어, 구조를 한눈에 읽을 수 있게 합니다.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>에이전트가 씁니다. 이해하는 것은 여전히 여러분의 몫입니다.</h1>
   <p>AI 에이전트는 계획, 사양서, 메모를 빠르게 써 냅니다. 하지만 그 결과물은 매끄럽게 읽힌다는 이유로 믿을 것이 아니라, 그것을 바탕으로 행동할 사람이 이해해야 합니다.</p>
@@ -2023,7 +2023,7 @@ flowchart LR
     pages['reading-notes'] = {
         "title": "편집자의 독서 노트 · MarsDawn",
         "description": "AI 에이전트를 만드는 사람들이 실제로 무엇을 주장하는지 살피는 짧은 노트 여섯 편 — Anthropic, Chip Huyen, Lilian Weng, Harrison Chase, LangChain, Andrew Ng — 그리고 각각이 그런 에이전트가 돌려준 것을 읽어야 하는 사람에게 무엇을 의미하는지.",
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>편집자의 독서 노트</h1>
   <p>AI 에이전트가 어떻게 작동하는지에 대해 여섯 사람이 글을 썼습니다. 무엇으로 만들어지는지, 무엇이 시스템을 «agentic»하게 만드는지, 어떤 설계 패턴이 실제로 버티고 어떤 것은 아직 아닌지. 누구도 «에이전트가 돌려준 것을 어떻게 읽을지»는 쓰지 않았고, 누구도 MarsDawn을 언급하거나 Markdown 도구를 추천하지 않습니다. 우리는 각 글을 그 글의 조건으로 읽고, 우리 자신의 해석이 어디서 시작되는지 분명히 표시한 뒤, 모든 출처에 같은 질문을 던졌습니다. 이 글 때문에 폴더에 어떤 문서가 떨어지기 쉬운지, 그리고 그것을 읽을 때 MarsDawn은 어디에 도움이 되는가.</p>

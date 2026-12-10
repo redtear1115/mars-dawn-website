@@ -1,12 +1,11 @@
 """gate.py on synthetic events and API responses: positive and negative fixtures per rule."""
-import json
 import os
 import tempfile
 import unittest
 from pathlib import Path
 
 import support as s
-from support import common, rules
+from support import common
 
 import gate
 

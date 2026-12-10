@@ -58,7 +58,6 @@ import argparse
 import datetime
 import json
 import os
-import shutil
 import stat
 import subprocess
 import sys
