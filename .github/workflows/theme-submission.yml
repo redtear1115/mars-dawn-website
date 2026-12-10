@@ -32,7 +32,7 @@ concurrency:
 jobs:
   gate:
     if: ${{ contains(github.event.issue.labels.*.name, 'theme-submission') }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.CI_RUNNER == 'groundbox' && 'groundbox-auto-theme-submission-gate' || 'ubuntu-24.04' }}
     timeout-minutes: 15
     permissions: {}
     outputs:
@@ -62,7 +62,7 @@ jobs:
   validate:
     needs: gate
     if: ${{ needs.gate.outputs.action == 'validate' }}
-    runs-on: macos-15
+    runs-on: ${{ vars.CI_RUNNER == 'groundbox' && 'groundbox-macos' || 'macos-15' }}
     timeout-minutes: 15
     permissions: {}
     steps:
@@ -126,7 +126,7 @@ jobs:
   comment:
     needs: [gate, validate]
     if: ${{ !cancelled() && (needs.gate.outputs.action == 'reject' || needs.gate.outputs.action == 'validate') }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.CI_RUNNER == 'groundbox' && 'groundbox-auto-comment' || 'ubuntu-24.04' }}
     timeout-minutes: 15
     permissions:
       issues: write
