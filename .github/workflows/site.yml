@@ -17,16 +17,19 @@ on:
 
 permissions: {}
 
+# One run per PR: a newer push or label change cancels the older run (#144 review L7). Pushes
+# get a group of their own (run_id), so a push's run is never cancelled.
+concurrency:
+  group: check-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  check:
-    runs-on: ubuntu-24.04
+  check-site:
+    name: check (site)
+    runs-on: ${{ vars.CI_RUNNER == 'groundbox' && 'groundbox-auto-check-site' || 'ubuntu-24.04' }}
+    timeout-minutes: 15
     permissions:
       contents: read
-    # One run per PR: a newer push or label change cancels the older run (#144 review L7). Pushes
-    # get a group of their own (run_id), so a push's run is never cancelled.
-    concurrency:
-      group: check-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
-      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -63,16 +66,6 @@ jobs:
         run: python3 scripts/check_theme_link_head.py --self-test && python3 scripts/check_theme_link_head.py
       - name: Every page's hreflang set is complete and reciprocal
         run: python3 scripts/check_hreflang.py
-      # de, fr, es and ko are served only when their copy_<l>.py says COMPLETE = True (scripts/locales.py).
-      # check_locales.py fails a locale that is half served (missing pages, legal, images, sitemap entries,
-      # English copy) and any trace of one that isn't complete; --self-test builds a throwaway locale in a
-      # scratch copy and plants a break of each rule. new_locale.py --check fails a skeleton whose structure
-      # no longer matches en's (e.g. after the theme gallery pages arrive).
-      - name: A planned locale is served completely or not at all
-        run: |
-          python3 scripts/check_locales.py
-          python3 scripts/new_locale.py --check
-          python3 scripts/check_locales.py --self-test
       - name: Feature pages carry the approved #445 copy
         run: python3 scripts/check_copy445.py --self-test && python3 scripts/check_copy445.py
       - name: Every same-site link points at a file that exists
@@ -120,6 +113,38 @@ jobs:
       # hashes — see content/legal/manifest.json and the script's own docstring.
       - name: Legal pages match their Markdown source and the pinned kit tag
         run: python3 scripts/check_legal_render.py --self-test && python3 scripts/check_legal_render.py
+
+  check-locales:
+    name: check (locales)
+    runs-on: ${{ vars.CI_RUNNER == 'groundbox' && 'groundbox-auto-check-locales' || 'ubuntu-24.04' }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # de, fr, es and ko are served only when their copy_<l>.py says COMPLETE = True (scripts/locales.py).
+      # check_locales.py fails a locale that is half served (missing pages, legal, images, sitemap entries,
+      # English copy) and any trace of one that isn't complete; --self-test builds a throwaway locale in a
+      # scratch copy and plants a break of each rule. new_locale.py --check fails a skeleton whose structure
+      # no longer matches en's (e.g. after the theme gallery pages arrive).
+      - name: A planned locale is served completely or not at all
+        run: |
+          python3 scripts/check_locales.py
+          python3 scripts/new_locale.py --check
+          python3 scripts/check_locales.py --self-test
+
+  check-theme:
+    name: check (theme)
+    runs-on: ${{ vars.CI_RUNNER == 'groundbox' && 'groundbox-auto-check-theme' || 'ubuntu-24.04' }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       # public/themes/v1/ (index.json, versioned files, published.json) against themes/ (#77,
       # #144): the index's shape (design §5.1), index <-> themes/ bijection, sha256s, previews,
       # revocations; then, against the base -- the merge commit's first parent, fetched by SHA
@@ -174,10 +199,23 @@ jobs:
       - name: The community theme gallery escapes and links correctly
         run: python3 scripts/check_theme_gallery.py --self-test
 
+  # The old `check` job, kept under its name for branch protection and `deploy`: it passes only if
+  # every check job below passed. The checks run side by side as separate jobs.
+  check:
+    name: check
+    if: always()
+    needs: [check-site, check-locales, check-theme]
+    runs-on: ${{ vars.CI_RUNNER == 'groundbox' && 'groundbox-auto-check' || 'ubuntu-24.04' }}
+    permissions: {}
+    env:
+      OK: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && !contains(needs.*.result, 'skipped') }}
+    steps:
+      - run: test "$OK" = true
+
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/release'
     needs: check
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.CI_RUNNER == 'groundbox' && 'groundbox-auto-deploy' || 'ubuntu-24.04' }}
     environment: production
     concurrency:
       group: deploy-production
