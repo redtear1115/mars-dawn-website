@@ -27,7 +27,7 @@ concurrency:
 jobs:
   gate:
     if: ${{ github.event.label.name == 'theme-approved' && contains(github.event.issue.labels.*.name, 'theme-submission') }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.CI_RUNNER == 'groundbox' && 'groundbox-auto-theme-approve-gate' || 'ubuntu-24.04' }}
     timeout-minutes: 15
     permissions: {}
     outputs:
