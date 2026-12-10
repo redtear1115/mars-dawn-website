@@ -49,7 +49,6 @@ PR's code is never checked out or run: only that one blob is read, as data.
 """
 import argparse
 import base64
-import hashlib
 import os
 import re
 import sys

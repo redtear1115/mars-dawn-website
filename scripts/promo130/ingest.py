@@ -456,7 +456,7 @@ def ingest_244() -> None:
 # ---- #246: an invitation line under "Write to us" on /support/ ----------------------------------
 
 def ingest_246() -> None:
-    from urllib.parse import unquote, urlsplit, parse_qs
+    from urllib.parse import urlsplit, parse_qs
     c1, b1 = comment(246, 1)
     c2, b2 = comment(246, 2)
     sec_a = section(b1, "### (a)")

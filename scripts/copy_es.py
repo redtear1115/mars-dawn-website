@@ -1268,7 +1268,7 @@ swift build -c release --product marsdawn
     pages['cli/skill'] = {
         "title": 'Una skill de agente de programación para pasar Markdown a PDF · MarsDawn',
         "description": 'Un archivo que tu agente de programación carga para abrir en MarsDawn el Markdown que escribió, para que lo revises, y para instalar marsdawn, exportar Markdown a PDF y leer el resultado JSON.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Deja que tu agente te muestre lo que escribió y genere el PDF.</h1>
   <p>Esta skill es un archivo Markdown. Le enseña a un agente de programación a abrir en MarsDawn un documento que escribió para que lo revises, y a instalar <code>marsdawn</code>, comprobar que funciona, exportar un documento a PDF y leer el resultado.</p>
@@ -1296,7 +1296,7 @@ swift build -c release --product marsdawn
     pages['cli/mcp'] = {
         "title": 'Tres formas de llamar a marsdawn: CLI, archivo de skill, servidor MCP · MarsDawn',
         "description": 'marsdawn no tiene un modelo de IA propio, así que no importa qué agente escribió el Markdown. Llámalo desde la CLI, un archivo de skill o el servidor MCP marsdawn-mcp: los tres ejecutan la misma exportación.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Tres formas de llamar a marsdawn.</h1>
   <p>MarsDawn no tiene un modelo de IA propio: está hecho para revisar Markdown, no para escribirlo, así que no importa qué agente o modelo generó el archivo. Hay tres formas de que un agente o un script llame a <code>marsdawn</code>, y las tres terminan ejecutando el mismo <code>export</code>.</p>
@@ -1341,7 +1341,7 @@ swift build -c release --product marsdawn
     pages['vs/markdown-preview-tools'] = {
         "title": 'Ver Markdown en otras herramientas o en MarsDawn · MarsDawn',
         "description": 'Cómo se compara MarsDawn con leer Markdown en la vista previa integrada de VS Code, una extensión del navegador o la vista previa de archivos de Claude Desktop: qué renderiza cada uno y qué hace falta para abrir un archivo.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Ver Markdown en otras herramientas, o en MarsDawn.</h1>
   <p>Si ya tienes abierto VS Code, un navegador o Claude Desktop, es razonable usarlos para echar un vistazo a un archivo Markdown. Esto es lo que cada uno renderiza de verdad, y lo que cuesta llegar ahí, comparado con abrir el mismo archivo en MarsDawn.</p>
@@ -1485,7 +1485,7 @@ swift build -c release --product marsdawn
     pages['token-efficient-review'] = {
         "title": 'Revisar lo que genera MarsDawn sin gastar los tokens de tu agente · MarsDawn',
         "description": 'Una persona revisa la página renderizada en MarsDawn, y nunca se vuelve a leer en el contexto del agente. La llamada a la herramienta devuelve un resultado JSON compacto, no el contenido renderizado, así que llamarla también sale barato.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Revisa sin gastar los tokens de tu agente.</h1>
   <p>En este ciclo hay dos cosas distintas que salen baratas: lo que el agente recibe al llamar a la herramienta y lo que hace falta para confirmar que el resultado está bien.</p>
@@ -1519,7 +1519,7 @@ swift build -c release --product marsdawn
     pages['sharing-exported-pdfs'] = {
         "title": 'Comparte lo que escribió un agente sin enseñar Markdown · MarsDawn',
         "description": 'Exporta a PDF el Markdown de un agente y entrégaselo a un colega que no lee Markdown y no va a instalar nada. Para abrirlo no hace falta sintaxis, ni app, ni cuenta.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Entrégales el PDF, no el Markdown.</h1>
   <p>Un agente termina un documento, tú lo revisas y lo corriges, y luego alguien fuera del equipo técnico también tiene que leerlo: un gerente, un cliente, alguien de otro equipo. No necesitan saber qué significa <code>##</code> ni una tabla con barras verticales. Exporta a PDF y entrégales eso.</p>
@@ -1554,7 +1554,7 @@ swift build -c release --product marsdawn
     pages['reviewing-ai-output'] = {
         "title": 'Por qué lo que genera la IA todavía necesita un lector humano · MarsDawn',
         "description": 'El Markdown escrito por una IA tiene que entenderlo una persona, no creerlo a simple vista. MarsDawn pone la página renderizada junto al código fuente y dibuja diagramas Mermaid y fórmulas KaTeX, para que la estructura se lea de un vistazo.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Un agente lo escribe. Tú todavía tienes que entenderlo.</h1>
   <p>Un agente de IA puede redactar rápido un plan, una especificación o unas notas. Lo que produce todavía tiene que entenderlo la persona que va a actuar en consecuencia, no creerlo solo porque se lee con fluidez.</p>
@@ -2159,7 +2159,7 @@ Asistentes: _nombres_
     pages['reading-notes'] = {
         "title": "Notas de lectura de la redacción · MarsDawn",
         "description": "Seis notas breves sobre lo que argumentan de verdad las personas que construyen agentes de IA — Anthropic, Chip Huyen, Lilian Weng, Harrison Chase, LangChain y Andrew Ng — y qué significa cada una para quien tiene que leer lo que ese agente devuelve.",
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Notas de lectura de la redacción</h1>
   <p>Seis personas han escrito sobre cómo funcionan los agentes de IA: de qué están hechos, qué hace que un sistema sea «agentic», qué patrones de diseño aguantan en la práctica y cuáles aún no. Ninguna escribió sobre cómo leer lo que un agente devuelve, y ninguna menciona MarsDawn ni recomienda una herramienta Markdown. Leímos cada texto en sus propios términos, marcamos con claridad dónde empieza nuestra lectura, y le hicimos a cada fuente la misma pregunta: qué documento suele aterrizar en tu carpeta por esto, y dónde ayuda MarsDawn a leerlo.</p>

@@ -490,14 +490,14 @@ def build(k) -> dict:
     pages['index'] = {
         "title": 'MarsDawn：Mac 上的 Markdown 编辑器，实时预览',
         "description": '给要掌舵 agentic 开发的人用的 Markdown：原生的 Mac 编辑器，有实时预览、Mermaid 图表和 PDF 导出。已在 Mac App Store 上架。',
-        "intro": f"""
+        "intro": """
 <section class="intro hero">
   <p class="kicker">给建造者的前线工具</p>
   <h1><span>拿稳地图。</span><span>读过黎明。</span></h1>
   <p>给要掌舵 agentic 开发的人用的 Markdown。</p>
 </section>
 """,
-        "body": f"""
+        "body": """
 <h2 class="loop-title">读代理写的 Markdown。</h2>
 <ol class="loop-steps">
   <li><strong>代理动笔。</strong>你的代码助手或写作代理先写出 Markdown：README、规格文档，或一份笔记。</li>
@@ -821,7 +821,7 @@ swift build -c release --product marsdawn
     pages['cli/skill'] = {
         "title": '让写程序的代理把 Markdown 转 PDF 的 skill · MarsDawn',
         "description": '一个文件，让写程序的代理把自己写的 Markdown 在 MarsDawn 里打开给你审阅，也学会安装 marsdawn、把 Markdown 导出成 PDF，并读懂 JSON 结果。',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>让代理把写好的文稿拿给你看，也帮你做出 PDF。</h1>
   <p>这个 skill 是一个 Markdown 文件。它教写程序的代理把自己写的文稿在 MarsDawn 里打开给你审阅，也教它安装 <code>marsdawn</code>、确认它能用、把文稿导出成 PDF 并读懂结果。</p>
@@ -848,13 +848,13 @@ swift build -c release --product marsdawn
     pages['limits'] = {
         "title": 'MarsDawn 做不到的事 · MarsDawn',
         "description": '没有同步、iPhone 和 iPad 上不能编辑、没有插件、不需要账户；可以换主题，但不能自定义 CSS。购买前先知道。',
-        "intro": f"""
+        "intro": """
 <section class="intro">
   <h1>MarsDawn 做不到的事。</h1>
   <p>有些功能是刻意不做的。如果你需要其中一项，现在知道总比买了之后才发现好。</p>
 </section>
 """,
-        "body": f"""
+        "body": """
 <h2>刻意不做的</h2>
 <h3>设备与使用的人</h3>
 <ul>
@@ -921,7 +921,7 @@ marsdawn --version</code></pre>
     pages['native'] = {
         "title": '原生的 Mac Markdown app：标签页、快速查看 · MarsDawn',
         "description": '真正的 Mac app：原生窗口与标签页、自动保存、版本记录、在访达用快速查看预览 Markdown，文本编辑器的操作和 Mac 上其他 app 一致。',
-        "intro": f"""
+        "intro": """
 <section class="intro">
   <h1>用 Mac 原生的组件做的。</h1>
   <p>窗口、标签页、菜单和文本编辑器都是 Mac 原生的。排版后的页面由 Safari 使用的 WebKit 引擎绘制。</p>
@@ -953,13 +953,13 @@ marsdawn --version</code></pre>
     pages['pay-once'] = {
         "title": '免费试用，买一次就好 · MarsDawn',
         "description": 'MarsDawn 免费下载。先免费试用 14 天，之后花 USD 4.99 解锁一次就好。没有订阅，也不需要账户。',
-        "intro": f"""
+        "intro": """
 <section class="intro">
   <h1>先全部试用，再买一次。</h1>
   <p>MarsDawn 可以免费下载。开始 14 天试用后，所有功能都能使用；试用结束后想继续使用，花 USD 4.99 解锁一次就好。没有订阅，也不需要账户。</p>
 </section>
 """,
-        "body": f"""
+        "body": """
 <h2>怎么运作</h2>
 <ol class="loop-steps">
   <li><strong>免费下载。</strong> 在 Mac App Store 免费下载 MarsDawn。</li>
@@ -987,13 +987,13 @@ marsdawn --version</code></pre>
     pages['pdf'] = {
         "title": '在 Mac 打印 Markdown 或存储为 PDF · MarsDawn',
         "description": '在 Mac 上先预览，再把 Markdown 打印或存储为 PDF；有文稿、手册、讲义三种布局，Mermaid 图表和代码高亮都会保留。',
-        "intro": f"""
+        "intro": """
 <section class="intro">
   <h1>打印，或存储为 PDF</h1>
   <p>MarsDawn 能把 Markdown 打印，或存储为 PDF，使用主题的浅色配色。先预览页面，再选布局。</p>
 </section>
 """,
-        "body": f"""
+        "body": """
 <h2>先预览，再决定</h2>
 <ol class="loop-steps">
   <li><strong>打开预览。</strong>在“文件”选“打印…”或“导出为 PDF…”，都会打开“打印与导出”。</li>
@@ -1230,13 +1230,13 @@ marsdawn --version</code></pre>
     pages['yours'] = {
         "title": '不用账户、不上云端的 Mac Markdown 编辑器 · MarsDawn',
         "description": 'MarsDawn 不需要账户，没有同步，也没有云端。你的 Markdown 文稿留在你的 Mac 上，就在你选的文件和文件夹里。',
-        "intro": f"""
+        "intro": """
 <section class="intro">
   <h1>你写的内容，留在你的 Mac 上。</h1>
   <p>MarsDawn 不需要账户，没有同步，也没有云端。它打开文件、让你写，再存回你选的位置。</p>
 </section>
 """,
-        "body": f"""
+        "body": """
 <h2>这代表什么</h2>
 <ul>
   <li>不需要账户，不用注册，也不用登录。</li>
@@ -1648,7 +1648,7 @@ plan.md:6：没有处理旧链接。加一步让旧链接继续能用，也写�
     pages['changelog'] = {
         "title": '更新记录 · MarsDawn',
         "description": '免费的 marsdawn 命令行工具改了什么。',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>更新记录</h1>
   <p>免费的 marsdawn 命令行工具改了什么。Mac App Store 上的 MarsDawn，只有某个版本值得单独记一笔时才会出现在这里。0.5.1 以前的版本不列。</p>
@@ -1704,7 +1704,7 @@ plan.md:6：没有处理旧链接。加一步让旧链接继续能用，也写�
     pages['reading-notes'] = {
         "title": "编者的阅读笔记 · MarsDawn",
         "description": "六篇短笔记，谈打造 AI 代理的人实际主张了什么——Anthropic、Chip Huyen、Lilian Weng、Harrison Chase、LangChain 与 Andrew Ng——以及这些主张对“要读代理交回来的东西”的人分别意味着什么。",
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>编者的阅读笔记</h1>
   <p>有六个人写过 AI 代理是怎么运作的：代理是什么组成的、什么样才算“agentic”、哪些设计模式真的撑得住、哪些还不成熟。他们都没有写过“怎么读代理交回来的东西”，也都没有提到 MarsDawn 或推荐任何 Markdown 工具。我们照每篇文章自己的脉络去读，清楚标出我们自己的解读从哪里开始，然后对每个来源问同一个问题：因为这篇文章讲的东西，最后会有什么文件落进你的文件夹？读那份文件的时候，MarsDawn 帮得上什么忙？</p>

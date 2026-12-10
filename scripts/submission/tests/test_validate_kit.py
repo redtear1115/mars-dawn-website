@@ -1,6 +1,5 @@
 """validate.py and kit_cli.py against a stand-in `marsdawn` (a small script answering like the kit
 CLI); tests/test_integration.py uses the real one where it's available."""
-import json
 import os
 import shutil
 import stat

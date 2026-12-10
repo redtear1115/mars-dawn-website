@@ -1,0 +1,251 @@
+{
+  "scripts/best228/accept.py": {
+    "C901": 1,
+    "F841": 1
+  },
+  "scripts/best228/ingest.py": {
+    "B023": 2,
+    "B904": 1,
+    "B905": 3,
+    "C901": 1,
+    "E702": 14,
+    "E741": 8,
+    "PLW1510": 2
+  },
+  "scripts/build_pages.py": {
+    "B023": 11,
+    "B905": 15,
+    "C901": 5,
+    "E731": 4,
+    "E741": 2
+  },
+  "scripts/build_themes.py": {
+    "B007": 2,
+    "B904": 2,
+    "C901": 2,
+    "PLW1510": 3
+  },
+  "scripts/check_app_changelog.py": {
+    "C901": 3,
+    "E741": 3
+  },
+  "scripts/check_cli254.py": {
+    "C901": 2
+  },
+  "scripts/check_copy278.py": {
+    "B007": 1,
+    "B905": 1,
+    "C901": 1
+  },
+  "scripts/check_copy336.py": {
+    "B905": 1,
+    "C901": 3
+  },
+  "scripts/check_copy363.py": {
+    "B023": 3,
+    "C901": 4
+  },
+  "scripts/check_copy369.py": {
+    "C901": 4
+  },
+  "scripts/check_copy373.py": {
+    "B007": 1,
+    "B905": 1,
+    "C901": 1,
+    "F841": 1
+  },
+  "scripts/check_copy383.py": {
+    "C901": 1,
+    "E741": 6
+  },
+  "scripts/check_copy445.py": {
+    "B905": 2,
+    "C901": 1
+  },
+  "scripts/check_error_kinds.py": {
+    "B034": 2
+  },
+  "scripts/check_hero.py": {
+    "C901": 2
+  },
+  "scripts/check_hreflang.py": {
+    "C901": 1
+  },
+  "scripts/check_invariants.py": {
+    "C901": 3,
+    "E741": 3
+  },
+  "scripts/check_links.py": {
+    "C901": 1
+  },
+  "scripts/check_locales.py": {
+    "C901": 1,
+    "E741": 2
+  },
+  "scripts/check_offers.py": {
+    "C901": 1
+  },
+  "scripts/check_price_phase.py": {
+    "C901": 1
+  },
+  "scripts/check_redirects.py": {
+    "C901": 1
+  },
+  "scripts/check_store_links.py": {
+    "C901": 1
+  },
+  "scripts/check_theme_agents.py": {
+    "B034": 1,
+    "B905": 1,
+    "C901": 3,
+    "E741": 2,
+    "PLW1510": 1
+  },
+  "scripts/check_theme_gallery.py": {
+    "PLW1510": 1
+  },
+  "scripts/check_theme_index.py": {
+    "C901": 12,
+    "PLW1510": 2
+  },
+  "scripts/check_theme_kit.py": {
+    "C901": 1
+  },
+  "scripts/check_workflows.py": {
+    "B904": 1,
+    "C901": 4
+  },
+  "scripts/chrome_parse.py": {
+    "C901": 1
+  },
+  "scripts/cli254/ingest.py": {
+    "B904": 1,
+    "B905": 1,
+    "C901": 3,
+    "PLW1510": 3
+  },
+  "scripts/copy278/ingest.py": {
+    "B905": 1,
+    "C901": 1
+  },
+  "scripts/copy336/data.py": {
+    "C901": 1
+  },
+  "scripts/copy363/ingest.py": {
+    "C901": 2,
+    "PLW1510": 1
+  },
+  "scripts/copy369/ingest.py": {
+    "PLW1510": 1
+  },
+  "scripts/copy383/apply.py": {
+    "B023": 2
+  },
+  "scripts/copy383/ingest.py": {
+    "C901": 1,
+    "PLW1510": 1
+  },
+  "scripts/copy445/ingest.py": {
+    "B905": 4,
+    "C901": 1
+  },
+  "scripts/copy456/data.py": {
+    "F401": 1
+  },
+  "scripts/copy465/data.py": {
+    "B905": 1
+  },
+  "scripts/hero_window.py": {
+    "C901": 1,
+    "F841": 1
+  },
+  "scripts/ia247/ingest.py": {
+    "B905": 1,
+    "C901": 1,
+    "PLW1510": 1
+  },
+  "scripts/loop_anim.py": {
+    "C901": 1
+  },
+  "scripts/promo130/apply_support.py": {
+    "F841": 1
+  },
+  "scripts/promo130/ingest.py": {
+    "B007": 2,
+    "B023": 23,
+    "B904": 1,
+    "B905": 2,
+    "C901": 4,
+    "E731": 8,
+    "E741": 3,
+    "F841": 2,
+    "PLW1510": 4
+  },
+  "scripts/render_legal.py": {
+    "E741": 1
+  },
+  "scripts/rescope_css.py": {
+    "C901": 2
+  },
+  "scripts/rich_pages.py": {
+    "B905": 2
+  },
+  "scripts/robots_groups.py": {
+    "C901": 1
+  },
+  "scripts/selftest_locales.py": {
+    "C901": 1,
+    "E741": 2
+  },
+  "scripts/submission/common.py": {
+    "B904": 2,
+    "C901": 1
+  },
+  "scripts/submission/gate.py": {
+    "C901": 3
+  },
+  "scripts/submission/kit_cli.py": {
+    "PLW1510": 1
+  },
+  "scripts/submission/publish.py": {
+    "B904": 1,
+    "C901": 2,
+    "PLW1510": 3
+  },
+  "scripts/submission/stage.py": {
+    "C901": 1,
+    "PLW1510": 2
+  },
+  "scripts/submission/tests/test_stage_publish.py": {
+    "PLW1510": 1
+  },
+  "scripts/submission/tests/test_workflows_and_form.py": {
+    "F401": 1
+  },
+  "scripts/submission/validate.py": {
+    "PLW1510": 1
+  },
+  "scripts/sync_hero_sources.py": {
+    "B905": 1,
+    "PLW1510": 1
+  },
+  "scripts/sync_theme_kit.py": {
+    "C901": 2,
+    "PLW1510": 1
+  },
+  "scripts/theme_agents.py": {
+    "B905": 1,
+    "C901": 1,
+    "E741": 1
+  },
+  "scripts/theme_kit_swift.py": {
+    "C901": 1
+  },
+  "scripts/tmde130/ingest.py": {
+    "B904": 1,
+    "B905": 1,
+    "C901": 1,
+    "E741": 1,
+    "PLW1510": 2
+  }
+}

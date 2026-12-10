@@ -1275,7 +1275,7 @@ swift build -c release --product marsdawn
     pages['cli/skill'] = {
         "title": 'Ein Coding-Agent-Skill für Markdown in PDF · MarsDawn',
         "description": 'Eine Datei, die dein Coding-Agent lädt, um geschriebenes Markdown zur Prüfung in MarsDawn zu öffnen, marsdawn zu installieren, Markdown als PDF zu exportieren und das JSON-Ergebnis zu lesen.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Lass deinen Agenten zeigen, was er geschrieben hat, und das PDF erstellen.</h1>
   <p>Dieser Skill ist eine Markdown-Datei. Er bringt einem Coding-Agenten bei, ein Dokument, das er geschrieben hat, zur Prüfung für dich in MarsDawn zu öffnen, <code>marsdawn</code> zu installieren, zu prüfen, ob es funktioniert, ein Dokument als PDF zu exportieren und das Ergebnis zu lesen.</p>
@@ -1303,7 +1303,7 @@ swift build -c release --product marsdawn
     pages['cli/mcp'] = {
         "title": 'Drei Wege, marsdawn aufzurufen: CLI, Skill-Datei, MCP-Server · MarsDawn',
         "description": 'marsdawn hat kein eigenes KI-Modell, daher ist egal, welcher Agent das Markdown geschrieben hat. Ruf es über die CLI, eine Skill-Datei oder den MCP-Server marsdawn-mcp auf: Alle drei führen denselben Export aus.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Drei Wege, marsdawn aufzurufen.</h1>
   <p>MarsDawn hat kein eigenes KI-Modell: Es ist gebaut, um Markdown zu prüfen, nicht um es zu schreiben, daher ist egal, welcher Agent oder welches Modell die Datei erzeugt hat. Es gibt drei Wege, wie ein Agent oder ein Skript <code>marsdawn</code> aufrufen kann, und alle drei führen am Ende dasselbe <code>export</code> aus.</p>
@@ -1348,7 +1348,7 @@ swift build -c release --product marsdawn
     pages['vs/markdown-preview-tools'] = {
         "title": 'Markdown anderswo ansehen oder in MarsDawn · MarsDawn',
         "description": 'Wie sich MarsDawn mit dem Lesen von Markdown in der eingebauten Vorschau von VS Code, einer Browsererweiterung oder der Dateivorschau von Claude Desktop vergleicht: was jeweils gerendert wird und was es braucht, eine Datei zu öffnen.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Markdown anderswo ansehen oder in MarsDawn.</h1>
   <p>Wenn du VS Code, einen Browser oder Claude Desktop ohnehin offen hast, liegt es nahe, damit kurz in eine Markdown-Datei zu schauen. Hier siehst du, was jedes davon tatsächlich rendert und was es kostet, dorthin zu kommen, im Vergleich dazu, dieselbe Datei in MarsDawn zu öffnen.</p>
@@ -1492,7 +1492,7 @@ swift build -c release --product marsdawn
     pages['token-efficient-review'] = {
         "title": 'Die Ausgabe von MarsDawn prüfen, ohne die Tokens deines Agenten zu verbrauchen · MarsDawn',
         "description": 'Ein Mensch prüft die gerenderte Seite in MarsDawn, sie wird nie in den Kontext des Agenten zurückgelesen. Der Werkzeugaufruf selbst liefert ein kompaktes JSON-Ergebnis statt des gerenderten Inhalts, auch der Aufruf ist also günstig.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Prüfen, ohne die Tokens deines Agenten zu verbrauchen.</h1>
   <p>Zwei verschiedene Dinge bleiben in diesem Ablauf günstig: was der Agent vom Werkzeugaufruf zurückbekommt und was es braucht, um zu bestätigen, dass das Ergebnis stimmt.</p>
@@ -1526,7 +1526,7 @@ swift build -c release --product marsdawn
     pages['sharing-exported-pdfs'] = {
         "title": 'Teilen, was ein Agent geschrieben hat, ohne Markdown zu erklären · MarsDawn',
         "description": 'Exportiere das Markdown eines Agenten als PDF und gib es einer Kollegin, die kein Markdown liest und nichts installieren wird. Zum Öffnen braucht es keine Syntax, keine App und keinen Account.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Gib ihnen das PDF, nicht das Markdown.</h1>
   <p>Ein Agent stellt ein Dokument fertig, du prüfst und überarbeitest es, und dann muss es auch jemand außerhalb der Technik lesen: eine Führungskraft, ein Kunde, jemand aus einem anderen Team. Diese Leute müssen nicht wissen, was <code>##</code> oder eine Tabelle aus senkrechten Strichen bedeutet. Exportiere als PDF und gib ihnen stattdessen das.</p>
@@ -1561,7 +1561,7 @@ swift build -c release --product marsdawn
     pages['reviewing-ai-output'] = {
         "title": 'Warum KI-Ausgaben immer noch menschliche Leser brauchen · MarsDawn',
         "description": 'Von KI geschriebenes Markdown muss ein Mensch verstehen, nicht auf den ersten Blick glauben. MarsDawn stellt die gerenderte Seite neben den Quelltext und zeichnet Mermaid-Diagramme und KaTeX-Formeln, damit die Struktur auf einen Blick lesbar ist.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Ein Agent schreibt es. Verstehen musst du es trotzdem.</h1>
   <p>Ein KI-Agent entwirft schnell einen Plan, eine Spezifikation oder Notizen. Was er erzeugt, muss trotzdem der Mensch verstehen, der danach handelt, statt ihm zu glauben, nur weil es sich flüssig liest.</p>
@@ -2166,7 +2166,7 @@ Teilnehmende: _Namen_
     pages['reading-notes'] = {
         "title": "Lektürenotizen der Redaktion · MarsDawn",
         "description": "Sechs kurze Notizen dazu, was die Leute, die KI-Agenten bauen, tatsächlich argumentieren — Anthropic, Chip Huyen, Lilian Weng, Harrison Chase, LangChain und Andrew Ng — und was das jeweils für die Person bedeutet, die lesen muss, was so ein Agent zurückgibt.",
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Lektürenotizen der Redaktion</h1>
   <p>Sechs Personen haben darüber geschrieben, wie KI-Agenten funktionieren: woraus sie gebaut sind, was ein System „agentic“ macht, welche Entwurfsmuster in der Praxis halten und welche noch nicht. Keine hat darüber geschrieben, wie man liest, was ein Agent zurückgibt, und keine erwähnt MarsDawn oder empfiehlt ein Markdown-Werkzeug. Wir haben jeden Text für sich gelesen, klar markiert, wo unsere eigene Lesart beginnt, und an jede Quelle dieselbe Frage gestellt: Welches Dokument landet wegen dieses Texts typischerweise in deinem Ordner, und wo hilft MarsDawn beim Lesen?</p>
