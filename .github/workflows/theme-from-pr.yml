@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   gate:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.CI_RUNNER == 'groundbox' && 'groundbox-auto-theme-from-pr-gate' || 'ubuntu-24.04' }}
     timeout-minutes: 15
     permissions: {}
     outputs:
