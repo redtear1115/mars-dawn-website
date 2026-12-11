@@ -32,6 +32,7 @@ import article_dates  # noqa: E402
 import locales  # noqa: E402
 import price  # noqa: E402
 import price_card  # noqa: E402
+import release_versions  # noqa: E402
 import theme_agents  # noqa: E402
 from promo130 import data as promo_data  # noqa: E402
 from best228 import data as best_data  # noqa: E402
@@ -9231,6 +9232,12 @@ def sync_theme_kit_assets_into_public() -> None:
 
 def main() -> None:
     global _BUILD_PAGES
+    expected_versions = [release_versions.MAC_APP, release_versions.MARSDAWN_CLI, release_versions.MARSDAWN_MCP]
+    for locale in LOCALES:
+        intro = promo_data.DATA["pieces"].get(locale, {}).get("intro", "")
+        if re.findall(r"\d+(?:\.\d+){2,}", intro) != expected_versions:
+            raise SystemExit(f"{locale}: pieces intro must contain release versions {expected_versions}")
+
     # Every page, Markdown twin and llms file below goes through price.localize() on its way out, so
     # it states the current phase's unlock price (app #103); check_price_phase.py holds public/ to it.
     # The twins, llms files and product-facts.md also get the sale line in the sale phase

@@ -92,7 +92,7 @@ Cela installe l’outil en ligne de commande. Pour obtenir l’app pour Mac avec
 
 ## Comment les éléments s’assemblent
 
-Ce que fait chaque élément aujourd’hui, avec MarsDawn 1.2.1, marsdawn 0.6.4 et marsdawn-mcp v0.2.4.
+Ce que fait chaque élément aujourd’hui, avec MarsDawn 1.2.4, marsdawn 0.7.10 et marsdawn-mcp v0.2.4.
 
 | Fonction | Dans l’app | CLI | MCP / skill | Statut |
 |---|---|---|---|---|
