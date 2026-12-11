@@ -98,7 +98,7 @@ Know before you buy. [What MarsDawn doesn't do](/limits/)
 
 ## How the pieces fit
 
-What each part does today, as of MarsDawn 1.2.1, marsdawn 0.7.7 and marsdawn-mcp v0.2.4.
+What each part does today, as of MarsDawn 1.2.4, marsdawn 0.7.10 and marsdawn-mcp v0.2.4.
 
 | Capability | In the app | CLI | MCP / skill | Status |
 |---|---|---|---|---|
@@ -4622,7 +4622,7 @@ brew install redtear1115/tap/marsdawn
 
 ## 各部分怎麼搭在一起
 
-以 MarsDawn 1.2.1、marsdawn 0.7.7、marsdawn-mcp v0.2.4 為準，各部分目前能做的事。
+以 MarsDawn 1.2.4、marsdawn 0.7.10、marsdawn-mcp v0.2.4 為準，各部分目前能做的事。
 
 | 功能 | App 內 | CLI | MCP／skill | 狀態 |
 |---|---|---|---|---|
@@ -9097,7 +9097,7 @@ brew install redtear1115/tap/marsdawn
 
 ## 各部分怎么搭在一起
 
-以 MarsDawn 1.2.1、marsdawn 0.6.4、marsdawn-mcp v0.2.4 为准，各部分目前能做的事。
+以 MarsDawn 1.2.4、marsdawn 0.7.10、marsdawn-mcp v0.2.4 为准，各部分目前能做的事。
 
 | 功能 | App 内 | CLI | MCP／skill | 状态 |
 |---|---|---|---|---|
@@ -13500,7 +13500,7 @@ brew install redtear1115/tap/marsdawn
 
 ## それぞれの役割
 
-MarsDawn 1.2.1、marsdawn 0.6.4、marsdawn-mcp v0.2.4 の時点で、それぞれができること。
+MarsDawn 1.2.4、marsdawn 0.7.10、marsdawn-mcp v0.2.4 の時点で、それぞれができること。
 
 | 機能 | アプリ | CLI | MCP／skill | 状態 |
 |---|---|---|---|---|
@@ -17971,7 +17971,7 @@ Gut zu wissen, bevor du kaufst. [Was MarsDawn nicht kann](/de/limits/)
 
 ## Wie die Teile zusammenpassen
 
-Was jeder Teil heute kann, Stand MarsDawn 1.2.1, marsdawn 0.6.4 und marsdawn-mcp v0.2.4.
+Was jeder Teil heute kann, Stand MarsDawn 1.2.4, marsdawn 0.7.10 und marsdawn-mcp v0.2.4.
 
 | Funktion | In der App | CLI | MCP / Skill | Status |
 |---|---|---|---|---|
@@ -22314,7 +22314,7 @@ Cela installe l’outil en ligne de commande. Pour obtenir l’app pour Mac avec
 
 ## Comment les éléments s’assemblent
 
-Ce que fait chaque élément aujourd’hui, avec MarsDawn 1.2.1, marsdawn 0.6.4 et marsdawn-mcp v0.2.4.
+Ce que fait chaque élément aujourd’hui, avec MarsDawn 1.2.4, marsdawn 0.7.10 et marsdawn-mcp v0.2.4.
 
 | Fonction | Dans l’app | CLI | MCP / skill | Statut |
 |---|---|---|---|---|
@@ -26657,7 +26657,7 @@ Lo que conviene saber antes de comprar. [Lo que MarsDawn no hace](/es/limits/)
 
 ## Cómo encajan las piezas
 
-Lo que hace cada parte hoy, con MarsDawn 1.2.1, marsdawn 0.6.4 y marsdawn-mcp v0.2.4.
+Lo que hace cada parte hoy, con MarsDawn 1.2.4, marsdawn 0.7.10 y marsdawn-mcp v0.2.4.
 
 | Función | En la app | CLI | MCP / skill | Estado |
 |---|---|---|---|---|
@@ -31000,7 +31000,7 @@ brew install redtear1115/tap/marsdawn
 
 ## 각 부분의 역할
 
-MarsDawn 1.2.1, marsdawn 0.6.4, marsdawn-mcp v0.2.4 기준으로 각 부분이 지금 하는 일.
+MarsDawn 1.2.4, marsdawn 0.7.10, marsdawn-mcp v0.2.4 기준으로 각 부분이 지금 하는 일.
 
 | 기능 | 앱 | CLI | MCP / 스킬 | 상태 |
 |---|---|---|---|---|
