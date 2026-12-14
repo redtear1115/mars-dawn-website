@@ -748,7 +748,7 @@ Source: https://marsdawn.southern-light.dev/privacy/
 
 How MarsDawn, the Markdown app for Mac, iPhone and iPad, handles your information.
 
-Last updated 2026-12-07
+Last updated 2026-12-09
 
 > **By default, the MarsDawn app collects no data about you.** There is no account and no advertising. Optional usage statistics stay off until you choose *Share*, and your documents and settings stay on your devices.
 
@@ -804,7 +804,7 @@ From 26 October to 8 November 2026, MarsDawn ran a short survey on Google Forms.
 
 ## When MarsDawn uses the internet
 
-MarsDawn works fully offline. It connects to the internet only **when you choose to**: for a document that refers to the web, or for the theme gallery. For documents:
+MarsDawn works fully offline. It connects to the internet only **when you choose to**: for a document that refers to the web, for a link you paste into *Open URL…*, or for the theme gallery. For documents:
 
 - **Markdown documents.** Web images are blocked by default. They load only after you click *Load Images* in the preview or choose *View › Load Web Images*, or if you turn on *Load remote images automatically* in Settings. Downloading them to the document's folder is a separate command, described below. Nothing else a Markdown document refers to is loaded from the web.
 - **HTML documents.** An HTML document opens static: its code doesn't run and nothing is loaded from the web. If a document contains code that could run, you can choose *View › Run This Document* for that document. Its code then runs until you stop it, the document reloads or you close the window. That choice is never remembered, and it isn't a setting. While it runs, the document can send data over the network, and read images, style sheets, fonts and media in its folder and the folders inside it. The code that runs can include code the document downloads from https sites. That code isn't in the file and can change at any time. Those sites see the request, as any website does. Code from plain http addresses doesn't run.
@@ -816,6 +816,8 @@ When web content loads, your Mac requests it directly from the servers that host
 Links you click in the preview open in your default web browser, under that browser's own privacy practices. Audio and video never play by themselves.
 
 If you choose *Edit › Download Web Images to Document Folder…* (on Mac, from version 1.2.4) and click *Download* in the dialog that lists the hosts, MarsDawn downloads https web images linked in your Markdown document directly from the sites that host them, not through any MarsDawn server. It requests each image at the address written in the document. It follows up to three redirects, to https addresses only; a redirect can lead to a host that wasn't listed. This command downloads nothing until you click *Download*. MarsDawn adds no account, cookie, saved password, identifier or other document data to the request, and does not sign in to any site. The request identifies the app as MarsDawn; like any web request, the servers it reaches see your IP address and what was requested. Downloaded images are saved in an `assets` folder next to the document, and their links in the document are changed to point to those files.
+
+If you choose *File › Open URL…* (on Mac, from version 1.2.5), paste a public https link and click *Open*, MarsDawn downloads that Markdown file directly from the site that hosts it, not through any MarsDawn server. For file and note pages on GitHub, Gist, GitLab, Bitbucket and HackMD, it requests the service's raw-text address instead. It follows up to three redirects, to https addresses only. Nothing is downloaded until you click *Open*, and MarsDawn does not save the link. MarsDawn adds no account, cookie, saved password, identifier or document data to the request, and does not sign in to any site. The request identifies the app as MarsDawn; like any web request, the servers it reaches see your IP address and what was requested.
 
 If you open *Settings › Appearance › Get More Themes…*, choose *Check for Theme Updates*, or install or update a theme, MarsDawn downloads the theme list, previews and theme files from marsdawn.southern-light.dev. Themes update automatically only during these downloads, never in the background. The request carries no account, identifier, cookie or document data; like any web request, our host Cloudflare sees your IP address and which files were requested. *Report Theme…* makes no request from the app: it only opens a GitHub or email link in your browser or mail app.
 
@@ -5268,7 +5270,7 @@ Source: https://marsdawn.southern-light.dev/zh-hant/privacy/
 
 Mac、iPhone 和 iPad 上的 Markdown App MarsDawn 如何處理你的資訊。
 
-最後更新：2026-12-07
+最後更新：2026-12-09
 
 > **MarsDawn app 預設不收集任何關於你的資料**。沒有帳號，也沒有廣告。選用的使用統計在預設情況下關閉，除非你選擇「分享」才會啟用；你的文件與設定都留在你的裝置上。
 
@@ -5324,7 +5326,7 @@ MarsDawn app 預設不收集任何使用資料。在提供選用「使用統計�
 
 ## MarsDawn 什麼時候會連上網路
 
-MarsDawn 可以完全離線使用，只有在**你自己選擇時**，才會為引用網路內容的文件或主題庫連網。文件方面：
+MarsDawn 可以完全離線使用，只有在**你自己選擇時**，才會為引用網路內容的文件、你貼到「打開 URL⋯」的連結，或主題庫連網。文件方面：
 
 - **Markdown 文件**。網路圖片預設不載入，只有在你按下預覽中的「載入圖片」、選擇「顯示方式 › 載入網路圖片」，或在設定中開啟「自動載入網路圖片」後才會載入。把圖片下載到文件資料夾是另一個指令，說明見下方。Markdown 文件引用的其他網路內容一律不載入。
 - **HTML 文件**。HTML 文件開啟時是靜態的：它的程式碼不會執行，也不會從網路載入任何東西。如果文件含有可以執行的程式碼，你可以針對這份文件選擇「顯示方式 › 執行這份文件」。之後它的程式碼會一直執行，直到你停止它、文件重新載入，或關閉視窗為止。這個選擇不會被記住，也不是一項設定。執行期間，這份文件可以透過網路傳送資料，並讀取它所在資料夾及其子資料夾中的圖片、樣式表、字型與媒體檔案。執行的程式碼可能包含文件從 https 網站下載的部分，這些部分不在檔案裡，隨時可能改變。這些網站看得到下載要求，就像瀏覽任何網站一樣。來自 http 網址的程式碼不會執行。
@@ -5336,6 +5338,8 @@ MarsDawn 只透過 https 載入網路內容。http 位址一律不會載入，�
 在預覽中點選的連結會用你的預設瀏覽器打開，適用該瀏覽器的隱私做法。音訊與影片不會自動播放。
 
 如果你選擇「編輯 › 下載網路圖片到文件資料夾⋯」（Mac，1.2.4 版起），並在列出主機的對話框按下「下載」，MarsDawn 會直接向存放圖片的網站下載 Markdown 文件裡連結的 https 網路圖片，不經過任何 MarsDawn 伺服器。每張圖片都依文件裡寫的位址請求。重新導向最多跟隨三次，而且只限 https 位址；重新導向可能連到清單上沒有的主機。按下「下載」之前，這個指令不會下載任何東西。MarsDawn 不會在請求裡加上帳號、cookie、已儲存的密碼、識別碼或其他文件資料，也不會登入任何網站。請求會表明自己來自 MarsDawn；和所有網路請求一樣，收到請求的伺服器會看到你的 IP 位址與請求的內容。下載到的圖片會存到文件旁的 `assets` 資料夾，文件裡這些圖片的連結會改指向存下來的檔案。
+
+如果你選擇「檔案 › 打開 URL⋯」（Mac，1.2.5 版起），貼上公開的 https 連結並按下「打開」，MarsDawn 會直接向存放內容的網站下載這份 Markdown，不經過任何 MarsDawn 伺服器。GitHub、Gist、GitLab、Bitbucket 和 HackMD 的檔案或筆記頁面連結，會改向該服務的原始文字位址下載。重新導向最多跟隨三次，而且只限 https 位址。按下「打開」之前不會下載任何東西，MarsDawn 也不會保存這個連結。MarsDawn 不會在請求裡加上帳號、cookie、已儲存的密碼、識別碼或文件資料，也不會登入任何網站。請求會表明自己來自 MarsDawn；和所有網路請求一樣，收到請求的伺服器會看到你的 IP 位址與請求的內容。
 
 如果你打開「設定 › 外觀 › 取得更多主題⋯」、選擇「檢查主題更新」，或安裝、更新主題，MarsDawn 會從 marsdawn.southern-light.dev 下載主題清單、預覽圖與主題檔案。主題只會在這些下載時自動更新，不會在背景更新。這些請求不帶帳號、識別碼、cookie 或文件資料；和所有網路請求一樣，我們的主機 Cloudflare 會看到你的 IP 位址與被請求的檔案。「回報主題⋯」不會從 App 發出任何請求，只會在你的瀏覽器或郵件 App 中開啟 GitHub 或電子郵件連結。
 
@@ -9735,7 +9739,7 @@ Source: https://marsdawn.southern-light.dev/zh-hans/privacy/
 
 Mac、iPhone 和 iPad 上的 Markdown App MarsDawn 如何处理你的信息。
 
-最后更新：2026-12-07
+最后更新：2026-12-09
 
 > **MarsDawn app 默认不收集任何关于你的数据**。没有账户，也没有广告。可选的使用统计默认关闭，除非你选择“共享”才会开启；你的文稿与设置都留在你的设备上。
 
@@ -9791,7 +9795,7 @@ MarsDawn app 默认不收集任何使用数据。在提供可选“使用统计�
 
 ## MarsDawn 什么时候会连上网络
 
-MarsDawn 可以完全离线使用，只有在**你自己选择时**，才会为引用网络内容的文稿或主题图库连网。文稿方面：
+MarsDawn 可以完全离线使用，只有在**你自己选择时**，才会为引用网络内容的文稿、你粘贴到“打开 URL…”的链接，或主题图库连网。文稿方面：
 
 - **Markdown 文稿**。网络图片默认不加载，只有在你按下预览中的“载入图像”、选择“显示 › 载入网络图像”，或在设置中打开“自动载入网络图像”后才会加载。把图片下载到文稿文件夹是另一个命令，说明见下方。Markdown 文稿引用的其他网络内容一律不加载。
 - **HTML 文稿**。HTML 文稿打开时是静态的：它的代码不会运行，也不会从网络加载任何东西。如果文稿含有可以运行的代码，你可以针对这份文稿选择“显示 › 运行这份文稿”。之后它的代码会一直运行，直到你停止它、文稿重新加载，或关闭窗口为止。这个选择不会被记住，也不是一项设置。运行期间，这份文稿可以通过网络发送数据，并读取它所在文件夹及其子文件夹中的图片、样式表、字体与媒体文件。运行的代码可能包含文稿从 https 网站下载的部分，这些部分不在文件里，随时可能改变。这些网站看得到下载请求，就像浏览任何网站一样。来自 http 地址的代码不会运行。
@@ -9803,6 +9807,8 @@ MarsDawn 只通过 https 加载网络内容。http 地址一律不会加载，�
 在预览中点击的链接会用你的默认浏览器打开，适用该浏览器的隐私做法。音频与视频不会自动播放。
 
 如果你选择“编辑 › 将网络图像下载到文稿文件夹…”（Mac，1.2.4 版起），并在列出主机的对话框中点按“下载”，MarsDawn 会直接向存放图片的网站下载 Markdown 文稿里链接的 https 网络图片，不经过任何 MarsDawn 服务器。每张图片都按文稿里写的地址请求。重定向最多跟随三次，而且只限 https 地址；重定向可能连到列表上没有的主机。点按“下载”之前，这个命令不会下载任何东西。MarsDawn 不会在请求里加上账号、cookie、已存储的密码、标识符或其他文稿数据，也不会登录任何网站。请求会表明自己来自 MarsDawn；和所有网络请求一样，收到请求的服务器会看到你的 IP 地址与请求的内容。下载到的图片会存到文稿旁的 `assets` 文件夹，文稿里这些图片的链接会改为指向存下来的文件。
+
+如果你选择“文件 › 打开 URL…”（Mac，1.2.5 版起），粘贴公开的 https 链接并点按“打开”，MarsDawn 会直接向存放内容的网站下载这份 Markdown，不经过任何 MarsDawn 服务器。GitHub、Gist、GitLab、Bitbucket 和 HackMD 的文件或笔记页面链接，会改向该服务的原始文本地址下载。重定向最多跟随三次，而且只限 https 地址。点按“打开”之前不会下载任何东西，MarsDawn 也不会保存这个链接。MarsDawn 不会在请求里加上账号、cookie、已存储的密码、标识符或文稿数据，也不会登录任何网站。请求会表明自己来自 MarsDawn；和所有网络请求一样，收到请求的服务器会看到你的 IP 地址与请求的内容。
 
 如果你打开“设置 › 外观 › 获取更多主题…”、选择“检查主题更新”，或安装、更新主题，MarsDawn 会从 marsdawn.southern-light.dev 下载主题列表、预览图与主题文件。主题只会在这些下载时自动更新，不会在后台更新。这些请求不带账号、标识符、cookie 或文稿数据；和所有网络请求一样，我们的主机 Cloudflare 会看到你的 IP 地址与被请求的文件。“举报主题…”不会从 App 发出任何请求，只会在你的浏览器或邮件 App 中打开 GitHub 或电子邮件链接。
 
@@ -14138,7 +14144,7 @@ Source: https://marsdawn.southern-light.dev/ja/privacy/
 
 Mac、iPhone、iPad 向け Markdown アプリ、MarsDawn がどのようにあなたの情報を扱うか。
 
-最終更新日：2026-12-07
+最終更新日：2026-12-09
 
 > **MarsDawn アプリは、デフォルトであなたに関するデータを収集しません**。アカウントも、広告もありません。オプションの利用統計はデフォルトでオフになっており、「共有する」を選ばない限り有効になりません。文書と設定はあなたのデバイス上に残ります。
 
@@ -14194,7 +14200,7 @@ MarsDawn アプリは、デフォルトでは利用データを一切収集し�
 
 ## MarsDawn がインターネットを使うとき
 
-MarsDawn は完全にオフラインで動作します。インターネットに接続するのは**あなたが選んだときだけ**、ウェブを参照する文書、またはテーマギャラリーに対してです。文書については次のとおりです。
+MarsDawn は完全にオフラインで動作します。インターネットに接続するのは**あなたが選んだときだけ**、ウェブを参照する文書、「URL を開く…」にペーストしたリンク、またはテーマギャラリーに対してです。文書については次のとおりです。
 
 - **Markdown 文書**。ウェブ画像はデフォルトでブロックされています。プレビューで*イメージを読み込む*をクリックするか、*表示 › Web イメージを読み込む*を選ぶか、設定で*リモートイメージを自動的に読み込む*をオンにしたときだけ読み込まれます。画像を文書のフォルダにダウンロードするのは別のコマンドで、後述します。Markdown 文書が参照するそれ以外のものは、ウェブから読み込まれません。
 - **HTML 文書**。HTML 文書は静的な状態で開きます。コードは実行されず、ウェブから何も読み込まれません。文書に実行され得るコードが含まれる場合、その文書について*表示 › この書類を実行*を選ぶことができます。すると、その文書のコードは、あなたが停止するか、文書が再読み込みされるか、ウインドウを閉じるまで実行され続けます。この選択が記憶されることはなく、設定項目でもありません。実行中、文書はネットワーク経由でデータを送信でき、自身のフォルダとその中のフォルダにある画像、スタイルシート、フォント、メディアを読み取れます。実行されるコードには、文書が https のサイトからダウンロードするものも含まれることがあります。そのコードはファイルには含まれておらず、いつでも変わる可能性があります。ダウンロード先のサイトには、ほかのウェブサイトと同じようにリクエストが届きます。http のアドレスからのコードは実行されません。
@@ -14206,6 +14212,8 @@ MarsDawn は https 経由でのみウェブコンテンツを読み込みます�
 プレビュー内でクリックしたリンクは、デフォルトのウェブブラウザで、そのブラウザ自体のプライバシー方針に従って開きます。音声と動画が自動的に再生されることはありません。
 
 「編集 › Web イメージを書類フォルダにダウンロード…」を選び（Mac 1.2.4 以降）、ホストが一覧表示されるダイアログで「ダウンロード」をクリックすると、MarsDawn は Markdown 文書にリンクされている https のウェブ画像を、配信しているサイトから直接ダウンロードします。MarsDawn のサーバを経由することはありません。各画像は、文書に書かれているアドレスでリクエストされます。リダイレクトは最大 3 回まで、https のアドレスにだけ従います。リダイレクト先が一覧にないホストになることもあります。このコマンドは、「ダウンロード」をクリックするまで何もダウンロードしません。MarsDawn は、アカウント、クッキー、保存されたパスワード、識別子、その他の文書データをリクエストに加えず、どのサイトにもサインインしません。リクエストには MarsDawn からのものであることが示されます。他のウェブリクエストと同様に、リクエスト先のサーバにはあなたの IP アドレスとリクエストされた内容が伝わります。ダウンロードした画像は文書の隣の `assets` フォルダに保存され、文書内のそのリンクは保存されたファイルを指すように書き換えられます。
+
+「ファイル › URL を開く…」を選び（Mac 1.2.5 以降）、公開されている https リンクをペーストして「開く」をクリックすると、MarsDawn はその Markdown ファイルを、配信しているサイトから直接ダウンロードします。MarsDawn のサーバを経由することはありません。GitHub、Gist、GitLab、Bitbucket、HackMD のファイルまたはノートのページのリンクは、代わりにそのサービスの生テキスト用アドレスにリクエストします。リダイレクトは最大 3 回まで、https のアドレスにだけ従います。「開く」をクリックするまで何もダウンロードされず、MarsDawn がこのリンクを保存することもありません。MarsDawn は、アカウント、クッキー、保存されたパスワード、識別子、文書のデータをリクエストに加えず、どのサイトにもサインインしません。リクエストには MarsDawn からのものであることが示されます。他のウェブリクエストと同様に、リクエスト先のサーバにはあなたの IP アドレスとリクエストされた内容が伝わります。
 
 「設定 › 外観モード › テーマを追加…」を開く、「テーマのアップデートを確認」を選ぶ、またはテーマをインストール・アップデートすると、MarsDawn は marsdawn.southern-light.dev からテーマの一覧、プレビュー、テーマファイルをダウンロードします。テーマが自動的にアップデートされるのは、これらのダウンロード中だけで、バックグラウンドで行われることはありません。このリクエストには、アカウント、識別子、クッキー、文書のデータは含まれません。他のウェブリクエストと同様に、このサイトのホスティングを担う Cloudflare はあなたの IP アドレスと、どのファイルがリクエストされたかを知ることができます。「テーマを報告…」はアプリからリクエストを送らず、ブラウザまたはメール App で GitHub またはメールのリンクを開くだけです。
 
@@ -18609,7 +18617,7 @@ Source: https://marsdawn.southern-light.dev/de/privacy/
 
 Wie MarsDawn, die Markdown-App für Mac, iPhone und iPad, mit deinen Daten umgeht.
 
-Zuletzt aktualisiert am 2026-12-07
+Zuletzt aktualisiert am 2026-12-09
 
 > **Standardmäßig erhebt die App MarsDawn keinerlei Daten über dich.** Es gibt kein Konto und keine Werbung. Optionale Nutzungsstatistiken bleiben deaktiviert, bis du *Teilen* wählst, und deine Dokumente und Einstellungen bleiben auf deinen Geräten.
 
@@ -18665,7 +18673,7 @@ Vom 26. Oktober bis zum 8. November 2026 führte MarsDawn eine kurze Umfrage üb
 
 ## Wann MarsDawn das Internet nutzt
 
-MarsDawn funktioniert vollständig offline. Es verbindet sich nur dann mit dem Internet, **wenn du dich dafür entscheidest**, und zwar für ein Dokument, das auf das Web verweist, oder für die Themengalerie. Für Dokumente gilt:
+MarsDawn funktioniert vollständig offline. Es verbindet sich nur dann mit dem Internet, **wenn du dich dafür entscheidest**, und zwar für ein Dokument, das auf das Web verweist, für einen Link, den du in *URL öffnen …* einfügst, oder für die Themengalerie. Für Dokumente gilt:
 
 - **Markdown-Dokumente.** Bilder aus dem Web sind standardmäßig blockiert. Sie werden erst geladen, wenn du in der Vorschau auf *Bilder laden* klickst, *Darstellung › Webbilder laden* wählst oder in den Einstellungen *Bilder aus dem Web automatisch laden* aktivierst. Sie in den Ordner des Dokuments herunterzuladen ist ein eigener Befehl, der weiter unten beschrieben wird. Sonst wird nichts, worauf ein Markdown-Dokument verweist, aus dem Web geladen.
 - **HTML-Dokumente.** Ein HTML-Dokument öffnet sich statisch: Sein Code läuft nicht, und nichts wird aus dem Web geladen. Enthält ein Dokument Code, der laufen könnte, kannst du für dieses Dokument *Darstellung › Dieses Dokument ausführen* wählen. Sein Code läuft dann, bis du ihn stoppst, das Dokument neu geladen wird oder du das Fenster schließt. Diese Wahl wird nie gespeichert, und sie ist keine Einstellung. Während der Code läuft, kann das Dokument Daten über das Netzwerk senden sowie Bilder, Stylesheets, Schriften und Medien in seinem Ordner und den darin enthaltenen Ordnern lesen. Der laufende Code kann auch Code umfassen, den das Dokument von https-Websites lädt. Dieser Code ist nicht in der Datei enthalten und kann sich jederzeit ändern. Diese Websites sehen die Anfrage, wie jede Website. Code von http-Adressen läuft nicht.
@@ -18677,6 +18685,8 @@ Wenn Webinhalte geladen werden, fordert dein Mac sie direkt bei den Servern an, 
 Links, auf die du in der Vorschau klickst, öffnen sich in deinem Standard-Webbrowser, nach dessen eigenen Datenschutzpraktiken. Audio und Video spielen nie von selbst ab.
 
 Wenn du *Bearbeiten › Webbilder in Dokumentordner herunterladen …* wählst (auf dem Mac, ab Version 1.2.4) und im Dialog, der die Hosts auflistet, auf *Herunterladen* klickst, lädt MarsDawn die in deinem Markdown-Dokument verlinkten https-Webbilder direkt von den Websites herunter, die sie bereitstellen, und zwar ohne Umweg über einen MarsDawn-Server. Jedes Bild wird unter der im Dokument angegebenen Adresse angefordert. Es folgt bis zu drei Weiterleitungen, und zwar nur zu https-Adressen; eine Weiterleitung kann zu einem Host führen, der nicht aufgelistet war. Dieser Befehl lädt nichts herunter, bis du auf *Herunterladen* klickst. MarsDawn fügt der Anfrage kein Konto, kein Cookie, kein gespeichertes Passwort, keine Kennung und keine anderen Dokumentdaten hinzu und meldet sich bei keiner Website an. Die Anfrage gibt die App als MarsDawn zu erkennen; wie bei jeder Webanfrage sehen die Server, die sie erreicht, deine IP-Adresse und was angefordert wurde. Heruntergeladene Bilder werden in einem Ordner `assets` neben dem Dokument gespeichert, und ihre Links im Dokument werden so geändert, dass sie auf diese Dateien verweisen.
+
+Wenn du *Ablage › URL öffnen …* wählst (auf dem Mac, ab Version 1.2.5), einen öffentlichen https-Link einfügst und auf *Öffnen* klickst, lädt MarsDawn diese Markdown-Datei direkt von der Website herunter, die sie bereitstellt, und zwar ohne Umweg über einen MarsDawn-Server. Bei Datei- und Notizseiten auf GitHub, Gist, GitLab, Bitbucket und HackMD fordert MarsDawn stattdessen die Rohtext-Adresse des Dienstes an. Es folgt bis zu drei Weiterleitungen, und zwar nur zu https-Adressen. Bis du auf *Öffnen* klickst, wird nichts heruntergeladen, und MarsDawn speichert den Link nicht. MarsDawn fügt der Anfrage kein Konto, kein Cookie, kein gespeichertes Passwort, keine Kennung und keine Dokumentdaten hinzu und meldet sich bei keiner Website an. Die Anfrage gibt die App als MarsDawn zu erkennen; wie bei jeder Webanfrage sehen die Server, die sie erreicht, deine IP-Adresse und was angefordert wurde.
 
 Wenn du *Einstellungen › Erscheinungsbild › Weitere Themes laden …* öffnest, *Nach Theme-Updates suchen* wählst oder ein Theme installierst oder aktualisierst, lädt MarsDawn die Theme-Liste, Vorschauen und Theme-Dateien von marsdawn.southern-light.dev herunter. Themes werden nur bei diesen Downloads automatisch aktualisiert, nie im Hintergrund. Die Anfrage enthält kein Konto, keine Kennung, kein Cookie und keine Dokumentdaten; wie bei jeder Webanfrage sieht unser Hoster Cloudflare deine IP-Adresse und welche Dateien angefordert wurden. *Theme melden…* sendet keine Anfrage aus der App: Der Befehl öffnet nur einen GitHub- oder E-Mail-Link in deinem Browser oder deiner Mail-App.
 
@@ -22952,7 +22962,7 @@ Source: https://marsdawn.southern-light.dev/fr/privacy/
 
 Comment MarsDawn, l’app Markdown pour Mac, iPhone et iPad, traite vos informations.
 
-Dernière mise à jour : 2026-12-07
+Dernière mise à jour : 2026-12-09
 
 > **Par défaut, l’app MarsDawn ne collecte aucune donnée vous concernant.** Il n’y a ni compte, ni publicité. Les statistiques d’utilisation facultatives restent désactivées tant que vous ne choisissez pas *Partager*, et vos documents et vos réglages restent sur vos appareils.
 
@@ -23008,7 +23018,7 @@ Du 26 octobre au 8 novembre 2026, MarsDawn a mené un court sondage sur Google F
 
 ## Quand MarsDawn utilise Internet
 
-MarsDawn fonctionne entièrement hors ligne. L’app ne se connecte à Internet **que si vous le choisissez**, pour un document qui fait référence au web ou pour la galerie de thèmes. Pour les documents :
+MarsDawn fonctionne entièrement hors ligne. L’app ne se connecte à Internet **que si vous le choisissez**, pour un document qui fait référence au web, pour un lien que vous collez dans *Ouvrir une URL…* ou pour la galerie de thèmes. Pour les documents :
 
 - **Documents Markdown.** Les images web sont bloquées par défaut. Elles ne se chargent qu’après un clic sur *Charger les images* dans l’aperçu ou le choix de *Présentation › Charger les images web*, ou si vous activez *Charger automatiquement les images distantes* dans les Réglages. Les télécharger dans le dossier du document est une commande distincte, décrite plus bas. Rien d’autre de ce à quoi un document Markdown fait référence n’est chargé depuis le web.
 - **Documents HTML.** Un document HTML s’ouvre de façon statique : son code ne s’exécute pas et rien n’est chargé depuis le web. Si un document contient du code exécutable, vous pouvez choisir *Présentation › Exécuter ce document* pour ce document. Son code s’exécute alors jusqu’à ce que vous l’arrêtiez, que le document se recharge ou que vous fermiez la fenêtre. Ce choix n’est jamais mémorisé, et ce n’est pas un réglage. Pendant l’exécution, le document peut envoyer des données sur le réseau, et lire les images, feuilles de style, polices et médias de son dossier et des dossiers qu’il contient. Le code exécuté peut inclure du code que le document télécharge depuis des sites https. Ce code n’est pas dans le fichier et peut changer à tout moment. Ces sites voient la requête, comme tout site web. Le code provenant d’adresses http ne s’exécute pas.
@@ -23020,6 +23030,8 @@ Lorsqu’un contenu web se charge, votre Mac le demande directement aux serveurs
 Les liens sur lesquels vous cliquez dans l’aperçu s’ouvrent dans votre navigateur web par défaut, selon les pratiques de confidentialité de ce navigateur. L’audio et la vidéo ne se lancent jamais d’eux-mêmes.
 
 Si vous choisissez *Édition › Télécharger les images web dans le dossier du document…* (sur Mac, à partir de la version 1.2.4) et cliquez sur *Télécharger* dans la fenêtre qui liste les hôtes, MarsDawn télécharge les images web en https liées dans votre document Markdown directement depuis les sites qui les hébergent, sans passer par un serveur MarsDawn. Chaque image est demandée à l’adresse indiquée dans le document. MarsDawn suit jusqu’à trois redirections, uniquement vers des adresses https ; une redirection peut mener à un hôte qui ne figurait pas dans la liste. Cette commande ne télécharge rien tant que vous n’avez pas cliqué sur *Télécharger*. MarsDawn n’ajoute à la requête ni compte, ni cookie, ni mot de passe enregistré, ni identifiant, ni autre donnée de document, et ne se connecte à aucun site. La requête indique que l’app est MarsDawn ; comme pour toute requête web, les serveurs qu’elle atteint voient votre adresse IP et ce qui a été demandé. Les images téléchargées sont enregistrées dans un dossier `assets` à côté du document, et leurs liens dans le document sont modifiés pour pointer vers ces fichiers.
+
+Si vous choisissez *Fichier › Ouvrir une URL…* (sur Mac, à partir de la version 1.2.5), collez un lien https public et cliquez sur *Ouvrir*, MarsDawn télécharge ce fichier Markdown directement depuis le site qui l’héberge, sans passer par un serveur MarsDawn. Pour les pages de fichiers ou de notes de GitHub, Gist, GitLab, Bitbucket et HackMD, MarsDawn demande à la place l’adresse en texte brut du service. Il suit jusqu’à trois redirections, uniquement vers des adresses https. Rien n’est téléchargé avant que vous cliquiez sur *Ouvrir*, et MarsDawn n’enregistre pas le lien. MarsDawn n’ajoute à la requête ni compte, ni cookie, ni mot de passe enregistré, ni identifiant, ni donnée de document, et ne se connecte à aucun site. La requête indique que l’app est MarsDawn ; comme pour toute requête web, les serveurs qu’elle atteint voient votre adresse IP et ce qui a été demandé.
 
 Si vous ouvrez *Réglages › Apparence › Obtenir plus de thèmes…*, choisissez *Rechercher des mises à jour de thèmes* ou installez ou mettez à jour un thème, MarsDawn télécharge la liste des thèmes, les aperçus et les fichiers de thème depuis marsdawn.southern-light.dev. Les thèmes ne se mettent à jour automatiquement que pendant ces téléchargements, jamais en arrière-plan. La requête ne contient ni compte, ni identifiant, ni cookie, ni donnée de document ; comme pour toute requête web, notre hébergeur Cloudflare voit votre adresse IP et les fichiers demandés. *Signaler le thème…* n’envoie aucune requête depuis l’app : cette action ouvre seulement un lien GitHub ou e-mail dans votre navigateur ou votre app de messagerie.
 
@@ -27295,7 +27307,7 @@ Source: https://marsdawn.southern-light.dev/es/privacy/
 
 Cómo trata tu información MarsDawn, la app de Markdown para Mac, iPhone y iPad.
 
-Última actualización: 2026-12-07
+Última actualización: 2026-12-09
 
 > **Por omisión, la app MarsDawn no recopila ningún dato sobre ti.** No hay cuenta ni publicidad. Las estadísticas de uso opcionales permanecen desactivadas hasta que elijas *Compartir*, y tus documentos y tus ajustes se quedan en tus dispositivos.
 
@@ -27351,7 +27363,7 @@ Del 26 de octubre al 8 de noviembre de 2026, MarsDawn realizó una breve encuest
 
 ## Cuándo usa MarsDawn internet
 
-MarsDawn funciona totalmente sin conexión. Solo se conecta a internet **cuando tú lo eliges**, para un documento que hace referencia a la web o para la galería de temas. Para los documentos:
+MarsDawn funciona totalmente sin conexión. Solo se conecta a internet **cuando tú lo eliges**, para un documento que hace referencia a la web, para un enlace que pegas en *Abrir URL…* o para la galería de temas. Para los documentos:
 
 - **Documentos Markdown.** Las imágenes web están bloqueadas por omisión. Solo se cargan después de que hagas clic en *Cargar imágenes* en la vista previa o elijas *Visualización › Cargar imágenes web*, o si activas *Cargar imágenes remotas automáticamente* en Ajustes. Descargarlas en la carpeta del documento es otro comando, descrito más abajo. Nada más de lo que menciona un documento Markdown se carga desde la web.
 - **Documentos HTML.** Un documento HTML se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si un documento contiene código que podría ejecutarse, puedes elegir *Visualización › Ejecutar este documento* para ese documento. Su código se ejecuta entonces hasta que lo detengas, el documento se vuelva a cargar o cierres la ventana. Esa elección nunca se recuerda y no es un ajuste. Mientras se ejecuta, el documento puede enviar datos por la red y leer imágenes, hojas de estilo, tipos de letra y archivos multimedia de su carpeta y de las carpetas que contiene. El código que se ejecuta puede incluir código que el documento descarga de sitios https. Ese código no está en el archivo y puede cambiar en cualquier momento. Esos sitios ven la solicitud, como cualquier sitio web. El código de direcciones http no se ejecuta.
@@ -27363,6 +27375,8 @@ Cuando se carga contenido web, tu Mac lo solicita directamente a los servidores 
 Los enlaces en los que haces clic en la vista previa se abren en tu navegador web predeterminado, según las prácticas de privacidad de ese navegador. El audio y el video nunca se reproducen solos.
 
 Si eliges *Edición › Descargar imágenes web en la carpeta del documento…* (en Mac, desde la versión 1.2.4) y haces clic en *Descargar* en el cuadro de diálogo que enumera los hosts, MarsDawn descarga las imágenes web https enlazadas en tu documento Markdown directamente de los sitios que las alojan, sin pasar por ningún servidor de MarsDawn. Cada imagen se solicita en la dirección escrita en el documento. Sigue hasta tres redirecciones, y solo a direcciones https; una redirección puede llevar a un host que no figuraba en la lista. Este comando no descarga nada hasta que haces clic en *Descargar*. MarsDawn no añade a la solicitud ninguna cuenta, cookie, contraseña guardada, identificador ni otros datos del documento, y no inicia sesión en ningún sitio. La solicitud indica que la app es MarsDawn; como en cualquier solicitud web, los servidores a los que llega ven tu dirección IP y lo que se solicitó. Las imágenes descargadas se guardan en una carpeta `assets` junto al documento, y sus enlaces en el documento se cambian para apuntar a esos archivos.
+
+Si eliges *Archivo › Abrir URL…* (en Mac, desde la versión 1.2.5), pegas un enlace https público y haces clic en *Abrir*, MarsDawn descarga ese archivo Markdown directamente del sitio que lo aloja, sin pasar por ningún servidor de MarsDawn. En las páginas de archivos y notas de GitHub, Gist, GitLab, Bitbucket y HackMD, solicita en su lugar la dirección de texto sin formato del servicio. Sigue hasta tres redirecciones, y solo a direcciones https. No se descarga nada hasta que haces clic en *Abrir*, y MarsDawn no guarda el enlace. MarsDawn no añade a la solicitud ninguna cuenta, cookie, contraseña guardada, identificador ni datos del documento, y no inicia sesión en ningún sitio. La solicitud indica que la app es MarsDawn; como en cualquier solicitud web, los servidores a los que llega ven tu dirección IP y lo que se solicitó.
 
 Si abres *Ajustes › Aspecto › Obtener más temas…*, eliges *Buscar actualizaciones de temas* o instalas o actualizas un tema, MarsDawn descarga la lista de temas, las vistas previas y los archivos de los temas desde marsdawn.southern-light.dev. Los temas se actualizan automáticamente solo durante estas descargas, nunca en segundo plano. La solicitud no incluye cuenta, identificador, cookie ni datos de documentos; como en cualquier solicitud web, nuestro proveedor de alojamiento, Cloudflare, ve tu dirección IP y qué archivos se solicitaron. *Denunciar tema…* no envía ninguna solicitud desde la app: solo abre un enlace de GitHub o de correo electrónico en tu navegador o en tu app de correo.
 
@@ -31638,7 +31652,7 @@ Source: https://marsdawn.southern-light.dev/ko/privacy/
 
 Mac, iPhone, iPad용 Markdown 앱 MarsDawn이 사용자의 정보를 어떻게 다루는지 설명합니다.
 
-최종 업데이트: 2026-12-07
+최종 업데이트: 2026-12-09
 
 > **MarsDawn 앱은 기본적으로 사용자에 관한 데이터를 수집하지 않습니다.** 계정도, 광고도 없습니다. 선택 사항인 사용 통계는 ‘공유’를 선택하기 전까지 꺼져 있으며, 문서와 설정은 사용자의 기기에 남습니다.
 
@@ -31694,7 +31708,7 @@ MarsDawn 앱은 기본적으로 어떤 사용 데이터도 수집하지 않습�
 
 ## MarsDawn이 인터넷을 사용하는 경우
 
-MarsDawn은 완전히 오프라인으로 작동합니다. 웹을 참조하는 문서 또는 테마 갤러리에 대해 **사용자가 선택한 경우에만** 인터넷에 연결합니다. 문서의 경우는 다음과 같습니다.
+MarsDawn은 완전히 오프라인으로 작동합니다. 웹을 참조하는 문서, *URL 열기*…에 붙여넣은 링크, 또는 테마 갤러리에 대해 **사용자가 선택한 경우에만** 인터넷에 연결합니다. 문서의 경우는 다음과 같습니다.
 
 - **Markdown 문서.** 웹 이미지는 기본적으로 차단됩니다. 미리보기에서 *이미지 불러오기*를 클릭하거나 *보기 › 웹 이미지 불러오기*를 선택하거나 설정에서 *원격 이미지 자동으로 불러오기*를 켠 경우에만 불러옵니다. 이미지를 문서 폴더로 다운로드하는 것은 별도의 명령이며 아래에 설명합니다. 그 외에 Markdown 문서가 참조하는 어떤 것도 웹에서 불러오지 않습니다.
 - **HTML 문서.** HTML 문서는 정적인 상태로 열립니다. 코드가 실행되지 않으며 웹에서 아무것도 불러오지 않습니다. 실행될 수 있는 코드가 문서에 포함되어 있으면, 해당 문서에 대해 *보기 › 이 문서 실행*을 선택할 수 있습니다. 그러면 사용자가 중단하거나, 문서가 다시 로드되거나, 윈도우를 닫을 때까지 문서의 코드가 실행됩니다. 이 선택은 기억되지 않으며, 설정 항목도 아닙니다. 실행되는 동안 문서는 네트워크로 데이터를 보낼 수 있고, 문서가 있는 폴더와 그 하위 폴더의 이미지, 스타일시트, 서체 및 미디어를 읽을 수 있습니다. 실행되는 코드에는 문서가 https 사이트에서 다운로드하는 코드도 포함될 수 있습니다. 이 코드는 파일 안에 없으며 언제든 바뀔 수 있습니다. 해당 사이트는 다른 웹사이트와 마찬가지로 요청을 받습니다. http 주소의 코드는 실행되지 않습니다.
@@ -31706,6 +31720,8 @@ MarsDawn은 https로만 웹 콘텐츠를 불러옵니다. 일반 http 주소는 
 미리보기에서 클릭한 링크는 기본 웹 브라우저에서 열리며, 해당 브라우저의 개인정보 처리 관행을 따릅니다. 오디오와 비디오는 절대 저절로 재생되지 않습니다.
 
 Mac에서 1.2.4 버전부터 제공되는 *편집 › 문서 폴더로 웹 이미지 다운로드*…를 선택하고, 호스트가 나열된 대화상자에서 *다운로드*를 클릭하면, MarsDawn은 Markdown 문서에 링크된 https 웹 이미지를 해당 이미지를 호스팅하는 사이트에서 직접 다운로드하며 MarsDawn 서버를 거치지 않습니다. 각 이미지는 문서에 적힌 주소로 요청합니다. 리디렉션은 최대 세 번까지, https 주소로만 따라가며, 리디렉션 때문에 목록에 없던 호스트로 연결될 수 있습니다. 이 명령은 *다운로드*를 클릭하기 전에는 아무것도 다운로드하지 않습니다. MarsDawn은 계정, 쿠키, 저장된 암호, 식별자 또는 그 밖의 문서 데이터를 요청에 추가하지 않으며 어떤 사이트에도 로그인하지 않습니다. 요청에는 앱이 MarsDawn임이 표시됩니다. 다른 웹 요청과 마찬가지로, 요청을 받는 서버는 사용자의 IP 주소와 요청한 내용을 볼 수 있습니다. 다운로드한 이미지는 문서 옆의 `assets` 폴더에 저장되고, 문서 안의 해당 이미지 링크는 저장된 파일을 가리키도록 바뀝니다.
+
+Mac에서 1.2.5 버전부터 제공되는 *파일 › URL 열기*…를 선택하고 공개 https 링크를 붙여넣은 다음 *열기*를 클릭하면, MarsDawn은 그 Markdown 파일을 호스팅하는 사이트에서 직접 다운로드하며 MarsDawn 서버를 거치지 않습니다. GitHub, Gist, GitLab, Bitbucket, HackMD의 파일 또는 노트 페이지 링크는 대신 해당 서비스의 원시 텍스트 주소로 요청합니다. 리디렉션은 최대 세 번까지, https 주소로만 따라갑니다. *열기*를 클릭하기 전에는 아무것도 다운로드되지 않으며, MarsDawn은 이 링크를 저장하지 않습니다. MarsDawn은 계정, 쿠키, 저장된 암호, 식별자, 문서 데이터를 요청에 추가하지 않으며 어떤 사이트에도 로그인하지 않습니다. 요청에는 앱이 MarsDawn임이 표시됩니다. 다른 웹 요청과 마찬가지로, 요청을 받는 서버는 사용자의 IP 주소와 요청한 내용을 볼 수 있습니다.
 
 *설정 › 화면 모드 › 테마 더 받기…* 버튼을 클릭하거나 *테마 업데이트 확인*을 선택하거나 테마를 설치 또는 업데이트하면, MarsDawn은 marsdawn.southern-light.dev에서 테마 목록, 미리보기 및 테마 파일을 내려받습니다. 테마는 이러한 다운로드 중에만 자동으로 업데이트되며, 백그라운드에서는 업데이트되지 않습니다. 이 요청에는 계정, 식별자, 쿠키, 문서 데이터가 포함되지 않습니다. 다른 웹 요청과 마찬가지로, 호스팅 업체인 Cloudflare는 사용자의 IP 주소와 요청된 파일을 볼 수 있습니다. *테마 신고…* 메뉴는 앱에서 어떤 요청도 보내지 않으며, 브라우저나 메일 앱에서 GitHub 또는 이메일 링크만 엽니다.
 
