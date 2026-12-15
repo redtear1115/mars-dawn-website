@@ -60,7 +60,7 @@ Sur iPhone et iPad, MarsDawn sert uniquement à lire, pas à modifier. Modifiez 
 
 Repérez l’étape mal placée, désignez sa ligne et renvoyez-la.
 
-1. Voir ce qui a changé : quand l’agent enregistre le plan, la fenêtre ouverte se met à jour depuis le disque, en une étape que vous pouvez annuler.
+1. Voir ce qui a changé : quand l’agent enregistre le plan, la fenêtre ouverte se met à jour depuis le disque et marque ce qui a changé. La mise à jour se fait en une étape que vous pouvez annuler.
 2. Aller à la ligne : marsdawn open plan-checkout-v2.md:10 amène la fenêtre à la ligne 10 et fait clignoter le bloc correspondant.
 3. Renvoyer : « Copier la référence » (⌥⌘C) copie plan-checkout-v2.md:10 ; collez-le avec votre remarque dans le chat de l’agent.
 
@@ -130,7 +130,7 @@ Hors réseau par défaut. Les images du web ne se chargent qu’après un clic s
 
 En savoir plus : [Politique de confidentialité](/fr/privacy/#when-marsdawn-uses-the-internet)
 
-Rien ne sort sans votre choix. « Copier pour l’IA » place le texte dans le presse-papiers, c’est vous qui le collez ; un téléchargement de thème, un document lancé avec « Présentation › Exécuter ce document » et le fichier que vous laissez lire à votre agent ne sortent que si vous le décidez.
+Rien ne sort sans votre choix. « Copier pour l’IA » place le texte dans le presse-papiers, c’est vous qui le collez ; un téléchargement de thème, un lien ouvert avec « Fichier › Ouvrir une URL… », un document lancé avec « Présentation › Exécuter ce document » et le fichier que vous laissez lire à votre agent ne sortent que si vous le décidez.
 
 En savoir plus : [Politique de confidentialité](/fr/privacy/#when-marsdawn-uses-the-internet)
 

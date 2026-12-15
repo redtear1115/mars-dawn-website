@@ -71,7 +71,7 @@ Manchmal kannst du nicht beurteilen, ob ein Schritt richtig ist, weil er außerh
 
 ## Was MarsDawn hier tut und was nicht
 
-In MarsDawn steckt kein KI-Modell. Es findet die Probleme in diesem Plan nicht und übernimmt weder Schritt 2 noch Schritt 3. Es hält die Datei lesbar, während du arbeitest: die Gliederung für Schritt 1, gerenderte Diagramme für Schritt 4, den Tab Dateien für Schritt 5, Zeilenverweise für Schritt 6. Und wenn der Agent den Plan überarbeitet, während du liest, lädt MarsDawn ihn neu und behält deine Stelle, solange du keine eigenen ungesicherten Änderungen hast.
+In MarsDawn steckt kein KI-Modell. Es findet die Probleme in diesem Plan nicht und übernimmt weder Schritt 2 noch Schritt 3. Es hält die Datei lesbar, während du arbeitest: die Gliederung für Schritt 1, gerenderte Diagramme für Schritt 4, den Tab Dateien für Schritt 5, Zeilenverweise für Schritt 6. Und wenn der Agent den Plan überarbeitet, während du liest, lädt MarsDawn ihn neu und markiert, was sich geändert hat. Deine Stelle behält es, solange du keine eigenen ungesicherten Änderungen hast.
 
 Wenn der Plan steht und jemand anderes ihn sehen muss, zeigen [Exportierte PDFs teilen](/de/sharing-exported-pdfs/) und [Markdown in PDF](/de/markdown-to-pdf/), wie du ihn als PDF weitergibst.
 

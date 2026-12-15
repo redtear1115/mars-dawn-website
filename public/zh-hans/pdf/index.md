@@ -43,6 +43,8 @@ iPhone 和 iPad 从 1.0.2 版起可打印 Markdown 文稿。
 
 免费的 [marsdawn 命令行工具](/zh-hans/cli/)用同一套导出程序，脚本和 AI 代理也能用。
 
+在 Mac 上用 MarsDawn 打开着 PDF 时，代理或别的 App 重写这个文件，MarsDawn 会重新载入。画面停在同一页、保持原来的缩放，回到那一页的顶部。
+
 文稿里有公式？导出前先[确认写法](/zh-hans/markdown-math-preview-mac/)。
 
 ## 其他页面

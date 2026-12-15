@@ -28,7 +28,7 @@ A light, free native editor (CodeMirror in a web view) with Quick Look.
 
 ## MarsDawn
 
-A native Mac app that shows the source and a live preview side by side, with Mermaid and KaTeX built in. When an agent saves the file, the open window takes the change as one undoable "Update from Disk". `marsdawn open notes.md:120` opens a file at a line, and there is a skill and an MCP server for agents. Quick Look works with or without the trial. Copy for AI and Copy Reference hand text to an agent. Nothing leaves your Mac unless you choose.
+A native Mac app that shows the source and a live preview side by side, with Mermaid and KaTeX built in. When an agent saves the file, the open window takes the change as one undoable "Update from Disk" and marks what changed. `marsdawn open notes.md:120` opens a file at a line, and there is a skill and an MCP server for agents. Quick Look works with or without the trial. Copy for AI and Copy Reference hand text to an agent. Nothing leaves your Mac unless you choose.
 
 - Suits: people reviewing Markdown that AI agents write.
 - Drawback: PDF page numbers need the Handbook or Handout layout. The default Document layout has none.

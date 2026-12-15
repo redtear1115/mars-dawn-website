@@ -23,7 +23,7 @@ Le fichier est long, et la partie importante se trouve rarement en haut. Il cont
 
 - **Fichiers longs :** l’onglet Plan de la barre latérale (⌃⌘S) liste les titres. Cliquez sur l’un d’eux et les deux volets y sautent.
 - **Diagrammes et maths :** Mermaid et KaTeX sont dessinés dans l’aperçu à côté de la source (⌘2), et les deux volets défilent ensemble.
-- **Réécrit pendant que vous lisez :** quand l’agent réécrit le fichier, MarsDawn le recharge et garde votre position, tant que vous n’avez pas de modifications non enregistrées. Si vous avez des modifications non enregistrées, consultez la section suivante.
+- **Réécrit pendant que vous lisez :** quand l’agent réécrit le fichier, MarsDawn le recharge et marque ce qui a changé. Il garde votre position, tant que vous n’avez pas de modifications non enregistrées. Si vous avez des modifications non enregistrées, consultez la section suivante.
 - **Plusieurs fichiers :** ouvrez le dossier de l’agent avec Fichier ▸ Ouvrir un dossier… (⇧⌘O). Les nouveaux fichiers apparaissent dans l’onglet Fichiers en une seconde environ, et pour un checkout git, l’en-tête indique la branche ou le worktree.
 - **Un retour précis :** Édition ▸ Copier la référence (⌥⌘C) copie votre position sous la forme `docs/plan.md:42`. [Copier pour l’IA](/fr/copy-for-ai/) (⌃⌥⌘C) ajoute le texte sélectionné en dessous. Collez l’un ou l’autre dans la conversation avec l’agent.
 
@@ -38,6 +38,10 @@ Le fichier Markdown est déjà ouvert. Vous demandez à Claude Code, ou à un au
 Quand la source et l’aperçu sont côte à côte, les deux passent au nouveau texte. Si vous n’avez pas modifié le fichier depuis que vous l’avez ouvert, MarsDawn n’affiche ni dialogue ni bannière.
 
 S’il y a des modifications non enregistrées, il n’y a toujours pas de dialogue. L’affichage passe à la version sur le disque. Une bannière apparaît en haut : « Une autre app ou un agent a modifié ce fichier. Votre texte précédent a été conservé. » Même si vous appuyez d’abord sur ⌘S, ⌘Z ramène à l’écran le texte que vous aviez, y compris la ligne que vous n’aviez pas enregistrée.
+
+MarsDawn marque aussi ce qui a changé : les parties ajoutées, modifiées ou supprimées, dans l’aperçu et dans l’éditeur. Présentation ▸ Modification suivante (⌃⌘↓) et Modification précédente (⌃⌘↑) parcourent les marques, et Afficher le texte précédent montre ce qui était là avant. Les marques restent jusqu’à ce que vous choisissiez Effacer les marques de modification. Elles fonctionnent avec les documents Markdown sur Mac.
+
+Les fichiers PDF, JSON et YAML ouverts sur Mac se rechargent aussi. Un PDF reste sur la même page, avec le même zoom, mais revient en haut de cette page. Les fichiers HTML ne se rechargent pas d’eux-mêmes.
 
 ## Relire le plan d’un agent en cinq minutes
 

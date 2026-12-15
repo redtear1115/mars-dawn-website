@@ -60,7 +60,7 @@ En iPhone y iPad, MarsDawn solo sirve para leer, no para editar. Para editar, vu
 
 Encuentra el paso fuera de orden, señala su línea y devuélveselo.
 
-1. Mira qué cambió: cuando el agente guarda el plan, la ventana abierta se actualiza desde el disco en un solo paso que puedes deshacer.
+1. Mira qué cambió: cuando el agente guarda el plan, la ventana abierta se actualiza desde el disco y marca qué cambió. La actualización es un solo paso que puedes deshacer.
 2. Salta a la línea: marsdawn open plan-checkout-v2.md:10 lleva la ventana a la línea 10 y hace parpadear el bloque correspondiente.
 3. Devuélvelo: «Copiar referencia» (⌥⌘C) copia plan-checkout-v2.md:10; pégalo con tu comentario en el chat del agente.
 
@@ -130,7 +130,7 @@ Sin red por omisión. Las imágenes web solo se cargan si haces clic en «Cargar
 
 Más información: [Política de privacidad](/es/privacy/#when-marsdawn-uses-the-internet)
 
-Solo sale lo que tú eliges. «Copiar para IA» deja el texto en el portapapeles y lo pegas tú; una descarga de tema, un documento que ejecutas con «Visualización › Ejecutar este documento» y el archivo que dejas leer a tu agente solo salen si tú lo decides.
+Solo sale lo que tú eliges. «Copiar para IA» deja el texto en el portapapeles y lo pegas tú; una descarga de tema, un enlace que abres con «Archivo › Abrir URL…», un documento que ejecutas con «Visualización › Ejecutar este documento» y el archivo que dejas leer a tu agente solo salen si tú lo decides.
 
 Más información: [Política de privacidad](/es/privacy/#when-marsdawn-uses-the-internet)
 

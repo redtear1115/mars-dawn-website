@@ -43,6 +43,8 @@ Sur iPhone et iPad, vous pouvez imprimer un document Markdown à partir de la ve
 
 L’[outil en ligne de commande marsdawn](/fr/cli/), gratuit, utilise le même moteur d’export : scripts et agents IA obtiennent le même PDF.
 
+Un PDF est ouvert dans MarsDawn sur votre Mac ? Quand votre agent ou une autre app réécrit le fichier, MarsDawn le recharge. Vous restez sur la même page, avec le même zoom, en haut de cette page.
+
 Des formules dans votre fichier ? [Vérifiez leur écriture](/fr/markdown-math-preview-mac/) avant d’exporter.
 
 ## Plus

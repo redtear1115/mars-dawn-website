@@ -14,7 +14,7 @@ Auf diesem Bildschirmfoto:
 - Es gibt kein Konto, für das du dich registrieren oder bei dem du dich anmelden musst.
 - Nichts wird mit einer Cloud synchronisiert. Deine Dokumente bleiben dort, wo du sie sicherst.
 - Es gibt kein appübergreifendes Tracking. Standardmäßig erhebt MarsDawn keinerlei Daten über dich; optionale Nutzungsstatistiken bleiben deaktiviert, solange du nicht „Teilen“ wählst.
-- Bilder aus dem Web bleiben blockiert, bis du sie laden lässt. Wenn du ein Dokument öffnest, erfährt also kein Server, dass du es liest. Lädst du sie doch, dann nur über https.
+- Bilder aus dem Web bleiben blockiert, bis du sie laden lässt. Über die Bilder eines Dokuments erfährt also kein Server, dass du es liest. Lädst du sie doch, dann nur über https.
 - Lokale Bilder erscheinen in der Vorschau, sobald du Zugriff auf ihren Ordner erlaubst.
 
 Die Einzelheiten stehen in der [Datenschutzrichtlinie](/de/privacy/).

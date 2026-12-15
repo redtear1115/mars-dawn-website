@@ -60,7 +60,7 @@ Auf iPhone und iPad ist MarsDawn nur zum Lesen da, nicht zum Bearbeiten. Das geh
 
 Finde den Schritt in der falschen Reihenfolge, zeig auf seine Zeile und gib ihn zurück.
 
-1. Sehen, was sich geändert hat: Sichert der Agent den Plan, aktualisiert sich das offene Fenster von der Festplatte, in einem Schritt, den du widerrufen kannst.
+1. Sehen, was sich geändert hat: Sichert der Agent den Plan, aktualisiert sich das offene Fenster von der Festplatte und markiert, was sich geändert hat. Die Aktualisierung ist ein Schritt, den du widerrufen kannst.
 2. Zur Zeile springen: marsdawn open plan-checkout-v2.md:10 bringt das Fenster zu Zeile 10 und lässt den passenden Block aufblinken.
 3. Zurückgeben: „Verweis kopieren“ (⌥⌘C) kopiert plan-checkout-v2.md:10; füge es mit deiner Notiz in den Chat des Agenten ein.
 
@@ -130,7 +130,7 @@ Standardmäßig ohne Netz. Bilder aus dem Web laden nur, wenn du auf „Bilder l
 
 Mehr dazu: [Datenschutzrichtlinie](/de/privacy/#when-marsdawn-uses-the-internet)
 
-Nach außen nur, wenn du es wählst. „Für KI kopieren“ legt Text nur in die Zwischenablage, einfügen tust du; ein Theme-Download, ein Dokument, das du mit „Darstellung › Dieses Dokument ausführen“ startest, und die Datei, die du deinen Agenten lesen lässt, gehen nur auf deine Entscheidung hinaus.
+Nach außen nur, wenn du es wählst. „Für KI kopieren“ legt Text nur in die Zwischenablage, einfügen tust du; ein Theme-Download, ein Link, den du mit „Ablage › URL öffnen …“ öffnest, ein Dokument, das du mit „Darstellung › Dieses Dokument ausführen“ startest, und die Datei, die du deinen Agenten lesen lässt, gehen nur auf deine Entscheidung hinaus.
 
 Mehr dazu: [Datenschutzrichtlinie](/de/privacy/#when-marsdawn-uses-the-internet)
 

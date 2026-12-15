@@ -14,7 +14,7 @@ En esta captura de pantalla:
 - No hay ninguna cuenta que crear ni en la que iniciar sesión.
 - Nada se sincroniza con una nube. Tus documentos se quedan donde los guardas.
 - No hay seguimiento entre apps. Por omisión, MarsDawn no recopila ningún dato sobre ti; las estadísticas de uso opcionales permanecen desactivadas a menos que elijas «Compartir».
-- Las imágenes web siguen bloqueadas hasta que decides cargarlas, así que abrir un documento nunca le avisa a un servidor de que lo estás leyendo. Cuando sí las cargas, se cargan solo por https.
+- Las imágenes web siguen bloqueadas hasta que decides cargarlas, así que las imágenes de un documento nunca le avisan a un servidor de que lo estás leyendo. Cuando sí las cargas, se cargan solo por https.
 - Las imágenes locales aparecen en la vista previa en cuanto das acceso a su carpeta.
 
 Los detalles están en la [política de privacidad](/es/privacy/).

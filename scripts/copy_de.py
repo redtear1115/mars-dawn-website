@@ -121,13 +121,16 @@ FEATURES = {'title': 'Funktionen: ein Markdown-Editor für den Mac, auf einer Se
                                '„Nur Vorschau“ (⌘3). Beide Bereiche scrollen gemeinsam, und die '
                                'Seite aktualisiert sich beim Tippen.',
                           'links': ['native']},
+                         {'h': 'Sehen, was sich geändert hat',
+                          'p': 'Wenn ein Agent oder eine andere App ein Markdown-Dokument ändert, das du auf dem Mac geöffnet hast, markiert MarsDawn in der Vorschau und im Editor, was hinzugefügt, geändert oder entfernt wurde. Mit Darstellung ▸ Nächste Änderung (⌃⌘↓) gehst du die Markierungen der Reihe nach durch, und Vorherigen Text anzeigen zeigt, was vorher dort stand.',
+                          'links': []},
                          {'h': 'Gliederung und Dateien in der Seitenleiste',
                           'p': 'Der Tab „Gliederung“ der Seitenleiste listet die Überschriften '
                                'eines Dokuments auf; mit einem Klick springst du dorthin. Öffne '
                                'einen Ordner, dann listet der Tab „Dateien“ auf, was darin liegt, '
                                'und neue Dateien erscheinen von selbst, während ein Agent '
                                'hineinschreibt. Ist der Ordner ein Git-Checkout, nennt die '
-                               'Kopfzeile den Branch oder Worktree.',
+                               'Kopfzeile den Branch oder Worktree. Unter dem Dateibaum listet „Überwachte Ordner“ die neuesten Dateien aus den Ordnern auf, die du hinzufügst, zum Beispiel dort, wo dein Agent Pläne und Spezifikationen schreibt. Ein Punkt markiert eine Datei, die aktualisiert wurde, seit du sie zuletzt geöffnet hast.',
                           'links': ['reading-agent-output']},
                          {'h': 'Auf die genaue Zeile zeigen',
                           'p': 'Bearbeiten ▸ Verweis kopieren kopiert deine Position als Pfad und '
@@ -195,8 +198,7 @@ FEATURES = {'title': 'Funktionen: ein Markdown-Editor für den Mac, auf einer Se
                           'p': 'Sichere das Dokument und ziehe dann ein Bild in den Editor oder '
                                'setze es ein. MarsDawn kopiert es in einen Ordner assets neben dem '
                                'Dokument und schreibt den Link. Bilder aus dem Web bleiben '
-                               'ausgeblendet, bis du auf „Bilder laden“ klickst, sodass das Öffnen '
-                               'eines Dokuments keinem Server verrät, dass du es liest.',
+                               'ausgeblendet, bis du auf „Bilder laden“ klickst, sodass die Bilder eines Dokuments keinem Server verraten können, dass du es liest.',
                           'links': ['yours']},
                          {'h': 'Front Matter bleibt aus dem Weg',
                           'p': 'Ein Front-Matter-Block am Dateianfang erscheint in der Vorschau '
@@ -264,6 +266,9 @@ FEATURES = {'title': 'Funktionen: ein Markdown-Editor für den Mac, auf einer Se
                           'links': ['native']},
                          {'h': 'Andere Dateien',
                           'p': 'MarsDawn öffnet auch reine Textdateien (.txt, .log, Quellcode) und PDFs. UTF-8-Text öffnet sich bearbeitbar, nur als Quelltext. PDFs öffnen sich in einem Viewer mit Seitenminiaturen, Zoom und Suche. Auf dem Mac öffnest du JSON- und YAML-Dateien als bearbeitbare Dokumente, daneben eine Baumvorschau, die sich beim Tippen aktualisiert. Die Übersicht im Finder zeigt denselben Baum. Auf iPhone und iPad öffnen sich JSON und YAML schreibgeschützt, mit Baumvorschau.',
+                          'links': []},
+                         {'h': 'Über einen Link öffnen',
+                          'p_html': 'Auf dem Mac öffnet Ablage ▸ URL öffnen … eine Markdown-Datei von einem öffentlichen https-Link (zum Beispiel eine Datei auf GitHub, ein Gist oder ein Raw-Link) als neues Dokument ohne Titel. Zu einer Datei wird das Dokument erst, wenn du es sicherst. Was dabei gesendet wird, steht in der <a href="/de/privacy/#when-marsdawn-uses-the-internet">Datenschutzrichtlinie</a>.',
                           'links': []},
                          {'h': 'Deine Dateien bleiben deine',
                           'p': 'Es gibt kein Konto, keine Synchronisierung und keine Cloud. '
@@ -677,7 +682,7 @@ def build(k) -> dict:
   <li>Es gibt kein Konto, für das du dich registrieren oder bei dem du dich anmelden musst.</li>
   <li>Nichts wird mit einer Cloud synchronisiert. Deine Dokumente bleiben dort, wo du sie sicherst.</li>
   <li>Es gibt kein appübergreifendes Tracking. Standardmäßig erhebt MarsDawn keinerlei Daten über dich; optionale Nutzungsstatistiken bleiben deaktiviert, solange du nicht „Teilen“ wählst.</li>
-  <li>Bilder aus dem Web bleiben blockiert, bis du sie laden lässt. Wenn du ein Dokument öffnest, erfährt also kein Server, dass du es liest. Lädst du sie doch, dann nur über https.</li>
+  <li>Bilder aus dem Web bleiben blockiert, bis du sie laden lässt. Über die Bilder eines Dokuments erfährt also kein Server, dass du es liest. Lädst du sie doch, dann nur über https.</li>
   <li>Lokale Bilder erscheinen in der Vorschau, sobald du Zugriff auf ihren Ordner erlaubst.</li>
 </ul>
 <p>Die Einzelheiten stehen in der <a href="/de/privacy/">Datenschutzrichtlinie</a>.</p>
@@ -757,6 +762,7 @@ def build(k) -> dict:
 </ul>
 <p>Auf iPhone und iPad kannst du ab Version 1.0.2 ein Markdown-Dokument drucken.</p>
 <p>Das kostenlose <a href="/de/cli/">Befehlszeilenprogramm marsdawn</a> verwendet denselben Exporter, sodass Skripte und KI-Agenten dasselbe PDF erhalten.</p>
+<p>Hast du auf dem Mac ein PDF in MarsDawn geöffnet? Wenn dein Agent oder eine andere App die Datei neu schreibt, lädt MarsDawn sie neu. Du bleibst auf derselben Seite mit demselben Zoom, am Anfang dieser Seite.</p>
 """,
     }
     pages['native'] = {
@@ -1623,7 +1629,7 @@ swift build -c release --product marsdawn
 <ul>
   <li><strong>Lange Dateien:</strong> Der Tab Gliederung in der Seitenleiste (&#8963;&#8984;S) listet die Überschriften. Klick auf eine, und beide Bereiche springen dorthin.</li>
   <li><strong>Diagramme und Formeln:</strong> Mermaid und KaTeX werden in der Vorschau neben dem Quelltext gezeichnet (&#8984;2), und beide Bereiche scrollen gemeinsam.</li>
-  <li><strong>Umgeschrieben, während du liest:</strong> Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und behält deine Stelle, solange du keine eigenen ungesicherten Änderungen hast. Wenn du ungesicherte Änderungen hast, siehe den nächsten Abschnitt.</li>
+  <li><strong>Umgeschrieben, während du liest:</strong> Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und markiert, was sich geändert hat. Deine Stelle behält es, solange du keine eigenen ungesicherten Änderungen hast. Wenn du ungesicherte Änderungen hast, siehe den nächsten Abschnitt.</li>
   <li><strong>Mehrere Dateien:</strong> Öffne den Ordner des Agenten mit Ablage &#9656; Ordner öffnen &#8230; (&#8679;&#8984;O). Neue Dateien erscheinen innerhalb etwa einer Sekunde im Tab Dateien, und bei einem Git-Checkout nennt die Kopfzeile den Branch oder Worktree.</li>
   <li><strong>Genaues Feedback:</strong> Bearbeiten &#9656; Verweis kopieren (&#8997;&#8984;C) kopiert deine Stelle als <code>docs/plan.md:42</code>. Für KI kopieren (&#8963;&#8997;&#8984;C) fügt den ausgewählten Text darunter ein. Füge beides in den Chat mit dem Agenten ein.</li>
 </ul>
@@ -1634,6 +1640,8 @@ swift build -c release --product marsdawn
 <p>Die Markdown-Datei ist schon offen. Du bittest Claude Code oder einen anderen Agenten, sie zu ändern. Wird die Datei überschrieben oder durch Umbenennen einer temporären Datei über das Original ersetzt, lädt MarsDawn auf dem Mac sie von selbst neu: ohne manuelles Aktualisieren, in etwa einer halben Sekunde.</p>
 <p>Stehen Quelltext und Vorschau nebeneinander, wechseln beide zum neuen Text. Wenn du die Datei seit dem Öffnen nicht selbst bearbeitet hast, zeigt MarsDawn weder einen Dialog noch ein Banner.</p>
 <p>Auch bei ungesicherten Änderungen gibt es weiterhin keinen Dialog. Die Ansicht wechselt zur Version auf dem Datenträger. Oben erscheint ein Banner: „Eine andere App oder ein Agent hat diese Datei geändert. Dein vorheriger Text wurde behalten.“ Auch wenn du zuerst &#8984;S drückst, holt &#8984;Z den bisherigen Text zurück auf den Bildschirm, einschließlich der Zeile, die du nicht gesichert hattest.</p>
+<p>MarsDawn markiert außerdem, was sich geändert hat: Hinzugefügtes, Geändertes und Entferntes, in der Vorschau und im Editor. Mit Darstellung ▸ Nächste Änderung (⌃⌘↓) und Vorherige Änderung (⌃⌘↑) gehst du die Markierungen der Reihe nach durch, und Vorherigen Text anzeigen zeigt, was vorher dort stand. Die Markierungen bleiben, bis du Änderungsmarkierungen löschen wählst. Sie funktionieren bei Markdown-Dokumenten auf dem Mac.</p>
+<p>PDF-, JSON- und YAML-Dateien, die du auf dem Mac geöffnet hast, werden ebenfalls neu geladen. Ein PDF bleibt auf derselben Seite mit demselben Zoom, springt aber an den Anfang dieser Seite. HTML-Dateien laden sich nicht von selbst neu.</p>
 
 <h2>Einen Agentenplan in fünf Minuten prüfen</h2>
 <p>Das funktioniert in jedem Editor.</p>
@@ -1708,7 +1716,7 @@ swift build -c release --product marsdawn
 <ul>
   <li><strong>Lange Dateien:</strong> Darstellung &#9656; Seitenleiste einblenden (&#8963;&#8984;S) öffnet den Tab Gliederung, der die Überschriften listet. Klick auf eine, um dorthin zu springen.</li>
   <li><strong>Diagramme und Formeln:</strong> Quelltext und gerenderte Seite stehen nebeneinander (&#8984;2) und scrollen gemeinsam, mit gezeichnetem Mermaid und KaTeX. Ist ein Diagramm fehlerhaft, zeigt die Vorschau seinen Quelltext mit dem Fehler darunter.</li>
-  <li><strong>Umgeschrieben, während du liest:</strong> Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und behält deine Stelle, solange du keine eigenen ungesicherten Änderungen hast.</li>
+  <li><strong>Umgeschrieben, während du liest:</strong> Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und markiert, was sich geändert hat. Deine Stelle behält es, solange du keine eigenen ungesicherten Änderungen hast.</li>
   <li><strong>Mehrere Dateien:</strong> Öffne den Ordner des Agenten mit Ablage &#9656; Ordner öffnen &#8230; (&#8679;&#8984;O). Neue Dateien erscheinen innerhalb etwa einer Sekunde im Tab Dateien, und bei einem Git-Checkout nennt die Kopfzeile den Branch oder Worktree.</li>
   <li><strong>Auf eine Zeile zeigen:</strong> Bearbeiten &#9656; Verweis kopieren (&#8997;&#8984;C) kopiert deine Stelle als <code>docs/plan.md:42</code>, und Für KI kopieren (&#8963;&#8997;&#8984;C) fügt den ausgewählten Text darunter ein, bereit zum Einfügen in den Chat mit dem Agenten.</li>
 </ul>
@@ -1790,7 +1798,7 @@ plan.md:6: nothing about keeping old links working. Add a step for that, and a w
 <p>Manchmal kannst du nicht beurteilen, ob ein Schritt richtig ist, weil er außerhalb deines Wissens liegt. Jess Ou bringt es in LangChains Erklärtext über Agenten von 2026 in zwei Sätzen auf den Punkt: „Lagere kein Urteil aus, das du nicht bewerten kannst. Wenn du eine richtige Antwort nicht erkennen würdest, erkennt der Agent sie auch nicht.“ Unsere Folgerung: Wenn du einen Schritt nicht beurteilen kannst, ist das kein Grund, ihn schneller freizugeben. Es ist ein Grund, jemanden zu fragen, der es kann.</p>
 
 <h2>Was MarsDawn hier tut und was nicht</h2>
-<p>In MarsDawn steckt kein KI-Modell. Es findet die Probleme in diesem Plan nicht und übernimmt weder Schritt 2 noch Schritt 3. Es hält die Datei lesbar, während du arbeitest: die Gliederung für Schritt 1, gerenderte Diagramme für Schritt 4, den Tab Dateien für Schritt 5, Zeilenverweise für Schritt 6. Und wenn der Agent den Plan überarbeitet, während du liest, lädt MarsDawn ihn neu und behält deine Stelle, solange du keine eigenen ungesicherten Änderungen hast.</p>
+<p>In MarsDawn steckt kein KI-Modell. Es findet die Probleme in diesem Plan nicht und übernimmt weder Schritt 2 noch Schritt 3. Es hält die Datei lesbar, während du arbeitest: die Gliederung für Schritt 1, gerenderte Diagramme für Schritt 4, den Tab Dateien für Schritt 5, Zeilenverweise für Schritt 6. Und wenn der Agent den Plan überarbeitet, während du liest, lädt MarsDawn ihn neu und markiert, was sich geändert hat. Deine Stelle behält es, solange du keine eigenen ungesicherten Änderungen hast.</p>
 <p>Wenn der Plan steht und jemand anderes ihn sehen muss, zeigen <a href="/de/sharing-exported-pdfs/">Exportierte PDFs teilen</a> und <a href="/de/markdown-to-pdf/">Markdown in PDF</a>, wie du ihn als PDF weitergibst.</p>
 
 <h2>Ausprobieren</h2>
