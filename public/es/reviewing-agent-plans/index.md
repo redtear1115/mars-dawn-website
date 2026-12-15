@@ -71,7 +71,7 @@ A veces no puedes saber si un paso es correcto, porque está fuera de lo que con
 
 ## Qué hace MarsDawn aquí, y qué no
 
-MarsDawn no incluye ningún modelo de IA. No encontrará los problemas de este plan, y no hace ni el paso 2 ni el paso 3. Mantiene el archivo legible mientras trabajas: el esquema para el paso 1, los diagramas renderizados para el paso 4, la pestaña Archivos para el paso 5, las referencias de línea para el paso 6. Y si el agente revisa el plan mientras lo lees, MarsDawn lo recarga y conserva tu posición, siempre que no tengas cambios sin guardar.
+MarsDawn no incluye ningún modelo de IA. No encontrará los problemas de este plan, y no hace ni el paso 2 ni el paso 3. Mantiene el archivo legible mientras trabajas: el esquema para el paso 1, los diagramas renderizados para el paso 4, la pestaña Archivos para el paso 5, las referencias de línea para el paso 6. Y si el agente revisa el plan mientras lo lees, MarsDawn lo recarga y marca qué cambió. Conserva tu posición, siempre que no tengas cambios sin guardar.
 
 Cuando el plan esté decidido, si alguien más necesita verlo, [Compartir PDF exportados](/es/sharing-exported-pdfs/) y [Markdown a PDF](/es/markdown-to-pdf/) explican cómo enviarlo en PDF.
 

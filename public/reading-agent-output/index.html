@@ -155,7 +155,7 @@ try {
 <ul>
   <li><strong>Long files:</strong> the Outline tab in the sidebar (&#8963;&#8984;S) lists the headings. Click one and both panes jump there.</li>
   <li><strong>Diagrams and math:</strong> Mermaid and KaTeX are drawn in the preview beside the source (&#8984;2), and the two panes scroll together.</li>
-  <li><strong>Rewritten while you read:</strong> when the agent rewrites the file, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own. If you have unsaved edits, see the next section.</li>
+  <li><strong>Rewritten while you read:</strong> when the agent rewrites the file, MarsDawn reloads it and marks what changed. It keeps your place as long as you have no unsaved edits of your own. If you have unsaved edits, see the next section.</li>
   <li><strong>Several files:</strong> open the agent's folder with File &#9656; Open Folder&#8230; (&#8679;&#8984;O). New files show up in the Files tab within about a second, and for a git checkout the header names the branch or worktree.</li>
   <li><strong>Exact feedback:</strong> Edit &#9656; Copy Reference (&#8997;&#8984;C) copies your place as <code>docs/plan.md:42</code>. <a href="/copy-for-ai/">Copy for AI</a> (&#8963;&#8997;&#8984;C) adds the selected text under it. Paste either into the agent's chat.</li>
 </ul>
@@ -166,6 +166,8 @@ try {
 <p>You already have the Markdown file open. You ask Claude Code, or another agent, to change it. If the file gets overwritten, or replaced by a temporary file renamed over it, MarsDawn on the Mac live-reloads it: no manual refresh, in about half a second.</p>
 <p>With the source and the preview side by side, both switch to the new text. If you haven&#8217;t edited the file since opening it, MarsDawn shows no dialog and no banner.</p>
 <p>With unsaved edits, there is still no dialog. The view switches to the version on disk. A banner appears at the top: &#8220;Another app/agent changed this file. Your previous text was kept.&#8221; Even if you press &#8984;S first, &#8984;Z brings the text you had back on screen, including the line you had not saved.</p>
+<p>MarsDawn also marks what changed: the parts that were added, changed, or removed, in the preview and in the editor. View &gt; Next Change (⌃⌘↓) and Previous Change (⌃⌘↑) step through the marks, and Show Previous Text shows what was there before. The marks stay until you choose Clear Change Marks. They work on Markdown documents on the Mac.</p>
+<p>PDF, JSON and YAML files you have open on the Mac reload too. A PDF stays on the same page at the same zoom, but goes back to the top of that page. HTML files don't reload by themselves.</p>
 
 <h2 id="review-an-agent-s-plan-in-five-minutes">Review an agent's plan in five minutes</h2>
 <p>This works in any editor.</p>

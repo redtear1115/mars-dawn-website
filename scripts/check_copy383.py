@@ -340,14 +340,16 @@ def run(site: Site, quiet: bool = False):
              "", "" if got["close.href"][0] == want_href else f"got {got['close.href'][0]!r}")
         paragraphs = got["_paragraphs_after_ul"]
         nb, npa = got["_nbullets"][0], len(paragraphs)
-        want_npa = 4 if locale == "en" else 2
+        # after the list: iOS print, CLI, #450's N7 (a PDF reloads on rewrite; every locale), then the two pdf answers (en only),
+        # then #462's math line (every locale): en 6, the others 4
+        want_npa = 6 if locale == "en" else 4
         structure_ok = nb == 4 and npa == want_npa
         emit(structure_ok, locale, "structure", 0, "html", "",
              "" if structure_ok else f"{nb} list items (want 4), {npa} paragraphs after the list (want {want_npa})")
         if locale == "en":
-            for i, want in enumerate(PDF_ANSWER_PARAGRAPHS, 2):
+            for i, want in enumerate(PDF_ANSWER_PARAGRAPHS, 3):
                 actual = paragraphs[i] if i < npa else None
-                emit(actual == want, locale, f"pdf_answer.{i - 1}", len(want), "html p after ul",
+                emit(actual == want, locale, f"pdf_answer.{i - 2}", len(want), "html p after ul",
                      note="" if actual == want else first_diff(want, actual) if actual is not None else "paragraph not found")
         # og: tags equal the title / description
         emit(got["og_title"][0] == e["title"] + " · MarsDawn", locale, "og_title", len(e["title"]) + 11, "og:title", "", "")

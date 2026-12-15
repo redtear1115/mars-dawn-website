@@ -71,7 +71,7 @@ Parfois, vous ne pouvez pas savoir si une étape est juste, parce qu’elle sort
 
 ## Ce que MarsDawn fait ici, et ce qu’il ne fait pas
 
-MarsDawn n’embarque aucun modèle d’IA. Il ne trouvera pas les problèmes de ce plan, et il ne fait ni l’étape 2 ni l’étape 3. Il garde le fichier lisible pendant que vous travaillez : le plan pour l’étape 1, les diagrammes rendus pour l’étape 4, l’onglet Fichiers pour l’étape 5, les références de ligne pour l’étape 6. Et si l’agent révise le plan pendant votre lecture, MarsDawn le recharge et garde votre position, tant que vous n’avez pas de modifications non enregistrées.
+MarsDawn n’embarque aucun modèle d’IA. Il ne trouvera pas les problèmes de ce plan, et il ne fait ni l’étape 2 ni l’étape 3. Il garde le fichier lisible pendant que vous travaillez : le plan pour l’étape 1, les diagrammes rendus pour l’étape 4, l’onglet Fichiers pour l’étape 5, les références de ligne pour l’étape 6. Et si l’agent révise le plan pendant votre lecture, MarsDawn le recharge et marque ce qui a changé. Il garde votre position, tant que vous n’avez pas de modifications non enregistrées.
 
 Une fois le plan arrêté, si quelqu’un d’autre doit le voir, [Partager des PDF exportés](/fr/sharing-exported-pdfs/) et [Markdown en PDF](/fr/markdown-to-pdf/) expliquent comment le transmettre en PDF.
 

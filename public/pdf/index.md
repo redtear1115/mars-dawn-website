@@ -43,6 +43,8 @@ On iPhone and iPad, version 1.0.2 and later can print a Markdown document.
 
 The free [marsdawn command-line tool](/cli/) uses the same exporter, so scripts and AI agents get the same PDF.
 
+Have a PDF open in MarsDawn on your Mac? When your agent or another app rewrites the file, MarsDawn reloads it. You stay on the same page at the same zoom, at the top of that page.
+
 PDF came out blank? See what to check: [Markdown editor exports a blank PDF: what to check](/markdown-blank-pdf/).
 
 Exporting Markdown with tables and code highlighting: [Exporting Markdown tables and highlighted code to PDF](/markdown-tables-code-pdf/).

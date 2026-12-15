@@ -2780,7 +2780,7 @@ BRAINSTORM_PAGES = {
 <ul>
   <li><strong>Long files:</strong> the Outline tab in the sidebar (&#8963;&#8984;S) lists the headings. Click one and both panes jump there.</li>
   <li><strong>Diagrams and math:</strong> Mermaid and KaTeX are drawn in the preview beside the source (&#8984;2), and the two panes scroll together.</li>
-  <li><strong>Rewritten while you read:</strong> when the agent rewrites the file, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own. If you have unsaved edits, see the next section.</li>
+  <li><strong>Rewritten while you read:</strong> when the agent rewrites the file, MarsDawn reloads it and marks what changed. It keeps your place as long as you have no unsaved edits of your own. If you have unsaved edits, see the next section.</li>
   <li><strong>Several files:</strong> open the agent's folder with File &#9656; Open Folder&#8230; (&#8679;&#8984;O). New files show up in the Files tab within about a second, and for a git checkout the header names the branch or worktree.</li>
   <li><strong>Exact feedback:</strong> Edit &#9656; Copy Reference (&#8997;&#8984;C) copies your place as <code>docs/plan.md:42</code>. Copy for AI (&#8963;&#8997;&#8984;C) adds the selected text under it. Paste either into the agent's chat.</li>
 </ul>
@@ -2791,6 +2791,8 @@ BRAINSTORM_PAGES = {
 <p>You already have the Markdown file open. You ask Claude Code, or another agent, to change it. If the file gets overwritten, or replaced by a temporary file renamed over it, MarsDawn on the Mac live-reloads it: no manual refresh, in about half a second.</p>
 <p>With the source and the preview side by side, both switch to the new text. If you haven&#8217;t edited the file since opening it, MarsDawn shows no dialog and no banner.</p>
 <p>With unsaved edits, there is still no dialog. The view switches to the version on disk. A banner appears at the top: &#8220;Another app/agent changed this file. Your previous text was kept.&#8221; Even if you press &#8984;S first, &#8984;Z brings the text you had back on screen, including the line you had not saved.</p>
+<p>MarsDawn also marks what changed: the parts that were added, changed, or removed, in the preview and in the editor. View &gt; Next Change (⌃⌘↓) and Previous Change (⌃⌘↑) step through the marks, and Show Previous Text shows what was there before. The marks stay until you choose Clear Change Marks. They work on Markdown documents on the Mac.</p>
+<p>PDF, JSON and YAML files you have open on the Mac reload too. A PDF stays on the same page at the same zoom, but goes back to the top of that page. HTML files don't reload by themselves.</p>
 
 <h2>Review an agent's plan in five minutes</h2>
 <p>This works in any editor.</p>
@@ -2856,7 +2858,7 @@ BRAINSTORM_PAGES = {
 <ul>
   <li><strong>檔案很長：</strong>側邊欄（&#8963;&#8984;S）的「大綱」分頁列出所有標題，點一下，兩邊窗格都會跳過去。</li>
   <li><strong>圖表和數學式：</strong>Mermaid 和 KaTeX 直接畫在預覽裡，和原始碼並排（&#8984;2），兩邊一起捲動。</li>
-  <li><strong>讀到一半被改寫：</strong>agent 改寫檔案時，MarsDawn 會重新載入，停在你原本讀到的位置，前提是你自己沒有未儲存的修改。有未儲存的修改時，見下一節。</li>
+  <li><strong>讀到一半被改寫：</strong>agent 改寫檔案時，MarsDawn 會重新載入，並標出改了什麼。只要你自己沒有未儲存的修改，也會停在你原本讀到的位置。有未儲存的修改時，見下一節。</li>
   <li><strong>好幾個檔案：</strong>用「檔案 &#9656; 打開資料夾&#8943;」（&#8679;&#8984;O）打開 agent 工作的資料夾，新檔案大約一秒內就會出現在「檔案」分頁；如果是 git 檢出，清單上方會標出分支或工作樹。</li>
   <li><strong>回饋要準：</strong>「編輯 &#9656; 拷貝引用」（&#8997;&#8984;C）把目前位置拷貝成 <code>docs/plan.md:42</code>，「拷貝給 AI」（&#8963;&#8997;&#8984;C）會在下面附上你選取的文字，直接貼給 agent 就好。</li>
 </ul>
@@ -2867,6 +2869,8 @@ BRAINSTORM_PAGES = {
 <p>Markdown 檔已經開著。你請 Claude Code 或其他 agent 改它。如果檔案是被直接覆寫，或先寫暫存檔、再改名取代原檔，在 Mac 上 MarsDawn 會自己重新載入，不用手動重新整理，大約半秒內完成。</p>
 <p>原始碼和預覽並排時，兩邊都會換成新的內容。開檔之後你自己沒有改過內容的話，不會跳出對話框，也不會出現橫幅。</p>
 <p>你有未儲存的修改時，不會跳出對話框。畫面換成磁碟上的版本。畫面上方出現一條橫幅：「另一個 App/Agent 更改了這個檔案。先前的內容已保留。」就算先按了 &#8984;S，再按 &#8984;Z，你剛才的文字仍會回到畫面上，包含原本沒儲存的那一行。</p>
+<p>MarsDawn 也會標出改了什麼：新增、變更或移除的部分，預覽和編輯器都看得到。用「顯示方式 ▸ 下一處變更」（⌃⌘↓）和「上一處變更」（⌃⌘↑）逐處查看，「顯示先前的內容」會顯示原本的文字。標記會一直留著，直到你選擇「清除變更標記」。適用於 Mac 上的 Markdown 文件。</p>
+<p>在 Mac 上開著的 PDF、JSON、YAML 檔案被改時，也會重新載入。PDF 會停在同一頁、保持原本的縮放，但回到那一頁的頂端。HTML 檔案不會自己重新載入。</p>
 
 <h2>五分鐘審完一份 agent 計畫</h2>
 <p>用什麼編輯器都適用。</p>
@@ -2941,7 +2945,7 @@ BRAINSTORM_PAGES = {
 <ul>
   <li><strong>Long files:</strong> View &#9656; Show Sidebar (&#8963;&#8984;S) opens the Outline tab, which lists the headings. Click one to jump there.</li>
   <li><strong>Diagrams and math:</strong> the source and the rendered page sit side by side (&#8984;2) and scroll together, with Mermaid and KaTeX drawn out. If a diagram is broken, the preview shows its source with the error underneath.</li>
-  <li><strong>Rewritten while you read:</strong> when the agent rewrites the file, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own.</li>
+  <li><strong>Rewritten while you read:</strong> when the agent rewrites the file, MarsDawn reloads it and marks what changed. It keeps your place as long as you have no unsaved edits of your own.</li>
   <li><strong>Several files:</strong> open the agent's folder with File &#9656; Open Folder&#8230; (&#8679;&#8984;O). New files show up in the Files tab within about a second, and for a git checkout the header names the branch or worktree.</li>
   <li><strong>Pointing at a line:</strong> Edit &#9656; Copy Reference (&#8997;&#8984;C) copies your place as <code>docs/plan.md:42</code>, and Copy for AI (&#8963;&#8997;&#8984;C) adds the selected text under it, ready to paste into the agent's chat.</li>
 </ul>
@@ -3008,7 +3012,7 @@ BRAINSTORM_PAGES = {
 <ul>
   <li><strong>檔案很長：</strong>「顯示方式 &#9656; 顯示側邊欄」（&#8963;&#8984;S）打開「大綱」分頁，列出所有標題，點一下就跳過去。</li>
   <li><strong>圖表和數學式：</strong>原始碼和排好的頁面並排（&#8984;2），兩邊一起捲動，Mermaid 和 KaTeX 直接畫出來。圖表寫錯時，預覽會顯示它的原始碼，下方附上錯誤訊息。</li>
-  <li><strong>讀到一半被改寫：</strong>agent 改寫檔案時，MarsDawn 會重新載入，停在你原本讀到的位置，前提是你自己沒有未儲存的修改。</li>
+  <li><strong>讀到一半被改寫：</strong>agent 改寫檔案時，MarsDawn 會重新載入，並標出改了什麼。只要你自己沒有未儲存的修改，也會停在你原本讀到的位置。</li>
   <li><strong>好幾個檔案：</strong>用「檔案 &#9656; 打開資料夾&#8943;」（&#8679;&#8984;O）打開 agent 工作的資料夾，新檔案大約一秒內就會出現在「檔案」分頁；如果是 git 檢出，清單上方會標出分支或工作樹。</li>
   <li><strong>指出是哪一行：</strong>「編輯 &#9656; 拷貝引用」（&#8997;&#8984;C）把目前位置拷貝成 <code>docs/plan.md:42</code>，「拷貝給 AI」（&#8963;&#8997;&#8984;C）會在下面附上你選取的文字，直接貼給 agent 就好。</li>
 </ul>
@@ -3091,7 +3095,7 @@ plan.md:6: nothing about keeping old links working. Add a step for that, and a w
 <p>Sometimes you can't tell whether a step is right, because it's outside what you know. Jess Ou, in LangChain's 2026 explainer on agents, puts it in two sentences: &#8220;Do not outsource judgment you cannot evaluate. If you wouldn't recognize a correct answer, neither will the agent.&#8221; Our takeaway: if you can't judge a step, that isn't a reason to approve it faster. It's a reason to ask someone who can.</p>
 
 <h2>What MarsDawn does here, and what it doesn't</h2>
-<p>MarsDawn has no AI model inside. It won't find the problems in this plan, and it doesn't do steps 2 or 3. It keeps the file readable while you work: the outline for step 1, rendered diagrams for step 4, the Files tab for step 5, line references for step 6. And if the agent revises the plan while you're reading, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own.</p>
+<p>MarsDawn has no AI model inside. It won't find the problems in this plan, and it doesn't do steps 2 or 3. It keeps the file readable while you work: the outline for step 1, rendered diagrams for step 4, the Files tab for step 5, line references for step 6. And if the agent revises the plan while you're reading, MarsDawn reloads it and marks what changed. It keeps your place as long as you have no unsaved edits of your own.</p>
 <p>Once the plan is settled and someone else needs to see it, <a href="/sharing-exported-pdfs/">Sharing exported PDFs</a> and <a href="/markdown-to-pdf/">Markdown to PDF</a> cover handing it over as a PDF.</p>
 
 <h2>Try it</h2>
@@ -3170,7 +3174,7 @@ plan.md:6：沒有處理舊連結。加一步讓舊連結繼續能用，也寫�
 <p>有時候你判斷不了某一步對不對，因為它超出你熟悉的範圍。Jess Ou 在 LangChain 2026 年介紹 agent 的文章裡，用兩句話講完：「Do not outsource judgment you cannot evaluate. If you wouldn't recognize a correct answer, neither will the agent.」（無法評估的判斷，就不要外包出去。如果你自己認不出正確答案，agent 也認不出來。）我們的看法是：判斷不了，不是趕快核准的理由，而是該去找懂的人問一下的理由。</p>
 
 <h2>MarsDawn 在這裡做什麼、不做什麼</h2>
-<p>MarsDawn 裡沒有 AI 模型。它不會幫你找出這份計畫的問題，第 2、3 步也不會替你做。它做的是讓檔案在你審的時候保持好讀：第 1 步有大綱，第 4 步有畫好的圖，第 5 步有「檔案」分頁，第 6 步有行號引用。你讀到一半 agent 改了計畫，MarsDawn 會重新載入，停在你原本讀到的位置，前提是你自己沒有未儲存的修改。</p>
+<p>MarsDawn 裡沒有 AI 模型。它不會幫你找出這份計畫的問題，第 2、3 步也不會替你做。它做的是讓檔案在你審的時候保持好讀：第 1 步有大綱，第 4 步有畫好的圖，第 5 步有「檔案」分頁，第 6 步有行號引用。你讀到一半 agent 改了計畫，MarsDawn 會重新載入，並標出改了什麼；只要你自己沒有未儲存的修改，也會停在你原本讀到的位置。</p>
 <p>計畫定案、要給別人看的時候，〈<a href="/zh-hant/sharing-exported-pdfs/">把 agent 寫的東西交出去，不用教對方 Markdown</a>〉和〈<a href="/zh-hant/markdown-to-pdf/">Markdown 轉 PDF 工具</a>〉說明了怎麼轉成 PDF 交出去。</p>
 
 <h2>試試看</h2>
@@ -4509,7 +4513,7 @@ TRAIT_PAGES = {
   <li>There is no account to sign up for or sign in to.</li>
   <li>Nothing syncs to a cloud. Your documents stay where you save them.</li>
   <li>There is no cross-app tracking. By default, MarsDawn collects no data about you; optional usage statistics stay off unless you choose Share.</li>
-  <li>Web images stay blocked until you choose to load them, so opening a document never tells a server you read it. When you do load them, they load over https only.</li>
+  <li>Web images stay blocked until you choose to load them, so a document's images can't tell a server you read it. When you do load them, they load over https only.</li>
   <li>Local images show in the preview once you grant access to their folder.</li>
 </ul>
 <p>The details are in the <a href="/privacy/">privacy policy</a>.</p>
@@ -4530,7 +4534,7 @@ TRAIT_PAGES = {
   <li>不需要帳號，不用註冊，也不用登入。</li>
   <li>不會同步到雲端，文件存在哪裡就留在哪裡。</li>
   <li>不會跨 App 追蹤。MarsDawn 預設不收集任何關於你的資料；選用的使用統計除非你選擇「分享」，否則一律關閉。</li>
-  <li>網路圖片在你選擇載入之前一律不載入，打開文件不會讓任何伺服器知道你讀了它。選擇載入時，也只走 https。</li>
+  <li>網路圖片在你選擇載入之前一律不載入，文件裡的圖片不會讓任何伺服器知道你讀了它。選擇載入時，也只走 https。</li>
   <li>本機圖片在你授權資料夾存取後，就會顯示在預覽中。</li>
 </ul>
 <p>完整說明請看<a href="/zh-hant/privacy/">隱私權政策</a>。</p>
@@ -4644,6 +4648,7 @@ TRAIT_PAGES = {
 </ul>
 <p>On iPhone and iPad, version 1.0.2 and later can print a Markdown document.</p>
 <p>The free <a href="/cli/">marsdawn command-line tool</a> uses the same exporter, so scripts and AI agents get the same PDF.</p>
+<p>Have a PDF open in MarsDawn on your Mac? When your agent or another app rewrites the file, MarsDawn reloads it. You stay on the same page at the same zoom, at the top of that page.</p>
 <p>PDF came out blank? See what to check: <a href="/markdown-blank-pdf/">Markdown editor exports a blank PDF: what to check</a>.</p>
 <p>Exporting Markdown with tables and code highlighting: <a href="/markdown-tables-code-pdf/">Exporting Markdown tables and highlighted code to PDF</a>.</p>
 """,
@@ -4688,6 +4693,7 @@ TRAIT_PAGES = {
 </ul>
 <p>iPhone 和 iPad 從 1.0.2 版起可列印 Markdown 文件。</p>
 <p>免費的 <a href="/zh-hant/cli/">marsdawn 命令列工具</a>用同一套輸出程式，腳本、agent 也能用。</p>
+<p>在 Mac 上用 MarsDawn 開著 PDF 時，agent 或別的 App 重寫這個檔案，MarsDawn 會重新載入。畫面停在同一頁、保持原本的縮放，回到那一頁的頂端。</p>
 """,
     ),
     ("en", "native"): _trait_page(
@@ -5114,12 +5120,15 @@ FEATURES_COPY = {
                                    '(⌘2), or switch to source only (⌘1) or preview only (⌘3). The two '
                                    'panes scroll together, and the page updates as you type.',
                               'links': ['native']},
+                             {'h': 'See what changed',
+                              'p': 'When an agent or another app changes a Markdown document you have open on the Mac, MarsDawn marks what was added, changed, or removed, in the preview and in the editor. View ▸ Next Change (⌃⌘↓) steps through the marks, and Show Previous Text shows what was there before.',
+                              'links': []},
                              {'h': 'Outline and Files sidebar',
                               'p': "The sidebar's Outline tab lists a document's headings; click one "
                                    'to jump there. Open a folder and the Files tab lists what is in '
                                    'it, and new files appear on their own while an agent is writing '
                                    'into it. If the folder is a git checkout, the header names the '
-                                   'branch or worktree.',
+                                   'branch or worktree. Below the file tree, Watched Folders lists recent files from the folders you add, such as where your agent writes plans and specs. A dot marks a file updated since you last opened it.',
                               'links': ['reading-agent-output']},
                              {'h': 'Point at the exact line',
                               'p': 'Edit ▸ Copy Reference copies your place as a path and line, like '
@@ -5181,7 +5190,7 @@ FEATURES_COPY = {
                               'p': 'Save the document, then drop or paste an image into the editor. '
                                    'MarsDawn copies it into an assets folder next to the document and '
                                    'writes the link. Images from the web stay hidden until you click '
-                                   'Load Images, so opening a document never tells a server you read '
+                                   'Load Images, so a document\'s images can\'t tell a server you read '
                                    'it.',
                               'links': ['yours']},
                              {'h': 'Front matter stays out of the way',
@@ -5245,6 +5254,9 @@ FEATURES_COPY = {
                               'links': ['native']},
                              {'h': 'Other files',
                               'p': "MarsDawn also opens plain text files (.txt, .log, source code) and PDFs. UTF-8 text opens ready to edit, as source only. PDFs open in a viewer with page thumbnails, zoom and search. On the Mac, open JSON and YAML files as editable documents, with a tree preview that updates as you type. Quick Look in Finder shows the same tree. On iPhone and iPad, JSON and YAML open read-only, with a tree preview.",
+                              'links': []},
+                             {'h': 'Open from a link',
+                              'p_html': 'On the Mac, File ▸ Open URL… opens a Markdown file from a public https link, such as a GitHub file, a Gist, or a raw link, as a new untitled document. It isn\'t saved as a file until you save it. What it sends is in the <a href="/privacy/#when-marsdawn-uses-the-internet">privacy policy</a>.',
                               'links': []},
                              {'h': 'Your files stay yours',
                               'p': 'There is no account, no sync and no cloud. Documents stay where '
@@ -5313,9 +5325,12 @@ FEATURES_COPY = {
                               'p': '打開 Markdown '
                                    '檔，排版後的頁面就在原始碼旁邊（⌘2）；也可以只看原始碼（⌘1）或只看預覽（⌘3）。兩邊一起捲動，頁面會隨著打字更新。',
                               'links': ['native']},
+                             {'h': '看改了什麼',
+                              'p': 'agent 或別的 App 改了你在 Mac 上開著的 Markdown 文件時，MarsDawn 會在預覽和編輯器標出新增、變更或移除的部分。用「顯示方式 ▸ 下一處變更」（⌃⌘↓）逐處查看，「顯示先前的內容」會顯示原本的文字。',
+                              'links': []},
                              {'h': '大綱和檔案側邊欄',
                               'p': '側邊欄的「大綱」列出文件的標題，點一下就跳到該處。打開資料夾後，「檔案」分頁列出裡面的檔案；agent '
-                                   '正在寫入時，新檔案會自動出現。如果資料夾是 git 檢出，上方標題會寫出是哪個分支或工作樹。',
+                                   '正在寫入時，新檔案會自動出現。如果資料夾是 git 檢出，上方標題會寫出是哪個分支或工作樹。檔案樹下方的「監看資料夾」會列出你加進去的資料夾裡最近的檔案，例如 agent 寫計畫和規格的地方。上次打開之後有更新的檔案，旁邊有一個圓點。',
                               'links': ['reading-agent-output']},
                              {'h': '指出確切的那一行',
                               'p': '「編輯 ▸ 拷貝引用」會把你的位置拷貝成路徑加行號，例如 docs/plan.md:42。「拷貝給 AI」再附上所選的文字。貼到 '
@@ -5356,7 +5371,7 @@ FEATURES_COPY = {
                               'links': []},
                              {'h': '圖片',
                               'p': '先儲存文件，再把圖片拖進或貼到編輯器。MarsDawn 會把圖片複製到文件旁的 assets '
-                                   '資料夾，並寫好連結。網路圖片在你按下「載入圖片」之前都不會載入，所以打開文件不會讓任何伺服器知道你讀了它。',
+                                   '資料夾，並寫好連結。網路圖片在你按下「載入圖片」之前都不會載入，所以文件裡的圖片不會讓任何伺服器知道你讀了它。',
                               'links': ['yours']},
                              {'h': 'Front matter 不礙事',
                               'p': '檔案開頭的 front matter 區塊，在預覽和快速查看裡會收成可展開的「文件資訊」，輸出 PDF 時則不會印出。',
@@ -5406,6 +5421,9 @@ FEATURES_COPY = {
                               'links': ['native']},
                              {'h': '其他檔案',
                               'p': 'MarsDawn 也能打開純文字檔（.txt、.log、程式碼檔）和 PDF。UTF-8 純文字檔打開就能直接編輯，只顯示原始碼。PDF 則在有頁面縮圖、縮放和搜尋的檢視器中開啟。在 Mac 上，JSON 和 YAML 檔可以當成文件打開來編輯，旁邊的樹狀預覽會隨著打字更新。在 Finder 用「快速查看」也會看到同樣的樹狀檢視。在 iPhone 和 iPad 上，JSON 和 YAML 以唯讀方式打開，並有樹狀預覽。',
+                              'links': []},
+                             {'h': '從連結打開',
+                              'p_html': '在 Mac 上，「檔案 ▸ 打開 URL⋯」會把公開 https 連結上的 Markdown 檔案（例如 GitHub 檔案、Gist 或 raw 連結）打開成一份未命名的新文件。你存檔之後，它才會變成檔案。送出哪些資料，見<a href="/zh-hant/privacy/#when-marsdawn-uses-the-internet">隱私權政策</a>。',
                               'links': []},
                              {'h': '你的檔案留在你手上',
                               'p': '不需要帳號，沒有同步，也沒有雲端。文件留在你儲存的位置，MarsDawn 預設也不收集任何關於你的資料（選用的使用統計除非你開啟，否則一律關閉）。',
@@ -5512,9 +5530,9 @@ def apply_copy369_features(copy: dict, locale: str) -> dict:
     read = [s for s in copy["sections"] if s["id"] == "read"]
     assert len(read) == 1, f"#369 {locale}: {len(read)} 'read' sections"
     items = read[0]["items"]
-    assert len(items) == 4 and items[1]["links"] == ["reading-agent-output"] == items[2]["links"], \
-        f"#369 {locale}: 'read' items are not the expected four"
-    items.insert(2, {"h": data["fold_h"], "p": data["fold"], "links": []})
+    assert len(items) == 5 and items[2]["links"] == ["reading-agent-output"] == items[3]["links"], \
+        f"#369 {locale}: 'read' items are not the expected five"
+    items.insert(3, {"h": data["fold_h"], "p": data["fold"], "links": []})
     themes = [s for s in copy["sections"] if s["id"] == "themes"]
     assert len(themes) == 1, f"#369 {locale}: {len(themes)} 'themes' sections"
     items = themes[0]["items"]
@@ -5557,7 +5575,7 @@ def features_page(copy: dict, locale: str) -> dict:
             parts.append(f"<p>{_features_text(section['lead'])}</p>")
         parts.append(_features_more(section["lead_links"]))
         for item in section["items"]:
-            text = _features_text(item["p"])
+            text = item["p_html"] if "p_html" in item else _features_text(item["p"])
             if locale in copy445_data.EDITS:
                 position = FEATURE_LINK_HEADINGS[locale].get(item["h"])
                 if position is not None:

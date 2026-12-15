@@ -7,7 +7,7 @@ and fails unless every locale's pages hold each shipped piece in full and in its
 
 - home: the three #iphone-steps steps and the limit line under them, and the FAQ's third answer, both
   as visible text and as the FAQPage JSON-LD's mainEntity[2] answer;
-- /features/: the fold heading and paragraph as the page's third <h3>, the export paragraph followed by
+- /features/: the fold heading and paragraph as the page's fourth <h3> (#450's "See what changed" section is the second), the export paragraph followed by
   its /pdf/ link and the figure, devices steps 2 and 3 with their bold labels, and the devnote;
 - /pdf/: the last bullet of the page's first list;
 - /markdown-to-pdf/: the --layout bullet right after --paper, and the first bullet under the last h2;
@@ -162,10 +162,10 @@ def features_problems(loc: str, d: dict, h: str, md: str) -> list:
         out.append(f"{p}: index.html missing")
     else:
         h3s = elements(h, "h3")
-        if len(h3s) < 3 or vis(h3s[2].group(1)) != plain(d["fold_h"]):
-            out.append(f"{p}: the fold heading is not the page's 3rd <h3>")
+        if len(h3s) < 4 or vis(h3s[3].group(1)) != plain(d["fold_h"]):
+            out.append(f"{p}: the fold heading is not the page's 4th <h3>")
         else:
-            pm = re.match(r"<p>(.*?)</p>", after(h, h3s[2]), re.S)
+            pm = re.match(r"<p>(.*?)</p>", after(h, h3s[3]), re.S)
             if not pm or vis(pm.group(1)) != plain(d["fold"]):
                 out.append(f"{p}: the fold paragraph is not right after its heading, or differs")
         exp = [m for m in elements(h, "p") if m.group(0).startswith("<p>") and vis(m.group(1)) == plain(d["export"])]

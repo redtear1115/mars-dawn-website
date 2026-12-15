@@ -14,7 +14,7 @@ In this screenshot:
 - There is no account to sign up for or sign in to.
 - Nothing syncs to a cloud. Your documents stay where you save them.
 - There is no cross-app tracking. By default, MarsDawn collects no data about you; optional usage statistics stay off unless you choose Share.
-- Web images stay blocked until you choose to load them, so opening a document never tells a server you read it. When you do load them, they load over https only.
+- Web images stay blocked until you choose to load them, so a document's images can't tell a server you read it. When you do load them, they load over https only.
 - Local images show in the preview once you grant access to their folder.
 
 The details are in the [privacy policy](/privacy/).
