@@ -135,7 +135,7 @@ try {
 <div class="markdown-body">
 <h1>Politique de confidentialité</h1>
 <p>Comment MarsDawn, l’app Markdown pour Mac, iPhone et iPad, traite vos informations.</p>
-<p>Dernière mise à jour : 2026-12-09</p>
+<p>Dernière mise à jour : 2026-12-20</p>
 <blockquote>
 <p><strong>Par défaut, l’app MarsDawn ne collecte aucune donnée vous concernant.</strong> Il n’y a ni compte, ni publicité. Les statistiques d’utilisation facultatives restent désactivées tant que vous ne choisissez pas <em>Partager</em>, et vos documents et vos réglages restent sur vos appareils.</p>
 </blockquote>
@@ -179,11 +179,15 @@ try {
 </li>
 </ul>
 <h2 id="optional-usage-statistics-in-the-app">Statistiques d’utilisation facultatives dans l’app</h2>
-<p>Par défaut, l’app MarsDawn ne collecte aucune donnée d’utilisation. Dans les versions qui proposent des <strong>Statistiques d’utilisation</strong> facultatives (introduites dans iOS 1.1.0), la collecte reste désactivée tant que vous ne choisissez pas <em>Partager</em> sur l’invite de consentement ou que vous n’activez pas <em>Partager des statistiques d’utilisation</em> dans Réglages. Choisir <em>Ne pas partager</em>, fermer l’invite ou l’ignorer laisse la collecte désactivée et n’affecte aucune fonctionnalité.</p>
-<p>Vous pouvez modifier votre choix à tout moment dans Réglages (<em>MarsDawn › Réglages… › Confidentialité</em> sur Mac, ou le bouton Réglages sur l’écran d’accueil sur iPhone et iPad). Désactiver <em>Partager des statistiques d’utilisation</em> arrête immédiatement la collecte, réinitialise l’identifiant et les données d’analyse de l’app sur votre appareil, et efface l’historique de lecture local conservé pour le décompte des réouvertures.</p>
+<p>Par défaut, l’app MarsDawn ne collecte aucune donnée d’utilisation. Dans les versions qui proposent des <strong>Statistiques d’utilisation</strong> facultatives (introduites dans iOS 1.1.0 et Mac 1.2.4), la collecte reste désactivée tant que vous ne choisissez pas <em>Partager</em> sur l’invite de consentement ou que vous n’activez pas <em>Partager des statistiques d’utilisation</em> dans Réglages. Choisir <em>Ne pas partager</em>, fermer l’invite ou l’ignorer laisse la collecte désactivée et n’affecte aucune fonctionnalité.</p>
+<p>Vous pouvez modifier votre choix à tout moment dans Réglages (<em>MarsDawn › Réglages… › Confidentialité</em> sur Mac, ou le bouton Réglages sur l’écran d’accueil sur iPhone et iPad). Désactiver <em>Partager des statistiques d’utilisation</em> arrête immédiatement la collecte, réinitialise l’identifiant et les données d’analyse de l’app sur votre appareil, et efface l’historique de lecture local conservé pour le décompte des réouvertures. Les données déjà envoyées ne sont pas supprimées pour autant.</p>
 <p>Lorsque <em>Partager des statistiques d’utilisation</em> est activé, MarsDawn utilise <strong>Google Analytics for Firebase</strong> pour enregistrer :</p>
 <ul>
-<li><strong>Utilisation des fonctionnalités et types de documents.</strong> Des événements généraux tels que l’ouverture ou la lecture d’un document (à l’aide de larges plages de durée active et de profondeur de défilement), l’utilisation du plan, de la recherche ou des liens, les actions de transmission à l’IA (par catégorie d’action uniquement), l’export, l’impression, le partage, les étapes d’essai ou d’achat, et les erreurs d’ouverture, ainsi que le type de document (<code>md</code>, <code>pdf</code>, <code>html</code>, <code>json</code>, <code>yaml</code>, <code>txt</code>, <code>image</code> ou <code>other</code>).
+<li><strong>Utilisation des fonctionnalités et types de documents.</strong> Des événements généraux tels que l’ouverture ou la lecture d’un document (à l’aide de larges plages de durée active et de profondeur de défilement), l’utilisation du plan, de la recherche ou des liens, les actions de transmission à l’IA (le type d’action, l’assistant choisi et le nombre de lignes sous forme de plage, jamais le texte), l’export, l’impression, le partage, les étapes d’essai ou d’achat, et les erreurs d’ouverture, ainsi que le type de document (<code>md</code>, <code>pdf</code>, <code>html</code>, <code>json</code>, <code>yaml</code>, <code>txt</code>, <code>image</code> ou <code>other</code>).
+</li>
+<li><strong>Signaux déterminés sur votre appareil.</strong> La façon dont un document a été ouvert (par exemple depuis le Finder, la barre latérale ou la ligne de commande) ; si vous l’aviez déjà ouvert et s’il a changé depuis ; le temps écoulé depuis sa dernière modification, sous forme de plage ; s’il ressemble au travail d’un agent (il se trouve dans un dossier <code>.claude/plans</code>, a été ouvert avec la commande <code>marsdawn</code>, a été modifié moins d’une minute auparavant ou a été créé avec <em>Créer à partir du presse-papiers</em>) ; s’il a changé pendant qu’il était ouvert et si vous avez ensuite consulté le changement ; et, pour le travail d’un agent, un indice que vous l’avez examiné (par exemple, vous avez utilisé <em>Copier pour l’IA</em>, ou vous vous y êtes déplacé avec le plan ou la recherche, puis vous avez poursuivi la lecture), avec le temps écoulé depuis son écriture, sous forme de plage. Les événements d’une même lecture partagent un identifiant aléatoire créé pour cette lecture. Aucun de ces signaux ne contient le nom, le chemin ou le contenu du fichier.
+</li>
+<li><strong>Événements propres à Firebase.</strong> Firebase peut aussi enregistrer de lui-même quelques événements de base, comme la première ouverture, le début d’une session et les mises à jour de l’app ou du système d’exploitation.
 </li>
 <li><strong>Contexte de l’app et de l’appareil.</strong> La version de l’app, la plateforme (<code>mac</code> ou <code>ios</code>), le modèle de l’appareil et la version du système d’exploitation.
 </li>
@@ -193,11 +197,12 @@ try {
 </li>
 <li><strong>État de l’achat et de la licence.</strong> Votre état de licence général (<code>trial</code>, <code>unlocked</code> ou <code>expired</code>) ainsi que les événements d’essai, d’achat ou de restauration. Les informations de paiement restent chez Apple.
 </li>
-<li><strong>Ce qui n’est jamais collecté.</strong> MarsDawn ne collecte jamais le contenu des documents, les noms de fichiers, les chemins de fichiers, le texte du presse-papiers ni rien de ce que vous saisissez. Ces données ne sont pas utilisées pour la publicité, et il n’y a aucun suivi inter-apps. (Pour détecter si vous avez rouvert un fichier ou s’il a été modifié sur le disque, l’app conserve localement sur votre appareil un hachage SHA-256 salé des chemins de fichiers ouverts, des tailles et des dates de modification ; ce sel, ces hachages et ces horodatages ne quittent jamais votre appareil.)
+<li><strong>Ce qui n’est jamais collecté.</strong> MarsDawn ne collecte jamais le contenu des documents, les noms de fichiers, les chemins de fichiers, le texte du presse-papiers ni rien de ce que vous saisissez. Ces données ne sont pas utilisées pour la publicité, et il n’y a aucun suivi inter-apps.
 </li>
 <li><strong>Conservation et traitement.</strong> Google conserve ces données pendant 14 mois, puis les supprime. Google Analytics for Firebase est exploité par Google ; les données peuvent être traitées aux États-Unis et dans d’autres pays où Google exerce ses activités.
 </li>
 </ul>
+<p><strong>Historique de lecture sur votre appareil.</strong> Tant que <em>Partager des statistiques d’utilisation</em> est activé, MarsDawn conserve une trace pour 500 fichiers au maximum parmi ceux que vous ouvrez, afin de pouvoir déterminer si vous avez rouvert un fichier ou s’il a changé. Cette trace comprend un hachage SHA-256 salé du chemin du fichier, ainsi que la taille du fichier, sa date de modification et le moment où vous l’avez ouvert pour la dernière fois. Seul le chemin est haché. MarsDawn n’envoie ni le sel, ni les hachages, ni les tailles, ni les heures exactes. Comme les autres réglages de l’app, cette trace peut figurer dans les sauvegardes de votre appareil.</p>
 <h2 id="launch-survey">Sondage de lancement</h2>
 <p>Du 26 octobre au 8 novembre 2026, MarsDawn a mené un court sondage sur Google Forms. Vous étiez libre d’y répondre, et pendant le sondage l’app elle-même ne collectait rien.</p>
 <ul>
@@ -224,7 +229,7 @@ try {
 </li>
 </ul>
 <h2 id="when-marsdawn-uses-the-internet">Quand MarsDawn utilise Internet</h2>
-<p>MarsDawn fonctionne entièrement hors ligne. L’app ne se connecte à Internet <strong>que si vous le choisissez</strong>, pour un document qui fait référence au web, pour un lien que vous collez dans <em>Ouvrir une URL…</em> ou pour la galerie de thèmes. Pour les documents :</p>
+<p>MarsDawn fonctionne entièrement hors ligne. L’app ne se connecte à Internet <strong>que si vous le choisissez</strong>, pour un document qui fait référence au web, pour un lien que vous collez dans <em>Ouvrir une URL…</em>, pour la galerie de thèmes ou pour envoyer les statistiques d’utilisation si vous les avez activées. Pour les documents :</p>
 <ul>
 <li><strong>Documents Markdown.</strong> Les images web sont bloquées par défaut. Elles ne se chargent qu’après un clic sur <em>Charger les images</em> dans l’aperçu ou le choix de <em>Présentation › Charger les images web</em>, ou si vous activez <em>Charger automatiquement les images distantes</em> dans les Réglages. Les télécharger dans le dossier du document est une commande distincte, décrite plus bas. Rien d’autre de ce à quoi un document Markdown fait référence n’est chargé depuis le web.
 </li>
