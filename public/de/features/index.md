@@ -21,9 +21,13 @@ Auf diesem Bildschirmfoto:
 
 [Eine Mac-App](/de/native/)
 
+### Sehen, was sich geändert hat
+
+Wenn ein Agent oder eine andere App ein Markdown-Dokument ändert, das du auf dem Mac geöffnet hast, markiert MarsDawn in der Vorschau und im Editor, was hinzugefügt, geändert oder entfernt wurde. Mit Darstellung ▸ Nächste Änderung (⌃⌘↓) gehst du die Markierungen der Reihe nach durch, und Vorherigen Text anzeigen zeigt, was vorher dort stand.
+
 ### Gliederung und Dateien in der Seitenleiste
 
-Der Tab „Gliederung“ der Seitenleiste listet die Überschriften eines Dokuments auf; mit einem Klick springst du dorthin. Öffne einen Ordner, dann listet der Tab „Dateien“ auf, was darin liegt, und neue Dateien erscheinen von selbst, während ein Agent hineinschreibt. Ist der Ordner ein Git-Checkout, nennt die Kopfzeile den Branch oder Worktree.
+Der Tab „Gliederung“ der Seitenleiste listet die Überschriften eines Dokuments auf; mit einem Klick springst du dorthin. Öffne einen Ordner, dann listet der Tab „Dateien“ auf, was darin liegt, und neue Dateien erscheinen von selbst, während ein Agent hineinschreibt. Ist der Ordner ein Git-Checkout, nennt die Kopfzeile den Branch oder Worktree. Unter dem Dateibaum listet „Überwachte Ordner“ die neuesten Dateien aus den Ordnern auf, die du hinzufügst, zum Beispiel dort, wo dein Agent Pläne und Spezifikationen schreibt. Ein Punkt markiert eine Datei, die aktualisiert wurde, seit du sie zuletzt geöffnet hast.
 
 [Lesen, was dein Agent zurückgibt](/de/reading-agent-output/)
 
@@ -83,7 +87,7 @@ Zoome Quelltext und Vorschau gemeinsam von 50 % bis 300 %. Neben dem Quelltext
 
 ### Bilder
 
-Sichere das Dokument und ziehe dann ein Bild in den Editor oder setze es ein. MarsDawn kopiert es in einen Ordner assets neben dem Dokument und schreibt den Link. Bilder aus dem Web bleiben ausgeblendet, bis du auf „Bilder laden“ klickst, sodass das Öffnen eines Dokuments keinem Server verrät, dass du es liest.
+Sichere das Dokument und ziehe dann ein Bild in den Editor oder setze es ein. MarsDawn kopiert es in einen Ordner assets neben dem Dokument und schreibt den Link. Bilder aus dem Web bleiben ausgeblendet, bis du auf „Bilder laden“ klickst, sodass die Bilder eines Dokuments keinem Server verraten können, dass du es liest.
 
 [Deine Texte bleiben auf deinem Mac](/de/yours/)
 
@@ -173,6 +177,10 @@ Wähle im Finder eine Markdown-Datei aus und drücke die Leertaste, um sie geren
 ### Andere Dateien
 
 MarsDawn öffnet auch reine Textdateien (`.txt`, `.log`, Quellcode) und PDFs. UTF-8-Text öffnet sich bearbeitbar, nur als Quelltext. PDFs öffnen sich in einem Viewer mit Seitenminiaturen, Zoom und Suche. Auf dem Mac öffnest du JSON- und YAML-Dateien als bearbeitbare Dokumente, daneben eine Baumvorschau, die sich beim Tippen aktualisiert. Die Übersicht im Finder zeigt denselben Baum. Auf iPhone und iPad öffnen sich JSON und YAML schreibgeschützt, mit Baumvorschau.
+
+### Über einen Link öffnen
+
+Auf dem Mac öffnet Ablage ▸ URL öffnen … eine Markdown-Datei von einem öffentlichen https-Link (zum Beispiel eine Datei auf GitHub, ein Gist oder ein Raw-Link) als neues Dokument ohne Titel. Zu einer Datei wird das Dokument erst, wenn du es sicherst. Was dabei gesendet wird, steht in der [Datenschutzrichtlinie](/de/privacy/#when-marsdawn-uses-the-internet).
 
 ### Deine Dateien bleiben deine
 

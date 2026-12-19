@@ -34,7 +34,7 @@ DATA = {'en': {'title': 'Best Markdown viewer for Mac (2026)',
                  {'slug': 'marsdawn',
                   'name': 'MarsDawn',
                   'para': 'A native Mac app that shows the source and a live preview side by side, with Mermaid and KaTeX built in. When '
-                          'an agent saves the file, the open window takes the change as one undoable "Update from Disk". <code>marsdawn '
+                          'an agent saves the file, the open window takes the change as one undoable "Update from Disk" and marks what changed. <code>marsdawn '
                           'open notes.md:120</code> opens a file at a line, and there is a skill and an MCP server for agents. Quick Look '
                           'works with or without the trial. Copy for AI and Copy Reference hand text to an agent. Nothing leaves your Mac '
                           'unless you choose.',
@@ -149,7 +149,7 @@ DATA = {'en': {'title': 'Best Markdown viewer for Mac (2026)',
                        'bullets': ['適合：想要快速、有 Mac 手感的純文字工具的人。', '缺點：Mermaid 與數學式要裝官方擴充功能，PDF 要靠 Pandoc。', '價格：免費。']},
                       {'slug': 'marsdawn',
                        'name': 'MarsDawn',
-                       'para': '原生 Mac App，原始碼與即時預覽左右並排，內建 Mermaid 與 KaTeX。AI 代理存檔時，開著的視窗會把變更收成一步可撤銷的「從磁碟更新」。<code>marsdawn open '
+                       'para': '原生 Mac App，原始碼與即時預覽左右並排，內建 Mermaid 與 KaTeX。AI 代理存檔時，開著的視窗會把變更收成一步可撤銷的「從磁碟更新」，並標出改了什麼。<code>marsdawn open '
                                'notes.md:120</code> 可開到指定行，另有給代理用的技能與 MCP 伺服器。快速查看不論試用與否都能用。「拷貝給 AI」與「拷貝引用」能把文字交給代理。除非你選擇，資料不會離開你的 Mac。',
                        'bullets': ['適合：審閱 AI 代理所寫 Markdown 的人。',
                                    '缺點：PDF 要用手冊或講義版面才有頁碼，預設的文件版面沒有。',
@@ -213,7 +213,7 @@ DATA = {'en': {'title': 'Best Markdown viewer for Mac (2026)',
                        'bullets': ['适合：想要快速、有 Mac 手感的纯文本工具的人。', '缺点：Mermaid 与数学公式要装官方扩展，PDF 要靠 Pandoc。', '价格：免费。']},
                       {'slug': 'marsdawn',
                        'name': 'MarsDawn',
-                       'para': '原生 Mac App，源文本与实时预览左右并排，内置 Mermaid 与 KaTeX。AI 代理保存文件时，打开的窗口会把更改收成一步可撤销的“从磁盘更新”。<code>marsdawn open '
+                       'para': '原生 Mac App，源文本与实时预览左右并排，内置 Mermaid 与 KaTeX。AI 代理保存文件时，打开的窗口会把更改收成一步可撤销的“从磁盘更新”，并标出改了什么。<code>marsdawn open '
                                'notes.md:120</code> 可打开到指定行，另有给代理用的代理技能与 MCP 服务器。无论是否在试用期，快速查看都能用。“拷贝给 AI”与“拷贝引用”能把文字交给代理。除非你选择，数据不会离开你的 '
                                'Mac。',
                        'bullets': ['适合：审阅 AI 代理所写 Markdown 的人。',
@@ -357,7 +357,7 @@ DATA = {'en': {'title': 'Best Markdown viewer for Mac (2026)',
                   'name': 'MarsDawn',
                   'para': 'Eine native Mac-App, die Quelltext und Live-Vorschau nebeneinander zeigt, mit eingebautem Mermaid und KaTeX. '
                           'Speichert ein Agent die Datei, übernimmt das offene Fenster die Änderung als ein einziges „Von Festplatte '
-                          'aktualisieren“, das du rückgängig machen kannst. <code>marsdawn open notes.md:120</code> öffnet eine Datei an '
+                          'aktualisieren“, das du rückgängig machen kannst, und markiert, was sich geändert hat. <code>marsdawn open notes.md:120</code> öffnet eine Datei an '
                           'einer Zeile, dazu gibt es einen Skill und einen MCP-Server für Agenten. Die Übersicht funktioniert mit und ohne '
                           'Test. Mit „Für KI kopieren“ und „Verweis kopieren“ gibst du Text an einen Agenten weiter. Nichts verlässt '
                           'deinen Mac, außer du willst es.',
@@ -496,7 +496,7 @@ DATA = {'en': {'title': 'Best Markdown viewer for Mac (2026)',
                   'name': 'MarsDawn',
                   'para': 'Une app Mac native qui affiche la source et un aperçu en direct côte à côte, avec Mermaid et KaTeX intégrés. '
                           'Quand un agent enregistre le fichier, la fenêtre ouverte prend la modification comme une seule mise à jour '
-                          'depuis le disque, que vous pouvez annuler. <code>marsdawn open notes.md:120</code> ouvre un fichier à une '
+                          'depuis le disque, que vous pouvez annuler, et marque ce qui a changé. <code>marsdawn open notes.md:120</code> ouvre un fichier à une '
                           'ligne, et un skill ainsi qu’un serveur MCP sont fournis pour les agents. Coup d’œil fonctionne avec ou sans '
                           'l’essai. «\xa0Copier pour l’IA\xa0» et «\xa0Copier la référence\xa0» transmettent du texte à un agent. Rien ne '
                           'quitte votre Mac sans votre choix.',
@@ -634,7 +634,7 @@ DATA = {'en': {'title': 'Best Markdown viewer for Mac (2026)',
                   'name': 'MarsDawn',
                   'para': 'Una app nativa para Mac que muestra la fuente y una vista previa en vivo lado a lado, con Mermaid y KaTeX '
                           'integrados. Cuando un agente guarda el archivo, la ventana abierta toma el cambio como una sola actualización '
-                          'desde el disco que puedes deshacer. <code>marsdawn open notes.md:120</code> abre un archivo en una línea, y hay '
+                          'desde el disco que puedes deshacer, y marca qué cambió. <code>marsdawn open notes.md:120</code> abre un archivo en una línea, y hay '
                           'un skill y un servidor MCP para agentes. Vista Rápida funciona con o sin la prueba. «Copiar para IA» y «Copiar '
                           'referencia» pasan texto a un agente. Nada sale de tu Mac a menos que tú lo decidas.',
                   'bullets': ['Para: quien revisa el Markdown que escriben los agentes de IA.',
@@ -757,7 +757,7 @@ DATA = {'en': {'title': 'Best Markdown viewer for Mac (2026)',
                  {'slug': 'marsdawn',
                   'name': 'MarsDawn',
                   'para': '소스와 실시간 미리보기를 나란히 보여 주는 네이티브 Mac 앱으로, Mermaid와 KaTeX가 내장되어 있습니다. 에이전트가 파일을 저장하면 열린 윈도우가 그 변경을 한 번에 실행 취소할 수 있는 '
-                          "'디스크에서 업데이트'로 받아들입니다. <code>marsdawn open notes.md:120</code>으로 특정 줄을 열 수 있고, 에이전트용 스킬과 MCP 서버도 있습니다. 훑어보기는 체험 "
+                          "'디스크에서 업데이트'로 받아들이고, 바뀐 부분을 표시합니다. <code>marsdawn open notes.md:120</code>으로 특정 줄을 열 수 있고, 에이전트용 스킬과 MCP 서버도 있습니다. 훑어보기는 체험 "
                           "기간과 관계없이 작동합니다. 'AI용으로 복사'와 '참조 복사'로 텍스트를 에이전트에 넘길 수 있습니다. 직접 선택하지 않는 한 아무것도 Mac 밖으로 나가지 않습니다.",
                   'bullets': ['맞는 사람: AI 에이전트가 쓴 Markdown을 검토하는 사람.',
                               '단점: PDF에 페이지 번호를 넣으려면 설명서나 프린트물 레이아웃을 써야 합니다. 기본값인 문서 레이아웃에는 없습니다.',

@@ -29,9 +29,13 @@ Open a Markdown file and read the rendered page next to its source (⌘2), or sw
 
 [A Mac app](/native/)
 
+### See what changed
+
+When an agent or another app changes a Markdown document you have open on the Mac, MarsDawn marks what was added, changed, or removed, in the preview and in the editor. View ▸ Next Change (⌃⌘↓) steps through the marks, and Show Previous Text shows what was there before.
+
 ### Outline and Files sidebar
 
-The sidebar's Outline tab lists a document's headings; click one to jump there. Open a folder and the Files tab lists what is in it, and new files appear on their own while an agent is writing into it. If the folder is a git checkout, the header names the branch or worktree. [See the Files sidebar.](/markdown-folder-viewer-mac/)
+The sidebar's Outline tab lists a document's headings; click one to jump there. Open a folder and the Files tab lists what is in it, and new files appear on their own while an agent is writing into it. If the folder is a git checkout, the header names the branch or worktree. Below the file tree, Watched Folders lists recent files from the folders you add, such as where your agent writes plans and specs. A dot marks a file updated since you last opened it. [See the Files sidebar.](/markdown-folder-viewer-mac/)
 
 [Reading what your agent hands back](/reading-agent-output/)
 
@@ -91,7 +95,7 @@ Zoom the source and preview together from 50% to 300%. A line-number gutter runs
 
 ### Images
 
-Save the document, then drop or paste an image into the editor. MarsDawn copies it into an assets folder next to the document and writes the link. Images from the web stay hidden until you click Load Images, so opening a document never tells a server you read it.
+Save the document, then drop or paste an image into the editor. MarsDawn copies it into an assets folder next to the document and writes the link. Images from the web stay hidden until you click Load Images, so a document's images can't tell a server you read it.
 
 [Your writing stays on your Mac](/yours/)
 
@@ -181,6 +185,10 @@ Select a Markdown file in Finder and press Space to read it rendered, diagrams i
 ### Other files
 
 MarsDawn also opens plain text files (`.txt`, `.log`, source code) and PDFs. UTF-8 text opens ready to edit, as source only. PDFs open in a viewer with page thumbnails, zoom and search. On the Mac, open JSON and YAML files as editable documents, with a tree preview that updates as you type. Quick Look in Finder shows the same tree. On iPhone and iPad, JSON and YAML open read-only, with a tree preview.
+
+### Open from a link
+
+On the Mac, File ▸ Open URL… opens a Markdown file from a public https link, such as a GitHub file, a Gist, or a raw link, as a new untitled document. It isn't saved as a file until you save it. What it sends is in the [privacy policy](/privacy/#when-marsdawn-uses-the-internet).
 
 ### Your files stay yours
 

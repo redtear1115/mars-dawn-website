@@ -60,7 +60,7 @@ Mermaid 图表直接画进 PDF。
 
 找出顺序不对的那一步，指出是哪一行，再交回给代理。
 
-1. 看改了什么：代理一保存，打开的窗口就从磁盘更新，一步完成，也能撤销。
+1. 看改了什么：代理一保存，打开的窗口就从磁盘更新，并标出改过的地方；更新一步完成，也能撤销。
 2. 跳到那一行：marsdawn open plan-checkout-v2.md:10 让窗口停在第 10 行，预览里对应的区块会闪一下。
 3. 交回给代理：“拷贝引用”（⌥⌘C）拷贝 plan-checkout-v2.md:10，连同你的意见粘贴进代理的对话。
 
@@ -92,7 +92,7 @@ brew install redtear1115/tap/marsdawn
 
 ## 各部分怎么搭在一起
 
-以 MarsDawn 1.2.1、marsdawn 0.6.4、marsdawn-mcp v0.2.4 为准，各部分目前能做的事。
+以 MarsDawn 1.2.5、marsdawn 0.8.0、marsdawn-mcp v0.2.4 为准，各部分目前能做的事。
 
 | 功能 | App 内 | CLI | MCP／skill | 状态 |
 |---|---|---|---|---|
@@ -130,7 +130,7 @@ hook 与命令：[给 AI 代理的 marsdawn 参考](/zh-hans/cli/agents/) · [�
 
 详见：[隐私政策](/zh-hans/privacy/#when-marsdawn-uses-the-internet)
 
-只在你选择时离开。“拷贝给 AI”只把文字放进剪贴板，由你自己粘贴；下载主题、用“显示 › 运行这份文稿”运行的文稿，以及你让代理读取的文件，都要你决定才会往外送。
+只在你选择时离开。“拷贝给 AI”只把文字放进剪贴板，由你自己粘贴；下载主题、用“文件 › 打开 URL…”打开链接、用“显示 › 运行这份文稿”运行的文稿，以及你让代理读取的文件，都要你决定才会往外送。
 
 详见：[隐私政策](/zh-hans/privacy/#when-marsdawn-uses-the-internet)
 

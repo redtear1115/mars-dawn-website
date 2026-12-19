@@ -6,6 +6,17 @@ What's coming next is on the [roadmap](/roadmap/).
 
 ## MarsDawn for Mac
 
+### MarsDawn 1.2.5
+
+19 December 2026
+
+- When an agent or another app changes a Markdown document you have open, MarsDawn marks what changed: added, changed, or removed. The marks show in the preview and in the editor.
+- View > Next Change (⌃⌘↓) and Previous Change (⌃⌘↑) step through the marks. Click a mark, or choose Show Previous Text, to see the text from before.
+- The marks stay until you choose View > Clear Change Marks or close the window. Changes you type yourself in that window are marked too.
+- The Files sidebar has a new Watched Folders section below the file tree. Add the folders where your agent writes plans and specs, and it lists their recent files. A dot marks a file updated since you last opened it. View > Hide Watched Folders hides it.
+- File > Open URL… opens a Markdown file from a public https link, such as a GitHub file, a Gist, or a raw link, as a new untitled document. It isn't saved as a file until you save it.
+- Fixed: the editor could hang on a very long line of Markdown. A very long line, or a very large document, now opens without inline styling such as bold, italic, code, and links. The text is still there and you can still edit it.
+
 ### MarsDawn 1.2.4
 
 6 December 2026

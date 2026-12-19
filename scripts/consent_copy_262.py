@@ -6,7 +6,12 @@ Run: python3 -I -B scripts/consent_copy_262.py            # rewrite the copy fil
      python3 -I -B scripts/consent_copy_262.py --check    # compare each built page's banner <p> to the comment
 Kept for provenance; it is not part of the site check job.
 """
-import hashlib, html, json, re, subprocess, sys
+import hashlib
+import html
+import json
+import re
+import subprocess
+import sys
 from pathlib import Path
 
 COMMENT = "repos/redtear1115/mars-dawn-website/issues/comments/6243180186"

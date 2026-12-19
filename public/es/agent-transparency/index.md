@@ -44,7 +44,7 @@ MarsDawn es una app para Mac hecha para esa lectura. No hace más transparente a
 
 - **Archivos largos:** Visualización ▸ Mostrar barra lateral (⌃⌘S) abre la pestaña Esquema, que lista los títulos. Haz clic en uno para saltar ahí.
 - **Diagramas y fórmulas:** el código fuente y la página renderizada quedan lado a lado (⌘2) y se desplazan juntos, con Mermaid y KaTeX dibujados. Si un diagrama tiene un error, la vista previa muestra su código con el error debajo.
-- **Reescrito mientras lees:** cuando el agente reescribe el archivo, MarsDawn lo vuelve a cargar y conserva tu posición, siempre que no tengas cambios propios sin guardar.
+- **Reescrito mientras lees:** cuando el agente reescribe el archivo, MarsDawn lo vuelve a cargar y marca qué cambió. Conserva tu posición, siempre que no tengas cambios propios sin guardar.
 - **Varios archivos:** abre la carpeta del agente con Archivo ▸ Abrir carpeta… (⇧⌘O). Los archivos nuevos aparecen en la pestaña Archivos en aproximadamente un segundo y, en un checkout de git, el encabezado indica la rama o el worktree.
 - **Señalar una línea:** Edición ▸ Copiar referencia (⌥⌘C) copia tu posición como `docs/plan.md:42`, y Copiar para IA (⌃⌥⌘C) agrega el texto seleccionado debajo, listo para pegar en el chat con el agente.
 

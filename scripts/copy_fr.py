@@ -120,13 +120,16 @@ FEATURES = {'title': 'Fonctionnalités\xa0: un éditeur Markdown pour Mac, sur u
                                'seul (⌘3). Les deux sous-fenêtres défilent ensemble, et la page se '
                                'met à jour pendant la saisie.',
                           'links': ['native']},
+                         {'h': 'Voir ce qui a changé',
+                          'p': 'Quand un agent ou une autre app modifie un document Markdown que vous avez ouvert sur Mac, MarsDawn marque ce qui a été ajouté, modifié ou supprimé, dans l’aperçu et dans l’éditeur. Présentation ▸ Modification suivante (⌃⌘↓) parcourt les marques, et Afficher le texte précédent montre ce qui était là avant.',
+                          'links': []},
                          {'h': 'Plan et fichiers dans la barre latérale',
                           'p': 'L’onglet Plan de la barre latérale liste les titres d’un '
                                'document\xa0; cliquez sur l’un d’eux pour y aller. Ouvrez un '
                                'dossier et l’onglet Fichiers liste son contenu\xa0; les nouveaux '
                                'fichiers apparaissent d’eux-mêmes pendant qu’un agent y écrit. Si '
                                'le dossier est un dépôt git, l’en-tête indique la branche ou le '
-                               'worktree.',
+                               'worktree. Sous l’arborescence des fichiers, la section Dossiers surveillés liste les fichiers récents des dossiers que vous y ajoutez, par exemple là où votre agent écrit ses plans et ses spécifications. Un point signale un fichier mis à jour depuis la dernière fois que vous l’avez ouvert.',
                           'links': ['reading-agent-output']},
                          {'h': 'Montrer la ligne exacte',
                           'p': 'Édition ▸ Copier la référence copie votre position sous la forme '
@@ -194,7 +197,7 @@ FEATURES = {'title': 'Fonctionnalités\xa0: un éditeur Markdown pour Mac, sur u
                                'l’éditeur. MarsDawn la copie dans un dossier assets à côté du '
                                'document et écrit le lien. Les images venant du web restent '
                                'masquées jusqu’à ce que vous cliquiez sur Charger les images, si '
-                               'bien qu’ouvrir un document n’apprend à aucun serveur que vous le '
+                               'bien qu’aucune image de document ne peut dire à un serveur que vous le '
                                'lisez.',
                           'links': ['yours']},
                          {'h': 'Les métadonnées en tête restent discrètes',
@@ -261,6 +264,9 @@ FEATURES = {'title': 'Fonctionnalités\xa0: un éditeur Markdown pour Mac, sur u
                           'links': ['native']},
                          {'h': 'Autres fichiers',
                           'p': 'MarsDawn ouvre aussi les fichiers texte brut (.txt, .log, code source) et les PDF. Le texte UTF-8 s’ouvre prêt à être modifié, en source uniquement. Les PDF s’ouvrent dans un lecteur avec vignettes de pages, zoom et recherche. Sur Mac, ouvrez les fichiers JSON et YAML comme des documents modifiables, avec un aperçu en arbre qui se met à jour pendant la saisie. Coup d’œil dans le Finder affiche le même arbre. Sur iPhone et iPad, JSON et YAML s’ouvrent en lecture seule, avec un aperçu en arbre.',
+                          'links': []},
+                         {'h': 'Ouvrir depuis un lien',
+                          'p_html': 'Sur Mac, Fichier ▸ Ouvrir une URL… ouvre un fichier Markdown depuis un lien https public (un fichier GitHub, un Gist ou un lien raw, par exemple) dans un nouveau document sans titre. Il ne devient un fichier que lorsque vous l’enregistrez. Ce qui est envoyé figure dans la <a href="/fr/privacy/#when-marsdawn-uses-the-internet">politique de confidentialité</a>.',
                           'links': []},
                          {'h': 'Vos fichiers restent les vôtres',
                           'p': 'Il n’y a ni compte, ni synchronisation, ni cloud. Les documents '
@@ -686,7 +692,7 @@ def build(k) -> dict:
   <li>Il n’y a aucun compte à créer ni aucune connexion.</li>
   <li>Rien n’est synchronisé dans un cloud. Vos documents restent là où vous les enregistrez.</li>
   <li>Il n’y a aucun suivi inter-apps. Par défaut, MarsDawn ne collecte aucune donnée vous concernant ; les statistiques d’utilisation facultatives restent désactivées sauf si vous choisissez « Partager ».</li>
-  <li>Les images web restent bloquées jusqu’à ce que vous choisissiez de les charger : ouvrir un document n’indique donc jamais à un serveur que vous le lisez. Quand vous les chargez, c’est uniquement en https.</li>
+  <li>Les images web restent bloquées jusqu’à ce que vous choisissiez de les charger : aucune image de document ne peut donc dire à un serveur que vous le lisez. Quand vous les chargez, c’est uniquement en https.</li>
   <li>Les images locales s’affichent dans l’aperçu dès que vous autorisez l’accès à leur dossier.</li>
 </ul>
 <p>Les détails se trouvent dans la <a href="/fr/privacy/">politique de confidentialité</a>.</p>
@@ -766,6 +772,7 @@ def build(k) -> dict:
 </ul>
 <p>Sur iPhone et iPad, vous pouvez imprimer un document Markdown à partir de la version 1.0.2.</p>
 <p>L’<a href="/fr/cli/">outil en ligne de commande marsdawn</a>, gratuit, utilise le même moteur d’export\xa0: scripts et agents IA obtiennent le même PDF.</p>
+<p>Un PDF est ouvert dans MarsDawn sur votre Mac ? Quand votre agent ou une autre app réécrit le fichier, MarsDawn le recharge. Vous restez sur la même page, avec le même zoom, en haut de cette page.</p>
 """,
     }
     pages['native'] = {
@@ -1284,7 +1291,7 @@ swift build -c release --product marsdawn
     pages['cli/skill'] = {
         "title": 'Une compétence d’agent de code pour convertir Markdown en PDF · MarsDawn',
         "description": 'Un fichier que votre agent de code charge pour ouvrir dans MarsDawn le Markdown qu’il a écrit, afin que vous le relisiez, et pour installer marsdawn, exporter du Markdown en PDF et lire le résultat JSON.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Laissez votre agent vous montrer ce qu’il a écrit, et produire le PDF.</h1>
   <p>Cette compétence tient en un fichier Markdown. Elle apprend à un agent de code à ouvrir dans MarsDawn un document qu’il a écrit pour que vous le relisiez, et à installer <code>marsdawn</code>, vérifier qu’il fonctionne, exporter un document en PDF et lire le résultat.</p>
@@ -1312,7 +1319,7 @@ swift build -c release --product marsdawn
     pages['cli/mcp'] = {
         "title": 'Trois façons d’appeler marsdawn : CLI, fichier de compétence, serveur MCP · MarsDawn',
         "description": 'marsdawn n’a pas de modèle d’IA à lui : peu importe quel agent a écrit le Markdown. Appelez-le depuis la CLI, un fichier de compétence ou le serveur MCP marsdawn-mcp : tous trois lancent le même export.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Trois façons d’appeler marsdawn.</h1>
   <p>MarsDawn n’a pas de modèle d’IA à lui : il est conçu pour relire du Markdown, pas pour en écrire, donc peu importe quel agent ou quel modèle a produit le fichier. Un agent ou un script peut appeler <code>marsdawn</code> de trois façons, et toutes les trois finissent par lancer le même <code>export</code>.</p>
@@ -1357,7 +1364,7 @@ swift build -c release --product marsdawn
     pages['vs/markdown-preview-tools'] = {
         "title": 'Afficher du Markdown ailleurs ou dans MarsDawn · MarsDawn',
         "description": 'MarsDawn comparé à la lecture du Markdown dans l’aperçu intégré de VS Code, une extension de navigateur ou l’aperçu de fichiers de Claude Desktop : ce que chacun affiche, et ce qu’il faut pour ouvrir un fichier.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Afficher du Markdown ailleurs, ou dans MarsDawn.</h1>
   <p>Si VS Code, un navigateur ou Claude Desktop est déjà ouvert, il est logique de s’en servir pour jeter un œil à un fichier Markdown. Voici ce que chacun affiche réellement, et ce qu’il en coûte pour y arriver, comparé à l’ouverture du même fichier dans MarsDawn.</p>
@@ -1501,7 +1508,7 @@ swift build -c release --product marsdawn
     pages['token-efficient-review'] = {
         "title": 'Relire ce que produit MarsDawn sans dépenser les tokens de votre agent · MarsDawn',
         "description": 'Une personne relit la page rendue dans MarsDawn ; elle n’est jamais relue dans le contexte de l’agent. L’appel d’outil renvoie un résultat JSON compact, pas le contenu rendu : l’appeler coûte donc peu aussi.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Relire sans dépenser les tokens de votre agent.</h1>
   <p>Deux choses distinctes restent économiques dans cette boucle : ce que l’agent reçoit en appelant l’outil, et ce qu’il faut pour confirmer que le résultat est correct.</p>
@@ -1535,7 +1542,7 @@ swift build -c release --product marsdawn
     pages['sharing-exported-pdfs'] = {
         "title": 'Partager ce qu’un agent a écrit, sans enseigner le Markdown · MarsDawn',
         "description": 'Exportez le Markdown d’un agent en PDF et remettez-le à un collègue qui ne lit pas le Markdown et n’installera rien. Aucune syntaxe, aucune app et aucun compte nécessaires pour l’ouvrir.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Donnez-leur le PDF, pas le Markdown.</h1>
   <p>Un agent termine un document, vous le relisez et le révisez, puis quelqu’un en dehors de l’équipe technique doit le lire aussi : un responsable, un client, quelqu’un d’une autre équipe. Ces personnes n’ont pas besoin de savoir ce que signifient <code>##</code> ou un tableau à barres verticales. Exportez en PDF et donnez-leur cela à la place.</p>
@@ -1570,7 +1577,7 @@ swift build -c release --product marsdawn
     pages['reviewing-ai-output'] = {
         "title": 'Pourquoi ce que produit l’IA a toujours besoin d’un lecteur humain · MarsDawn',
         "description": 'Le Markdown écrit par une IA doit être compris par une personne, pas cru sur parole. MarsDawn place la page rendue à côté de la source et dessine les diagrammes Mermaid et les formules KaTeX, pour que la structure se lise d’un coup d’œil.',
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Un agent l’écrit. Vous devez quand même le comprendre.</h1>
   <p>Un agent IA peut rédiger vite un plan, une spécification ou des notes. Ce qu’il produit doit pourtant être compris par la personne qui va agir en conséquence, et non cru parce que le texte est fluide.</p>
@@ -1632,7 +1639,7 @@ swift build -c release --product marsdawn
 <ul>
   <li><strong>Fichiers longs :</strong> l’onglet Plan de la barre latérale (&#8963;&#8984;S) liste les titres. Cliquez sur l’un d’eux et les deux volets y sautent.</li>
   <li><strong>Diagrammes et maths :</strong> Mermaid et KaTeX sont dessinés dans l’aperçu à côté de la source (&#8984;2), et les deux volets défilent ensemble.</li>
-  <li><strong>Réécrit pendant que vous lisez&nbsp;:</strong> quand l&#8217;agent réécrit le fichier, MarsDawn le recharge et garde votre position, tant que vous n&#8217;avez pas de modifications non enregistrées. Si vous avez des modifications non enregistrées, consultez la section suivante.</li>
+  <li><strong>Réécrit pendant que vous lisez&nbsp;:</strong> quand l&#8217;agent réécrit le fichier, MarsDawn le recharge et marque ce qui a changé. Il garde votre position, tant que vous n&#8217;avez pas de modifications non enregistrées. Si vous avez des modifications non enregistrées, consultez la section suivante.</li>
   <li><strong>Plusieurs fichiers :</strong> ouvrez le dossier de l’agent avec Fichier &#9656; Ouvrir un dossier&#8230; (&#8679;&#8984;O). Les nouveaux fichiers apparaissent dans l’onglet Fichiers en une seconde environ, et pour un checkout git, l’en-tête indique la branche ou le worktree.</li>
   <li><strong>Un retour précis :</strong> Édition &#9656; Copier la référence (&#8997;&#8984;C) copie votre position sous la forme <code>docs/plan.md:42</code>. Copier pour l’IA (&#8963;&#8997;&#8984;C) ajoute le texte sélectionné en dessous. Collez l’un ou l’autre dans la conversation avec l’agent.</li>
 </ul>
@@ -1643,6 +1650,8 @@ swift build -c release --product marsdawn
 <p>Le fichier Markdown est déjà ouvert. Vous demandez à Claude Code, ou à un autre agent, de le modifier. Si le fichier est écrasé, ou si un fichier temporaire est renommé par-dessus l&#8217;original, MarsDawn sur Mac le recharge de lui-même&nbsp;: sans actualisation manuelle, en environ une demi-seconde.</p>
 <p>Quand la source et l&#8217;aperçu sont côte à côte, les deux passent au nouveau texte. Si vous n&#8217;avez pas modifié le fichier depuis que vous l&#8217;avez ouvert, MarsDawn n&#8217;affiche ni dialogue ni bannière.</p>
 <p>S&#8217;il y a des modifications non enregistrées, il n&#8217;y a toujours pas de dialogue. L&#8217;affichage passe à la version sur le disque. Une bannière apparaît en haut&nbsp;: «&nbsp;Une autre app ou un agent a modifié ce fichier. Votre texte précédent a été conservé.&nbsp;» Même si vous appuyez d&#8217;abord sur &#8984;S, &#8984;Z ramène à l&#8217;écran le texte que vous aviez, y compris la ligne que vous n&#8217;aviez pas enregistrée.</p>
+<p>MarsDawn marque aussi ce qui a changé : les parties ajoutées, modifiées ou supprimées, dans l’aperçu et dans l’éditeur. Présentation ▸ Modification suivante (⌃⌘↓) et Modification précédente (⌃⌘↑) parcourent les marques, et Afficher le texte précédent montre ce qui était là avant. Les marques restent jusqu’à ce que vous choisissiez Effacer les marques de modification. Elles fonctionnent avec les documents Markdown sur Mac.</p>
+<p>Les fichiers PDF, JSON et YAML ouverts sur Mac se rechargent aussi. Un PDF reste sur la même page, avec le même zoom, mais revient en haut de cette page. Les fichiers HTML ne se rechargent pas d’eux-mêmes.</p>
 
 <h2>Relire le plan d’un agent en cinq minutes</h2>
 <p>Cela marche dans n’importe quel éditeur.</p>
@@ -1717,7 +1726,7 @@ swift build -c release --product marsdawn
 <ul>
   <li><strong>Fichiers longs :</strong> Présentation &#9656; Afficher la barre latérale (&#8963;&#8984;S) ouvre l’onglet Plan, qui liste les titres. Cliquez sur l’un d’eux pour y sauter.</li>
   <li><strong>Diagrammes et maths :</strong> la source et la page rendue sont côte à côte (&#8984;2) et défilent ensemble, avec Mermaid et KaTeX dessinés. Si un diagramme est cassé, l’aperçu affiche sa source avec l’erreur en dessous.</li>
-  <li><strong>Réécrit pendant que vous lisez :</strong> quand l’agent réécrit le fichier, MarsDawn le recharge et garde votre position, tant que vous n’avez pas de modifications non enregistrées.</li>
+  <li><strong>Réécrit pendant que vous lisez :</strong> quand l’agent réécrit le fichier, MarsDawn le recharge et marque ce qui a changé. Il garde votre position, tant que vous n’avez pas de modifications non enregistrées.</li>
   <li><strong>Plusieurs fichiers :</strong> ouvrez le dossier de l’agent avec Fichier &#9656; Ouvrir un dossier&#8230; (&#8679;&#8984;O). Les nouveaux fichiers apparaissent dans l’onglet Fichiers en une seconde environ, et pour un checkout git, l’en-tête indique la branche ou le worktree.</li>
   <li><strong>Désigner une ligne :</strong> Édition &#9656; Copier la référence (&#8997;&#8984;C) copie votre position sous la forme <code>docs/plan.md:42</code>, et Copier pour l’IA (&#8963;&#8997;&#8984;C) ajoute le texte sélectionné en dessous, prêt à coller dans la conversation avec l’agent.</li>
 </ul>
@@ -1799,7 +1808,7 @@ plan.md:6: nothing about keeping old links working. Add a step for that, and a w
 <p>Parfois, vous ne pouvez pas savoir si une étape est juste, parce qu’elle sort de votre domaine. Jess Ou, dans l’article explicatif de LangChain sur les agents paru en 2026, le dit en deux phrases : « Ne déléguez pas un jugement que vous ne pouvez pas évaluer. Si vous ne reconnaîtriez pas une bonne réponse, l’agent non plus. » Notre conclusion : si vous ne pouvez pas juger une étape, ce n’est pas une raison pour l’approuver plus vite. C’est une raison pour demander à quelqu’un qui le peut.</p>
 
 <h2>Ce que MarsDawn fait ici, et ce qu’il ne fait pas</h2>
-<p>MarsDawn n’embarque aucun modèle d’IA. Il ne trouvera pas les problèmes de ce plan, et il ne fait ni l’étape 2 ni l’étape 3. Il garde le fichier lisible pendant que vous travaillez : le plan pour l’étape 1, les diagrammes rendus pour l’étape 4, l’onglet Fichiers pour l’étape 5, les références de ligne pour l’étape 6. Et si l’agent révise le plan pendant votre lecture, MarsDawn le recharge et garde votre position, tant que vous n’avez pas de modifications non enregistrées.</p>
+<p>MarsDawn n’embarque aucun modèle d’IA. Il ne trouvera pas les problèmes de ce plan, et il ne fait ni l’étape 2 ni l’étape 3. Il garde le fichier lisible pendant que vous travaillez : le plan pour l’étape 1, les diagrammes rendus pour l’étape 4, l’onglet Fichiers pour l’étape 5, les références de ligne pour l’étape 6. Et si l’agent révise le plan pendant votre lecture, MarsDawn le recharge et marque ce qui a changé. Il garde votre position, tant que vous n’avez pas de modifications non enregistrées.</p>
 <p>Une fois le plan arrêté, si quelqu’un d’autre doit le voir, <a href="/fr/sharing-exported-pdfs/">Partager des PDF exportés</a> et <a href="/fr/markdown-to-pdf/">Markdown en PDF</a> expliquent comment le transmettre en PDF.</p>
 
 <h2>Essayer</h2>
@@ -2175,7 +2184,7 @@ Participants : _noms_
     pages['reading-notes'] = {
         "title": "Notes de lecture de la rédaction · MarsDawn",
         "description": "Six courtes notes sur ce que les gens qui construisent des agents IA avancent réellement — Anthropic, Chip Huyen, Lilian Weng, Harrison Chase, LangChain et Andrew Ng — et ce que cela signifie pour la personne qui doit lire ce qu’un tel agent rend.",
-        "body": f"""
+        "body": """
 <section class="intro">
   <h1>Notes de lecture de la rédaction</h1>
   <p>Six personnes ont écrit sur le fonctionnement des agents IA : de quoi ils sont faits, ce qui rend un système « agentic », quels patrons de conception tiennent en pratique et lesquels pas encore. Aucune n’a écrit sur la lecture de ce qu’un agent rend, et aucune ne mentionne MarsDawn ni ne recommande d’outil Markdown. Nous avons lu chaque texte pour lui-même, marqué clairement où commence notre propre lecture, et posé à chaque source la même question : quel document tend à atterrir dans votre dossier à cause de ceci, et où MarsDawn aide à le lire ?</p>

@@ -60,7 +60,7 @@ Mermaid 圖表直接畫進 PDF。
 
 找出順序不對的那一步，指出是哪一行，再交回給 agent。
 
-1. 看改了什麼：agent 一存檔，開著的視窗就從磁碟更新，一步完成，也能撤銷。
+1. 看改了什麼：agent 一存檔，開著的視窗就從磁碟更新，並標出改過的地方；更新一步完成，也能撤銷。
 2. 跳到那一行：marsdawn open plan-checkout-v2.md:10 讓視窗停在第 10 行，預覽裡對應的區塊會閃一下。
 3. 回給 agent：「拷貝引用」（⌥⌘C）拷貝 plan-checkout-v2.md:10，連同你的意見貼進 agent 的對話。
 
@@ -92,7 +92,7 @@ brew install redtear1115/tap/marsdawn
 
 ## 各部分怎麼搭在一起
 
-以 MarsDawn 1.2.1、marsdawn 0.7.7、marsdawn-mcp v0.2.4 為準，各部分目前能做的事。
+以 MarsDawn 1.2.5、marsdawn 0.8.0、marsdawn-mcp v0.2.4 為準，各部分目前能做的事。
 
 | 功能 | App 內 | CLI | MCP／skill | 狀態 |
 |---|---|---|---|---|
@@ -130,7 +130,7 @@ hook 與指令：[給 AI agent 的 marsdawn 參考](/zh-hant/cli/agents/) · [�
 
 詳見：[隱私權政策](/zh-hant/privacy/#when-marsdawn-uses-the-internet)
 
-只在你選擇時離開。「拷貝給 AI」只把文字放進剪貼板，由你自己貼上；下載主題、用「顯示方式 › 執行這份文件」執行的文件，以及你讓 agent 讀的檔案，都要你決定才會往外送。
+只在你選擇時離開。「拷貝給 AI」只把文字放進剪貼板，由你自己貼上；下載主題、用「檔案 › 打開 URL⋯」打開連結、用「顯示方式 › 執行這份文件」執行的文件，以及你讓 agent 讀的檔案，都要你決定才會往外送。
 
 詳見：[隱私權政策](/zh-hant/privacy/#when-marsdawn-uses-the-internet)
 

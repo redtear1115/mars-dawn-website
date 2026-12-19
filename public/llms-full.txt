@@ -66,7 +66,7 @@ On iPhone and iPad, MarsDawn is for reading only and doesn't edit. Editing stays
 
 Catch the step that's out of order, point at its line, and hand it back.
 
-1. See what changed: when the agent saves the plan, the open window updates from disk in one step you can undo.
+1. See what changed: when the agent saves the plan, the open window updates from disk and marks what changed. The update is one step you can undo.
 2. Jump to the line: marsdawn open plan-checkout-v2.md:10 lands the window on line 10 and flashes the matching block.
 3. Send it back: Copy Reference (⌥⌘C) copies plan-checkout-v2.md:10; paste it into the agent's chat with your note.
 
@@ -98,7 +98,7 @@ Know before you buy. [What MarsDawn doesn't do](/limits/)
 
 ## How the pieces fit
 
-What each part does today, as of MarsDawn 1.2.1, marsdawn 0.7.7 and marsdawn-mcp v0.2.4.
+What each part does today, as of MarsDawn 1.2.5, marsdawn 0.8.0 and marsdawn-mcp v0.2.4.
 
 | Capability | In the app | CLI | MCP / skill | Status |
 |---|---|---|---|---|
@@ -136,7 +136,7 @@ Off the network by default. Web images load only when you click Load Images or t
 
 More: [Privacy Policy](/privacy/#when-marsdawn-uses-the-internet)
 
-Leaves only when you choose. Copy for AI puts text on your clipboard for you to paste; a theme download, a document you run with View › Run This Document, and the agent you let read a file go out only on your say.
+Leaves only when you choose. Copy for AI puts text on your clipboard for you to paste; a theme download, a link you open with File › Open URL…, a document you run with View › Run This Document, and the agent you let read a file go out only on your say.
 
 More: [Privacy Policy](/privacy/#when-marsdawn-uses-the-internet)
 
@@ -232,9 +232,13 @@ Open a Markdown file and read the rendered page next to its source (⌘2), or sw
 
 [A Mac app](/native/)
 
+### See what changed
+
+When an agent or another app changes a Markdown document you have open on the Mac, MarsDawn marks what was added, changed, or removed, in the preview and in the editor. View ▸ Next Change (⌃⌘↓) steps through the marks, and Show Previous Text shows what was there before.
+
 ### Outline and Files sidebar
 
-The sidebar's Outline tab lists a document's headings; click one to jump there. Open a folder and the Files tab lists what is in it, and new files appear on their own while an agent is writing into it. If the folder is a git checkout, the header names the branch or worktree. [See the Files sidebar.](/markdown-folder-viewer-mac/)
+The sidebar's Outline tab lists a document's headings; click one to jump there. Open a folder and the Files tab lists what is in it, and new files appear on their own while an agent is writing into it. If the folder is a git checkout, the header names the branch or worktree. Below the file tree, Watched Folders lists recent files from the folders you add, such as where your agent writes plans and specs. A dot marks a file updated since you last opened it. [See the Files sidebar.](/markdown-folder-viewer-mac/)
 
 [Reading what your agent hands back](/reading-agent-output/)
 
@@ -294,7 +298,7 @@ Zoom the source and preview together from 50% to 300%. A line-number gutter runs
 
 ### Images
 
-Save the document, then drop or paste an image into the editor. MarsDawn copies it into an assets folder next to the document and writes the link. Images from the web stay hidden until you click Load Images, so opening a document never tells a server you read it.
+Save the document, then drop or paste an image into the editor. MarsDawn copies it into an assets folder next to the document and writes the link. Images from the web stay hidden until you click Load Images, so a document's images can't tell a server you read it.
 
 [Your writing stays on your Mac](/yours/)
 
@@ -385,6 +389,10 @@ Select a Markdown file in Finder and press Space to read it rendered, diagrams i
 
 MarsDawn also opens plain text files (`.txt`, `.log`, source code) and PDFs. UTF-8 text opens ready to edit, as source only. PDFs open in a viewer with page thumbnails, zoom and search. On the Mac, open JSON and YAML files as editable documents, with a tree preview that updates as you type. Quick Look in Finder shows the same tree. On iPhone and iPad, JSON and YAML open read-only, with a tree preview.
 
+### Open from a link
+
+On the Mac, File ▸ Open URL… opens a Markdown file from a public https link, such as a GitHub file, a Gist, or a raw link, as a new untitled document. It isn't saved as a file until you save it. What it sends is in the [privacy policy](/privacy/#when-marsdawn-uses-the-internet).
+
 ### Your files stay yours
 
 There is no account, no sync and no cloud. Documents stay where you save them, and MarsDawn collects no data by default (optional usage statistics stay off unless you turn them on).
@@ -462,7 +470,7 @@ In this screenshot:
 - There is no account to sign up for or sign in to.
 - Nothing syncs to a cloud. Your documents stay where you save them.
 - There is no cross-app tracking. By default, MarsDawn collects no data about you; optional usage statistics stay off unless you choose Share.
-- Web images stay blocked until you choose to load them, so opening a document never tells a server you read it. When you do load them, they load over https only.
+- Web images stay blocked until you choose to load them, so a document's images can't tell a server you read it. When you do load them, they load over https only.
 - Local images show in the preview once you grant access to their folder.
 
 The details are in the [privacy policy](/privacy/).
@@ -590,6 +598,8 @@ Every layout can be printed or saved as a PDF.
 On iPhone and iPad, version 1.0.2 and later can print a Markdown document.
 
 The free [marsdawn command-line tool](/cli/) uses the same exporter, so scripts and AI agents get the same PDF.
+
+Have a PDF open in MarsDawn on your Mac? When your agent or another app rewrites the file, MarsDawn reloads it. You stay on the same page at the same zoom, at the top of that page.
 
 PDF came out blank? See what to check: [Markdown editor exports a blank PDF: what to check](/markdown-blank-pdf/).
 
@@ -748,7 +758,7 @@ Source: https://marsdawn.southern-light.dev/privacy/
 
 How MarsDawn, the Markdown app for Mac, iPhone and iPad, handles your information.
 
-Last updated 2026-12-07
+Last updated 2026-12-09
 
 > **By default, the MarsDawn app collects no data about you.** There is no account and no advertising. Optional usage statistics stay off until you choose *Share*, and your documents and settings stay on your devices.
 
@@ -804,7 +814,7 @@ From 26 October to 8 November 2026, MarsDawn ran a short survey on Google Forms.
 
 ## When MarsDawn uses the internet
 
-MarsDawn works fully offline. It connects to the internet only **when you choose to**: for a document that refers to the web, or for the theme gallery. For documents:
+MarsDawn works fully offline. It connects to the internet only **when you choose to**: for a document that refers to the web, for a link you paste into *Open URL…*, or for the theme gallery. For documents:
 
 - **Markdown documents.** Web images are blocked by default. They load only after you click *Load Images* in the preview or choose *View › Load Web Images*, or if you turn on *Load remote images automatically* in Settings. Downloading them to the document's folder is a separate command, described below. Nothing else a Markdown document refers to is loaded from the web.
 - **HTML documents.** An HTML document opens static: its code doesn't run and nothing is loaded from the web. If a document contains code that could run, you can choose *View › Run This Document* for that document. Its code then runs until you stop it, the document reloads or you close the window. That choice is never remembered, and it isn't a setting. While it runs, the document can send data over the network, and read images, style sheets, fonts and media in its folder and the folders inside it. The code that runs can include code the document downloads from https sites. That code isn't in the file and can change at any time. Those sites see the request, as any website does. Code from plain http addresses doesn't run.
@@ -816,6 +826,8 @@ When web content loads, your Mac requests it directly from the servers that host
 Links you click in the preview open in your default web browser, under that browser's own privacy practices. Audio and video never play by themselves.
 
 If you choose *Edit › Download Web Images to Document Folder…* (on Mac, from version 1.2.4) and click *Download* in the dialog that lists the hosts, MarsDawn downloads https web images linked in your Markdown document directly from the sites that host them, not through any MarsDawn server. It requests each image at the address written in the document. It follows up to three redirects, to https addresses only; a redirect can lead to a host that wasn't listed. This command downloads nothing until you click *Download*. MarsDawn adds no account, cookie, saved password, identifier or other document data to the request, and does not sign in to any site. The request identifies the app as MarsDawn; like any web request, the servers it reaches see your IP address and what was requested. Downloaded images are saved in an `assets` folder next to the document, and their links in the document are changed to point to those files.
+
+If you choose *File › Open URL…* (on Mac, from version 1.2.5), paste a public https link and click *Open*, MarsDawn downloads that Markdown file directly from the site that hosts it, not through any MarsDawn server. For file and note pages on GitHub, Gist, GitLab, Bitbucket and HackMD, it requests the service's raw-text address instead. It follows up to three redirects, to https addresses only. Nothing is downloaded until you click *Open*, and MarsDawn does not save the link. MarsDawn adds no account, cookie, saved password, identifier or document data to the request, and does not sign in to any site. The request identifies the app as MarsDawn; like any web request, the servers it reaches see your IP address and what was requested.
 
 If you open *Settings › Appearance › Get More Themes…*, choose *Check for Theme Updates*, or install or update a theme, MarsDawn downloads the theme list, previews and theme files from marsdawn.southern-light.dev. Themes update automatically only during these downloads, never in the background. The request carries no account, identifier, cookie or document data; like any web request, our host Cloudflare sees your IP address and which files were requested. *Report Theme…* makes no request from the app: it only opens a GitHub or email link in your browser or mail app.
 
@@ -1542,7 +1554,7 @@ For anyone choosing how to read and review Markdown on a Mac, often what an agen
 | Open a local .md | Yes; edits the file in place [app 1.1.1] | Yes; preview with ⇧⌘V [[8](#v8)] | Not stated by the vendor [[21](#v21)] | Preview only: "for viewing Markdown files" [[22](#v22)] | "Markdown opens rendered and saves back verbatim." [[3](#v3)] |
 | Mermaid | Built in [[1](#v1)] | Built in [[8](#v8)] | Built in, note syntax [[16](#v16)] | Built in, `mermaid` fences [[22](#v22)] | "diagram blocks are not rendered" [[3](#v3)] |
 | Math | KaTeX, `$…$` and `$$…$$` [[kit](#kit)] | KaTeX [[8](#v8)] | MathJax [[16](#v16)] | MathJax [[22](#v22)] | "Footnotes, math, and diagram blocks are not rendered." [[3](#v3)] |
-| Review an agent's plan / jump to a line | `marsdawn open file:line`; updates from disk; Copy Reference [/cli/, /features/] | Markdown diff preview, changed lines highlighted [[8](#v8)]; `code -g file:line` [[14](#v14)] | No line parameter in `obsidian://open` [[20](#v20)] | Not stated by the vendor | CLI and MCP server; no line jump stated [[4](#v4), [5](#v5)] |
+| Review an agent's plan / jump to a line | `marsdawn open file:line`; updates from disk and marks what changed; Copy Reference [/cli/, /features/] | Markdown diff preview, changed lines highlighted [[8](#v8)]; `code -g file:line` [[14](#v14)] | No line parameter in `obsidian://open` [[20](#v20)] | Not stated by the vendor | CLI and MCP server; no line jump stated [[4](#v4), [5](#v5)] |
 | PDF: page breaks, page numbers | Breaks avoid splitting short code blocks [/pdf/]; page numbers in the Handbook and Handout layouts [/changelog/] | Not stated by the vendor [[8](#v8)] | Paper size, margins; breaks and numbers not stated [[17](#v17)] | Not stated by the vendor [[22](#v22)] | PDF "including tables"; breaks and numbers not stated [[3](#v3)] |
 | Price | Free download; Unlock USD 4.99 once; 14-day trial [[1](#v1)] | Not stated by the vendor [[12](#v12), [13](#v13)] | Personal: "Free without limits"; commercial licence optional [[15](#v15)] | Free, GPL-3.0 [[22](#v22)] | "Free while in early release." [[2](#v2)] |
 | System requirements | macOS 26.0 or later [[1](#v1)] | "the latest release and the two previous versions" [[9](#v9)] | Not stated by the vendor [[18](#v18)] | macOS 12.0 or later [[23](#v23)] | macOS 13 or later [[2](#v2)] |
@@ -1576,7 +1588,7 @@ Every cell was checked on 16 October 2026 against the source in brackets: a numb
 - 24 · [https://api.github.com/repos/sbarex/QLMarkdown/releases](https://api.github.com/repos/sbarex/QLMarkdown/releases)
 - kit · [https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7](https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7)
 
-What MarsDawn lacks. It needs macOS 26 or later. On iPhone and iPad it only reads: it can't edit there, and links in a PDF saved there don't work. There's no shared editing, no account and no cloud service of its own. The preview can't be edited; you edit the Markdown source beside it. It doesn't export Word files and has no plugins. Page numbers come only with the Handbook and Handout PDF layouts. There's no diff view: when an agent saves a change, the open window updates from disk in one step you can undo, but it doesn't highlight what changed. After the 14-day trial, documents open with their content covered until you unlock it.
+What MarsDawn lacks. It needs macOS 26 or later. On iPhone and iPad it only reads: it can't edit there, and links in a PDF saved there don't work. There's no shared editing, no account and no cloud service of its own. The preview can't be edited; you edit the Markdown source beside it. It doesn't export Word files and has no plugins. Page numbers come only with the Handbook and Handout PDF layouts. There's no side-by-side diff view. When an agent saves a change, the open window updates from disk in one step you can undo, and marks what changed. Click a mark to see the text from before. The marks compare with what was on screen before the first change, not with git. After the 14-day trial, documents open with their content covered until you unlock it.
 
 ## When you don't need MarsDawn
 
@@ -1741,7 +1753,7 @@ A light, free native editor (CodeMirror in a web view) with Quick Look.
 
 ## MarsDawn
 
-A native Mac app that shows the source and a live preview side by side, with Mermaid and KaTeX built in. When an agent saves the file, the open window takes the change as one undoable "Update from Disk". `marsdawn open notes.md:120` opens a file at a line, and there is a skill and an MCP server for agents. Quick Look works with or without the trial. Copy for AI and Copy Reference hand text to an agent. Nothing leaves your Mac unless you choose.
+A native Mac app that shows the source and a live preview side by side, with Mermaid and KaTeX built in. When an agent saves the file, the open window takes the change as one undoable "Update from Disk" and marks what changed. `marsdawn open notes.md:120` opens a file at a line, and there is a skill and an MCP server for agents. Quick Look works with or without the trial. Copy for AI and Copy Reference hand text to an agent. Nothing leaves your Mac unless you choose.
 
 - Suits: people reviewing Markdown that AI agents write.
 - Drawback: PDF page numbers need the Handbook or Handout layout. The default Document layout has none.
@@ -2874,7 +2886,7 @@ The file is long, and the part that matters is rarely near the top. It has Merma
 
 - **Long files:** the Outline tab in the sidebar (⌃⌘S) lists the headings. Click one and both panes jump there.
 - **Diagrams and math:** Mermaid and KaTeX are drawn in the preview beside the source (⌘2), and the two panes scroll together.
-- **Rewritten while you read:** when the agent rewrites the file, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own. If you have unsaved edits, see the next section.
+- **Rewritten while you read:** when the agent rewrites the file, MarsDawn reloads it and marks what changed. It keeps your place as long as you have no unsaved edits of your own. If you have unsaved edits, see the next section.
 - **Several files:** open the agent's folder with File ▸ Open Folder… (⇧⌘O). New files show up in the Files tab within about a second, and for a git checkout the header names the branch or worktree.
 - **Exact feedback:** Edit ▸ Copy Reference (⌥⌘C) copies your place as `docs/plan.md:42`. [Copy for AI](/copy-for-ai/) (⌃⌥⌘C) adds the selected text under it. Paste either into the agent's chat.
 
@@ -2889,6 +2901,10 @@ You already have the Markdown file open. You ask Claude Code, or another agent, 
 With the source and the preview side by side, both switch to the new text. If you haven’t edited the file since opening it, MarsDawn shows no dialog and no banner.
 
 With unsaved edits, there is still no dialog. The view switches to the version on disk. A banner appears at the top: “Another app/agent changed this file. Your previous text was kept.” Even if you press ⌘S first, ⌘Z brings the text you had back on screen, including the line you had not saved.
+
+MarsDawn also marks what changed: the parts that were added, changed, or removed, in the preview and in the editor. View > Next Change (⌃⌘↓) and Previous Change (⌃⌘↑) step through the marks, and Show Previous Text shows what was there before. The marks stay until you choose Clear Change Marks. They work on Markdown documents on the Mac.
+
+PDF, JSON and YAML files you have open on the Mac reload too. A PDF stays on the same page at the same zoom, but goes back to the top of that page. HTML files don't reload by themselves.
 
 ## Review an agent's plan in five minutes
 
@@ -2984,7 +3000,7 @@ MarsDawn is a Mac app for this read. It doesn't make an agent more transparent, 
 
 - **Long files:** View ▸ Show Sidebar (⌃⌘S) opens the Outline tab, which lists the headings. Click one to jump there.
 - **Diagrams and math:** the source and the rendered page sit side by side (⌘2) and scroll together, with Mermaid and KaTeX drawn out. If a diagram is broken, the preview shows its source with the error underneath.
-- **Rewritten while you read:** when the agent rewrites the file, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own.
+- **Rewritten while you read:** when the agent rewrites the file, MarsDawn reloads it and marks what changed. It keeps your place as long as you have no unsaved edits of your own.
 - **Several files:** open the agent's folder with File ▸ Open Folder… (⇧⌘O). New files show up in the Files tab within about a second, and for a git checkout the header names the branch or worktree.
 - **Pointing at a line:** Edit ▸ Copy Reference (⌥⌘C) copies your place as `docs/plan.md:42`, and Copy for AI (⌃⌥⌘C) adds the selected text under it, ready to paste into the agent's chat.
 
@@ -3095,7 +3111,7 @@ Sometimes you can't tell whether a step is right, because it's outside what you 
 
 ## What MarsDawn does here, and what it doesn't
 
-MarsDawn has no AI model inside. It won't find the problems in this plan, and it doesn't do steps 2 or 3. It keeps the file readable while you work: the outline for step 1, rendered diagrams for step 4, the Files tab for step 5, line references for step 6. And if the agent revises the plan while you're reading, MarsDawn reloads it and keeps your place, as long as you have no unsaved edits of your own.
+MarsDawn has no AI model inside. It won't find the problems in this plan, and it doesn't do steps 2 or 3. It keeps the file readable while you work: the outline for step 1, rendered diagrams for step 4, the Files tab for step 5, line references for step 6. And if the agent revises the plan while you're reading, MarsDawn reloads it and marks what changed. It keeps your place as long as you have no unsaved edits of your own.
 
 Once the plan is settled and someone else needs to see it, [Sharing exported PDFs](/sharing-exported-pdfs/) and [Markdown to PDF](/markdown-to-pdf/) cover handing it over as a PDF.
 
@@ -3536,6 +3552,17 @@ What changed in each version of the MarsDawn app for Mac, iPhone and iPad, and o
 What's coming next is on the [roadmap](/roadmap/).
 
 ## MarsDawn for Mac
+
+### MarsDawn 1.2.5
+
+19 December 2026
+
+- When an agent or another app changes a Markdown document you have open, MarsDawn marks what changed: added, changed, or removed. The marks show in the preview and in the editor.
+- View > Next Change (⌃⌘↓) and Previous Change (⌃⌘↑) step through the marks. Click a mark, or choose Show Previous Text, to see the text from before.
+- The marks stay until you choose View > Clear Change Marks or close the window. Changes you type yourself in that window are marked too.
+- The Files sidebar has a new Watched Folders section below the file tree. Add the folders where your agent writes plans and specs, and it lists their recent files. A dot marks a file updated since you last opened it. View > Hide Watched Folders hides it.
+- File > Open URL… opens a Markdown file from a public https link, such as a GitHub file, a Gist, or a raw link, as a new untitled document. It isn't saved as a file until you save it.
+- Fixed: the editor could hang on a very long line of Markdown. A very long line, or a very large document, now opens without inline styling such as bold, italic, code, and links. The text is still there and you can still edit it.
 
 ### MarsDawn 1.2.4
 
@@ -4590,7 +4617,7 @@ Mermaid 圖表直接畫進 PDF。
 
 找出順序不對的那一步，指出是哪一行，再交回給 agent。
 
-1. 看改了什麼：agent 一存檔，開著的視窗就從磁碟更新，一步完成，也能撤銷。
+1. 看改了什麼：agent 一存檔，開著的視窗就從磁碟更新，並標出改過的地方；更新一步完成，也能撤銷。
 2. 跳到那一行：marsdawn open plan-checkout-v2.md:10 讓視窗停在第 10 行，預覽裡對應的區塊會閃一下。
 3. 回給 agent：「拷貝引用」（⌥⌘C）拷貝 plan-checkout-v2.md:10，連同你的意見貼進 agent 的對話。
 
@@ -4622,7 +4649,7 @@ brew install redtear1115/tap/marsdawn
 
 ## 各部分怎麼搭在一起
 
-以 MarsDawn 1.2.1、marsdawn 0.7.7、marsdawn-mcp v0.2.4 為準，各部分目前能做的事。
+以 MarsDawn 1.2.5、marsdawn 0.8.0、marsdawn-mcp v0.2.4 為準，各部分目前能做的事。
 
 | 功能 | App 內 | CLI | MCP／skill | 狀態 |
 |---|---|---|---|---|
@@ -4660,7 +4687,7 @@ hook 與指令：[給 AI agent 的 marsdawn 參考](/zh-hant/cli/agents/) · [�
 
 詳見：[隱私權政策](/zh-hant/privacy/#when-marsdawn-uses-the-internet)
 
-只在你選擇時離開。「拷貝給 AI」只把文字放進剪貼板，由你自己貼上；下載主題、用「顯示方式 › 執行這份文件」執行的文件，以及你讓 agent 讀的檔案，都要你決定才會往外送。
+只在你選擇時離開。「拷貝給 AI」只把文字放進剪貼板，由你自己貼上；下載主題、用「檔案 › 打開 URL⋯」打開連結、用「顯示方式 › 執行這份文件」執行的文件，以及你讓 agent 讀的檔案，都要你決定才會往外送。
 
 詳見：[隱私權政策](/zh-hant/privacy/#when-marsdawn-uses-the-internet)
 
@@ -4756,9 +4783,13 @@ agent 寫好 Markdown，就打開給你看，停在它改的那一行。
 
 [為 Mac 而做](/zh-hant/native/)
 
+### 看改了什麼
+
+agent 或別的 App 改了你在 Mac 上開著的 Markdown 文件時，MarsDawn 會在預覽和編輯器標出新增、變更或移除的部分。用「顯示方式 ▸ 下一處變更」（⌃⌘↓）逐處查看，「顯示先前的內容」會顯示原本的文字。
+
 ### 大綱和檔案側邊欄
 
-側邊欄的「大綱」列出文件的標題，點一下就跳到該處。打開資料夾後，「檔案」分頁列出裡面的檔案；agent 正在寫入時，新檔案會自動出現。如果資料夾是 git 檢出，上方標題會寫出是哪個分支或工作樹。詳見[「檔案」側邊欄](/zh-hant/markdown-folder-viewer-mac/)。
+側邊欄的「大綱」列出文件的標題，點一下就跳到該處。打開資料夾後，「檔案」分頁列出裡面的檔案；agent 正在寫入時，新檔案會自動出現。如果資料夾是 git 檢出，上方標題會寫出是哪個分支或工作樹。檔案樹下方的「監看資料夾」會列出你加進去的資料夾裡最近的檔案，例如 agent 寫計畫和規格的地方。上次打開之後有更新的檔案，旁邊有一個圓點。詳見[「檔案」側邊欄](/zh-hant/markdown-folder-viewer-mac/)。
 
 [讀懂 agent 交回來的 Markdown](/zh-hant/reading-agent-output/)
 
@@ -4818,7 +4849,7 @@ PDF 在任何地方都能打開，也不需要懂 Markdown，所以也適合寄�
 
 ### 圖片
 
-先儲存文件，再把圖片拖進或貼到編輯器。MarsDawn 會把圖片複製到文件旁的 assets 資料夾，並寫好連結。網路圖片在你按下「載入圖片」之前都不會載入，所以打開文件不會讓任何伺服器知道你讀了它。
+先儲存文件，再把圖片拖進或貼到編輯器。MarsDawn 會把圖片複製到文件旁的 assets 資料夾，並寫好連結。網路圖片在你按下「載入圖片」之前都不會載入，所以文件裡的圖片不會讓任何伺服器知道你讀了它。
 
 [你寫的內容留在你的 Mac 上](/zh-hant/yours/)
 
@@ -4909,6 +4940,10 @@ agent 在 Mac 上工作，它寫的計畫和報告，你在 iPhone 或 iPad 上�
 
 MarsDawn 也能打開純文字檔（`.txt`、`.log`、程式碼檔）和 PDF。UTF-8 純文字檔打開就能直接編輯，只顯示原始碼。PDF 則在有頁面縮圖、縮放和搜尋的檢視器中開啟。在 Mac 上，JSON 和 YAML 檔可以當成文件打開來編輯，旁邊的樹狀預覽會隨著打字更新。在 Finder 用「快速查看」也會看到同樣的樹狀檢視。在 iPhone 和 iPad 上，JSON 和 YAML 以唯讀方式打開，並有樹狀預覽。
 
+### 從連結打開
+
+在 Mac 上，「檔案 ▸ 打開 URL⋯」會把公開 https 連結上的 Markdown 檔案（例如 GitHub 檔案、Gist 或 raw 連結）打開成一份未命名的新文件。你存檔之後，它才會變成檔案。送出哪些資料，見[隱私權政策](/zh-hant/privacy/#when-marsdawn-uses-the-internet)。
+
 ### 你的檔案留在你手上
 
 不需要帳號，沒有同步，也沒有雲端。文件留在你儲存的位置，MarsDawn 預設也不收集任何關於你的資料（選用的使用統計除非你開啟，否則一律關閉）。
@@ -4986,7 +5021,7 @@ MarsDawn 不需要帳號，沒有同步，也沒有雲端。它打開檔案、�
 - 不需要帳號，不用註冊，也不用登入。
 - 不會同步到雲端，文件存在哪裡就留在哪裡。
 - 不會跨 App 追蹤。MarsDawn 預設不收集任何關於你的資料；選用的使用統計除非你選擇「分享」，否則一律關閉。
-- 網路圖片在你選擇載入之前一律不載入，打開文件不會讓任何伺服器知道你讀了它。選擇載入時，也只走 https。
+- 網路圖片在你選擇載入之前一律不載入，文件裡的圖片不會讓任何伺服器知道你讀了它。選擇載入時，也只走 https。
 - 本機圖片在你授權資料夾存取後，就會顯示在預覽中。
 
 完整說明請看[隱私權政策](/zh-hant/privacy/)。
@@ -5114,6 +5149,8 @@ MarsDawn 能把 Markdown 列印，或儲存為 PDF，使用主題的淺色配色
 iPhone 和 iPad 從 1.0.2 版起可列印 Markdown 文件。
 
 免費的 [marsdawn 命令列工具](/zh-hant/cli/)用同一套輸出程式，腳本、agent 也能用。
+
+在 Mac 上用 MarsDawn 開著 PDF 時，agent 或別的 App 重寫這個檔案，MarsDawn 會重新載入。畫面停在同一頁、保持原本的縮放，回到那一頁的頂端。
 
 文件裡有數學式？輸出前先[確認寫法](/zh-hant/markdown-math-preview-mac/)。
 ---
@@ -5268,7 +5305,7 @@ Source: https://marsdawn.southern-light.dev/zh-hant/privacy/
 
 Mac、iPhone 和 iPad 上的 Markdown App MarsDawn 如何處理你的資訊。
 
-最後更新：2026-12-07
+最後更新：2026-12-09
 
 > **MarsDawn app 預設不收集任何關於你的資料**。沒有帳號，也沒有廣告。選用的使用統計在預設情況下關閉，除非你選擇「分享」才會啟用；你的文件與設定都留在你的裝置上。
 
@@ -5324,7 +5361,7 @@ MarsDawn app 預設不收集任何使用資料。在提供選用「使用統計�
 
 ## MarsDawn 什麼時候會連上網路
 
-MarsDawn 可以完全離線使用，只有在**你自己選擇時**，才會為引用網路內容的文件或主題庫連網。文件方面：
+MarsDawn 可以完全離線使用，只有在**你自己選擇時**，才會為引用網路內容的文件、你貼到「打開 URL⋯」的連結，或主題庫連網。文件方面：
 
 - **Markdown 文件**。網路圖片預設不載入，只有在你按下預覽中的「載入圖片」、選擇「顯示方式 › 載入網路圖片」，或在設定中開啟「自動載入網路圖片」後才會載入。把圖片下載到文件資料夾是另一個指令，說明見下方。Markdown 文件引用的其他網路內容一律不載入。
 - **HTML 文件**。HTML 文件開啟時是靜態的：它的程式碼不會執行，也不會從網路載入任何東西。如果文件含有可以執行的程式碼，你可以針對這份文件選擇「顯示方式 › 執行這份文件」。之後它的程式碼會一直執行，直到你停止它、文件重新載入，或關閉視窗為止。這個選擇不會被記住，也不是一項設定。執行期間，這份文件可以透過網路傳送資料，並讀取它所在資料夾及其子資料夾中的圖片、樣式表、字型與媒體檔案。執行的程式碼可能包含文件從 https 網站下載的部分，這些部分不在檔案裡，隨時可能改變。這些網站看得到下載要求，就像瀏覽任何網站一樣。來自 http 網址的程式碼不會執行。
@@ -5336,6 +5373,8 @@ MarsDawn 只透過 https 載入網路內容。http 位址一律不會載入，�
 在預覽中點選的連結會用你的預設瀏覽器打開，適用該瀏覽器的隱私做法。音訊與影片不會自動播放。
 
 如果你選擇「編輯 › 下載網路圖片到文件資料夾⋯」（Mac，1.2.4 版起），並在列出主機的對話框按下「下載」，MarsDawn 會直接向存放圖片的網站下載 Markdown 文件裡連結的 https 網路圖片，不經過任何 MarsDawn 伺服器。每張圖片都依文件裡寫的位址請求。重新導向最多跟隨三次，而且只限 https 位址；重新導向可能連到清單上沒有的主機。按下「下載」之前，這個指令不會下載任何東西。MarsDawn 不會在請求裡加上帳號、cookie、已儲存的密碼、識別碼或其他文件資料，也不會登入任何網站。請求會表明自己來自 MarsDawn；和所有網路請求一樣，收到請求的伺服器會看到你的 IP 位址與請求的內容。下載到的圖片會存到文件旁的 `assets` 資料夾，文件裡這些圖片的連結會改指向存下來的檔案。
+
+如果你選擇「檔案 › 打開 URL⋯」（Mac，1.2.5 版起），貼上公開的 https 連結並按下「打開」，MarsDawn 會直接向存放內容的網站下載這份 Markdown，不經過任何 MarsDawn 伺服器。GitHub、Gist、GitLab、Bitbucket 和 HackMD 的檔案或筆記頁面連結，會改向該服務的原始文字位址下載。重新導向最多跟隨三次，而且只限 https 位址。按下「打開」之前不會下載任何東西，MarsDawn 也不會保存這個連結。MarsDawn 不會在請求裡加上帳號、cookie、已儲存的密碼、識別碼或文件資料，也不會登入任何網站。請求會表明自己來自 MarsDawn；和所有網路請求一樣，收到請求的伺服器會看到你的 IP 位址與請求的內容。
 
 如果你打開「設定 › 外觀 › 取得更多主題⋯」、選擇「檢查主題更新」，或安裝、更新主題，MarsDawn 會從 marsdawn.southern-light.dev 下載主題清單、預覽圖與主題檔案。主題只會在這些下載時自動更新，不會在背景更新。這些請求不帶帳號、識別碼、cookie 或文件資料；和所有網路請求一樣，我們的主機 Cloudflare 會看到你的 IP 位址與被請求的檔案。「回報主題⋯」不會從 App 發出任何請求，只會在你的瀏覽器或郵件 App 中開啟 GitHub 或電子郵件連結。
 
@@ -5925,7 +5964,7 @@ Source: https://marsdawn.southern-light.dev/zh-hant/vs/
 | 打開本機 .md | 可以，直接改原檔 [app 1.1.1] | 可以，⇧⌘V 開預覽 [[8](#v8)] | 廠商未說明 [[21](#v21)] | 只能預覽："for viewing Markdown files" [[22](#v22)] | "Markdown opens rendered and saves back verbatim." [[3](#v3)] |
 | Mermaid | 內建 [[1](#v1)] | 內建 [[8](#v8)] | 內建，筆記語法 [[16](#v16)] | 內建，`mermaid` 區塊 [[22](#v22)] | "diagram blocks are not rendered" [[3](#v3)] |
 | 數學式 | KaTeX，`$…$`、`$$…$$` [[kit](#kit)] | KaTeX [[8](#v8)] | MathJax [[16](#v16)] | MathJax [[22](#v22)] | "Footnotes, math, and diagram blocks are not rendered." [[3](#v3)] |
-| 檢查 agent 的計畫／跳到某一行 | `marsdawn open file:line`；從磁碟更新；拷貝引用 [/cli/、/features/] | Markdown diff 預覽，標示改動的行 [[8](#v8)]；`code -g file:line` [[14](#v14)] | `obsidian://open` 沒有行號參數 [[20](#v20)] | 廠商未說明 | 有 CLI 和 MCP 伺服器；未說明跳行 [[4](#v4)、[5](#v5)] |
+| 檢查 agent 的計畫／跳到某一行 | `marsdawn open file:line`；從磁碟更新並標出改了什麼；拷貝引用 [/cli/、/features/] | Markdown diff 預覽，標示改動的行 [[8](#v8)]；`code -g file:line` [[14](#v14)] | `obsidian://open` 沒有行號參數 [[20](#v20)] | 廠商未說明 | 有 CLI 和 MCP 伺服器；未說明跳行 [[4](#v4)、[5](#v5)] |
 | PDF：分頁、頁碼 | 分頁不切開短程式碼區塊 [/pdf/]；手冊與講義版面有頁碼 [/changelog/] | 廠商未說明 [[8](#v8)] | 紙張大小、邊界；分頁與頁碼未說明 [[17](#v17)] | 廠商未說明 [[22](#v22)] | PDF "including tables"；分頁與頁碼未說明 [[3](#v3)] |
 | 價格 | 免費下載；解鎖一次 USD 4.99；試用 14 天 [[1](#v1)] | 廠商未說明 [[12](#v12)、[13](#v13)] | 個人："Free without limits"；商用授權非必要 [[15](#v15)] | 免費，GPL-3.0 [[22](#v22)] | "Free while in early release." [[2](#v2)] |
 | 系統需求 | macOS 26.0 以上 [[1](#v1)] | "the latest release and the two previous versions" [[9](#v9)] | 廠商未說明 [[18](#v18)] | macOS 12.0 以上 [[23](#v23)] | macOS 13 以上 [[2](#v2)] |
@@ -5959,7 +5998,7 @@ Source: https://marsdawn.southern-light.dev/zh-hant/vs/
 - 24 · [https://api.github.com/repos/sbarex/QLMarkdown/releases](https://api.github.com/repos/sbarex/QLMarkdown/releases)
 - kit · [https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7](https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7)
 
-MarsDawn 沒有的東西。需要 macOS 26 以上。在 iPhone 和 iPad 上只能閱讀，不能編輯；在那裡存成的 PDF，裡面的連結不能點。不能共同編輯，沒有帳號，也沒有自己的雲端服務。預覽本身不能改，要改旁邊的 Markdown 原始碼。不能輸出 Word，也沒有外掛。只有手冊與講義版面的 PDF 有頁碼。沒有 diff 檢視：agent 存檔後，開著的視窗會從磁碟更新，一步就能撤銷，但不會標示改了哪裡。14 天試用結束後，文件打開時內容會被遮住，直到解鎖。
+MarsDawn 沒有的東西。需要 macOS 26 以上。在 iPhone 和 iPad 上只能閱讀，不能編輯；在那裡存成的 PDF，裡面的連結不能點。不能共同編輯，沒有帳號，也沒有自己的雲端服務。預覽本身不能改，要改旁邊的 Markdown 原始碼。不能輸出 Word，也沒有外掛。只有手冊與講義版面的 PDF 有頁碼。沒有並排的 diff 檢視。agent 存檔後，開著的視窗會從磁碟更新，一步就能撤銷，並標出改了哪裡；點一下標記，就能看到改之前的文字。標記是和第一次被改之前畫面上的文字比，不是和 git 比。14 天試用結束後，文件打開時內容會被遮住，直到解鎖。
 
 ## 什麼時候用不到 MarsDawn
 
@@ -6110,7 +6149,7 @@ Source: https://marsdawn.southern-light.dev/zh-hant/best-markdown-viewer-mac/
 
 agent 寫的檔案很長，會一直被改寫，裡面常常有表格和 Mermaid 圖表。挑的時候，看三件事：檔案被改了會不會自動更新、圖表畫不畫得出來、能不能從終端機直接打開。
 
-- **MarsDawn**：agent 存檔時，開著的視窗會自動「從磁碟更新」，而且可以撤銷。`marsdawn open plan.md` 從終端機打開，也有給 agent 用的 skill。
+- **MarsDawn**：agent 存檔時，開著的視窗會自動「從磁碟更新」，可以撤銷，並標出改了什麼。`marsdawn open plan.md` 從終端機打開，也有給 agent 用的 skill。
 - **ColaMD**：免費開源，agent 改檔時畫面也會即時更新，Windows 和 Linux 也能用。
 
 ### 在手機上看
@@ -6169,7 +6208,7 @@ Marked 3 是預覽器，用來看你在其他 App 寫的 Markdown。檔案一變
 
 ## MarsDawn
 
-原生 Mac App，原始碼與即時預覽左右並排，內建 Mermaid 與 KaTeX。AI 代理存檔時，開著的視窗會把變更收成一步可撤銷的「從磁碟更新」。`marsdawn open notes.md:120` 可開到指定行，另有給代理用的技能與 MCP 伺服器。快速查看不論試用與否都能用。「拷貝給 AI」與「拷貝引用」能把文字交給代理。除非你選擇，資料不會離開你的 Mac。
+原生 Mac App，原始碼與即時預覽左右並排，內建 Mermaid 與 KaTeX。AI 代理存檔時，開著的視窗會把變更收成一步可撤銷的「從磁碟更新」，並標出改了什麼。`marsdawn open notes.md:120` 可開到指定行，另有給代理用的技能與 MCP 伺服器。快速查看不論試用與否都能用。「拷貝給 AI」與「拷貝引用」能把文字交給代理。除非你選擇，資料不會離開你的 Mac。
 
 - 適合：審閱 AI 代理所寫 Markdown 的人。
 - 缺點：PDF 要用手冊或講義版面才有頁碼，預設的文件版面沒有。
@@ -7310,7 +7349,7 @@ Source: https://marsdawn.southern-light.dev/zh-hant/reading-agent-output/
 
 - **檔案很長：**側邊欄（⌃⌘S）的「大綱」分頁列出所有標題，點一下，兩邊窗格都會跳過去。
 - **圖表和數學式：**Mermaid 和 KaTeX 直接畫在預覽裡，和原始碼並排（⌘2），兩邊一起捲動。
-- **讀到一半被改寫：**agent 改寫檔案時，MarsDawn 會重新載入，停在你原本讀到的位置，前提是你自己沒有未儲存的修改。有未儲存的修改時，見下一節。
+- **讀到一半被改寫：**agent 改寫檔案時，MarsDawn 會重新載入，並標出改了什麼。只要你自己沒有未儲存的修改，也會停在你原本讀到的位置。有未儲存的修改時，見下一節。
 - **好幾個檔案：**用「檔案 ▸ 打開資料夾⋯」（⇧⌘O）打開 agent 工作的資料夾，新檔案大約一秒內就會出現在「檔案」分頁；如果是 git 檢出，清單上方會標出分支或工作樹。
 - **回饋要準：**「編輯 ▸ 拷貝引用」（⌥⌘C）把目前位置拷貝成 `docs/plan.md:42`，「[拷貝給 AI](/zh-hant/copy-for-ai/)」（⌃⌥⌘C）會在下面附上你選取的文字，直接貼給 agent 就好。
 
@@ -7325,6 +7364,10 @@ Markdown 檔已經開著。你請 Claude Code 或其他 agent 改它。如果檔
 原始碼和預覽並排時，兩邊都會換成新的內容。開檔之後你自己沒有改過內容的話，不會跳出對話框，也不會出現橫幅。
 
 你有未儲存的修改時，不會跳出對話框。畫面換成磁碟上的版本。畫面上方出現一條橫幅：「另一個 App/Agent 更改了這個檔案。先前的內容已保留。」就算先按了 ⌘S，再按 ⌘Z，你剛才的文字仍會回到畫面上，包含原本沒儲存的那一行。
+
+MarsDawn 也會標出改了什麼：新增、變更或移除的部分，預覽和編輯器都看得到。用「顯示方式 ▸ 下一處變更」（⌃⌘↓）和「上一處變更」（⌃⌘↑）逐處查看，「顯示先前的內容」會顯示原本的文字。標記會一直留著，直到你選擇「清除變更標記」。適用於 Mac 上的 Markdown 文件。
+
+在 Mac 上開著的 PDF、JSON、YAML 檔案被改時，也會重新載入。PDF 會停在同一頁、保持原本的縮放，但回到那一頁的頂端。HTML 檔案不會自己重新載入。
 
 ## 五分鐘審完一份 agent 計畫
 
@@ -7422,7 +7465,7 @@ MarsDawn 是為這種閱讀做的 Mac app。它不會讓 agent 變得更透明�
 
 - **檔案很長：**「顯示方式 ▸ 顯示側邊欄」（⌃⌘S）打開「大綱」分頁，列出所有標題，點一下就跳過去。
 - **圖表和數學式：**原始碼和排好的頁面並排（⌘2），兩邊一起捲動，Mermaid 和 KaTeX 直接畫出來。圖表寫錯時，預覽會顯示它的原始碼，下方附上錯誤訊息。
-- **讀到一半被改寫：**agent 改寫檔案時，MarsDawn 會重新載入，停在你原本讀到的位置，前提是你自己沒有未儲存的修改。
+- **讀到一半被改寫：**agent 改寫檔案時，MarsDawn 會重新載入，並標出改了什麼。只要你自己沒有未儲存的修改，也會停在你原本讀到的位置。
 - **好幾個檔案：**用「檔案 ▸ 打開資料夾⋯」（⇧⌘O）打開 agent 工作的資料夾，新檔案大約一秒內就會出現在「檔案」分頁；如果是 git 檢出，清單上方會標出分支或工作樹。
 - **指出是哪一行：**「編輯 ▸ 拷貝引用」（⌥⌘C）把目前位置拷貝成 `docs/plan.md:42`，「拷貝給 AI」（⌃⌥⌘C）會在下面附上你選取的文字，直接貼給 agent 就好。
 
@@ -7533,7 +7576,7 @@ plan.md:6：沒有處理舊連結。加一步讓舊連結繼續能用，也寫�
 
 ## MarsDawn 在這裡做什麼、不做什麼
 
-MarsDawn 裡沒有 AI 模型。它不會幫你找出這份計畫的問題，第 2、3 步也不會替你做。它做的是讓檔案在你審的時候保持好讀：第 1 步有大綱，第 4 步有畫好的圖，第 5 步有「檔案」分頁，第 6 步有行號引用。你讀到一半 agent 改了計畫，MarsDawn 會重新載入，停在你原本讀到的位置，前提是你自己沒有未儲存的修改。
+MarsDawn 裡沒有 AI 模型。它不會幫你找出這份計畫的問題，第 2、3 步也不會替你做。它做的是讓檔案在你審的時候保持好讀：第 1 步有大綱，第 4 步有畫好的圖，第 5 步有「檔案」分頁，第 6 步有行號引用。你讀到一半 agent 改了計畫，MarsDawn 會重新載入，並標出改了什麼；只要你自己沒有未儲存的修改，也會停在你原本讀到的位置。
 
 計畫定案、要給別人看的時候，〈[把 agent 寫的東西交出去，不用教對方 Markdown](/zh-hant/sharing-exported-pdfs/)〉和〈[Markdown 轉 PDF 工具](/zh-hant/markdown-to-pdf/)〉說明了怎麼轉成 PDF 交出去。
 
@@ -7976,6 +8019,17 @@ MarsDawn 的 Mac、iPhone 和 iPad App，以及免費的 marsdawn 命令列工�
 接下來要做的事列在[路線圖](/zh-hant/roadmap/)。
 
 ## Mac 版 MarsDawn
+
+### MarsDawn 1.2.5
+
+2026 年 12 月 19 日
+
+- 當 agent 或別的 App 改了你開著的 Markdown 文件，MarsDawn 會標出改了什麼：新增、變更或移除。預覽和編輯器都看得到標記。
+- 「顯示方式 ▸ 下一處變更」（⌃⌘↓）和「上一處變更」（⌃⌘↑）可以逐處查看。點一下標記，或選擇「顯示先前的內容」，就能看到改之前的文字。
+- 標記會一直留著，直到你選擇「顯示方式 ▸ 清除變更標記」或關閉視窗。你自己在那個視窗裡打的字也會被標出。
+- 「檔案」側邊欄的檔案樹下方多了「監看資料夾」。把 agent 寫計畫和規格的資料夾加進去，就會列出裡面最近的檔案；上次打開之後有更新的檔案，旁邊會有一個圓點。「顯示方式 ▸ 隱藏監看資料夾」可以把它藏起來。
+- 「檔案 ▸ 打開 URL⋯」會把公開 https 連結上的 Markdown 檔案（例如 GitHub 檔案、Gist 或 raw 連結）打開成一份未命名的新文件。你存檔之後，它才會變成檔案。
+- 修正：Markdown 裡有一行特別長時，編輯器可能卡住。現在特別長的一行，或特別大的文件，打開時不套用粗體、斜體、程式碼和連結這類行內樣式；文字還在，也還能編輯。
 
 ### MarsDawn 1.2.4
 
@@ -9065,7 +9119,7 @@ Mermaid 图表直接画进 PDF。
 
 找出顺序不对的那一步，指出是哪一行，再交回给代理。
 
-1. 看改了什么：代理一保存，打开的窗口就从磁盘更新，一步完成，也能撤销。
+1. 看改了什么：代理一保存，打开的窗口就从磁盘更新，并标出改过的地方；更新一步完成，也能撤销。
 2. 跳到那一行：marsdawn open plan-checkout-v2.md:10 让窗口停在第 10 行，预览里对应的区块会闪一下。
 3. 交回给代理：“拷贝引用”（⌥⌘C）拷贝 plan-checkout-v2.md:10，连同你的意见粘贴进代理的对话。
 
@@ -9097,7 +9151,7 @@ brew install redtear1115/tap/marsdawn
 
 ## 各部分怎么搭在一起
 
-以 MarsDawn 1.2.1、marsdawn 0.6.4、marsdawn-mcp v0.2.4 为准，各部分目前能做的事。
+以 MarsDawn 1.2.5、marsdawn 0.8.0、marsdawn-mcp v0.2.4 为准，各部分目前能做的事。
 
 | 功能 | App 内 | CLI | MCP／skill | 状态 |
 |---|---|---|---|---|
@@ -9135,7 +9189,7 @@ hook 与命令：[给 AI 代理的 marsdawn 参考](/zh-hans/cli/agents/) · [�
 
 详见：[隐私政策](/zh-hans/privacy/#when-marsdawn-uses-the-internet)
 
-只在你选择时离开。“拷贝给 AI”只把文字放进剪贴板，由你自己粘贴；下载主题、用“显示 › 运行这份文稿”运行的文稿，以及你让代理读取的文件，都要你决定才会往外送。
+只在你选择时离开。“拷贝给 AI”只把文字放进剪贴板，由你自己粘贴；下载主题、用“文件 › 打开 URL…”打开链接、用“显示 › 运行这份文稿”运行的文稿，以及你让代理读取的文件，都要你决定才会往外送。
 
 详见：[隐私政策](/zh-hans/privacy/#when-marsdawn-uses-the-internet)
 
@@ -9223,9 +9277,13 @@ MarsDawn 是为 Mac 做的 Markdown 编辑器。一边写，一边读排版后�
 
 [为 Mac 而做](/zh-hans/native/)
 
+### 看改了什么
+
+代理或别的 App 更改了你在 Mac 上打开的 Markdown 文稿时，MarsDawn 会在预览和编辑器里标出新增、更改或移除的部分。用“显示 ▸ 下一处更改”（⌃⌘↓）逐处查看，“显示之前的内容”会显示原来的文字。
+
 ### 大纲和文件边栏
 
-边栏的“大纲”列出文稿的标题，点按一下就跳到该处。打开文件夹后，“文件”标签列出里面的文件；代理正在写入时，新文件会自动出现。如果文件夹是 git 检出，上方标题会写出是哪个分支或工作树。
+边栏的“大纲”列出文稿的标题，点按一下就跳到该处。打开文件夹后，“文件”标签列出里面的文件；代理正在写入时，新文件会自动出现。如果文件夹是 git 检出，上方标题会写出是哪个分支或工作树。文件树下方的“监视文件夹”会列出你添加的文件夹里最近的文件，例如代理写计划和规格的地方。上次打开之后有更新的文件，旁边有一个圆点。
 
 [读懂代理交回来的 Markdown](/zh-hans/reading-agent-output/)
 
@@ -9285,7 +9343,7 @@ PDF 在任何地方都能打开，也不需要懂 Markdown，所以也适合发�
 
 ### 图像
 
-先存储文稿，再把图像拖入或粘贴到编辑器。MarsDawn 会把图像拷贝到文稿旁的 assets 文件夹，并写好链接。网络图像在你点按“载入图像”之前都不会载入，所以打开文稿不会让任何服务器知道你读了它。
+先存储文稿，再把图像拖入或粘贴到编辑器。MarsDawn 会把图像拷贝到文稿旁的 assets 文件夹，并写好链接。网络图像在你点按“载入图像”之前都不会载入，所以文稿里的图像不会让任何服务器知道你读了这份文稿。
 
 [你写的内容留在你的 Mac 上](/zh-hans/yours/)
 
@@ -9376,6 +9434,10 @@ App 界面有英文、繁体中文、简体中文、日文、德文、法文、�
 
 MarsDawn 也能打开纯文本文件（`.txt`、`.log`、代码文件）和 PDF。UTF-8 纯文本文件打开就能直接编辑，只显示源代码。PDF 则在有页面缩略图、缩放和搜索的查看器中打开。在 Mac 上，JSON 和 YAML 文件可以作为文稿打开并编辑，旁边的树状预览会随输入实时更新。在“访达”中用“快速查看”也会显示同样的树状视图。在 iPhone 和 iPad 上，JSON 和 YAML 以只读方式打开，并有树状预览。
 
+### 从链接打开
+
+在 Mac 上，“文件 ▸ 打开 URL…”会把公开 https 链接上的 Markdown 文件（例如 GitHub 文件、Gist 或 raw 链接）打开为一份未命名的新文稿。你存储之后，它才会成为文件。会发送哪些数据，见[隐私政策](/zh-hans/privacy/#when-marsdawn-uses-the-internet)。
+
 ### 你的文件留在你手上
 
 不需要账户，没有同步，也没有云端。文稿留在你存储的位置，MarsDawn 默认也不收集任何关于你的数据（可选的使用统计除非你开启，否则一律关闭）。
@@ -9453,7 +9515,7 @@ MarsDawn 不需要账户，没有同步，也没有云端。它打开文件、�
 - 不需要账户，不用注册，也不用登录。
 - 不会同步到云端，文稿存在哪里就留在哪里。
 - 不会跨 App 追踪。MarsDawn 默认不收集任何关于你的数据；可选的使用统计除非你选择“共享”，否则一律关闭。
-- 网络图片在你选择加载之前一律不加载，打开文稿不会让任何服务器知道你读了它。选择加载时，也只走 https。
+- 网络图片在你选择加载之前一律不加载，文稿里的图片不会让任何服务器知道你读了这份文稿。选择加载时，也只走 https。
 - 本地图片在你授权文件夹访问后，就会显示在预览中。
 
 完整说明请看[隐私政策](/zh-hans/privacy/)。
@@ -9581,6 +9643,8 @@ MarsDawn 能把 Markdown 打印，或存储为 PDF，使用主题的浅色配色
 iPhone 和 iPad 从 1.0.2 版起可打印 Markdown 文稿。
 
 免费的 [marsdawn 命令行工具](/zh-hans/cli/)用同一套导出程序，脚本和 AI 代理也能用。
+
+在 Mac 上用 MarsDawn 打开着 PDF 时，代理或别的 App 重写这个文件，MarsDawn 会重新载入。画面停在同一页、保持原来的缩放，回到那一页的顶部。
 
 文稿里有公式？导出前先[确认写法](/zh-hans/markdown-math-preview-mac/)。
 ---
@@ -9735,7 +9799,7 @@ Source: https://marsdawn.southern-light.dev/zh-hans/privacy/
 
 Mac、iPhone 和 iPad 上的 Markdown App MarsDawn 如何处理你的信息。
 
-最后更新：2026-12-07
+最后更新：2026-12-09
 
 > **MarsDawn app 默认不收集任何关于你的数据**。没有账户，也没有广告。可选的使用统计默认关闭，除非你选择“共享”才会开启；你的文稿与设置都留在你的设备上。
 
@@ -9791,7 +9855,7 @@ MarsDawn app 默认不收集任何使用数据。在提供可选“使用统计�
 
 ## MarsDawn 什么时候会连上网络
 
-MarsDawn 可以完全离线使用，只有在**你自己选择时**，才会为引用网络内容的文稿或主题图库连网。文稿方面：
+MarsDawn 可以完全离线使用，只有在**你自己选择时**，才会为引用网络内容的文稿、你粘贴到“打开 URL…”的链接，或主题图库连网。文稿方面：
 
 - **Markdown 文稿**。网络图片默认不加载，只有在你按下预览中的“载入图像”、选择“显示 › 载入网络图像”，或在设置中打开“自动载入网络图像”后才会加载。把图片下载到文稿文件夹是另一个命令，说明见下方。Markdown 文稿引用的其他网络内容一律不加载。
 - **HTML 文稿**。HTML 文稿打开时是静态的：它的代码不会运行，也不会从网络加载任何东西。如果文稿含有可以运行的代码，你可以针对这份文稿选择“显示 › 运行这份文稿”。之后它的代码会一直运行，直到你停止它、文稿重新加载，或关闭窗口为止。这个选择不会被记住，也不是一项设置。运行期间，这份文稿可以通过网络发送数据，并读取它所在文件夹及其子文件夹中的图片、样式表、字体与媒体文件。运行的代码可能包含文稿从 https 网站下载的部分，这些部分不在文件里，随时可能改变。这些网站看得到下载请求，就像浏览任何网站一样。来自 http 地址的代码不会运行。
@@ -9803,6 +9867,8 @@ MarsDawn 只通过 https 加载网络内容。http 地址一律不会加载，�
 在预览中点击的链接会用你的默认浏览器打开，适用该浏览器的隐私做法。音频与视频不会自动播放。
 
 如果你选择“编辑 › 将网络图像下载到文稿文件夹…”（Mac，1.2.4 版起），并在列出主机的对话框中点按“下载”，MarsDawn 会直接向存放图片的网站下载 Markdown 文稿里链接的 https 网络图片，不经过任何 MarsDawn 服务器。每张图片都按文稿里写的地址请求。重定向最多跟随三次，而且只限 https 地址；重定向可能连到列表上没有的主机。点按“下载”之前，这个命令不会下载任何东西。MarsDawn 不会在请求里加上账号、cookie、已存储的密码、标识符或其他文稿数据，也不会登录任何网站。请求会表明自己来自 MarsDawn；和所有网络请求一样，收到请求的服务器会看到你的 IP 地址与请求的内容。下载到的图片会存到文稿旁的 `assets` 文件夹，文稿里这些图片的链接会改为指向存下来的文件。
+
+如果你选择“文件 › 打开 URL…”（Mac，1.2.5 版起），粘贴公开的 https 链接并点按“打开”，MarsDawn 会直接向存放内容的网站下载这份 Markdown，不经过任何 MarsDawn 服务器。GitHub、Gist、GitLab、Bitbucket 和 HackMD 的文件或笔记页面链接，会改向该服务的原始文本地址下载。重定向最多跟随三次，而且只限 https 地址。点按“打开”之前不会下载任何东西，MarsDawn 也不会保存这个链接。MarsDawn 不会在请求里加上账号、cookie、已存储的密码、标识符或文稿数据，也不会登录任何网站。请求会表明自己来自 MarsDawn；和所有网络请求一样，收到请求的服务器会看到你的 IP 地址与请求的内容。
 
 如果你打开“设置 › 外观 › 获取更多主题…”、选择“检查主题更新”，或安装、更新主题，MarsDawn 会从 marsdawn.southern-light.dev 下载主题列表、预览图与主题文件。主题只会在这些下载时自动更新，不会在后台更新。这些请求不带账号、标识符、cookie 或文稿数据；和所有网络请求一样，我们的主机 Cloudflare 会看到你的 IP 地址与被请求的文件。“举报主题…”不会从 App 发出任何请求，只会在你的浏览器或邮件 App 中打开 GitHub 或电子邮件链接。
 
@@ -10388,7 +10454,7 @@ Source: https://marsdawn.southern-light.dev/zh-hans/vs/
 | 打开本地 .md | 可以，直接改原文件 [app 1.1.1] | 可以，⇧⌘V 打开预览 [[8](#v8)] | 厂商未说明 [[21](#v21)] | 只能预览: "for viewing Markdown files" [[22](#v22)] | "Markdown opens rendered and saves back verbatim." [[3](#v3)] |
 | Mermaid | 内置 [[1](#v1)] | 内置 [[8](#v8)] | 内置，笔记语法 [[16](#v16)] | 内置，`mermaid` 区块 [[22](#v22)] | "diagram blocks are not rendered" [[3](#v3)] |
 | 数学公式 | KaTeX，`$…$`、`$$…$$` [[kit](#kit)] | KaTeX [[8](#v8)] | MathJax [[16](#v16)] | MathJax [[22](#v22)] | "Footnotes, math, and diagram blocks are not rendered." [[3](#v3)] |
-| 检查代理的计划／跳到某一行 | `marsdawn open file:line`；从磁盘更新；拷贝引用 [/cli/, /features/] | Markdown diff 预览，标出改动的行 [[8](#v8)]；`code -g file:line` [[14](#v14)] | `obsidian://open` 没有行号参数 [[20](#v20)] | 厂商未说明 | 有 CLI 和 MCP 服务器；未说明跳行 [[4](#v4), [5](#v5)] |
+| 检查代理的计划／跳到某一行 | `marsdawn open file:line`；从磁盘更新并标出改了什么；拷贝引用 [/cli/, /features/] | Markdown diff 预览，标出改动的行 [[8](#v8)]；`code -g file:line` [[14](#v14)] | `obsidian://open` 没有行号参数 [[20](#v20)] | 厂商未说明 | 有 CLI 和 MCP 服务器；未说明跳行 [[4](#v4), [5](#v5)] |
 | PDF：分页、页码 | 分页不切开短代码块 [/pdf/]；手册与讲义布局有页码 [/changelog/] | 厂商未说明 [[8](#v8)] | 纸张大小、边距；分页与页码未说明 [[17](#v17)] | 厂商未说明 [[22](#v22)] | PDF "including tables"；分页与页码未说明 [[3](#v3)] |
 | 价格 | 免费下载；解锁一次 USD 4.99；试用 14 天 [[1](#v1)] | 厂商未说明 [[12](#v12), [13](#v13)] | 个人："Free without limits"；商用授权非必需 [[15](#v15)] | 免费，GPL-3.0 [[22](#v22)] | "Free while in early release." [[2](#v2)] |
 | 系统要求 | macOS 26.0 或更新版本 [[1](#v1)] | "the latest release and the two previous versions" [[9](#v9)] | 厂商未说明 [[18](#v18)] | macOS 12.0 或更新版本 [[23](#v23)] | macOS 13 或更新版本 [[2](#v2)] |
@@ -10422,7 +10488,7 @@ Source: https://marsdawn.southern-light.dev/zh-hans/vs/
 - 24 · [https://api.github.com/repos/sbarex/QLMarkdown/releases](https://api.github.com/repos/sbarex/QLMarkdown/releases)
 - kit · [https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7](https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7)
 
-MarsDawn 没有的东西。需要 macOS 26 或更新版本。在 iPhone 和 iPad 上只能阅读，不能编辑；在那里存储的 PDF，里面的链接不能点按。不能共同编辑，没有账户，也没有自己的云端服务。预览本身不能改，要改旁边的 Markdown 源文本。不能导出 Word，也没有插件。只有手册与讲义布局的 PDF 有页码。没有 diff 视图：代理保存更改后，打开的窗口会从磁盘更新，一步就能撤销，但不会标出改了哪里。14 天试用结束后，文稿打开时内容会被遮住，直到解锁。
+MarsDawn 没有的东西。需要 macOS 26 或更新版本。在 iPhone 和 iPad 上只能阅读，不能编辑；在那里存储的 PDF，里面的链接不能点按。不能共同编辑，没有账户，也没有自己的云端服务。预览本身不能改，要改旁边的 Markdown 源文本。不能导出 Word，也没有插件。只有手册与讲义布局的 PDF 有页码。没有并排的 diff 视图。代理保存更改后，打开的窗口会从磁盘更新，一步就能撤销，并标出改了哪里；点按一下标记，就能看到更改之前的文字。标记是和第一次更改之前屏幕上的文字比，不是和 git 比。14 天试用结束后，文稿打开时内容会被遮住，直到解锁。
 
 ## 什么时候用不到 MarsDawn
 
@@ -10586,7 +10652,7 @@ Marked 3 是预览器，用来看你在其他 App 里写的 Markdown。文件一
 
 ## MarsDawn
 
-原生 Mac App，源文本与实时预览左右并排，内置 Mermaid 与 KaTeX。AI 代理保存文件时，打开的窗口会把更改收成一步可撤销的“从磁盘更新”。`marsdawn open notes.md:120` 可打开到指定行，另有给代理用的代理技能与 MCP 服务器。无论是否在试用期，快速查看都能用。“拷贝给 AI”与“拷贝引用”能把文字交给代理。除非你选择，数据不会离开你的 Mac。
+原生 Mac App，源文本与实时预览左右并排，内置 Mermaid 与 KaTeX。AI 代理保存文件时，打开的窗口会把更改收成一步可撤销的“从磁盘更新”，并标出改了什么。`marsdawn open notes.md:120` 可打开到指定行，另有给代理用的代理技能与 MCP 服务器。无论是否在试用期，快速查看都能用。“拷贝给 AI”与“拷贝引用”能把文字交给代理。除非你选择，数据不会离开你的 Mac。
 
 - 适合：审阅 AI 代理所写 Markdown 的人。
 - 缺点：PDF 要用手册或讲义布局才有页码，默认的文稿布局没有。
@@ -11713,7 +11779,7 @@ Source: https://marsdawn.southern-light.dev/zh-hans/reading-agent-output/
 
 - **文件很长：**侧边栏（⌃⌘S）的“大纲”标签页列出所有标题，点一下，两边窗格都会跳过去。
 - **图表和数学式：**Mermaid 和 KaTeX 直接画在预览里，和原始码并排（⌘2），两边一起卷动。
-- **读到一半被改写：**代理改写文件时，MarsDawn 会重新加载，停在你原本读到的位置，前提是你自己没有未存储的修改。有未存储的修改时，见下一节。
+- **读到一半被改写：**代理改写文件时，MarsDawn 会重新加载，并标出改了什么。只要你自己没有未存储的修改，也会停在你原本读到的位置。有未存储的修改时，见下一节。
 - **好几个文件：**用“文件 ▸ 打开文件夹⋯”（⇧⌘O）打开代理工作的文件夹，新文件大约一秒内就会出现在“文件”标签页；如果是 git 检出，清单上方会标出分支或工作树。
 - **反馈要准：**“编辑 ▸ 拷贝引用”（⌥⌘C）把目前位置拷贝成 `docs/plan.md:42`，“[拷贝给 AI](/zh-hans/copy-for-ai/)”（⌃⌥⌘C）会在下面附上你选取的文字，直接贴给代理就好。
 
@@ -11728,6 +11794,10 @@ Markdown 文件已经开着。你请 Claude Code 或其他代理改它。如果�
 源代码和预览并排时，两边都会换成新的内容。打开文件之后你自己没有改过内容的话，不会跳出对话框，也不会出现横幅。
 
 你有未存储的修改时，不会跳出对话框。画面换成磁盘上的版本。画面上方出现一条横幅：“另一个 App/Agent 更改了此文件。之前的内容已保留。”就算先按了 ⌘S，再按 ⌘Z，你刚才的文字仍会回到画面上，包含原本没存储的那一行。
+
+MarsDawn 还会标出改了什么：新增、更改或移除的部分，预览和编辑器里都能看到。用“显示 ▸ 下一处更改”（⌃⌘↓）和“上一处更改”（⌃⌘↑）逐处查看，“显示之前的内容”会显示原来的文字。标记会一直保留，直到你选择“清除更改标记”。适用于 Mac 上的 Markdown 文稿。
+
+在 Mac 上打开的 PDF、JSON、YAML 文件被更改时，也会重新载入。PDF 会停在同一页、保持原来的缩放，但回到那一页的顶部。HTML 文件不会自己重新载入。
 
 ## 五分钟审完一份代理计划
 
@@ -11825,7 +11895,7 @@ MarsDawn 是为这种阅读做的 Mac app。它不会让代理变得更透明，
 
 - **文件很长：**“显示 ▸ 显示边栏”（⌃⌘S）打开“大纲”标签页，列出所有标题，点一下就跳过去。
 - **图表和数学式：**原始码和排好的页面并排（⌘2），两边一起卷动，Mermaid 和 KaTeX 直接画出来。图表写错时，预览会显示它的原始码，下方附上错误信息。
-- **读到一半被改写：**代理改写文件时，MarsDawn 会重新加载，停在你原本读到的位置，前提是你自己没有未储存的修改。
+- **读到一半被改写：**代理改写文件时，MarsDawn 会重新加载，并标出改了什么。只要你自己没有未储存的修改，也会停在你原本读到的位置。
 - **好几个文件：**用“文件 ▸ 打开文件夹⋯”（⇧⌘O）打开代理工作的文件夹，新文件大约一秒内就会出现在“文件”标签页；如果是 git 检出，清单上方会标出分支或工作树。
 - **指出是哪一行：**“编辑 ▸ 拷贝引用”（⌥⌘C）把目前位置拷贝成 `docs/plan.md:42`，“拷贝给 AI”（⌃⌥⌘C）会在下面附上你选取的文字，直接贴给代理就好。
 
@@ -11936,7 +12006,7 @@ plan.md:6：没有处理旧链接。加一步让旧链接继续能用，也写�
 
 ## MarsDawn 在这里做什么、不做什么
 
-MarsDawn 里没有 AI 模型。它不会帮你找出这份计划的问题，第 2、3 步也不会替你做。它做的是让文件在你审的时候保持好读：第 1 步有大纲，第 4 步有画好的图，第 5 步有“文件”标签页，第 6 步有行号引用。你读到一半代理改了计划，MarsDawn 会重新加载，停在你原本读到的位置，前提是你自己没有未储存的修改。
+MarsDawn 里没有 AI 模型。它不会帮你找出这份计划的问题，第 2、3 步也不会替你做。它做的是让文件在你审的时候保持好读：第 1 步有大纲，第 4 步有画好的图，第 5 步有“文件”标签页，第 6 步有行号引用。你读到一半代理改了计划，MarsDawn 会重新加载，并标出改了什么；只要你自己没有未储存的修改，也会停在你原本读到的位置。
 
 计划定案、要给别人看的时候，〈[把代理写的东西交出去，不用教对方 Markdown](/zh-hans/sharing-exported-pdfs/)〉和〈[Markdown 转 PDF 工具](/zh-hans/markdown-to-pdf/)〉说明了怎么转成 PDF 交出去。
 
@@ -12379,6 +12449,17 @@ MarsDawn 的 Mac、iPhone 和 iPad App，以及免费的 marsdawn 命令行工�
 接下来要做的事列在[路线图](/zh-hans/roadmap/)。
 
 ## Mac 版 MarsDawn
+
+### MarsDawn 1.2.5
+
+2026 年 12 月 19 日
+
+- 当代理或别的 App 更改了你打开的 Markdown 文稿，MarsDawn 会标出改了什么：新增、更改或移除。预览和编辑器里都能看到标记。
+- “显示 ▸ 下一处更改”（⌃⌘↓）和“上一处更改”（⌃⌘↑）可以逐处查看。点按一下标记，或选择“显示之前的内容”，就能看到更改之前的文字。
+- 标记会一直保留，直到你选择“显示 ▸ 清除更改标记”或关闭窗口。你自己在那个窗口里输入的文字也会被标出。
+- “文件”边栏的文件树下方新增了“监视文件夹”。把代理写计划和规格的文件夹添加进去，就会列出里面最近的文件；上次打开之后有更新的文件，旁边会有一个圆点。“显示 ▸ 隐藏监视文件夹”可以把它隐藏起来。
+- “文件 ▸ 打开 URL…”会把公开 https 链接上的 Markdown 文件（例如 GitHub 文件、Gist 或 raw 链接）打开为一份未命名的新文稿。你存储之后，它才会成为文件。
+- 修复：Markdown 里有一行特别长时，编辑器可能会卡住。现在，特别长的一行或特别大的文稿在打开时不应用粗体、斜体、代码和链接等行内样式；文字仍在，也仍可编辑。
 
 ### MarsDawn 1.2.4
 
@@ -13468,7 +13549,7 @@ iPhone と iPad の MarsDawn は閲覧専用で、編集はできません。編
 
 順番のおかしい手順を見つけ、その行を示して、エージェントに戻します。
 
-1. 変更を見る：エージェントが保存すると、開いているウインドウがディスクから更新されます。一度の操作で取り消せます。
+1. 変更を見る：エージェントが保存すると、開いているウインドウがディスクから更新され、変更された箇所にマークが付きます。一度の操作で取り消せます。
 2. その行へ：marsdawn open plan-checkout-v2.md:10 でウインドウが 10 行目に移り、プレビューの該当ブロックが光ります。
 3. 返す：「参照をコピー」（⌥⌘C）で plan-checkout-v2.md:10 をコピーし、コメントを添えてエージェントとのチャットに貼ります。
 
@@ -13500,7 +13581,7 @@ brew install redtear1115/tap/marsdawn
 
 ## それぞれの役割
 
-MarsDawn 1.2.1、marsdawn 0.6.4、marsdawn-mcp v0.2.4 の時点で、それぞれができること。
+MarsDawn 1.2.5、marsdawn 0.8.0、marsdawn-mcp v0.2.4 の時点で、それぞれができること。
 
 | 機能 | アプリ | CLI | MCP／skill | 状態 |
 |---|---|---|---|---|
@@ -13538,7 +13619,7 @@ Mac の中で。閲覧、編集、レンダリング、[PDF 書き出し](/ja/pr
 
 詳しくは：[プライバシーポリシー](/ja/privacy/#when-marsdawn-uses-the-internet)
 
-外に出るのは、あなたが選んだときだけ。「AI 用にコピー」はテキストをクリップボードに置くだけで、貼るのはあなたです。テーマのダウンロード、「表示 › この書類を実行」で実行した文書、エージェントに読ませたファイルも、あなたが選んだときだけ外に出ます。
+外に出るのは、あなたが選んだときだけ。「AI 用にコピー」はテキストをクリップボードに置くだけで、貼るのはあなたです。テーマのダウンロード、「ファイル › URL を開く…」で開いたリンク、「表示 › この書類を実行」で実行した文書、エージェントに読ませたファイルも、あなたが選んだときだけ外に出ます。
 
 詳しくは：[プライバシーポリシー](/ja/privacy/#when-marsdawn-uses-the-internet)
 
@@ -13626,9 +13707,13 @@ Markdown ファイルを開くと、整形されたページがソースの隣�
 
 [Mac アプリ](/ja/native/)
 
+### 変更を見る
+
+エージェントや別の App が、Mac で開いている Markdown 書類を変更すると、MarsDawn は追加、変更、削除された箇所にマークを付けます。マークはプレビューにもエディタにも表示されます。「表示 ▸ 次の変更」（⌃⌘↓）でマークを順に確認でき、「以前のテキストを表示」を選ぶと変更前のテキストを見られます。
+
 ### アウトラインとファイルのサイドバー
 
-サイドバーの「アウトライン」には書類の見出しが並び、クリックするとその位置に移動します。フォルダを開くと「ファイル」タブに中身が一覧表示され、エージェントが書き込んでいるあいだも新しいファイルが自動的に現れます。フォルダが git のチェックアウトなら、見出しにブランチまたはワークツリーの名前が表示されます。
+サイドバーの「アウトライン」には書類の見出しが並び、クリックするとその位置に移動します。フォルダを開くと「ファイル」タブに中身が一覧表示され、エージェントが書き込んでいるあいだも新しいファイルが自動的に現れます。フォルダが git のチェックアウトなら、見出しにブランチまたはワークツリーの名前が表示されます。ファイルツリーの下にある「監視フォルダ」には、追加したフォルダの最近のファイルが一覧表示されます。たとえば、エージェントが計画や仕様書を書き込むフォルダです。最後に開いたあとで更新されたファイルには、ドットが付きます。
 
 [エージェントが返してくるものを読む](/ja/reading-agent-output/)
 
@@ -13688,7 +13773,7 @@ PDF はどんなアプリでも開け、Markdown の知識も要らないので�
 
 ### イメージ
 
-書類を保存してから、イメージをエディタにドラッグまたはペーストします。MarsDawn は書類の横の assets フォルダにコピーし、リンクを書き込みます。Web 上のイメージは「イメージを読み込む」を押すまで表示されないので、書類を開いても、読んだことがサーバに知られることはありません。
+書類を保存してから、イメージをエディタにドラッグまたはペーストします。MarsDawn は書類の横の assets フォルダにコピーし、リンクを書き込みます。Web 上のイメージは「イメージを読み込む」を押すまで表示されないので、書類内のイメージから、読んだことがサーバに知られることはありません。
 
 [あなたの文章は Mac に残ります](/ja/yours/)
 
@@ -13779,6 +13864,10 @@ Finder で Markdown ファイルを選んでスペースバーを押すと、図
 
 MarsDawn では、テキストファイル（`.txt`、`.log`、ソースコード）と PDF も開けます。UTF-8 のテキストはそのまま編集でき、ソースのみの表示になります。PDF は、ページのサムネール、拡大・縮小、検索を備えたビューアで開きます。Mac で JSON と YAML のファイルを書類として開いて編集でき、入力に合わせて更新されるツリープレビューが横に表示されます。Finder のクイックルックでも同じツリー表示になります。iPhone と iPad では、JSON と YAML を読み出し専用で開き、ツリープレビューで表示できます。
 
+### リンクから開く
+
+Mac では、「ファイル ▸ URL を開く…」で、公開されている https リンク（GitHub 上のファイル、Gist、raw リンクなど）の Markdown ファイルを、名称未設定の新規書類として開けます。保存するまで、ファイルにはなりません。送信される内容は、[プライバシーポリシー](/ja/privacy/#when-marsdawn-uses-the-internet)をご覧ください。
+
 ### ファイルはあなたのもの
 
 アカウントも、同期も、クラウドもありません。書類は保存した場所に残り、MarsDawn がデフォルトであなたに関するデータを収集することはありません（オプションの利用統計はオンにしない限りオフのままです）。
@@ -13856,7 +13945,7 @@ MarsDawn にはアカウントも同期もクラウドもありません。フ�
 - 登録もサインインも必要なアカウントはありません。
 - 何もクラウドに同期されません。文書は保存した場所にそのまま残ります。
 - アプリをまたいだトラッキングはありません。MarsDawn はデフォルトであなたに関するデータを収集せず、オプションの利用統計は「共有する」を選ばない限りオフのままです。
-- ウェブ画像は読み込むまでブロックされたままなので、文書を開いただけでサーバーに読んだことが伝わることはありません。読み込む場合も https でのみ読み込まれます。
+- ウェブ画像は読み込むまでブロックされたままなので、文書内の画像から、読んだことがサーバーに伝わることはありません。読み込む場合も https でのみ読み込まれます。
 - ローカル画像は、フォルダへのアクセスを許可するとプレビューに表示されます。
 
 詳細は[プライバシーポリシー](/ja/privacy/)をご覧ください。
@@ -13984,6 +14073,8 @@ MarsDawn なら、Markdown をプリントしたり PDF として保存したり
 iPhone と iPad では、バージョン 1.0.2 以降で Markdown 書類をプリントできます。
 
 無料の[marsdawn コマンドラインツール](/ja/cli/)は同じ書き出しエンジンを使い、スクリプトや AI エージェントも同じ PDF です。
+
+Mac の MarsDawn で PDF を開いているとき、エージェントや別の App がそのファイルを書き換えると、MarsDawn は再読み込みします。同じページ、同じ拡大率のまま、そのページの先頭に戻ります。
 
 書類に数式がある？書き出す前に[書き方を確認](/ja/markdown-math-preview-mac/)してください。
 ---
@@ -14138,7 +14229,7 @@ Source: https://marsdawn.southern-light.dev/ja/privacy/
 
 Mac、iPhone、iPad 向け Markdown アプリ、MarsDawn がどのようにあなたの情報を扱うか。
 
-最終更新日：2026-12-07
+最終更新日：2026-12-09
 
 > **MarsDawn アプリは、デフォルトであなたに関するデータを収集しません**。アカウントも、広告もありません。オプションの利用統計はデフォルトでオフになっており、「共有する」を選ばない限り有効になりません。文書と設定はあなたのデバイス上に残ります。
 
@@ -14194,7 +14285,7 @@ MarsDawn アプリは、デフォルトでは利用データを一切収集し�
 
 ## MarsDawn がインターネットを使うとき
 
-MarsDawn は完全にオフラインで動作します。インターネットに接続するのは**あなたが選んだときだけ**、ウェブを参照する文書、またはテーマギャラリーに対してです。文書については次のとおりです。
+MarsDawn は完全にオフラインで動作します。インターネットに接続するのは**あなたが選んだときだけ**、ウェブを参照する文書、「URL を開く…」にペーストしたリンク、またはテーマギャラリーに対してです。文書については次のとおりです。
 
 - **Markdown 文書**。ウェブ画像はデフォルトでブロックされています。プレビューで*イメージを読み込む*をクリックするか、*表示 › Web イメージを読み込む*を選ぶか、設定で*リモートイメージを自動的に読み込む*をオンにしたときだけ読み込まれます。画像を文書のフォルダにダウンロードするのは別のコマンドで、後述します。Markdown 文書が参照するそれ以外のものは、ウェブから読み込まれません。
 - **HTML 文書**。HTML 文書は静的な状態で開きます。コードは実行されず、ウェブから何も読み込まれません。文書に実行され得るコードが含まれる場合、その文書について*表示 › この書類を実行*を選ぶことができます。すると、その文書のコードは、あなたが停止するか、文書が再読み込みされるか、ウインドウを閉じるまで実行され続けます。この選択が記憶されることはなく、設定項目でもありません。実行中、文書はネットワーク経由でデータを送信でき、自身のフォルダとその中のフォルダにある画像、スタイルシート、フォント、メディアを読み取れます。実行されるコードには、文書が https のサイトからダウンロードするものも含まれることがあります。そのコードはファイルには含まれておらず、いつでも変わる可能性があります。ダウンロード先のサイトには、ほかのウェブサイトと同じようにリクエストが届きます。http のアドレスからのコードは実行されません。
@@ -14206,6 +14297,8 @@ MarsDawn は https 経由でのみウェブコンテンツを読み込みます�
 プレビュー内でクリックしたリンクは、デフォルトのウェブブラウザで、そのブラウザ自体のプライバシー方針に従って開きます。音声と動画が自動的に再生されることはありません。
 
 「編集 › Web イメージを書類フォルダにダウンロード…」を選び（Mac 1.2.4 以降）、ホストが一覧表示されるダイアログで「ダウンロード」をクリックすると、MarsDawn は Markdown 文書にリンクされている https のウェブ画像を、配信しているサイトから直接ダウンロードします。MarsDawn のサーバを経由することはありません。各画像は、文書に書かれているアドレスでリクエストされます。リダイレクトは最大 3 回まで、https のアドレスにだけ従います。リダイレクト先が一覧にないホストになることもあります。このコマンドは、「ダウンロード」をクリックするまで何もダウンロードしません。MarsDawn は、アカウント、クッキー、保存されたパスワード、識別子、その他の文書データをリクエストに加えず、どのサイトにもサインインしません。リクエストには MarsDawn からのものであることが示されます。他のウェブリクエストと同様に、リクエスト先のサーバにはあなたの IP アドレスとリクエストされた内容が伝わります。ダウンロードした画像は文書の隣の `assets` フォルダに保存され、文書内のそのリンクは保存されたファイルを指すように書き換えられます。
+
+「ファイル › URL を開く…」を選び（Mac 1.2.5 以降）、公開されている https リンクをペーストして「開く」をクリックすると、MarsDawn はその Markdown ファイルを、配信しているサイトから直接ダウンロードします。MarsDawn のサーバを経由することはありません。GitHub、Gist、GitLab、Bitbucket、HackMD のファイルまたはノートのページのリンクは、代わりにそのサービスの生テキスト用アドレスにリクエストします。リダイレクトは最大 3 回まで、https のアドレスにだけ従います。「開く」をクリックするまで何もダウンロードされず、MarsDawn がこのリンクを保存することもありません。MarsDawn は、アカウント、クッキー、保存されたパスワード、識別子、文書のデータをリクエストに加えず、どのサイトにもサインインしません。リクエストには MarsDawn からのものであることが示されます。他のウェブリクエストと同様に、リクエスト先のサーバにはあなたの IP アドレスとリクエストされた内容が伝わります。
 
 「設定 › 外観モード › テーマを追加…」を開く、「テーマのアップデートを確認」を選ぶ、またはテーマをインストール・アップデートすると、MarsDawn は marsdawn.southern-light.dev からテーマの一覧、プレビュー、テーマファイルをダウンロードします。テーマが自動的にアップデートされるのは、これらのダウンロード中だけで、バックグラウンドで行われることはありません。このリクエストには、アカウント、識別子、クッキー、文書のデータは含まれません。他のウェブリクエストと同様に、このサイトのホスティングを担う Cloudflare はあなたの IP アドレスと、どのファイルがリクエストされたかを知ることができます。「テーマを報告…」はアプリからリクエストを送らず、ブラウザまたはメール App で GitHub またはメールのリンクを開くだけです。
 
@@ -14818,7 +14911,7 @@ Mac で Markdown を、多くはエージェントが書いたものを読んで
 | ローカルの .md を開く | 可。元のファイルを直接編集 [app 1.1.1] | 可。⇧⌘V でプレビュー [[8](#v8)] | 記載なし [[21](#v21)] | プレビューのみ："for viewing Markdown files" [[22](#v22)] | "Markdown opens rendered and saves back verbatim." [[3](#v3)] |
 | Mermaid | 内蔵 [[1](#v1)] | 内蔵 [[8](#v8)] | 内蔵、ノートの記法 [[16](#v16)] | 内蔵、`mermaid` ブロック [[22](#v22)] | "diagram blocks are not rendered" [[3](#v3)] |
 | 数式 | KaTeX、`$…$` と `$$…$$` [[kit](#kit)] | KaTeX [[8](#v8)] | MathJax [[16](#v16)] | MathJax [[22](#v22)] | "Footnotes, math, and diagram blocks are not rendered." [[3](#v3)] |
-| エージェントの計画を確認／行へ移動 | `marsdawn open file:line`、ディスクから更新、参照をコピー [/cli/、/features/] | Markdown の差分プレビュー、変更行を強調 [[8](#v8)]、`code -g file:line` [[14](#v14)] | `obsidian://open` に行番号の指定なし [[20](#v20)] | 記載なし | CLI と MCP サーバーあり、行へ移動は記載なし [[4](#v4)、[5](#v5)] |
+| エージェントの計画を確認／行へ移動 | `marsdawn open file:line`、ディスクから更新して変更箇所にマーク、参照をコピー [/cli/、/features/] | Markdown の差分プレビュー、変更行を強調 [[8](#v8)]、`code -g file:line` [[14](#v14)] | `obsidian://open` に行番号の指定なし [[20](#v20)] | 記載なし | CLI と MCP サーバーあり、行へ移動は記載なし [[4](#v4)、[5](#v5)] |
 | PDF：改ページ・ページ番号 | 短いコードブロックを分けない改ページ [/pdf/]、ハンドブックと配布資料のレイアウトにページ番号 [/changelog/] | 記載なし [[8](#v8)] | 用紙サイズ・余白、改ページと番号は記載なし [[17](#v17)] | 記載なし [[22](#v22)] | PDF "including tables"、改ページと番号は記載なし [[3](#v3)] |
 | 価格 | 無料ダウンロード、解除は一度だけ USD 4.99、14 日間の試用 [[1](#v1)] | 記載なし [[12](#v12)、[13](#v13)] | 個人："Free without limits"、商用ライセンスは任意 [[15](#v15)] | 無料、GPL-3.0 [[22](#v22)] | "Free while in early release." [[2](#v2)] |
 | 動作環境 | macOS 26.0 以降 [[1](#v1)] | "the latest release and the two previous versions" [[9](#v9)] | 記載なし [[18](#v18)] | macOS 12.0 以降 [[23](#v23)] | macOS 13 以降 [[2](#v2)] |
@@ -14852,7 +14945,7 @@ Mac で Markdown を、多くはエージェントが書いたものを読んで
 - 24 · [https://api.github.com/repos/sbarex/QLMarkdown/releases](https://api.github.com/repos/sbarex/QLMarkdown/releases)
 - kit · [https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7](https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7)
 
-MarsDawn にないもの。macOS 26 以降が必要です。iPhone と iPad では閲覧専用で、編集はできません。そこで保存した PDF のリンクは機能しません。共同編集もアカウントも独自のクラウドサービスもありません。プレビューは直接編集できず、横の Markdown ソースを編集します。Word への書き出しも、プラグインもありません。PDF にページ番号が入るのは、ハンドブックと配布資料のレイアウトだけです。差分表示はありません。エージェントが変更を保存すると、開いているウインドウはディスクから更新され、一度で取り消せますが、どこが変わったかは強調しません。14 日間の試用が終わると、解除するまで書類の内容は隠れた状態で開きます。
+MarsDawn にないもの。macOS 26 以降が必要です。iPhone と iPad では閲覧専用で、編集はできません。そこで保存した PDF のリンクは機能しません。共同編集もアカウントも独自のクラウドサービスもありません。プレビューは直接編集できず、横の Markdown ソースを編集します。Word への書き出しも、プラグインもありません。PDF にページ番号が入るのは、ハンドブックと配布資料のレイアウトだけです。左右に並べる差分表示はありません。エージェントが変更を保存すると、開いているウインドウはディスクから更新され、一度で取り消せます。変更された箇所にはマークが付き、マークをクリックすると変更前のテキストを見られます。マークは、最初の変更の前に画面に出ていたテキストとの比較で、git との比較ではありません。14 日間の試用が終わると、解除するまで書類の内容は隠れた状態で開きます。
 
 ## MarsDawn がいらないとき
 
@@ -15093,7 +15186,7 @@ Marked 3 は、ほかのアプリで書いた Markdown を見るためのプレ�
 
 コーディングエージェントに `.md` を書かせて確認するなら、MarsDawn には次の機能もあります。
 
-- 開いているファイルをエージェントが保存すると、その変更は1回の「ディスクから更新」としてウインドウに反映され、取り消せます。
+- 開いているファイルをエージェントが保存すると、その変更は1回の「ディスクから更新」としてウインドウに反映されます。変更された箇所にはマークが付き、更新は取り消せます。
 - `marsdawn open notes.md:120` で、指定した行を開けます。
 - 「AI 用にコピー」と「参照をコピー」で、気になる箇所をエージェントに渡せます。
 - エージェント向けの[スキル](/ja/cli/skill/)と [MCP サーバー](/ja/cli/mcp/)があります。
@@ -16185,7 +16278,7 @@ Source: https://marsdawn.southern-light.dev/ja/reading-agent-output/
 
 - **長いファイル：**サイドバーのアウトラインタブ（⌃⌘S）に見出しが並ぶ。クリックすると両方のペインがそこへ移動する。
 - **図と数式：**Mermaid と KaTeX はソースの隣のプレビューに描画され（⌘2）、両方のペインが一緒にスクロールする。
-- **読んでいる途中の書き換え：**エージェントがファイルを書き換えると、MarsDawn は再読み込みしつつ、あなた自身に未保存の編集がなければ、読んでいた位置を保つ。未保存の編集がある場合は、次の節を見てほしい。
+- **読んでいる途中の書き換え：**エージェントがファイルを書き換えると、MarsDawn は再読み込みして、変更された箇所にマークを付ける。あなた自身に未保存の編集がなければ、読んでいた位置も保つ。未保存の編集がある場合は、次の節を見てほしい。
 - **複数のファイル：**「ファイル ▸ フォルダを開く⋯」（⇧⌘O）でエージェントの作業フォルダを開く。新しいファイルは 1 秒ほどでファイルタブに現れ、git のチェックアウトならヘッダーにブランチや worktree の名前が出る。
 - **正確なフィードバック：**「編集 ▸ 参照をコピー」（⌥⌘C）で、いまいる場所を `docs/plan.md:42` の形でコピーできる。「[AI 用にコピー](/ja/copy-for-ai/)」（⌃⌥⌘C）は、その下に選択したテキストを付け加える。どちらもエージェントのチャットに貼り付ければいい。
 
@@ -16200,6 +16293,10 @@ Markdown ファイルはすでに開いている。Claude Code か、別のエ�
 ソースとプレビューを並べていると、両方とも新しい内容に切り替わる。ファイルを開いてから自分で内容を変えていなければ、ダイアログもバナーも出ない。
 
 未保存の編集があるときも、ダイアログは出ない。表示はディスク上のバージョンに切り替わる。画面の上部にバナーが出る。「別の App/エージェントがこのファイルを変更しました。以前のテキストは保持されています。」先に ⌘S を押していても、⌘Z を押せば、保存していなかった行も含めて、それまでのテキストが画面に戻る。
+
+MarsDawn は、変更された箇所にもマークを付ける。追加、変更、削除された部分が、プレビューにもエディタにも表示される。「表示 ▸ 次の変更」（⌃⌘↓）と「前の変更」（⌃⌘↑）でマークを順にたどれ、「以前のテキストを表示」を選ぶと元のテキストを見られる。マークは「変更マークを消去」を選ぶまで残る。Mac 上の Markdown 書類で使える。
+
+Mac で開いている PDF、JSON、YAML のファイルも、変更されると再読み込みされる。PDF は同じページ、同じ拡大率のままだが、そのページの先頭に戻る。HTML ファイルは自動では再読み込みされない。
 
 ## 5 分でエージェントの計画をレビューする
 
@@ -16297,7 +16394,7 @@ MarsDawn は、この読み方のための Mac アプリだ。エージェント
 
 - **長いファイル：**「表示 ▸ サイドバーを表示」（⌃⌘S）でアウトラインタブを開くと、見出しが並ぶ。クリックするとそこへ移動する。
 - **図と数式：**ソースとレンダリングされたページが並んで表示され（⌘2）、一緒にスクロールする。Mermaid と KaTeX は描画される。図が壊れている場合、プレビューはそのソースとエラーを一緒に表示する。
-- **読んでいる途中の書き換え：**エージェントがファイルを書き換えると、MarsDawn は再読み込みしつつ、あなた自身に未保存の編集がなければ、読んでいた位置を保つ。
+- **読んでいる途中の書き換え：**エージェントがファイルを書き換えると、MarsDawn は再読み込みして、変更された箇所にマークを付ける。あなた自身に未保存の編集がなければ、読んでいた位置も保つ。
 - **複数のファイル：**「ファイル ▸ フォルダを開く⋯」（⇧⌘O）でエージェントの作業フォルダを開く。新しいファイルは 1 秒ほどでファイルタブに現れ、git のチェックアウトならヘッダーにブランチや worktree の名前が出る。
 - **行を指し示す：**「編集 ▸ 参照をコピー」（⌥⌘C）で、いまいる場所を `docs/plan.md:42` の形でコピーできる。「AI 用にコピー」（⌃⌥⌘C）は、その下に選択したテキストを付け加える。エージェントのチャットに貼り付ければいい。
 
@@ -16408,7 +16505,7 @@ plan.md:6: nothing about keeping old links working. Add a step for that, and a w
 
 ## ここで MarsDawn がすること、しないこと
 
-MarsDawn の中に AI モデルはない。この計画の問題を見つけたりはせず、ステップ 2 や 3 を代わりにやることもない。作業中、ファイルを読みやすく保つだけだ：ステップ 1 にはアウトライン、ステップ 4 には描画された図、ステップ 5 にはファイルタブ、ステップ 6 には行の参照。読んでいる途中でエージェントが計画を修正しても、MarsDawn は再読み込みしつつ、あなた自身に未保存の編集がなければ、読んでいた位置を保つ。
+MarsDawn の中に AI モデルはない。この計画の問題を見つけたりはせず、ステップ 2 や 3 を代わりにやることもない。作業中、ファイルを読みやすく保つだけだ：ステップ 1 にはアウトライン、ステップ 4 には描画された図、ステップ 5 にはファイルタブ、ステップ 6 には行の参照。読んでいる途中でエージェントが計画を修正しても、MarsDawn は再読み込みして、変更された箇所にマークを付ける。あなた自身に未保存の編集がなければ、読んでいた位置も保つ。
 
 計画が固まり、ほかの人にも見せる必要が出てきたら、[「書き出した PDF を共有する」](/ja/sharing-exported-pdfs/)と[「Markdown から PDF へ」](/ja/markdown-to-pdf/)が、PDF として渡す方法を扱っている。
 
@@ -16851,6 +16948,17 @@ Mac、iPhone、iPad 版 MarsDawn アプリと、無料の marsdawn コマンド�
 今後の予定は[ロードマップ](/ja/roadmap/)にあります。
 
 ## Mac 版 MarsDawn
+
+### MarsDawn 1.2.5
+
+2026年12月19日
+
+- エージェントや別の App が、開いている Markdown 書類を変更すると、MarsDawn が追加、変更、削除された箇所にマークを付けます。マークはプレビューにもエディタにも表示されます。
+- 「表示 > 次の変更」（⌃⌘↓）と「前の変更」（⌃⌘↑）で、マークを順に確認できます。マークをクリックするか「以前のテキストを表示」を選ぶと、変更前のテキストを見られます。
+- マークは、「表示 > 変更マークを消去」を選ぶか、ウインドウを閉じるまで残ります。そのウインドウで自分で入力した変更にもマークが付きます。
+- 「ファイル」サイドバーのファイルツリーの下に、「監視フォルダ」が加わりました。エージェントが計画や仕様書を作成するフォルダを追加すると、最近のファイルが一覧表示されます。最後に開いたあとで更新されたファイルには、ドットが付きます。「表示 > 監視フォルダを非表示」で隠せます。
+- 「ファイル > URL を開く…」で、公開 https リンク（GitHub 上のファイル、Gist、raw リンクなど）の Markdown ファイルを、名称未設定の新規書類として開けます。保存するまで、ファイルにはなりません。
+- 修正：Markdown に非常に長い行があると、エディタが応答しなくなることがありました。非常に長い行や非常に大きな書類を開くときは、ボールド、イタリック、コード、リンクなどの行内スタイルを適用しないようになりました。テキストはそのまま表示され、編集もできます。
 
 ### MarsDawn 1.2.4
 
@@ -17939,7 +18047,7 @@ Auf iPhone und iPad ist MarsDawn nur zum Lesen da, nicht zum Bearbeiten. Das geh
 
 Finde den Schritt in der falschen Reihenfolge, zeig auf seine Zeile und gib ihn zurück.
 
-1. Sehen, was sich geändert hat: Sichert der Agent den Plan, aktualisiert sich das offene Fenster von der Festplatte, in einem Schritt, den du widerrufen kannst.
+1. Sehen, was sich geändert hat: Sichert der Agent den Plan, aktualisiert sich das offene Fenster von der Festplatte und markiert, was sich geändert hat. Die Aktualisierung ist ein Schritt, den du widerrufen kannst.
 2. Zur Zeile springen: marsdawn open plan-checkout-v2.md:10 bringt das Fenster zu Zeile 10 und lässt den passenden Block aufblinken.
 3. Zurückgeben: „Verweis kopieren“ (⌥⌘C) kopiert plan-checkout-v2.md:10; füge es mit deiner Notiz in den Chat des Agenten ein.
 
@@ -17971,7 +18079,7 @@ Gut zu wissen, bevor du kaufst. [Was MarsDawn nicht kann](/de/limits/)
 
 ## Wie die Teile zusammenpassen
 
-Was jeder Teil heute kann, Stand MarsDawn 1.2.1, marsdawn 0.6.4 und marsdawn-mcp v0.2.4.
+Was jeder Teil heute kann, Stand MarsDawn 1.2.5, marsdawn 0.8.0 und marsdawn-mcp v0.2.4.
 
 | Funktion | In der App | CLI | MCP / Skill | Status |
 |---|---|---|---|---|
@@ -18009,7 +18117,7 @@ Standardmäßig ohne Netz. Bilder aus dem Web laden nur, wenn du auf „Bilder l
 
 Mehr dazu: [Datenschutzrichtlinie](/de/privacy/#when-marsdawn-uses-the-internet)
 
-Nach außen nur, wenn du es wählst. „Für KI kopieren“ legt Text nur in die Zwischenablage, einfügen tust du; ein Theme-Download, ein Dokument, das du mit „Darstellung › Dieses Dokument ausführen“ startest, und die Datei, die du deinen Agenten lesen lässt, gehen nur auf deine Entscheidung hinaus.
+Nach außen nur, wenn du es wählst. „Für KI kopieren“ legt Text nur in die Zwischenablage, einfügen tust du; ein Theme-Download, ein Link, den du mit „Ablage › URL öffnen …“ öffnest, ein Dokument, das du mit „Darstellung › Dieses Dokument ausführen“ startest, und die Datei, die du deinen Agenten lesen lässt, gehen nur auf deine Entscheidung hinaus.
 
 Mehr dazu: [Datenschutzrichtlinie](/de/privacy/#when-marsdawn-uses-the-internet)
 
@@ -18097,9 +18205,13 @@ Auf diesem Bildschirmfoto:
 
 [Eine Mac-App](/de/native/)
 
+### Sehen, was sich geändert hat
+
+Wenn ein Agent oder eine andere App ein Markdown-Dokument ändert, das du auf dem Mac geöffnet hast, markiert MarsDawn in der Vorschau und im Editor, was hinzugefügt, geändert oder entfernt wurde. Mit Darstellung ▸ Nächste Änderung (⌃⌘↓) gehst du die Markierungen der Reihe nach durch, und Vorherigen Text anzeigen zeigt, was vorher dort stand.
+
 ### Gliederung und Dateien in der Seitenleiste
 
-Der Tab „Gliederung“ der Seitenleiste listet die Überschriften eines Dokuments auf; mit einem Klick springst du dorthin. Öffne einen Ordner, dann listet der Tab „Dateien“ auf, was darin liegt, und neue Dateien erscheinen von selbst, während ein Agent hineinschreibt. Ist der Ordner ein Git-Checkout, nennt die Kopfzeile den Branch oder Worktree.
+Der Tab „Gliederung“ der Seitenleiste listet die Überschriften eines Dokuments auf; mit einem Klick springst du dorthin. Öffne einen Ordner, dann listet der Tab „Dateien“ auf, was darin liegt, und neue Dateien erscheinen von selbst, während ein Agent hineinschreibt. Ist der Ordner ein Git-Checkout, nennt die Kopfzeile den Branch oder Worktree. Unter dem Dateibaum listet „Überwachte Ordner“ die neuesten Dateien aus den Ordnern auf, die du hinzufügst, zum Beispiel dort, wo dein Agent Pläne und Spezifikationen schreibt. Ein Punkt markiert eine Datei, die aktualisiert wurde, seit du sie zuletzt geöffnet hast.
 
 [Lesen, was dein Agent zurückgibt](/de/reading-agent-output/)
 
@@ -18159,7 +18271,7 @@ Zoome Quelltext und Vorschau gemeinsam von 50 % bis 300 %. Neben dem Quelltext
 
 ### Bilder
 
-Sichere das Dokument und ziehe dann ein Bild in den Editor oder setze es ein. MarsDawn kopiert es in einen Ordner assets neben dem Dokument und schreibt den Link. Bilder aus dem Web bleiben ausgeblendet, bis du auf „Bilder laden“ klickst, sodass das Öffnen eines Dokuments keinem Server verrät, dass du es liest.
+Sichere das Dokument und ziehe dann ein Bild in den Editor oder setze es ein. MarsDawn kopiert es in einen Ordner assets neben dem Dokument und schreibt den Link. Bilder aus dem Web bleiben ausgeblendet, bis du auf „Bilder laden“ klickst, sodass die Bilder eines Dokuments keinem Server verraten können, dass du es liest.
 
 [Deine Texte bleiben auf deinem Mac](/de/yours/)
 
@@ -18250,6 +18362,10 @@ Wähle im Finder eine Markdown-Datei aus und drücke die Leertaste, um sie geren
 
 MarsDawn öffnet auch reine Textdateien (`.txt`, `.log`, Quellcode) und PDFs. UTF-8-Text öffnet sich bearbeitbar, nur als Quelltext. PDFs öffnen sich in einem Viewer mit Seitenminiaturen, Zoom und Suche. Auf dem Mac öffnest du JSON- und YAML-Dateien als bearbeitbare Dokumente, daneben eine Baumvorschau, die sich beim Tippen aktualisiert. Die Übersicht im Finder zeigt denselben Baum. Auf iPhone und iPad öffnen sich JSON und YAML schreibgeschützt, mit Baumvorschau.
 
+### Über einen Link öffnen
+
+Auf dem Mac öffnet Ablage ▸ URL öffnen … eine Markdown-Datei von einem öffentlichen https-Link (zum Beispiel eine Datei auf GitHub, ein Gist oder ein Raw-Link) als neues Dokument ohne Titel. Zu einer Datei wird das Dokument erst, wenn du es sicherst. Was dabei gesendet wird, steht in der [Datenschutzrichtlinie](/de/privacy/#when-marsdawn-uses-the-internet).
+
 ### Deine Dateien bleiben deine
 
 Es gibt kein Konto, keine Synchronisierung und keine Cloud. Dokumente bleiben dort, wo du sie sicherst, und MarsDawn erhebt standardmäßig keine Daten über dich (optionale Nutzungsstatistiken bleiben deaktiviert, solange du sie nicht aktivierst).
@@ -18327,7 +18443,7 @@ Auf diesem Bildschirmfoto:
 - Es gibt kein Konto, für das du dich registrieren oder bei dem du dich anmelden musst.
 - Nichts wird mit einer Cloud synchronisiert. Deine Dokumente bleiben dort, wo du sie sicherst.
 - Es gibt kein appübergreifendes Tracking. Standardmäßig erhebt MarsDawn keinerlei Daten über dich; optionale Nutzungsstatistiken bleiben deaktiviert, solange du nicht „Teilen“ wählst.
-- Bilder aus dem Web bleiben blockiert, bis du sie laden lässt. Wenn du ein Dokument öffnest, erfährt also kein Server, dass du es liest. Lädst du sie doch, dann nur über https.
+- Bilder aus dem Web bleiben blockiert, bis du sie laden lässt. Über die Bilder eines Dokuments erfährt also kein Server, dass du es liest. Lädst du sie doch, dann nur über https.
 - Lokale Bilder erscheinen in der Vorschau, sobald du Zugriff auf ihren Ordner erlaubst.
 
 Die Einzelheiten stehen in der [Datenschutzrichtlinie](/de/privacy/).
@@ -18455,6 +18571,8 @@ Jedes Layout lässt sich drucken oder als PDF sichern.
 Auf iPhone und iPad kannst du ab Version 1.0.2 ein Markdown-Dokument drucken.
 
 Das kostenlose [Befehlszeilenprogramm marsdawn](/de/cli/) verwendet denselben Exporter, sodass Skripte und KI-Agenten dasselbe PDF erhalten.
+
+Hast du auf dem Mac ein PDF in MarsDawn geöffnet? Wenn dein Agent oder eine andere App die Datei neu schreibt, lädt MarsDawn sie neu. Du bleibst auf derselben Seite mit demselben Zoom, am Anfang dieser Seite.
 
 Formeln in deiner Datei? [Prüf die Schreibweise](/de/markdown-math-preview-mac/), bevor du exportierst.
 ---
@@ -18609,7 +18727,7 @@ Source: https://marsdawn.southern-light.dev/de/privacy/
 
 Wie MarsDawn, die Markdown-App für Mac, iPhone und iPad, mit deinen Daten umgeht.
 
-Zuletzt aktualisiert am 2026-12-07
+Zuletzt aktualisiert am 2026-12-09
 
 > **Standardmäßig erhebt die App MarsDawn keinerlei Daten über dich.** Es gibt kein Konto und keine Werbung. Optionale Nutzungsstatistiken bleiben deaktiviert, bis du *Teilen* wählst, und deine Dokumente und Einstellungen bleiben auf deinen Geräten.
 
@@ -18665,7 +18783,7 @@ Vom 26. Oktober bis zum 8. November 2026 führte MarsDawn eine kurze Umfrage üb
 
 ## Wann MarsDawn das Internet nutzt
 
-MarsDawn funktioniert vollständig offline. Es verbindet sich nur dann mit dem Internet, **wenn du dich dafür entscheidest**, und zwar für ein Dokument, das auf das Web verweist, oder für die Themengalerie. Für Dokumente gilt:
+MarsDawn funktioniert vollständig offline. Es verbindet sich nur dann mit dem Internet, **wenn du dich dafür entscheidest**, und zwar für ein Dokument, das auf das Web verweist, für einen Link, den du in *URL öffnen …* einfügst, oder für die Themengalerie. Für Dokumente gilt:
 
 - **Markdown-Dokumente.** Bilder aus dem Web sind standardmäßig blockiert. Sie werden erst geladen, wenn du in der Vorschau auf *Bilder laden* klickst, *Darstellung › Webbilder laden* wählst oder in den Einstellungen *Bilder aus dem Web automatisch laden* aktivierst. Sie in den Ordner des Dokuments herunterzuladen ist ein eigener Befehl, der weiter unten beschrieben wird. Sonst wird nichts, worauf ein Markdown-Dokument verweist, aus dem Web geladen.
 - **HTML-Dokumente.** Ein HTML-Dokument öffnet sich statisch: Sein Code läuft nicht, und nichts wird aus dem Web geladen. Enthält ein Dokument Code, der laufen könnte, kannst du für dieses Dokument *Darstellung › Dieses Dokument ausführen* wählen. Sein Code läuft dann, bis du ihn stoppst, das Dokument neu geladen wird oder du das Fenster schließt. Diese Wahl wird nie gespeichert, und sie ist keine Einstellung. Während der Code läuft, kann das Dokument Daten über das Netzwerk senden sowie Bilder, Stylesheets, Schriften und Medien in seinem Ordner und den darin enthaltenen Ordnern lesen. Der laufende Code kann auch Code umfassen, den das Dokument von https-Websites lädt. Dieser Code ist nicht in der Datei enthalten und kann sich jederzeit ändern. Diese Websites sehen die Anfrage, wie jede Website. Code von http-Adressen läuft nicht.
@@ -18677,6 +18795,8 @@ Wenn Webinhalte geladen werden, fordert dein Mac sie direkt bei den Servern an, 
 Links, auf die du in der Vorschau klickst, öffnen sich in deinem Standard-Webbrowser, nach dessen eigenen Datenschutzpraktiken. Audio und Video spielen nie von selbst ab.
 
 Wenn du *Bearbeiten › Webbilder in Dokumentordner herunterladen …* wählst (auf dem Mac, ab Version 1.2.4) und im Dialog, der die Hosts auflistet, auf *Herunterladen* klickst, lädt MarsDawn die in deinem Markdown-Dokument verlinkten https-Webbilder direkt von den Websites herunter, die sie bereitstellen, und zwar ohne Umweg über einen MarsDawn-Server. Jedes Bild wird unter der im Dokument angegebenen Adresse angefordert. Es folgt bis zu drei Weiterleitungen, und zwar nur zu https-Adressen; eine Weiterleitung kann zu einem Host führen, der nicht aufgelistet war. Dieser Befehl lädt nichts herunter, bis du auf *Herunterladen* klickst. MarsDawn fügt der Anfrage kein Konto, kein Cookie, kein gespeichertes Passwort, keine Kennung und keine anderen Dokumentdaten hinzu und meldet sich bei keiner Website an. Die Anfrage gibt die App als MarsDawn zu erkennen; wie bei jeder Webanfrage sehen die Server, die sie erreicht, deine IP-Adresse und was angefordert wurde. Heruntergeladene Bilder werden in einem Ordner `assets` neben dem Dokument gespeichert, und ihre Links im Dokument werden so geändert, dass sie auf diese Dateien verweisen.
+
+Wenn du *Ablage › URL öffnen …* wählst (auf dem Mac, ab Version 1.2.5), einen öffentlichen https-Link einfügst und auf *Öffnen* klickst, lädt MarsDawn diese Markdown-Datei direkt von der Website herunter, die sie bereitstellt, und zwar ohne Umweg über einen MarsDawn-Server. Bei Datei- und Notizseiten auf GitHub, Gist, GitLab, Bitbucket und HackMD fordert MarsDawn stattdessen die Rohtext-Adresse des Dienstes an. Es folgt bis zu drei Weiterleitungen, und zwar nur zu https-Adressen. Bis du auf *Öffnen* klickst, wird nichts heruntergeladen, und MarsDawn speichert den Link nicht. MarsDawn fügt der Anfrage kein Konto, kein Cookie, kein gespeichertes Passwort, keine Kennung und keine Dokumentdaten hinzu und meldet sich bei keiner Website an. Die Anfrage gibt die App als MarsDawn zu erkennen; wie bei jeder Webanfrage sehen die Server, die sie erreicht, deine IP-Adresse und was angefordert wurde.
 
 Wenn du *Einstellungen › Erscheinungsbild › Weitere Themes laden …* öffnest, *Nach Theme-Updates suchen* wählst oder ein Theme installierst oder aktualisierst, lädt MarsDawn die Theme-Liste, Vorschauen und Theme-Dateien von marsdawn.southern-light.dev herunter. Themes werden nur bei diesen Downloads automatisch aktualisiert, nie im Hintergrund. Die Anfrage enthält kein Konto, keine Kennung, kein Cookie und keine Dokumentdaten; wie bei jeder Webanfrage sieht unser Hoster Cloudflare deine IP-Adresse und welche Dateien angefordert wurden. *Theme melden…* sendet keine Anfrage aus der App: Der Befehl öffnet nur einen GitHub- oder E-Mail-Link in deinem Browser oder deiner Mail-App.
 
@@ -19265,7 +19385,7 @@ Für alle, die entscheiden, wie sie Markdown auf dem Mac lesen und prüfen, oft 
 | Lokale .md öffnen | Ja, bearbeitet die Datei direkt [app 1.1.1] | Ja, Vorschau mit ⇧⌘V [[8](#v8)] | Vom Hersteller nicht angegeben [[21](#v21)] | Nur Vorschau: "for viewing Markdown files" [[22](#v22)] | "Markdown opens rendered and saves back verbatim." [[3](#v3)] |
 | Mermaid | Integriert [[1](#v1)] | Integriert [[8](#v8)] | Integriert, Notizsyntax [[16](#v16)] | Integriert, `mermaid`-Blöcke [[22](#v22)] | "diagram blocks are not rendered" [[3](#v3)] |
 | Formeln | KaTeX, `$…$` und `$$…$$` [[kit](#kit)] | KaTeX [[8](#v8)] | MathJax [[16](#v16)] | MathJax [[22](#v22)] | "Footnotes, math, and diagram blocks are not rendered." [[3](#v3)] |
-| Plan eines Agenten prüfen / zu einer Zeile springen | `marsdawn open file:line`; Von Festplatte aktualisieren; Verweis kopieren [/cli/, /features/] | Markdown-Diff-Vorschau, geänderte Zeilen hervorgehoben [[8](#v8)]; `code -g file:line` [[14](#v14)] | Kein Zeilenparameter in `obsidian://open` [[20](#v20)] | Vom Hersteller nicht angegeben | CLI und MCP-Server; Sprung zur Zeile nicht angegeben [[4](#v4), [5](#v5)] |
+| Plan eines Agenten prüfen / zu einer Zeile springen | `marsdawn open file:line`; Von Festplatte aktualisieren und Änderungen markieren; Verweis kopieren [/cli/, /features/] | Markdown-Diff-Vorschau, geänderte Zeilen hervorgehoben [[8](#v8)]; `code -g file:line` [[14](#v14)] | Kein Zeilenparameter in `obsidian://open` [[20](#v20)] | Vom Hersteller nicht angegeben | CLI und MCP-Server; Sprung zur Zeile nicht angegeben [[4](#v4), [5](#v5)] |
 | PDF: Seitenumbrüche, Seitenzahlen | Umbrüche teilen keine kurzen Codeblöcke [/pdf/]; Seitenzahlen in den Layouts Handbuch und Handout [/changelog/] | Vom Hersteller nicht angegeben [[8](#v8)] | Papierformat, Ränder; Umbrüche und Zahlen nicht angegeben [[17](#v17)] | Vom Hersteller nicht angegeben [[22](#v22)] | PDF "including tables"; Umbrüche und Zahlen nicht angegeben [[3](#v3)] |
 | Preis | Kostenloser Download; Freischaltung einmal 4,99 USD; 14 Tage Test [[1](#v1)] | Vom Hersteller nicht angegeben [[12](#v12), [13](#v13)] | Privat: "Free without limits"; kommerzielle Lizenz optional [[15](#v15)] | Kostenlos, GPL-3.0 [[22](#v22)] | "Free while in early release." [[2](#v2)] |
 | Systemvoraussetzungen | macOS 26.0 oder neuer [[1](#v1)] | "the latest release and the two previous versions" [[9](#v9)] | Vom Hersteller nicht angegeben [[18](#v18)] | macOS 12.0 oder neuer [[23](#v23)] | macOS 13 oder neuer [[2](#v2)] |
@@ -19299,7 +19419,7 @@ Jede Zelle wurde am 16. Oktober 2026 an der Quelle in Klammern geprüft (die V-N
 - 24 · [https://api.github.com/repos/sbarex/QLMarkdown/releases](https://api.github.com/repos/sbarex/QLMarkdown/releases)
 - kit · [https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7](https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7)
 
-Was MarsDawn fehlt. Es braucht macOS 26 oder neuer. Auf iPhone und iPad liest es nur: Bearbeiten gibt es dort nicht, und Links in einem dort gesicherten PDF funktionieren nicht. Kein gemeinsames Bearbeiten, kein Konto und keine eigene Cloud. Die Vorschau lässt sich nicht bearbeiten; du bearbeitest den Markdown-Quelltext daneben. Kein Word-Export und keine Plug-ins. Seitenzahlen gibt es nur in den PDF-Layouts Handbuch und Handout. Es gibt keine Diff-Ansicht: Sichert ein Agent eine Änderung, aktualisiert sich das offene Fenster von der Festplatte in einem Schritt, den du widerrufen kannst, hebt aber nicht hervor, was sich geändert hat. Nach dem 14-tägigen Test öffnen sich Dokumente mit verdecktem Inhalt, bis du freischaltest.
+Was MarsDawn fehlt. Es braucht macOS 26 oder neuer. Auf iPhone und iPad liest es nur: Bearbeiten gibt es dort nicht, und Links in einem dort gesicherten PDF funktionieren nicht. Kein gemeinsames Bearbeiten, kein Konto und keine eigene Cloud. Die Vorschau lässt sich nicht bearbeiten; du bearbeitest den Markdown-Quelltext daneben. Kein Word-Export und keine Plug-ins. Seitenzahlen gibt es nur in den PDF-Layouts Handbuch und Handout. Eine Diff-Ansicht mit zwei Spalten gibt es nicht. Sichert ein Agent eine Änderung, aktualisiert sich das offene Fenster von der Festplatte in einem Schritt, den du widerrufen kannst, und markiert, was sich geändert hat. Klicke auf eine Markierung, um den Text von vorher zu sehen. Die Markierungen beziehen sich auf den Text, der vor der ersten Änderung auf dem Bildschirm stand, nicht auf git. Nach dem 14-tägigen Test öffnen sich Dokumente mit verdecktem Inhalt, bis du freischaltest.
 
 ## Wann du MarsDawn nicht brauchst
 
@@ -19464,7 +19584,7 @@ Eine schlanke, kostenlose native App (CodeMirror in einer Web-View) mit Übersic
 
 ## MarsDawn
 
-Eine native Mac-App, die Quelltext und Live-Vorschau nebeneinander zeigt, mit eingebautem Mermaid und KaTeX. Speichert ein Agent die Datei, übernimmt das offene Fenster die Änderung als ein einziges „Von Festplatte aktualisieren“, das du rückgängig machen kannst. `marsdawn open notes.md:120` öffnet eine Datei an einer Zeile, dazu gibt es einen Skill und einen MCP-Server für Agenten. Die Übersicht funktioniert mit und ohne Test. Mit „Für KI kopieren“ und „Verweis kopieren“ gibst du Text an einen Agenten weiter. Nichts verlässt deinen Mac, außer du willst es.
+Eine native Mac-App, die Quelltext und Live-Vorschau nebeneinander zeigt, mit eingebautem Mermaid und KaTeX. Speichert ein Agent die Datei, übernimmt das offene Fenster die Änderung als ein einziges „Von Festplatte aktualisieren“, das du rückgängig machen kannst, und markiert, was sich geändert hat. `marsdawn open notes.md:120` öffnet eine Datei an einer Zeile, dazu gibt es einen Skill und einen MCP-Server für Agenten. Die Übersicht funktioniert mit und ohne Test. Mit „Für KI kopieren“ und „Verweis kopieren“ gibst du Text an einen Agenten weiter. Nichts verlässt deinen Mac, außer du willst es.
 
 - Für: alle, die Markdown prüfen, das KI-Agenten schreiben.
 - Nachteil: Seitenzahlen gibt es nur in den PDF-Layouts Handbuch und Handout. Das Standardlayout Dokument hat keine.
@@ -20594,7 +20714,7 @@ Die Datei ist lang, und der wichtige Teil steht selten oben. Sie enthält Mermai
 
 - **Lange Dateien:** Der Tab Gliederung in der Seitenleiste (⌃⌘S) listet die Überschriften. Klick auf eine, und beide Bereiche springen dorthin.
 - **Diagramme und Formeln:** Mermaid und KaTeX werden in der Vorschau neben dem Quelltext gezeichnet (⌘2), und beide Bereiche scrollen gemeinsam.
-- **Umgeschrieben, während du liest:** Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und behält deine Stelle, solange du keine eigenen ungesicherten Änderungen hast. Wenn du ungesicherte Änderungen hast, siehe den nächsten Abschnitt.
+- **Umgeschrieben, während du liest:** Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und markiert, was sich geändert hat. Deine Stelle behält es, solange du keine eigenen ungesicherten Änderungen hast. Wenn du ungesicherte Änderungen hast, siehe den nächsten Abschnitt.
 - **Mehrere Dateien:** Öffne den Ordner des Agenten mit Ablage ▸ Ordner öffnen … (⇧⌘O). Neue Dateien erscheinen innerhalb etwa einer Sekunde im Tab Dateien, und bei einem Git-Checkout nennt die Kopfzeile den Branch oder Worktree.
 - **Genaues Feedback:** Bearbeiten ▸ Verweis kopieren (⌥⌘C) kopiert deine Stelle als `docs/plan.md:42`. [Für KI kopieren](/de/copy-for-ai/) (⌃⌥⌘C) fügt den ausgewählten Text darunter ein. Füge beides in den Chat mit dem Agenten ein.
 
@@ -20609,6 +20729,10 @@ Die Markdown-Datei ist schon offen. Du bittest Claude Code oder einen anderen Ag
 Stehen Quelltext und Vorschau nebeneinander, wechseln beide zum neuen Text. Wenn du die Datei seit dem Öffnen nicht selbst bearbeitet hast, zeigt MarsDawn weder einen Dialog noch ein Banner.
 
 Auch bei ungesicherten Änderungen gibt es weiterhin keinen Dialog. Die Ansicht wechselt zur Version auf dem Datenträger. Oben erscheint ein Banner: „Eine andere App oder ein Agent hat diese Datei geändert. Dein vorheriger Text wurde behalten.“ Auch wenn du zuerst ⌘S drückst, holt ⌘Z den bisherigen Text zurück auf den Bildschirm, einschließlich der Zeile, die du nicht gesichert hattest.
+
+MarsDawn markiert außerdem, was sich geändert hat: Hinzugefügtes, Geändertes und Entferntes, in der Vorschau und im Editor. Mit Darstellung ▸ Nächste Änderung (⌃⌘↓) und Vorherige Änderung (⌃⌘↑) gehst du die Markierungen der Reihe nach durch, und Vorherigen Text anzeigen zeigt, was vorher dort stand. Die Markierungen bleiben, bis du Änderungsmarkierungen löschen wählst. Sie funktionieren bei Markdown-Dokumenten auf dem Mac.
+
+PDF-, JSON- und YAML-Dateien, die du auf dem Mac geöffnet hast, werden ebenfalls neu geladen. Ein PDF bleibt auf derselben Seite mit demselben Zoom, springt aber an den Anfang dieser Seite. HTML-Dateien laden sich nicht von selbst neu.
 
 ## Einen Agentenplan in fünf Minuten prüfen
 
@@ -20703,7 +20827,7 @@ MarsDawn ist eine Mac-App für dieses Lesen. Es macht einen Agenten nicht transp
 
 - **Lange Dateien:** Darstellung ▸ Seitenleiste einblenden (⌃⌘S) öffnet den Tab Gliederung, der die Überschriften listet. Klick auf eine, um dorthin zu springen.
 - **Diagramme und Formeln:** Quelltext und gerenderte Seite stehen nebeneinander (⌘2) und scrollen gemeinsam, mit gezeichnetem Mermaid und KaTeX. Ist ein Diagramm fehlerhaft, zeigt die Vorschau seinen Quelltext mit dem Fehler darunter.
-- **Umgeschrieben, während du liest:** Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und behält deine Stelle, solange du keine eigenen ungesicherten Änderungen hast.
+- **Umgeschrieben, während du liest:** Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und markiert, was sich geändert hat. Deine Stelle behält es, solange du keine eigenen ungesicherten Änderungen hast.
 - **Mehrere Dateien:** Öffne den Ordner des Agenten mit Ablage ▸ Ordner öffnen … (⇧⌘O). Neue Dateien erscheinen innerhalb etwa einer Sekunde im Tab Dateien, und bei einem Git-Checkout nennt die Kopfzeile den Branch oder Worktree.
 - **Auf eine Zeile zeigen:** Bearbeiten ▸ Verweis kopieren (⌥⌘C) kopiert deine Stelle als `docs/plan.md:42`, und Für KI kopieren (⌃⌥⌘C) fügt den ausgewählten Text darunter ein, bereit zum Einfügen in den Chat mit dem Agenten.
 
@@ -20812,7 +20936,7 @@ Manchmal kannst du nicht beurteilen, ob ein Schritt richtig ist, weil er außerh
 
 ## Was MarsDawn hier tut und was nicht
 
-In MarsDawn steckt kein KI-Modell. Es findet die Probleme in diesem Plan nicht und übernimmt weder Schritt 2 noch Schritt 3. Es hält die Datei lesbar, während du arbeitest: die Gliederung für Schritt 1, gerenderte Diagramme für Schritt 4, den Tab Dateien für Schritt 5, Zeilenverweise für Schritt 6. Und wenn der Agent den Plan überarbeitet, während du liest, lädt MarsDawn ihn neu und behält deine Stelle, solange du keine eigenen ungesicherten Änderungen hast.
+In MarsDawn steckt kein KI-Modell. Es findet die Probleme in diesem Plan nicht und übernimmt weder Schritt 2 noch Schritt 3. Es hält die Datei lesbar, während du arbeitest: die Gliederung für Schritt 1, gerenderte Diagramme für Schritt 4, den Tab Dateien für Schritt 5, Zeilenverweise für Schritt 6. Und wenn der Agent den Plan überarbeitet, während du liest, lädt MarsDawn ihn neu und markiert, was sich geändert hat. Deine Stelle behält es, solange du keine eigenen ungesicherten Änderungen hast.
 
 Wenn der Plan steht und jemand anderes ihn sehen muss, zeigen [Exportierte PDFs teilen](/de/sharing-exported-pdfs/) und [Markdown in PDF](/de/markdown-to-pdf/), wie du ihn als PDF weitergibst.
 
@@ -21249,6 +21373,17 @@ Was sich in jeder Version der MarsDawn-App für Mac, iPhone und iPad und des kos
 Was als Nächstes kommt, steht in der [Roadmap](/de/roadmap/).
 
 ## MarsDawn für den Mac
+
+### MarsDawn 1.2.5
+
+19. Dezember 2026
+
+- Wenn ein Agent oder eine andere App ein geöffnetes Markdown-Dokument ändert, markiert MarsDawn, was sich geändert hat: Hinzugefügtes, Geändertes oder Entferntes. Die Markierungen erscheinen in der Vorschau und im Editor.
+- Darstellung > „Nächste Änderung“ (⌃⌘↓) und „Vorherige Änderung“ (⌃⌘↑) führen Schritt für Schritt durch die Markierungen. Klicke auf eine Markierung oder wähle „Vorherigen Text anzeigen“, um den früheren Text zu sehen.
+- Die Markierungen bleiben, bis du Darstellung > „Änderungsmarkierungen löschen“ wählst oder das Fenster schließt. Auch Änderungen, die du selbst in diesem Fenster tippst, werden markiert.
+- In der Seitenleiste „Dateien“ gibt es unter dem Dateibaum den neuen Bereich „Überwachte Ordner“. Füge die Ordner hinzu, in die dein Agent Pläne und Spezifikationen schreibt, und der Bereich zeigt ihre neuesten Dateien. Ein Punkt markiert eine Datei, die aktualisiert wurde, seit du sie zuletzt geöffnet hast. Mit Darstellung > „Überwachte Ordner ausblenden“ blendest du den Bereich aus.
+- Ablage > „URL öffnen …“ öffnet eine Markdown-Datei von einem öffentlichen https-Link (zum Beispiel eine Datei auf GitHub, ein Gist oder ein Raw-Link) als neues Dokument ohne Titel. Eine Datei wird daraus erst, wenn du es sicherst.
+- Behoben: Bei einer sehr langen Markdown-Zeile konnte der Editor hängen bleiben. Sehr lange Zeilen und sehr große Dokumente werden jetzt ohne Inline-Formatierung wie Fett, Kursiv, Code und Links angezeigt. Der Text bleibt erhalten und lässt sich weiterhin bearbeiten.
 
 ### MarsDawn 1.2.4
 
@@ -22282,7 +22417,7 @@ Sur iPhone et iPad, MarsDawn sert uniquement à lire, pas à modifier. Modifiez 
 
 Repérez l’étape mal placée, désignez sa ligne et renvoyez-la.
 
-1. Voir ce qui a changé : quand l’agent enregistre le plan, la fenêtre ouverte se met à jour depuis le disque, en une étape que vous pouvez annuler.
+1. Voir ce qui a changé : quand l’agent enregistre le plan, la fenêtre ouverte se met à jour depuis le disque et marque ce qui a changé. La mise à jour se fait en une étape que vous pouvez annuler.
 2. Aller à la ligne : marsdawn open plan-checkout-v2.md:10 amène la fenêtre à la ligne 10 et fait clignoter le bloc correspondant.
 3. Renvoyer : « Copier la référence » (⌥⌘C) copie plan-checkout-v2.md:10 ; collez-le avec votre remarque dans le chat de l’agent.
 
@@ -22314,7 +22449,7 @@ Cela installe l’outil en ligne de commande. Pour obtenir l’app pour Mac avec
 
 ## Comment les éléments s’assemblent
 
-Ce que fait chaque élément aujourd’hui, avec MarsDawn 1.2.1, marsdawn 0.6.4 et marsdawn-mcp v0.2.4.
+Ce que fait chaque élément aujourd’hui, avec MarsDawn 1.2.5, marsdawn 0.8.0 et marsdawn-mcp v0.2.4.
 
 | Fonction | Dans l’app | CLI | MCP / skill | Statut |
 |---|---|---|---|---|
@@ -22352,7 +22487,7 @@ Hors réseau par défaut. Les images du web ne se chargent qu’après un clic s
 
 En savoir plus : [Politique de confidentialité](/fr/privacy/#when-marsdawn-uses-the-internet)
 
-Rien ne sort sans votre choix. « Copier pour l’IA » place le texte dans le presse-papiers, c’est vous qui le collez ; un téléchargement de thème, un document lancé avec « Présentation › Exécuter ce document » et le fichier que vous laissez lire à votre agent ne sortent que si vous le décidez.
+Rien ne sort sans votre choix. « Copier pour l’IA » place le texte dans le presse-papiers, c’est vous qui le collez ; un téléchargement de thème, un lien ouvert avec « Fichier › Ouvrir une URL… », un document lancé avec « Présentation › Exécuter ce document » et le fichier que vous laissez lire à votre agent ne sortent que si vous le décidez.
 
 En savoir plus : [Politique de confidentialité](/fr/privacy/#when-marsdawn-uses-the-internet)
 
@@ -22440,9 +22575,13 @@ Ouvrez un fichier Markdown et lisez la page mise en forme à côté de sa source
 
 [Une app Mac](/fr/native/)
 
+### Voir ce qui a changé
+
+Quand un agent ou une autre app modifie un document Markdown que vous avez ouvert sur Mac, MarsDawn marque ce qui a été ajouté, modifié ou supprimé, dans l’aperçu et dans l’éditeur. Présentation ▸ Modification suivante (⌃⌘↓) parcourt les marques, et Afficher le texte précédent montre ce qui était là avant.
+
 ### Plan et fichiers dans la barre latérale
 
-L’onglet Plan de la barre latérale liste les titres d’un document ; cliquez sur l’un d’eux pour y aller. Ouvrez un dossier et l’onglet Fichiers liste son contenu ; les nouveaux fichiers apparaissent d’eux-mêmes pendant qu’un agent y écrit. Si le dossier est un dépôt git, l’en-tête indique la branche ou le worktree.
+L’onglet Plan de la barre latérale liste les titres d’un document ; cliquez sur l’un d’eux pour y aller. Ouvrez un dossier et l’onglet Fichiers liste son contenu ; les nouveaux fichiers apparaissent d’eux-mêmes pendant qu’un agent y écrit. Si le dossier est un dépôt git, l’en-tête indique la branche ou le worktree. Sous l’arborescence des fichiers, la section Dossiers surveillés liste les fichiers récents des dossiers que vous y ajoutez, par exemple là où votre agent écrit ses plans et ses spécifications. Un point signale un fichier mis à jour depuis la dernière fois que vous l’avez ouvert.
 
 [Lire ce que votre agent vous rend](/fr/reading-agent-output/)
 
@@ -22502,7 +22641,7 @@ Zoomez ensemble sur la source et l’aperçu, de 50 % à 300 %. Une marge de n
 
 ### Images
 
-Enregistrez le document, puis déposez ou collez une image dans l’éditeur. MarsDawn la copie dans un dossier assets à côté du document et écrit le lien. Les images venant du web restent masquées jusqu’à ce que vous cliquiez sur Charger les images, si bien qu’ouvrir un document n’apprend à aucun serveur que vous le lisez.
+Enregistrez le document, puis déposez ou collez une image dans l’éditeur. MarsDawn la copie dans un dossier assets à côté du document et écrit le lien. Les images venant du web restent masquées jusqu’à ce que vous cliquiez sur Charger les images, si bien qu’aucune image de document ne peut dire à un serveur que vous le lisez.
 
 [Vos textes restent sur votre Mac](/fr/yours/)
 
@@ -22593,6 +22732,10 @@ Sélectionnez un fichier Markdown dans le Finder et appuyez sur Espace pour le l
 
 MarsDawn ouvre aussi les fichiers texte brut (`.txt`, `.log`, code source) et les PDF. Le texte UTF-8 s’ouvre prêt à être modifié, en source uniquement. Les PDF s’ouvrent dans un lecteur avec vignettes de pages, zoom et recherche. Sur Mac, ouvrez les fichiers JSON et YAML comme des documents modifiables, avec un aperçu en arbre qui se met à jour pendant la saisie. Coup d’œil dans le Finder affiche le même arbre. Sur iPhone et iPad, JSON et YAML s’ouvrent en lecture seule, avec un aperçu en arbre.
 
+### Ouvrir depuis un lien
+
+Sur Mac, Fichier ▸ Ouvrir une URL… ouvre un fichier Markdown depuis un lien https public (un fichier GitHub, un Gist ou un lien raw, par exemple) dans un nouveau document sans titre. Il ne devient un fichier que lorsque vous l’enregistrez. Ce qui est envoyé figure dans la [politique de confidentialité](/fr/privacy/#when-marsdawn-uses-the-internet).
+
 ### Vos fichiers restent les vôtres
 
 Il n’y a ni compte, ni synchronisation, ni cloud. Les documents restent là où vous les enregistrez, et MarsDawn ne collecte aucune donnée sur vous par défaut (les statistiques d’utilisation facultatives restent désactivées tant que vous ne les activez pas).
@@ -22670,7 +22813,7 @@ Sur cette capture d’écran :
 - Il n’y a aucun compte à créer ni aucune connexion.
 - Rien n’est synchronisé dans un cloud. Vos documents restent là où vous les enregistrez.
 - Il n’y a aucun suivi inter-apps. Par défaut, MarsDawn ne collecte aucune donnée vous concernant ; les statistiques d’utilisation facultatives restent désactivées sauf si vous choisissez « Partager ».
-- Les images web restent bloquées jusqu’à ce que vous choisissiez de les charger : ouvrir un document n’indique donc jamais à un serveur que vous le lisez. Quand vous les chargez, c’est uniquement en https.
+- Les images web restent bloquées jusqu’à ce que vous choisissiez de les charger : aucune image de document ne peut donc dire à un serveur que vous le lisez. Quand vous les chargez, c’est uniquement en https.
 - Les images locales s’affichent dans l’aperçu dès que vous autorisez l’accès à leur dossier.
 
 Les détails se trouvent dans la [politique de confidentialité](/fr/privacy/).
@@ -22798,6 +22941,8 @@ Chaque disposition peut être imprimée ou enregistrée en PDF.
 Sur iPhone et iPad, vous pouvez imprimer un document Markdown à partir de la version 1.0.2.
 
 L’[outil en ligne de commande marsdawn](/fr/cli/), gratuit, utilise le même moteur d’export : scripts et agents IA obtiennent le même PDF.
+
+Un PDF est ouvert dans MarsDawn sur votre Mac ? Quand votre agent ou une autre app réécrit le fichier, MarsDawn le recharge. Vous restez sur la même page, avec le même zoom, en haut de cette page.
 
 Des formules dans votre fichier ? [Vérifiez leur écriture](/fr/markdown-math-preview-mac/) avant d’exporter.
 ---
@@ -22952,7 +23097,7 @@ Source: https://marsdawn.southern-light.dev/fr/privacy/
 
 Comment MarsDawn, l’app Markdown pour Mac, iPhone et iPad, traite vos informations.
 
-Dernière mise à jour : 2026-12-07
+Dernière mise à jour : 2026-12-09
 
 > **Par défaut, l’app MarsDawn ne collecte aucune donnée vous concernant.** Il n’y a ni compte, ni publicité. Les statistiques d’utilisation facultatives restent désactivées tant que vous ne choisissez pas *Partager*, et vos documents et vos réglages restent sur vos appareils.
 
@@ -23008,7 +23153,7 @@ Du 26 octobre au 8 novembre 2026, MarsDawn a mené un court sondage sur Google F
 
 ## Quand MarsDawn utilise Internet
 
-MarsDawn fonctionne entièrement hors ligne. L’app ne se connecte à Internet **que si vous le choisissez**, pour un document qui fait référence au web ou pour la galerie de thèmes. Pour les documents :
+MarsDawn fonctionne entièrement hors ligne. L’app ne se connecte à Internet **que si vous le choisissez**, pour un document qui fait référence au web, pour un lien que vous collez dans *Ouvrir une URL…* ou pour la galerie de thèmes. Pour les documents :
 
 - **Documents Markdown.** Les images web sont bloquées par défaut. Elles ne se chargent qu’après un clic sur *Charger les images* dans l’aperçu ou le choix de *Présentation › Charger les images web*, ou si vous activez *Charger automatiquement les images distantes* dans les Réglages. Les télécharger dans le dossier du document est une commande distincte, décrite plus bas. Rien d’autre de ce à quoi un document Markdown fait référence n’est chargé depuis le web.
 - **Documents HTML.** Un document HTML s’ouvre de façon statique : son code ne s’exécute pas et rien n’est chargé depuis le web. Si un document contient du code exécutable, vous pouvez choisir *Présentation › Exécuter ce document* pour ce document. Son code s’exécute alors jusqu’à ce que vous l’arrêtiez, que le document se recharge ou que vous fermiez la fenêtre. Ce choix n’est jamais mémorisé, et ce n’est pas un réglage. Pendant l’exécution, le document peut envoyer des données sur le réseau, et lire les images, feuilles de style, polices et médias de son dossier et des dossiers qu’il contient. Le code exécuté peut inclure du code que le document télécharge depuis des sites https. Ce code n’est pas dans le fichier et peut changer à tout moment. Ces sites voient la requête, comme tout site web. Le code provenant d’adresses http ne s’exécute pas.
@@ -23020,6 +23165,8 @@ Lorsqu’un contenu web se charge, votre Mac le demande directement aux serveurs
 Les liens sur lesquels vous cliquez dans l’aperçu s’ouvrent dans votre navigateur web par défaut, selon les pratiques de confidentialité de ce navigateur. L’audio et la vidéo ne se lancent jamais d’eux-mêmes.
 
 Si vous choisissez *Édition › Télécharger les images web dans le dossier du document…* (sur Mac, à partir de la version 1.2.4) et cliquez sur *Télécharger* dans la fenêtre qui liste les hôtes, MarsDawn télécharge les images web en https liées dans votre document Markdown directement depuis les sites qui les hébergent, sans passer par un serveur MarsDawn. Chaque image est demandée à l’adresse indiquée dans le document. MarsDawn suit jusqu’à trois redirections, uniquement vers des adresses https ; une redirection peut mener à un hôte qui ne figurait pas dans la liste. Cette commande ne télécharge rien tant que vous n’avez pas cliqué sur *Télécharger*. MarsDawn n’ajoute à la requête ni compte, ni cookie, ni mot de passe enregistré, ni identifiant, ni autre donnée de document, et ne se connecte à aucun site. La requête indique que l’app est MarsDawn ; comme pour toute requête web, les serveurs qu’elle atteint voient votre adresse IP et ce qui a été demandé. Les images téléchargées sont enregistrées dans un dossier `assets` à côté du document, et leurs liens dans le document sont modifiés pour pointer vers ces fichiers.
+
+Si vous choisissez *Fichier › Ouvrir une URL…* (sur Mac, à partir de la version 1.2.5), collez un lien https public et cliquez sur *Ouvrir*, MarsDawn télécharge ce fichier Markdown directement depuis le site qui l’héberge, sans passer par un serveur MarsDawn. Pour les pages de fichiers ou de notes de GitHub, Gist, GitLab, Bitbucket et HackMD, MarsDawn demande à la place l’adresse en texte brut du service. Il suit jusqu’à trois redirections, uniquement vers des adresses https. Rien n’est téléchargé avant que vous cliquiez sur *Ouvrir*, et MarsDawn n’enregistre pas le lien. MarsDawn n’ajoute à la requête ni compte, ni cookie, ni mot de passe enregistré, ni identifiant, ni donnée de document, et ne se connecte à aucun site. La requête indique que l’app est MarsDawn ; comme pour toute requête web, les serveurs qu’elle atteint voient votre adresse IP et ce qui a été demandé.
 
 Si vous ouvrez *Réglages › Apparence › Obtenir plus de thèmes…*, choisissez *Rechercher des mises à jour de thèmes* ou installez ou mettez à jour un thème, MarsDawn télécharge la liste des thèmes, les aperçus et les fichiers de thème depuis marsdawn.southern-light.dev. Les thèmes ne se mettent à jour automatiquement que pendant ces téléchargements, jamais en arrière-plan. La requête ne contient ni compte, ni identifiant, ni cookie, ni donnée de document ; comme pour toute requête web, notre hébergeur Cloudflare voit votre adresse IP et les fichiers demandés. *Signaler le thème…* n’envoie aucune requête depuis l’app : cette action ouvre seulement un lien GitHub ou e-mail dans votre navigateur ou votre app de messagerie.
 
@@ -23608,7 +23755,7 @@ Pour celles et ceux qui choisissent comment lire et relire du Markdown sur Mac, 
 | Ouvrir un .md local | Oui, modifie le fichier sur place [app 1.1.1] | Oui, aperçu avec ⇧⌘V [[8](#v8)] | Non précisé par le fournisseur [[21](#v21)] | Aperçu seulement: "for viewing Markdown files" [[22](#v22)] | "Markdown opens rendered and saves back verbatim." [[3](#v3)] |
 | Mermaid | Intégré [[1](#v1)] | Intégré [[8](#v8)] | Intégré, syntaxe des notes [[16](#v16)] | Intégré, blocs `mermaid` [[22](#v22)] | "diagram blocks are not rendered" [[3](#v3)] |
 | Formules | KaTeX, `$…$` et `$$…$$` [[kit](#kit)] | KaTeX [[8](#v8)] | MathJax [[16](#v16)] | MathJax [[22](#v22)] | "Footnotes, math, and diagram blocks are not rendered." [[3](#v3)] |
-| Relire le plan d’un agent / aller à une ligne | `marsdawn open file:line` ; mise à jour depuis le disque ; Copier la référence [/cli/, /features/] | Aperçu diff Markdown, lignes modifiées surlignées [[8](#v8)] ; `code -g file:line` [[14](#v14)] | Pas de paramètre de ligne dans `obsidian://open` [[20](#v20)] | Non précisé par le fournisseur | CLI et serveur MCP ; saut à une ligne non précisé [[4](#v4), [5](#v5)] |
+| Relire le plan d’un agent / aller à une ligne | `marsdawn open file:line` ; mise à jour depuis le disque et marquage de ce qui a changé ; Copier la référence [/cli/, /features/] | Aperçu diff Markdown, lignes modifiées surlignées [[8](#v8)] ; `code -g file:line` [[14](#v14)] | Pas de paramètre de ligne dans `obsidian://open` [[20](#v20)] | Non précisé par le fournisseur | CLI et serveur MCP ; saut à une ligne non précisé [[4](#v4), [5](#v5)] |
 | PDF : sauts de page, numéros de page | Les sauts ne coupent pas les blocs de code courts [/pdf/] ; numéros de page dans les mises en page Guide et Polycopié [/changelog/] | Non précisé par le fournisseur [[8](#v8)] | Format du papier, marges ; sauts et numéros non précisés [[17](#v17)] | Non précisé par le fournisseur [[22](#v22)] | PDF "including tables" ; sauts et numéros non précisés [[3](#v3)] |
 | Prix | Téléchargement gratuit ; déverrouillage 4,99 USD une fois ; essai de 14 jours [[1](#v1)] | Non précisé par le fournisseur [[12](#v12), [13](#v13)] | Personnel : "Free without limits" ; licence commerciale facultative [[15](#v15)] | Gratuit, GPL-3.0 [[22](#v22)] | "Free while in early release." [[2](#v2)] |
 | Configuration requise | macOS 26.0 ou ultérieur [[1](#v1)] | "the latest release and the two previous versions" [[9](#v9)] | Non précisé par le fournisseur [[18](#v18)] | macOS 12.0 ou ultérieur [[23](#v23)] | macOS 13 ou ultérieur [[2](#v2)] |
@@ -23642,7 +23789,7 @@ Chaque cellule a été vérifiée le 16 octobre 2026 auprès de la source entre 
 - 24 · [https://api.github.com/repos/sbarex/QLMarkdown/releases](https://api.github.com/repos/sbarex/QLMarkdown/releases)
 - kit · [https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7](https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7)
 
-Ce qui manque à MarsDawn. Il faut macOS 26 ou ultérieur. Sur iPhone et iPad, il ne fait que lire : il ne permet pas de modifier, et les liens d’un PDF enregistré depuis l’app ne fonctionnent pas. Pas d’édition partagée, pas de compte, pas de cloud propre. L’aperçu ne se modifie pas ; vous modifiez la source Markdown à côté. Pas d’export Word, pas de plug-ins. Seules les mises en page Guide et Polycopié ajoutent des numéros de page aux PDF. Pas de vue diff : quand un agent enregistre une modification, la fenêtre ouverte se met à jour depuis le disque en une étape que vous pouvez annuler, mais elle ne surligne pas ce qui a changé. Après l’essai de 14 jours, les documents s’ouvrent avec leur contenu masqué jusqu’au déverrouillage.
+Ce qui manque à MarsDawn. Il faut macOS 26 ou ultérieur. Sur iPhone et iPad, il ne fait que lire : il ne permet pas de modifier, et les liens d’un PDF enregistré depuis l’app ne fonctionnent pas. Pas d’édition partagée, pas de compte, pas de cloud propre. L’aperçu ne se modifie pas ; vous modifiez la source Markdown à côté. Pas d’export Word, pas de plug-ins. Seules les mises en page Guide et Polycopié ajoutent des numéros de page aux PDF. Pas de vue diff côte à côte. Quand un agent enregistre une modification, la fenêtre ouverte se met à jour depuis le disque en une étape que vous pouvez annuler, et marque ce qui a changé. Cliquez sur une marque pour voir le texte d’avant. Les marques se comparent au texte qui était à l’écran avant la première modification, pas à git. Après l’essai de 14 jours, les documents s’ouvrent avec leur contenu masqué jusqu’au déverrouillage.
 
 ## Quand vous n’avez pas besoin de MarsDawn
 
@@ -23807,7 +23954,7 @@ Une app native, légère et gratuite (CodeMirror dans une web view), avec Coup d
 
 ## MarsDawn
 
-Une app Mac native qui affiche la source et un aperçu en direct côte à côte, avec Mermaid et KaTeX intégrés. Quand un agent enregistre le fichier, la fenêtre ouverte prend la modification comme une seule mise à jour depuis le disque, que vous pouvez annuler. `marsdawn open notes.md:120` ouvre un fichier à une ligne, et un skill ainsi qu’un serveur MCP sont fournis pour les agents. Coup d’œil fonctionne avec ou sans l’essai. « Copier pour l’IA » et « Copier la référence » transmettent du texte à un agent. Rien ne quitte votre Mac sans votre choix.
+Une app Mac native qui affiche la source et un aperçu en direct côte à côte, avec Mermaid et KaTeX intégrés. Quand un agent enregistre le fichier, la fenêtre ouverte prend la modification comme une seule mise à jour depuis le disque, que vous pouvez annuler, et marque ce qui a changé. `marsdawn open notes.md:120` ouvre un fichier à une ligne, et un skill ainsi qu’un serveur MCP sont fournis pour les agents. Coup d’œil fonctionne avec ou sans l’essai. « Copier pour l’IA » et « Copier la référence » transmettent du texte à un agent. Rien ne quitte votre Mac sans votre choix.
 
 - Pour : ceux qui relisent le Markdown écrit par des agents IA.
 - Défaut : les numéros de page exigent la mise en page Guide ou Polycopié. La mise en page par défaut, Document, n’en a pas.
@@ -24937,7 +25084,7 @@ Le fichier est long, et la partie importante se trouve rarement en haut. Il cont
 
 - **Fichiers longs :** l’onglet Plan de la barre latérale (⌃⌘S) liste les titres. Cliquez sur l’un d’eux et les deux volets y sautent.
 - **Diagrammes et maths :** Mermaid et KaTeX sont dessinés dans l’aperçu à côté de la source (⌘2), et les deux volets défilent ensemble.
-- **Réécrit pendant que vous lisez :** quand l’agent réécrit le fichier, MarsDawn le recharge et garde votre position, tant que vous n’avez pas de modifications non enregistrées. Si vous avez des modifications non enregistrées, consultez la section suivante.
+- **Réécrit pendant que vous lisez :** quand l’agent réécrit le fichier, MarsDawn le recharge et marque ce qui a changé. Il garde votre position, tant que vous n’avez pas de modifications non enregistrées. Si vous avez des modifications non enregistrées, consultez la section suivante.
 - **Plusieurs fichiers :** ouvrez le dossier de l’agent avec Fichier ▸ Ouvrir un dossier… (⇧⌘O). Les nouveaux fichiers apparaissent dans l’onglet Fichiers en une seconde environ, et pour un checkout git, l’en-tête indique la branche ou le worktree.
 - **Un retour précis :** Édition ▸ Copier la référence (⌥⌘C) copie votre position sous la forme `docs/plan.md:42`. [Copier pour l’IA](/fr/copy-for-ai/) (⌃⌥⌘C) ajoute le texte sélectionné en dessous. Collez l’un ou l’autre dans la conversation avec l’agent.
 
@@ -24952,6 +25099,10 @@ Le fichier Markdown est déjà ouvert. Vous demandez à Claude Code, ou à un au
 Quand la source et l’aperçu sont côte à côte, les deux passent au nouveau texte. Si vous n’avez pas modifié le fichier depuis que vous l’avez ouvert, MarsDawn n’affiche ni dialogue ni bannière.
 
 S’il y a des modifications non enregistrées, il n’y a toujours pas de dialogue. L’affichage passe à la version sur le disque. Une bannière apparaît en haut : « Une autre app ou un agent a modifié ce fichier. Votre texte précédent a été conservé. » Même si vous appuyez d’abord sur ⌘S, ⌘Z ramène à l’écran le texte que vous aviez, y compris la ligne que vous n’aviez pas enregistrée.
+
+MarsDawn marque aussi ce qui a changé : les parties ajoutées, modifiées ou supprimées, dans l’aperçu et dans l’éditeur. Présentation ▸ Modification suivante (⌃⌘↓) et Modification précédente (⌃⌘↑) parcourent les marques, et Afficher le texte précédent montre ce qui était là avant. Les marques restent jusqu’à ce que vous choisissiez Effacer les marques de modification. Elles fonctionnent avec les documents Markdown sur Mac.
+
+Les fichiers PDF, JSON et YAML ouverts sur Mac se rechargent aussi. Un PDF reste sur la même page, avec le même zoom, mais revient en haut de cette page. Les fichiers HTML ne se rechargent pas d’eux-mêmes.
 
 ## Relire le plan d’un agent en cinq minutes
 
@@ -25046,7 +25197,7 @@ MarsDawn est une app Mac pour cette lecture. Il ne rend pas un agent plus transp
 
 - **Fichiers longs :** Présentation ▸ Afficher la barre latérale (⌃⌘S) ouvre l’onglet Plan, qui liste les titres. Cliquez sur l’un d’eux pour y sauter.
 - **Diagrammes et maths :** la source et la page rendue sont côte à côte (⌘2) et défilent ensemble, avec Mermaid et KaTeX dessinés. Si un diagramme est cassé, l’aperçu affiche sa source avec l’erreur en dessous.
-- **Réécrit pendant que vous lisez :** quand l’agent réécrit le fichier, MarsDawn le recharge et garde votre position, tant que vous n’avez pas de modifications non enregistrées.
+- **Réécrit pendant que vous lisez :** quand l’agent réécrit le fichier, MarsDawn le recharge et marque ce qui a changé. Il garde votre position, tant que vous n’avez pas de modifications non enregistrées.
 - **Plusieurs fichiers :** ouvrez le dossier de l’agent avec Fichier ▸ Ouvrir un dossier… (⇧⌘O). Les nouveaux fichiers apparaissent dans l’onglet Fichiers en une seconde environ, et pour un checkout git, l’en-tête indique la branche ou le worktree.
 - **Désigner une ligne :** Édition ▸ Copier la référence (⌥⌘C) copie votre position sous la forme `docs/plan.md:42`, et Copier pour l’IA (⌃⌥⌘C) ajoute le texte sélectionné en dessous, prêt à coller dans la conversation avec l’agent.
 
@@ -25155,7 +25306,7 @@ Parfois, vous ne pouvez pas savoir si une étape est juste, parce qu’elle sort
 
 ## Ce que MarsDawn fait ici, et ce qu’il ne fait pas
 
-MarsDawn n’embarque aucun modèle d’IA. Il ne trouvera pas les problèmes de ce plan, et il ne fait ni l’étape 2 ni l’étape 3. Il garde le fichier lisible pendant que vous travaillez : le plan pour l’étape 1, les diagrammes rendus pour l’étape 4, l’onglet Fichiers pour l’étape 5, les références de ligne pour l’étape 6. Et si l’agent révise le plan pendant votre lecture, MarsDawn le recharge et garde votre position, tant que vous n’avez pas de modifications non enregistrées.
+MarsDawn n’embarque aucun modèle d’IA. Il ne trouvera pas les problèmes de ce plan, et il ne fait ni l’étape 2 ni l’étape 3. Il garde le fichier lisible pendant que vous travaillez : le plan pour l’étape 1, les diagrammes rendus pour l’étape 4, l’onglet Fichiers pour l’étape 5, les références de ligne pour l’étape 6. Et si l’agent révise le plan pendant votre lecture, MarsDawn le recharge et marque ce qui a changé. Il garde votre position, tant que vous n’avez pas de modifications non enregistrées.
 
 Une fois le plan arrêté, si quelqu’un d’autre doit le voir, [Partager des PDF exportés](/fr/sharing-exported-pdfs/) et [Markdown en PDF](/fr/markdown-to-pdf/) expliquent comment le transmettre en PDF.
 
@@ -25592,6 +25743,17 @@ Ce qui a changé dans chaque version de l’app MarsDawn pour Mac, iPhone et iPa
 Ce qui arrive ensuite figure dans la [feuille de route](/fr/roadmap/).
 
 ## MarsDawn pour Mac
+
+### MarsDawn 1.2.5
+
+19 décembre 2026
+
+- Quand un agent ou une autre app modifie un document Markdown que vous avez ouvert, MarsDawn marque ce qui a changé : ajouts, modifications ou suppressions. Les marques apparaissent dans l’aperçu et dans l’éditeur.
+- Présentation > « Modification suivante » (⌃⌘↓) et « Modification précédente » (⌃⌘↑) permettent de parcourir les marques. Cliquez sur une marque, ou choisissez « Afficher le texte précédent », pour voir le texte d’avant.
+- Les marques restent jusqu’à ce que vous choisissiez Présentation > « Effacer les marques de modification » ou que vous fermiez la fenêtre. Les modifications que vous tapez vous-même dans cette fenêtre sont marquées aussi.
+- La barre latérale « Fichiers » a une nouvelle section, « Dossiers surveillés », sous l’arborescence des fichiers. Ajoutez les dossiers où votre agent écrit ses plans et ses spécifications : la section affiche leurs fichiers récents. Un point signale un fichier mis à jour depuis la dernière fois que vous l’avez ouvert. Présentation > « Masquer les dossiers surveillés » masque la section.
+- Fichier > « Ouvrir une URL… » ouvre un fichier Markdown depuis un lien https public (un fichier GitHub, un Gist ou un lien raw, par exemple) dans un nouveau document sans titre. Il ne devient un fichier qu’une fois que vous l’enregistrez.
+- Correction : l’éditeur pouvait se bloquer sur une ligne de Markdown très longue. Désormais, une ligne très longue ou un document très volumineux s’ouvre sans la mise en forme dans le texte, comme le gras, l’italique, le code et les liens. Le texte est toujours là et vous pouvez toujours le modifier.
 
 ### MarsDawn 1.2.4
 
@@ -26625,7 +26787,7 @@ En iPhone y iPad, MarsDawn solo sirve para leer, no para editar. Para editar, vu
 
 Encuentra el paso fuera de orden, señala su línea y devuélveselo.
 
-1. Mira qué cambió: cuando el agente guarda el plan, la ventana abierta se actualiza desde el disco en un solo paso que puedes deshacer.
+1. Mira qué cambió: cuando el agente guarda el plan, la ventana abierta se actualiza desde el disco y marca qué cambió. La actualización es un solo paso que puedes deshacer.
 2. Salta a la línea: marsdawn open plan-checkout-v2.md:10 lleva la ventana a la línea 10 y hace parpadear el bloque correspondiente.
 3. Devuélvelo: «Copiar referencia» (⌥⌘C) copia plan-checkout-v2.md:10; pégalo con tu comentario en el chat del agente.
 
@@ -26657,7 +26819,7 @@ Lo que conviene saber antes de comprar. [Lo que MarsDawn no hace](/es/limits/)
 
 ## Cómo encajan las piezas
 
-Lo que hace cada parte hoy, con MarsDawn 1.2.1, marsdawn 0.6.4 y marsdawn-mcp v0.2.4.
+Lo que hace cada parte hoy, con MarsDawn 1.2.5, marsdawn 0.8.0 y marsdawn-mcp v0.2.4.
 
 | Función | En la app | CLI | MCP / skill | Estado |
 |---|---|---|---|---|
@@ -26695,7 +26857,7 @@ Sin red por omisión. Las imágenes web solo se cargan si haces clic en «Cargar
 
 Más información: [Política de privacidad](/es/privacy/#when-marsdawn-uses-the-internet)
 
-Solo sale lo que tú eliges. «Copiar para IA» deja el texto en el portapapeles y lo pegas tú; una descarga de tema, un documento que ejecutas con «Visualización › Ejecutar este documento» y el archivo que dejas leer a tu agente solo salen si tú lo decides.
+Solo sale lo que tú eliges. «Copiar para IA» deja el texto en el portapapeles y lo pegas tú; una descarga de tema, un enlace que abres con «Archivo › Abrir URL…», un documento que ejecutas con «Visualización › Ejecutar este documento» y el archivo que dejas leer a tu agente solo salen si tú lo decides.
 
 Más información: [Política de privacidad](/es/privacy/#when-marsdawn-uses-the-internet)
 
@@ -26783,9 +26945,13 @@ Abre un archivo Markdown y lee la página renderizada junto a su código (⌘2),
 
 [Una app para Mac](/es/native/)
 
+### Mira qué cambió
+
+Cuando un agente u otra app modifica un documento Markdown que tienes abierto en el Mac, MarsDawn marca lo que se añadió, se modificó o se eliminó, en la vista previa y en el editor. Visualización ▸ Cambio siguiente (⌃⌘↓) recorre las marcas, y Mostrar texto anterior muestra lo que había antes.
+
 ### Esquema y archivos en la barra lateral
 
-La pestaña Esquema de la barra lateral enumera los encabezados de un documento; haz clic en uno para ir a él. Abre una carpeta y la pestaña Archivos muestra lo que contiene; los archivos nuevos aparecen solos mientras un agente escribe en ella. Si la carpeta es un repositorio git, la cabecera nombra la rama o el worktree.
+La pestaña Esquema de la barra lateral enumera los encabezados de un documento; haz clic en uno para ir a él. Abre una carpeta y la pestaña Archivos muestra lo que contiene; los archivos nuevos aparecen solos mientras un agente escribe en ella. Si la carpeta es un repositorio git, la cabecera nombra la rama o el worktree. Debajo del árbol de archivos, la sección Carpetas vigiladas muestra los archivos recientes de las carpetas que añades, por ejemplo donde tu agente escribe planes y especificaciones. Un punto marca un archivo que se ha actualizado desde la última vez que lo abriste.
 
 [Leer lo que te devuelve tu agente](/es/reading-agent-output/)
 
@@ -26845,7 +27011,7 @@ Acerca y aleja el código y la vista previa a la vez, del 50 % al 300 %. Junto
 
 ### Imágenes
 
-Guarda el documento y después arrastra o pega una imagen en el editor. MarsDawn la copia en una carpeta assets junto al documento y escribe el enlace. Las imágenes de la web siguen ocultas hasta que haces clic en Cargar imágenes, así que abrir un documento no le dice a ningún servidor que lo leíste.
+Guarda el documento y después arrastra o pega una imagen en el editor. MarsDawn la copia en una carpeta assets junto al documento y escribe el enlace. Las imágenes de la web siguen ocultas hasta que haces clic en Cargar imágenes, así que las imágenes de un documento no le dicen a ningún servidor que lo leíste.
 
 [Lo que escribes se queda en tu Mac](/es/yours/)
 
@@ -26936,6 +27102,10 @@ Selecciona un archivo Markdown en el Finder y presiona la barra espaciadora para
 
 MarsDawn también abre archivos de texto sin formato (`.txt`, `.log`, código fuente) y PDF. El texto UTF-8 se abre listo para editar, solo como código. Los PDF se abren en un visor con miniaturas de página, zoom y búsqueda. En el Mac, abre archivos JSON y YAML como documentos editables, con una vista previa en árbol que se actualiza mientras escribes. Vista Rápida en el Finder muestra el mismo árbol. En el iPhone y el iPad, JSON y YAML se abren en modo de solo lectura, con vista previa en árbol.
 
+### Abrir desde un enlace
+
+En el Mac, Archivo ▸ Abrir URL… abre un archivo Markdown desde un enlace https público (por ejemplo, un archivo de GitHub, un Gist o un enlace raw) como un documento nuevo sin título. No se convierte en un archivo hasta que lo guardas. Lo que envía está en la [política de privacidad](/es/privacy/#when-marsdawn-uses-the-internet).
+
 ### Tus archivos siguen siendo tuyos
 
 No hay cuenta, ni sincronización, ni nube. Los documentos se quedan donde los guardas, y MarsDawn no recopila ningún dato sobre ti por omisión (las estadísticas de uso opcionales permanecen desactivadas a menos que las actives).
@@ -27013,7 +27183,7 @@ En esta captura de pantalla:
 - No hay ninguna cuenta que crear ni en la que iniciar sesión.
 - Nada se sincroniza con una nube. Tus documentos se quedan donde los guardas.
 - No hay seguimiento entre apps. Por omisión, MarsDawn no recopila ningún dato sobre ti; las estadísticas de uso opcionales permanecen desactivadas a menos que elijas «Compartir».
-- Las imágenes web siguen bloqueadas hasta que decides cargarlas, así que abrir un documento nunca le avisa a un servidor de que lo estás leyendo. Cuando sí las cargas, se cargan solo por https.
+- Las imágenes web siguen bloqueadas hasta que decides cargarlas, así que las imágenes de un documento nunca le avisan a un servidor de que lo estás leyendo. Cuando sí las cargas, se cargan solo por https.
 - Las imágenes locales aparecen en la vista previa en cuanto das acceso a su carpeta.
 
 Los detalles están en la [política de privacidad](/es/privacy/).
@@ -27141,6 +27311,8 @@ Todas las disposiciones se pueden imprimir o guardar como PDF.
 En iPhone y iPad, desde la versión 1.0.2 se puede imprimir un documento Markdown.
 
 La [herramienta de línea de comandos marsdawn](/es/cli/), gratuita, usa el mismo exportador, así que scripts y agentes de IA obtienen el mismo PDF.
+
+¿Tienes un PDF abierto en MarsDawn en el Mac? Cuando tu agente u otra app reescribe el archivo, MarsDawn lo vuelve a cargar. Te quedas en la misma página con el mismo zoom, al principio de esa página.
 
 ¿Tu archivo tiene fórmulas? [Revisa cómo están escritas](/es/markdown-math-preview-mac/) antes de exportar.
 ---
@@ -27295,7 +27467,7 @@ Source: https://marsdawn.southern-light.dev/es/privacy/
 
 Cómo trata tu información MarsDawn, la app de Markdown para Mac, iPhone y iPad.
 
-Última actualización: 2026-12-07
+Última actualización: 2026-12-09
 
 > **Por omisión, la app MarsDawn no recopila ningún dato sobre ti.** No hay cuenta ni publicidad. Las estadísticas de uso opcionales permanecen desactivadas hasta que elijas *Compartir*, y tus documentos y tus ajustes se quedan en tus dispositivos.
 
@@ -27351,7 +27523,7 @@ Del 26 de octubre al 8 de noviembre de 2026, MarsDawn realizó una breve encuest
 
 ## Cuándo usa MarsDawn internet
 
-MarsDawn funciona totalmente sin conexión. Solo se conecta a internet **cuando tú lo eliges**, para un documento que hace referencia a la web o para la galería de temas. Para los documentos:
+MarsDawn funciona totalmente sin conexión. Solo se conecta a internet **cuando tú lo eliges**, para un documento que hace referencia a la web, para un enlace que pegas en *Abrir URL…* o para la galería de temas. Para los documentos:
 
 - **Documentos Markdown.** Las imágenes web están bloqueadas por omisión. Solo se cargan después de que hagas clic en *Cargar imágenes* en la vista previa o elijas *Visualización › Cargar imágenes web*, o si activas *Cargar imágenes remotas automáticamente* en Ajustes. Descargarlas en la carpeta del documento es otro comando, descrito más abajo. Nada más de lo que menciona un documento Markdown se carga desde la web.
 - **Documentos HTML.** Un documento HTML se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si un documento contiene código que podría ejecutarse, puedes elegir *Visualización › Ejecutar este documento* para ese documento. Su código se ejecuta entonces hasta que lo detengas, el documento se vuelva a cargar o cierres la ventana. Esa elección nunca se recuerda y no es un ajuste. Mientras se ejecuta, el documento puede enviar datos por la red y leer imágenes, hojas de estilo, tipos de letra y archivos multimedia de su carpeta y de las carpetas que contiene. El código que se ejecuta puede incluir código que el documento descarga de sitios https. Ese código no está en el archivo y puede cambiar en cualquier momento. Esos sitios ven la solicitud, como cualquier sitio web. El código de direcciones http no se ejecuta.
@@ -27363,6 +27535,8 @@ Cuando se carga contenido web, tu Mac lo solicita directamente a los servidores 
 Los enlaces en los que haces clic en la vista previa se abren en tu navegador web predeterminado, según las prácticas de privacidad de ese navegador. El audio y el video nunca se reproducen solos.
 
 Si eliges *Edición › Descargar imágenes web en la carpeta del documento…* (en Mac, desde la versión 1.2.4) y haces clic en *Descargar* en el cuadro de diálogo que enumera los hosts, MarsDawn descarga las imágenes web https enlazadas en tu documento Markdown directamente de los sitios que las alojan, sin pasar por ningún servidor de MarsDawn. Cada imagen se solicita en la dirección escrita en el documento. Sigue hasta tres redirecciones, y solo a direcciones https; una redirección puede llevar a un host que no figuraba en la lista. Este comando no descarga nada hasta que haces clic en *Descargar*. MarsDawn no añade a la solicitud ninguna cuenta, cookie, contraseña guardada, identificador ni otros datos del documento, y no inicia sesión en ningún sitio. La solicitud indica que la app es MarsDawn; como en cualquier solicitud web, los servidores a los que llega ven tu dirección IP y lo que se solicitó. Las imágenes descargadas se guardan en una carpeta `assets` junto al documento, y sus enlaces en el documento se cambian para apuntar a esos archivos.
+
+Si eliges *Archivo › Abrir URL…* (en Mac, desde la versión 1.2.5), pegas un enlace https público y haces clic en *Abrir*, MarsDawn descarga ese archivo Markdown directamente del sitio que lo aloja, sin pasar por ningún servidor de MarsDawn. En las páginas de archivos y notas de GitHub, Gist, GitLab, Bitbucket y HackMD, solicita en su lugar la dirección de texto sin formato del servicio. Sigue hasta tres redirecciones, y solo a direcciones https. No se descarga nada hasta que haces clic en *Abrir*, y MarsDawn no guarda el enlace. MarsDawn no añade a la solicitud ninguna cuenta, cookie, contraseña guardada, identificador ni datos del documento, y no inicia sesión en ningún sitio. La solicitud indica que la app es MarsDawn; como en cualquier solicitud web, los servidores a los que llega ven tu dirección IP y lo que se solicitó.
 
 Si abres *Ajustes › Aspecto › Obtener más temas…*, eliges *Buscar actualizaciones de temas* o instalas o actualizas un tema, MarsDawn descarga la lista de temas, las vistas previas y los archivos de los temas desde marsdawn.southern-light.dev. Los temas se actualizan automáticamente solo durante estas descargas, nunca en segundo plano. La solicitud no incluye cuenta, identificador, cookie ni datos de documentos; como en cualquier solicitud web, nuestro proveedor de alojamiento, Cloudflare, ve tu dirección IP y qué archivos se solicitaron. *Denunciar tema…* no envía ninguna solicitud desde la app: solo abre un enlace de GitHub o de correo electrónico en tu navegador o en tu app de correo.
 
@@ -27951,7 +28125,7 @@ Para quien elige cómo leer y revisar Markdown en un Mac, a menudo lo que escrib
 | Abrir un .md local | Sí, edita el archivo en su sitio [app 1.1.1] | Sí, vista previa con ⇧⌘V [[8](#v8)] | El fabricante no lo indica [[21](#v21)] | Solo vista previa: "for viewing Markdown files" [[22](#v22)] | "Markdown opens rendered and saves back verbatim." [[3](#v3)] |
 | Mermaid | Integrado [[1](#v1)] | Integrado [[8](#v8)] | Integrado, sintaxis de notas [[16](#v16)] | Integrado, bloques `mermaid` [[22](#v22)] | "diagram blocks are not rendered" [[3](#v3)] |
 | Fórmulas | KaTeX, `$…$` y `$$…$$` [[kit](#kit)] | KaTeX [[8](#v8)] | MathJax [[16](#v16)] | MathJax [[22](#v22)] | "Footnotes, math, and diagram blocks are not rendered." [[3](#v3)] |
-| Revisar el plan de un agente / saltar a una línea | `marsdawn open file:line`; actualizar desde el disco; Copiar referencia [/cli/, /features/] | Vista previa de diff de Markdown, líneas cambiadas resaltadas [[8](#v8)]; `code -g file:line` [[14](#v14)] | Sin parámetro de línea en `obsidian://open` [[20](#v20)] | El fabricante no lo indica | CLI y servidor MCP; salto a línea no indicado [[4](#v4), [5](#v5)] |
+| Revisar el plan de un agente / saltar a una línea | `marsdawn open file:line`; actualizar desde el disco y marcar qué cambió; Copiar referencia [/cli/, /features/] | Vista previa de diff de Markdown, líneas cambiadas resaltadas [[8](#v8)]; `code -g file:line` [[14](#v14)] | Sin parámetro de línea en `obsidian://open` [[20](#v20)] | El fabricante no lo indica | CLI y servidor MCP; salto a línea no indicado [[4](#v4), [5](#v5)] |
 | PDF: saltos de página, números de página | Los saltos no parten bloques de código cortos [/pdf/]; números de página en las disposiciones Guía y Folleto [/changelog/] | El fabricante no lo indica [[8](#v8)] | Tamaño de papel, márgenes; saltos y números no indicados [[17](#v17)] | El fabricante no lo indica [[22](#v22)] | PDF "including tables"; saltos y números no indicados [[3](#v3)] |
 | Precio | Descarga gratis; desbloqueo 4,99 USD una vez; prueba de 14 días [[1](#v1)] | El fabricante no lo indica [[12](#v12), [13](#v13)] | Personal: "Free without limits"; licencia comercial opcional [[15](#v15)] | Gratis, GPL-3.0 [[22](#v22)] | "Free while in early release." [[2](#v2)] |
 | Requisitos del sistema | macOS 26.0 o posterior [[1](#v1)] | "the latest release and the two previous versions" [[9](#v9)] | El fabricante no lo indica [[18](#v18)] | macOS 12.0 o posterior [[23](#v23)] | macOS 13 o posterior [[2](#v2)] |
@@ -27985,7 +28159,7 @@ Cada celda se comprobó el 16 de octubre de 2026 con la fuente entre corchetes (
 - 24 · [https://api.github.com/repos/sbarex/QLMarkdown/releases](https://api.github.com/repos/sbarex/QLMarkdown/releases)
 - kit · [https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7](https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7)
 
-Lo que le falta a MarsDawn. Necesita macOS 26 o posterior. En iPhone y iPad solo lee: ahí no edita, y los enlaces de un PDF guardado desde ahí no funcionan. No hay edición compartida, ni cuentas, ni nube propia. La vista previa no se puede editar; editas el código fuente Markdown al lado. No exporta a Word ni tiene plugins. Solo las disposiciones Guía y Folleto agregan números de página a los PDF. No hay vista de diferencias: cuando un agente guarda un cambio, la ventana abierta se actualiza desde el disco en un paso que puedes deshacer, pero no resalta qué cambió. Tras la prueba de 14 días, los documentos se abren con el contenido tapado hasta que desbloquees la app.
+Lo que le falta a MarsDawn. Necesita macOS 26 o posterior. En iPhone y iPad solo lee: ahí no edita, y los enlaces de un PDF guardado desde ahí no funcionan. No hay edición compartida, ni cuentas, ni nube propia. La vista previa no se puede editar; editas el código fuente Markdown al lado. No exporta a Word ni tiene plugins. Solo las disposiciones Guía y Folleto agregan números de página a los PDF. No hay una vista de diferencias lado a lado. Cuando un agente guarda un cambio, la ventana abierta se actualiza desde el disco en un paso que puedes deshacer, y marca qué cambió. Haz clic en una marca para ver el texto de antes. Las marcas se comparan con lo que había en pantalla antes del primer cambio, no con git. Tras la prueba de 14 días, los documentos se abren con el contenido tapado hasta que desbloquees la app.
 
 ## Cuándo no necesitas MarsDawn
 
@@ -28150,7 +28324,7 @@ Una app nativa, ligera y gratis (CodeMirror en una web view), con Vista Rápida.
 
 ## MarsDawn
 
-Una app nativa para Mac que muestra la fuente y una vista previa en vivo lado a lado, con Mermaid y KaTeX integrados. Cuando un agente guarda el archivo, la ventana abierta toma el cambio como una sola actualización desde el disco que puedes deshacer. `marsdawn open notes.md:120` abre un archivo en una línea, y hay un skill y un servidor MCP para agentes. Vista Rápida funciona con o sin la prueba. «Copiar para IA» y «Copiar referencia» pasan texto a un agente. Nada sale de tu Mac a menos que tú lo decidas.
+Una app nativa para Mac que muestra la fuente y una vista previa en vivo lado a lado, con Mermaid y KaTeX integrados. Cuando un agente guarda el archivo, la ventana abierta toma el cambio como una sola actualización desde el disco que puedes deshacer, y marca qué cambió. `marsdawn open notes.md:120` abre un archivo en una línea, y hay un skill y un servidor MCP para agentes. Vista Rápida funciona con o sin la prueba. «Copiar para IA» y «Copiar referencia» pasan texto a un agente. Nada sale de tu Mac a menos que tú lo decidas.
 
 - Para: quien revisa el Markdown que escriben los agentes de IA.
 - Defecto: los números de página requieren la disposición Guía o Folleto. La disposición predeterminada, Documento, no los tiene.
@@ -29280,7 +29454,7 @@ El archivo es largo, y la parte que importa rara vez está arriba. Tiene diagram
 
 - **Archivos largos:** la pestaña Esquema de la barra lateral (⌃⌘S) lista los títulos. Haz clic en uno y los dos paneles saltan ahí.
 - **Diagramas y fórmulas:** Mermaid y KaTeX se dibujan en la vista previa junto al código fuente (⌘2), y los dos paneles se desplazan juntos.
-- **Reescrito mientras lees:** cuando el agente reescribe el archivo, MarsDawn lo vuelve a cargar y conserva tu posición, siempre que no tengas cambios propios sin guardar. Si tienes cambios propios sin guardar, mira la sección siguiente.
+- **Reescrito mientras lees:** cuando el agente reescribe el archivo, MarsDawn lo vuelve a cargar y marca qué cambió. Conserva tu posición, siempre que no tengas cambios propios sin guardar. Si tienes cambios propios sin guardar, mira la sección siguiente.
 - **Varios archivos:** abre la carpeta del agente con Archivo ▸ Abrir carpeta… (⇧⌘O). Los archivos nuevos aparecen en la pestaña Archivos en aproximadamente un segundo y, en un checkout de git, el encabezado indica la rama o el worktree.
 - **Comentarios exactos:** Edición ▸ Copiar referencia (⌥⌘C) copia tu posición como `docs/plan.md:42`. [Copiar para IA](/es/copy-for-ai/) (⌃⌥⌘C) agrega el texto seleccionado debajo. Pega cualquiera de los dos en el chat con el agente.
 
@@ -29295,6 +29469,10 @@ El archivo Markdown ya está abierto. Le pides a Claude Code, o a otro agente, q
 Con el código fuente y la vista previa uno al lado del otro, ambos pasan al texto nuevo. Si no has editado el archivo desde que lo abriste, MarsDawn no muestra diálogo ni banner.
 
 Si tienes cambios propios sin guardar, sigue sin haber diálogo. La vista cambia a la versión en el disco. Arriba aparece un banner: «Otra app o un agente modificó este archivo. Se conservó tu texto anterior.» Aunque pulses ⌘S primero, ⌘Z devuelve a la pantalla el texto que tenías, incluida la línea que no habías guardado.
+
+MarsDawn también marca lo que cambió: lo añadido, lo modificado y lo eliminado, en la vista previa y en el editor. Visualización ▸ Cambio siguiente (⌃⌘↓) y Cambio anterior (⌃⌘↑) recorren las marcas, y Mostrar texto anterior muestra lo que había antes. Las marcas permanecen hasta que elijas Borrar marcas de cambios. Funcionan con documentos Markdown en el Mac.
+
+Los archivos PDF, JSON y YAML que tienes abiertos en el Mac también se vuelven a cargar. Un PDF se queda en la misma página con el mismo zoom, pero vuelve al principio de esa página. Los archivos HTML no se vuelven a cargar solos.
 
 ## Revisar el plan de un agente en cinco minutos
 
@@ -29389,7 +29567,7 @@ MarsDawn es una app para Mac hecha para esa lectura. No hace más transparente a
 
 - **Archivos largos:** Visualización ▸ Mostrar barra lateral (⌃⌘S) abre la pestaña Esquema, que lista los títulos. Haz clic en uno para saltar ahí.
 - **Diagramas y fórmulas:** el código fuente y la página renderizada quedan lado a lado (⌘2) y se desplazan juntos, con Mermaid y KaTeX dibujados. Si un diagrama tiene un error, la vista previa muestra su código con el error debajo.
-- **Reescrito mientras lees:** cuando el agente reescribe el archivo, MarsDawn lo vuelve a cargar y conserva tu posición, siempre que no tengas cambios propios sin guardar.
+- **Reescrito mientras lees:** cuando el agente reescribe el archivo, MarsDawn lo vuelve a cargar y marca qué cambió. Conserva tu posición, siempre que no tengas cambios propios sin guardar.
 - **Varios archivos:** abre la carpeta del agente con Archivo ▸ Abrir carpeta… (⇧⌘O). Los archivos nuevos aparecen en la pestaña Archivos en aproximadamente un segundo y, en un checkout de git, el encabezado indica la rama o el worktree.
 - **Señalar una línea:** Edición ▸ Copiar referencia (⌥⌘C) copia tu posición como `docs/plan.md:42`, y Copiar para IA (⌃⌥⌘C) agrega el texto seleccionado debajo, listo para pegar en el chat con el agente.
 
@@ -29498,7 +29676,7 @@ A veces no puedes saber si un paso es correcto, porque está fuera de lo que con
 
 ## Qué hace MarsDawn aquí, y qué no
 
-MarsDawn no incluye ningún modelo de IA. No encontrará los problemas de este plan, y no hace ni el paso 2 ni el paso 3. Mantiene el archivo legible mientras trabajas: el esquema para el paso 1, los diagramas renderizados para el paso 4, la pestaña Archivos para el paso 5, las referencias de línea para el paso 6. Y si el agente revisa el plan mientras lo lees, MarsDawn lo recarga y conserva tu posición, siempre que no tengas cambios sin guardar.
+MarsDawn no incluye ningún modelo de IA. No encontrará los problemas de este plan, y no hace ni el paso 2 ni el paso 3. Mantiene el archivo legible mientras trabajas: el esquema para el paso 1, los diagramas renderizados para el paso 4, la pestaña Archivos para el paso 5, las referencias de línea para el paso 6. Y si el agente revisa el plan mientras lo lees, MarsDawn lo recarga y marca qué cambió. Conserva tu posición, siempre que no tengas cambios sin guardar.
 
 Cuando el plan esté decidido, si alguien más necesita verlo, [Compartir PDF exportados](/es/sharing-exported-pdfs/) y [Markdown a PDF](/es/markdown-to-pdf/) explican cómo enviarlo en PDF.
 
@@ -29935,6 +30113,17 @@ Qué cambió en cada versión de la app MarsDawn para Mac, iPhone y iPad, y de l
 Lo que viene después está en la [hoja de ruta](/es/roadmap/).
 
 ## MarsDawn para Mac
+
+### MarsDawn 1.2.5
+
+19 de diciembre de 2026
+
+- Cuando un agente u otra app modifica un documento Markdown que tienes abierto, MarsDawn marca lo que cambió: lo añadido, lo modificado o lo eliminado. Las marcas aparecen en la vista previa y en el editor.
+- Visualización > «Cambio siguiente» (⌃⌘↓) y «Cambio anterior» (⌃⌘↑) recorren las marcas. Haz clic en una marca, o elige «Mostrar texto anterior», para ver el texto de antes.
+- Las marcas permanecen hasta que elijas Visualización > «Borrar marcas de cambios» o cierres la ventana. Los cambios que escribes tú mismo en esa ventana también se marcan.
+- La barra lateral «Archivos» tiene una sección nueva, «Carpetas vigiladas», debajo del árbol de archivos. Añade las carpetas donde tu agente escribe planes y especificaciones, y la sección mostrará sus archivos recientes. Un punto marca un archivo que se ha actualizado desde la última vez que lo abriste. Visualización > «Ocultar carpetas vigiladas» oculta la sección.
+- Archivo > «Abrir URL…» abre un archivo Markdown desde un enlace https público (por ejemplo, un archivo de GitHub, un Gist o un enlace raw) como un documento nuevo sin título. No se convierte en un archivo hasta que lo guardas.
+- Corregido: el editor podía bloquearse con una línea de Markdown muy larga. Ahora, una línea muy larga o un documento muy grande se abre sin el formato dentro del texto, como negrita, cursiva, código y enlaces. El texto sigue ahí y puedes seguir editándolo.
 
 ### MarsDawn 1.2.4
 
@@ -30968,7 +31157,7 @@ iPhone과 iPad의 MarsDawn은 읽기 전용이라 편집할 수 없습니다. �
 
 순서가 틀린 단계를 찾아 그 줄을 짚고, 에이전트에게 돌려보냅니다.
 
-1. 변경 사항 보기: 에이전트가 저장하면 열려 있는 윈도우가 디스크에서 업데이트되며, 한 번에 실행 취소할 수 있습니다.
+1. 변경 사항 보기: 에이전트가 저장하면 열려 있는 윈도우가 디스크에서 업데이트되고, 바뀐 부분에 표시가 붙습니다. 업데이트는 한 번에 실행 취소할 수 있습니다.
 2. 그 줄로 이동: marsdawn open plan-checkout-v2.md:10으로 윈도우가 10행으로 이동하고 미리보기의 해당 블록이 깜박입니다.
 3. 돌려보내기: ‘참조 복사’(⌥⌘C)로 plan-checkout-v2.md:10을 복사해, 의견과 함께 에이전트 채팅에 붙여 넣습니다.
 
@@ -31000,7 +31189,7 @@ brew install redtear1115/tap/marsdawn
 
 ## 각 부분의 역할
 
-MarsDawn 1.2.1, marsdawn 0.6.4, marsdawn-mcp v0.2.4 기준으로 각 부분이 지금 하는 일.
+MarsDawn 1.2.5, marsdawn 0.8.0, marsdawn-mcp v0.2.4 기준으로 각 부분이 지금 하는 일.
 
 | 기능 | 앱 | CLI | MCP / 스킬 | 상태 |
 |---|---|---|---|---|
@@ -31038,7 +31227,7 @@ Mac 안에서. 읽기, 편집, 렌더링, [PDF 내보내기](/ko/privacy/#export
 
 자세히: [개인정보 처리방침](/ko/privacy/#when-marsdawn-uses-the-internet)
 
-밖으로 나가는 것은 선택했을 때만. ‘AI용으로 복사’는 텍스트를 클립보드에 넣을 뿐이고 붙여 넣는 것은 사용자입니다. 테마 다운로드, ‘보기 › 이 문서 실행’으로 실행한 문서, 에이전트에게 읽게 한 파일도 사용자가 정했을 때만 밖으로 나갑니다.
+밖으로 나가는 것은 선택했을 때만. ‘AI용으로 복사’는 텍스트를 클립보드에 넣을 뿐이고 붙여 넣는 것은 사용자입니다. 테마 다운로드, ‘파일 › URL 열기…’로 연 링크, ‘보기 › 이 문서 실행’으로 실행한 문서, 에이전트에게 읽게 한 파일도 사용자가 정했을 때만 밖으로 나갑니다.
 
 자세히: [개인정보 처리방침](/ko/privacy/#when-marsdawn-uses-the-internet)
 
@@ -31126,9 +31315,13 @@ Markdown 파일을 열면 렌더링된 페이지가 소스 옆에 나타납니�
 
 [Mac 앱](/ko/native/)
 
+### 변경 사항 보기
+
+에이전트나 다른 앱이 Mac에서 열려 있는 Markdown 문서를 변경하면, MarsDawn이 미리보기와 편집기에서 추가, 변경, 삭제된 부분을 표시합니다. 보기 ▸ 다음 변경 사항(⌃⌘↓)을 선택하면 표시를 하나씩 따라가며 볼 수 있고, 이전 텍스트 보기를 선택하면 변경 전의 텍스트를 볼 수 있습니다.
+
 ### 개요와 파일 사이드바
 
-사이드바의 개요 탭에는 문서의 제목이 나열되며, 하나를 클릭하면 그 위치로 이동합니다. 폴더를 열면 파일 탭에 안에 든 파일이 나열되고, 에이전트가 쓰는 동안 새 파일이 저절로 나타납니다. 폴더가 git 체크아웃이면 머리말에 브랜치나 worktree 이름이 표시됩니다.
+사이드바의 개요 탭에는 문서의 제목이 나열되며, 하나를 클릭하면 그 위치로 이동합니다. 폴더를 열면 파일 탭에 안에 든 파일이 나열되고, 에이전트가 쓰는 동안 새 파일이 저절로 나타납니다. 폴더가 git 체크아웃이면 머리말에 브랜치나 worktree 이름이 표시됩니다. 파일 트리 아래의 감시 폴더에는 추가한 폴더의 최근 파일이 나열됩니다. 예를 들어 에이전트가 계획이나 사양서를 쓰는 폴더입니다. 마지막으로 연 이후에 업데이트된 파일에는 점이 표시됩니다.
 
 [에이전트가 돌려준 결과 읽기](/ko/reading-agent-output/)
 
@@ -31188,7 +31381,7 @@ PDF는 어디서나 열리고 Markdown을 몰라도 되므로, 상사나 고객�
 
 ### 이미지
 
-문서를 저장한 다음 편집기에 이미지를 끌어다 놓거나 붙여넣으세요. MarsDawn이 문서 옆의 assets 폴더에 이미지를 복사하고 링크를 작성합니다. 웹 이미지는 이미지 불러오기를 클릭할 때까지 숨겨져 있으므로, 문서를 열어도 읽었다는 사실이 어떤 서버에도 전달되지 않습니다.
+문서를 저장한 다음 편집기에 이미지를 끌어다 놓거나 붙여넣으세요. MarsDawn이 문서 옆의 assets 폴더에 이미지를 복사하고 링크를 작성합니다. 웹 이미지는 이미지 불러오기를 클릭할 때까지 숨겨져 있으므로, 문서 속 이미지가 문서를 읽었다는 사실을 어떤 서버에도 전달할 수 없습니다.
 
 [내 글은 내 Mac에](/ko/yours/)
 
@@ -31279,6 +31472,10 @@ Finder에서 Markdown 파일을 선택하고 스페이스 바를 누르면 다�
 
 MarsDawn은 일반 텍스트 파일(`.txt`, `.log`, 소스 코드)과 PDF도 열 수 있습니다. UTF-8 텍스트는 바로 편집할 수 있으며 소스만 표시됩니다. PDF는 페이지 썸네일, 확대/축소, 검색을 지원하는 뷰어에서 열립니다. Mac에서 JSON 및 YAML 파일을 편집 가능한 문서로 열 수 있으며, 입력할 때마다 업데이트되는 트리 미리보기가 옆에 표시됩니다. Finder의 훑어보기에서도 같은 트리 보기가 표시됩니다. iPhone과 iPad에서는 JSON과 YAML을 읽기 전용으로 열 수 있으며, 트리 미리보기가 표시됩니다.
 
+### 링크로 열기
+
+Mac에서는 파일 ▸ URL 열기…로 공개 https 링크(예: GitHub 파일, Gist, raw 링크)의 Markdown 파일을 새 무제 문서로 열 수 있습니다. 저장해야 비로소 파일이 됩니다. 어떤 데이터를 보내는지는 [개인정보 처리방침](/ko/privacy/#when-marsdawn-uses-the-internet)에 있습니다.
+
 ### 내 파일은 내 것
 
 계정도, 동기화도, 클라우드도 없습니다. 문서는 저장한 곳에 그대로 있고, MarsDawn은 기본적으로 사용자에 관한 어떤 데이터도 수집하지 않습니다(선택적 사용 통계는 켜지 않는 한 꺼져 있습니다).
@@ -31356,7 +31553,7 @@ MarsDawn에는 계정도, 동기화도, 클라우드도 없습니다. 파일을 
 - 가입하거나 로그인할 계정이 없습니다.
 - 클라우드로 동기화되는 것이 없습니다. 문서는 저장한 곳에 그대로 있습니다.
 - 앱 간 추적은 없습니다. MarsDawn은 기본적으로 사용자에 관한 데이터를 수집하지 않으며, 선택 사항인 사용 통계는 ‘공유’를 선택하지 않는 한 꺼져 있습니다.
-- 웹 이미지는 불러오기로 선택할 때까지 차단되므로, 문서를 연다고 해서 어떤 서버도 내가 그 문서를 읽는다는 사실을 알 수 없습니다. 불러올 때도 https로만 불러옵니다.
+- 웹 이미지는 불러오기로 선택할 때까지 차단되므로, 문서 속 이미지를 통해서는 어떤 서버도 내가 그 문서를 읽는다는 사실을 알 수 없습니다. 불러올 때도 https로만 불러옵니다.
 - 로컬 이미지는 해당 폴더에 대한 접근을 허용하면 미리보기에 표시됩니다.
 
 자세한 내용은 [개인정보 처리방침](/ko/privacy/)에 있습니다.
@@ -31484,6 +31681,8 @@ MarsDawn은 Markdown을 프린트하거나 PDF로 저장합니다. 테마의 라
 iPhone과 iPad에서는 1.0.2 버전부터 Markdown 문서를 프린트할 수 있습니다.
 
 무료 [marsdawn 명령줄 도구](/ko/cli/)는 같은 내보내기 엔진이라 스크립트·AI 에이전트도 같은 PDF를 얻습니다.
+
+Mac의 MarsDawn에서 PDF를 열어 둔 상태에서 에이전트나 다른 앱이 그 파일을 다시 쓰면 MarsDawn이 다시 불러옵니다. 보던 페이지와 확대/축소 비율은 그대로이고, 그 페이지의 맨 위부터 보입니다.
 
 문서에 수식이 있나요? 내보내기 전에 [표기를 확인](/ko/markdown-math-preview-mac/)하세요.
 ---
@@ -31638,7 +31837,7 @@ Source: https://marsdawn.southern-light.dev/ko/privacy/
 
 Mac, iPhone, iPad용 Markdown 앱 MarsDawn이 사용자의 정보를 어떻게 다루는지 설명합니다.
 
-최종 업데이트: 2026-12-07
+최종 업데이트: 2026-12-09
 
 > **MarsDawn 앱은 기본적으로 사용자에 관한 데이터를 수집하지 않습니다.** 계정도, 광고도 없습니다. 선택 사항인 사용 통계는 ‘공유’를 선택하기 전까지 꺼져 있으며, 문서와 설정은 사용자의 기기에 남습니다.
 
@@ -31694,7 +31893,7 @@ MarsDawn 앱은 기본적으로 어떤 사용 데이터도 수집하지 않습�
 
 ## MarsDawn이 인터넷을 사용하는 경우
 
-MarsDawn은 완전히 오프라인으로 작동합니다. 웹을 참조하는 문서 또는 테마 갤러리에 대해 **사용자가 선택한 경우에만** 인터넷에 연결합니다. 문서의 경우는 다음과 같습니다.
+MarsDawn은 완전히 오프라인으로 작동합니다. 웹을 참조하는 문서, *URL 열기*…에 붙여넣은 링크, 또는 테마 갤러리에 대해 **사용자가 선택한 경우에만** 인터넷에 연결합니다. 문서의 경우는 다음과 같습니다.
 
 - **Markdown 문서.** 웹 이미지는 기본적으로 차단됩니다. 미리보기에서 *이미지 불러오기*를 클릭하거나 *보기 › 웹 이미지 불러오기*를 선택하거나 설정에서 *원격 이미지 자동으로 불러오기*를 켠 경우에만 불러옵니다. 이미지를 문서 폴더로 다운로드하는 것은 별도의 명령이며 아래에 설명합니다. 그 외에 Markdown 문서가 참조하는 어떤 것도 웹에서 불러오지 않습니다.
 - **HTML 문서.** HTML 문서는 정적인 상태로 열립니다. 코드가 실행되지 않으며 웹에서 아무것도 불러오지 않습니다. 실행될 수 있는 코드가 문서에 포함되어 있으면, 해당 문서에 대해 *보기 › 이 문서 실행*을 선택할 수 있습니다. 그러면 사용자가 중단하거나, 문서가 다시 로드되거나, 윈도우를 닫을 때까지 문서의 코드가 실행됩니다. 이 선택은 기억되지 않으며, 설정 항목도 아닙니다. 실행되는 동안 문서는 네트워크로 데이터를 보낼 수 있고, 문서가 있는 폴더와 그 하위 폴더의 이미지, 스타일시트, 서체 및 미디어를 읽을 수 있습니다. 실행되는 코드에는 문서가 https 사이트에서 다운로드하는 코드도 포함될 수 있습니다. 이 코드는 파일 안에 없으며 언제든 바뀔 수 있습니다. 해당 사이트는 다른 웹사이트와 마찬가지로 요청을 받습니다. http 주소의 코드는 실행되지 않습니다.
@@ -31706,6 +31905,8 @@ MarsDawn은 https로만 웹 콘텐츠를 불러옵니다. 일반 http 주소는 
 미리보기에서 클릭한 링크는 기본 웹 브라우저에서 열리며, 해당 브라우저의 개인정보 처리 관행을 따릅니다. 오디오와 비디오는 절대 저절로 재생되지 않습니다.
 
 Mac에서 1.2.4 버전부터 제공되는 *편집 › 문서 폴더로 웹 이미지 다운로드*…를 선택하고, 호스트가 나열된 대화상자에서 *다운로드*를 클릭하면, MarsDawn은 Markdown 문서에 링크된 https 웹 이미지를 해당 이미지를 호스팅하는 사이트에서 직접 다운로드하며 MarsDawn 서버를 거치지 않습니다. 각 이미지는 문서에 적힌 주소로 요청합니다. 리디렉션은 최대 세 번까지, https 주소로만 따라가며, 리디렉션 때문에 목록에 없던 호스트로 연결될 수 있습니다. 이 명령은 *다운로드*를 클릭하기 전에는 아무것도 다운로드하지 않습니다. MarsDawn은 계정, 쿠키, 저장된 암호, 식별자 또는 그 밖의 문서 데이터를 요청에 추가하지 않으며 어떤 사이트에도 로그인하지 않습니다. 요청에는 앱이 MarsDawn임이 표시됩니다. 다른 웹 요청과 마찬가지로, 요청을 받는 서버는 사용자의 IP 주소와 요청한 내용을 볼 수 있습니다. 다운로드한 이미지는 문서 옆의 `assets` 폴더에 저장되고, 문서 안의 해당 이미지 링크는 저장된 파일을 가리키도록 바뀝니다.
+
+Mac에서 1.2.5 버전부터 제공되는 *파일 › URL 열기*…를 선택하고 공개 https 링크를 붙여넣은 다음 *열기*를 클릭하면, MarsDawn은 그 Markdown 파일을 호스팅하는 사이트에서 직접 다운로드하며 MarsDawn 서버를 거치지 않습니다. GitHub, Gist, GitLab, Bitbucket, HackMD의 파일 또는 노트 페이지 링크는 대신 해당 서비스의 원시 텍스트 주소로 요청합니다. 리디렉션은 최대 세 번까지, https 주소로만 따라갑니다. *열기*를 클릭하기 전에는 아무것도 다운로드되지 않으며, MarsDawn은 이 링크를 저장하지 않습니다. MarsDawn은 계정, 쿠키, 저장된 암호, 식별자, 문서 데이터를 요청에 추가하지 않으며 어떤 사이트에도 로그인하지 않습니다. 요청에는 앱이 MarsDawn임이 표시됩니다. 다른 웹 요청과 마찬가지로, 요청을 받는 서버는 사용자의 IP 주소와 요청한 내용을 볼 수 있습니다.
 
 *설정 › 화면 모드 › 테마 더 받기…* 버튼을 클릭하거나 *테마 업데이트 확인*을 선택하거나 테마를 설치 또는 업데이트하면, MarsDawn은 marsdawn.southern-light.dev에서 테마 목록, 미리보기 및 테마 파일을 내려받습니다. 테마는 이러한 다운로드 중에만 자동으로 업데이트되며, 백그라운드에서는 업데이트되지 않습니다. 이 요청에는 계정, 식별자, 쿠키, 문서 데이터가 포함되지 않습니다. 다른 웹 요청과 마찬가지로, 호스팅 업체인 Cloudflare는 사용자의 IP 주소와 요청된 파일을 볼 수 있습니다. *테마 신고…* 메뉴는 앱에서 어떤 요청도 보내지 않으며, 브라우저나 메일 앱에서 GitHub 또는 이메일 링크만 엽니다.
 
@@ -32294,7 +32495,7 @@ Mac에서 Markdown을, 대개는 에이전트가 쓴 글을 읽고 검토할 방
 | 로컬 .md 열기 | 가능, 원본 파일을 바로 편집 [app 1.1.1] | 가능, ⇧⌘V로 미리보기 [[8](#v8)] | 공식 설명 없음 [[21](#v21)] | 미리보기만: "for viewing Markdown files" [[22](#v22)] | "Markdown opens rendered and saves back verbatim." [[3](#v3)] |
 | Mermaid | 기본 제공 [[1](#v1)] | 기본 제공 [[8](#v8)] | 기본 제공, 노트 문법 [[16](#v16)] | 기본 제공, `mermaid` 블록 [[22](#v22)] | "diagram blocks are not rendered" [[3](#v3)] |
 | 수식 | KaTeX, `$…$`와 `$$…$$` [[kit](#kit)] | KaTeX [[8](#v8)] | MathJax [[16](#v16)] | MathJax [[22](#v22)] | "Footnotes, math, and diagram blocks are not rendered." [[3](#v3)] |
-| 에이전트의 계획 검토／줄로 이동 | `marsdawn open file:line`, 디스크에서 업데이트, 참조 복사 [/cli/, /features/] | Markdown diff 미리보기, 변경된 줄 강조 [[8](#v8)]; `code -g file:line` [[14](#v14)] | `obsidian://open`에 줄 번호 지정 없음 [[20](#v20)] | 공식 설명 없음 | CLI와 MCP 서버 있음, 줄 이동은 설명 없음 [[4](#v4), [5](#v5)] |
+| 에이전트의 계획 검토／줄로 이동 | `marsdawn open file:line`, 디스크에서 업데이트하고 바뀐 부분 표시, 참조 복사 [/cli/, /features/] | Markdown diff 미리보기, 변경된 줄 강조 [[8](#v8)]; `code -g file:line` [[14](#v14)] | `obsidian://open`에 줄 번호 지정 없음 [[20](#v20)] | 공식 설명 없음 | CLI와 MCP 서버 있음, 줄 이동은 설명 없음 [[4](#v4), [5](#v5)] |
 | PDF: 페이지 나누기, 페이지 번호 | 짧은 코드 블록을 나누지 않는 페이지 나누기 [/pdf/], 설명서와 프린트물 레이아웃에 페이지 번호 [/changelog/] | 공식 설명 없음 [[8](#v8)] | 용지 크기, 여백; 페이지 나누기와 번호는 설명 없음 [[17](#v17)] | 공식 설명 없음 [[22](#v22)] | PDF "including tables", 페이지 나누기와 번호는 설명 없음 [[3](#v3)] |
 | 가격 | 무료 다운로드, 잠금 해제 한 번 USD 4.99, 14일 체험 [[1](#v1)] | 공식 설명 없음 [[12](#v12), [13](#v13)] | 개인: "Free without limits", 상업용 라이선스는 선택 [[15](#v15)] | 무료, GPL-3.0 [[22](#v22)] | "Free while in early release." [[2](#v2)] |
 | 시스템 요구 사항 | macOS 26.0 이상 [[1](#v1)] | "the latest release and the two previous versions" [[9](#v9)] | 공식 설명 없음 [[18](#v18)] | macOS 12.0 이상 [[23](#v23)] | macOS 13 이상 [[2](#v2)] |
@@ -32328,7 +32529,7 @@ Mac에서 Markdown을, 대개는 에이전트가 쓴 글을 읽고 검토할 방
 - 24 · [https://api.github.com/repos/sbarex/QLMarkdown/releases](https://api.github.com/repos/sbarex/QLMarkdown/releases)
 - kit · [https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7](https://github.com/redtear1115/mars-dawn-kit/blob/0.6.4/README.md?plain=1#L7)
 
-MarsDawn에 없는 것. macOS 26 이상이 필요합니다. iPhone과 iPad에서는 읽기 전용이라 편집할 수 없고, 거기서 저장한 PDF의 링크는 작동하지 않습니다. 공동 편집, 계정, 자체 클라우드 서비스가 없습니다. 미리보기는 직접 편집할 수 없고, 옆의 Markdown 소스를 편집합니다. Word로 내보내기와 플러그인이 없습니다. PDF 페이지 번호는 설명서와 프린트물 레이아웃에만 있습니다. diff 보기가 없습니다. 에이전트가 변경을 저장하면 열린 윈도우가 디스크에서 업데이트되고 한 번에 실행 취소할 수 있지만, 무엇이 바뀌었는지는 강조하지 않습니다. 14일 체험이 끝나면 잠금 해제할 때까지 문서 내용이 가려진 채로 열립니다.
+MarsDawn에 없는 것. macOS 26 이상이 필요합니다. iPhone과 iPad에서는 읽기 전용이라 편집할 수 없고, 거기서 저장한 PDF의 링크는 작동하지 않습니다. 공동 편집, 계정, 자체 클라우드 서비스가 없습니다. 미리보기는 직접 편집할 수 없고, 옆의 Markdown 소스를 편집합니다. Word로 내보내기와 플러그인이 없습니다. PDF 페이지 번호는 설명서와 프린트물 레이아웃에만 있습니다. 나란히 비교하는 diff 보기는 없습니다. 에이전트가 변경을 저장하면 열린 윈도우가 디스크에서 업데이트되고 한 번에 실행 취소할 수 있으며, 바뀐 부분에 표시가 붙습니다. 표시를 클릭하면 변경 전의 텍스트를 볼 수 있습니다. 표시는 첫 변경 전에 화면에 있던 텍스트와 비교한 것이며, git과 비교한 것이 아닙니다. 14일 체험이 끝나면 잠금 해제할 때까지 문서 내용이 가려진 채로 열립니다.
 
 ## MarsDawn이 필요 없는 경우
 
@@ -32493,7 +32694,7 @@ Marked 3은 다른 앱에서 쓴 Markdown을 보기 위한 미리보기 앱입�
 
 ## MarsDawn
 
-소스와 실시간 미리보기를 나란히 보여 주는 네이티브 Mac 앱으로, Mermaid와 KaTeX가 내장되어 있습니다. 에이전트가 파일을 저장하면 열린 윈도우가 그 변경을 한 번에 실행 취소할 수 있는 '디스크에서 업데이트'로 받아들입니다. `marsdawn open notes.md:120`으로 특정 줄을 열 수 있고, 에이전트용 스킬과 MCP 서버도 있습니다. 훑어보기는 체험 기간과 관계없이 작동합니다. 'AI용으로 복사'와 '참조 복사'로 텍스트를 에이전트에 넘길 수 있습니다. 직접 선택하지 않는 한 아무것도 Mac 밖으로 나가지 않습니다.
+소스와 실시간 미리보기를 나란히 보여 주는 네이티브 Mac 앱으로, Mermaid와 KaTeX가 내장되어 있습니다. 에이전트가 파일을 저장하면 열린 윈도우가 그 변경을 한 번에 실행 취소할 수 있는 '디스크에서 업데이트'로 받아들이고, 바뀐 부분을 표시합니다. `marsdawn open notes.md:120`으로 특정 줄을 열 수 있고, 에이전트용 스킬과 MCP 서버도 있습니다. 훑어보기는 체험 기간과 관계없이 작동합니다. 'AI용으로 복사'와 '참조 복사'로 텍스트를 에이전트에 넘길 수 있습니다. 직접 선택하지 않는 한 아무것도 Mac 밖으로 나가지 않습니다.
 
 - 맞는 사람: AI 에이전트가 쓴 Markdown을 검토하는 사람.
 - 단점: PDF에 페이지 번호를 넣으려면 설명서나 프린트물 레이아웃을 써야 합니다. 기본값인 문서 레이아웃에는 없습니다.
@@ -33623,7 +33824,7 @@ Source: https://marsdawn.southern-light.dev/ko/reading-agent-output/
 
 - **긴 파일:** 사이드바의 개요 탭(⌃⌘S)에 제목이 나열됩니다. 하나를 클릭하면 두 패널이 모두 그곳으로 이동합니다.
 - **다이어그램과 수식:** Mermaid와 KaTeX가 소스 옆 미리보기에 그려지고(⌘2), 두 패널이 함께 스크롤됩니다.
-- **읽는 동안 고쳐 쓰일 때:** 에이전트가 파일을 고쳐 쓰면 MarsDawn이 다시 불러오고 읽던 위치를 유지합니다. 여러분이 저장하지 않은 편집이 없는 한 그렇습니다. 저장하지 않은 편집이 있으면 다음 절을 보세요.
+- **읽는 동안 고쳐 쓰일 때:** 에이전트가 파일을 고쳐 쓰면 MarsDawn이 다시 불러오고 바뀐 부분을 표시합니다. 읽던 위치는 여러분이 저장하지 않은 편집이 없는 한 유지됩니다. 저장하지 않은 편집이 있으면 다음 절을 보세요.
 - **여러 파일:** 파일 ▸ 폴더 열기…(⇧⌘O)로 에이전트의 폴더를 여세요. 새 파일은 약 1초 안에 파일 탭에 나타나고, git 체크아웃이라면 헤더에 브랜치나 워크트리 이름이 표시됩니다.
 - **정확한 피드백:** 편집 ▸ 참조 복사(⌥⌘C)는 현재 위치를 `docs/plan.md:42` 형식으로 복사합니다. [AI용으로 복사](/ko/copy-for-ai/)(⌃⌥⌘C)는 그 아래에 선택한 텍스트를 덧붙입니다. 어느 쪽이든 에이전트와의 채팅에 붙여 넣으세요.
 
@@ -33638,6 +33839,10 @@ Markdown 파일은 이미 열려 있습니다. Claude Code나 다른 에이전�
 소스와 미리보기를 나란히 두면, 양쪽 모두 새 내용으로 바뀝니다. 파일을 연 뒤 직접 내용을 고치지 않았다면, 대화상자도 배너도 나타나지 않습니다.
 
 저장하지 않은 편집이 있어도 대화상자는 나오지 않습니다. 화면은 디스크에 있는 버전으로 바뀝니다. 위쪽에 배너가 나타납니다. “다른 앱 또는 에이전트가 이 파일을 변경했습니다. 이전 텍스트는 보존되었습니다.” ⌘S를 먼저 눌러도 ⌘Z를 누르면, 저장하지 않았던 줄을 포함해 그때의 텍스트가 화면으로 돌아옵니다.
+
+MarsDawn은 바뀐 부분에도 표시를 붙입니다. 추가, 변경, 삭제된 부분을 미리보기와 편집기 모두에서 볼 수 있습니다. 보기 ▸ 다음 변경 사항(⌃⌘↓)과 이전 변경 사항(⌃⌘↑)으로 표시를 하나씩 따라가며 볼 수 있고, 이전 텍스트 보기를 선택하면 원래 텍스트를 볼 수 있습니다. 표시는 변경 표시 지우기를 선택할 때까지 남아 있습니다. Mac의 Markdown 문서에서 사용할 수 있습니다.
+
+Mac에서 열어 둔 PDF, JSON, YAML 파일도 바뀌면 다시 불러옵니다. PDF는 같은 페이지에서 같은 확대/축소 비율을 유지하지만, 그 페이지의 맨 위로 돌아갑니다. HTML 파일은 저절로 다시 불러오지 않습니다.
 
 ## 에이전트의 계획을 5분 만에 검토하기
 
@@ -33732,7 +33937,7 @@ MarsDawn은 이 읽기를 위한 Mac 앱입니다. 에이전트를 더 투명하
 
 - **긴 파일:** 보기 ▸ 사이드바 보기(⌃⌘S)를 선택하면 제목이 나열된 개요 탭이 열립니다. 하나를 클릭하면 그곳으로 이동합니다.
 - **다이어그램과 수식:** 소스와 렌더링된 페이지가 나란히 놓이고(⌘2) 함께 스크롤되며, Mermaid와 KaTeX가 그려집니다. 다이어그램에 오류가 있으면 미리보기에 소스와 그 아래 오류가 표시됩니다.
-- **읽는 동안 고쳐 쓰일 때:** 에이전트가 파일을 고쳐 쓰면 MarsDawn이 다시 불러오고 읽던 위치를 유지합니다. 여러분이 저장하지 않은 편집이 없는 한 그렇습니다.
+- **읽는 동안 고쳐 쓰일 때:** 에이전트가 파일을 고쳐 쓰면 MarsDawn이 다시 불러오고 바뀐 부분을 표시합니다. 읽던 위치는 여러분이 저장하지 않은 편집이 없는 한 유지됩니다.
 - **여러 파일:** 파일 ▸ 폴더 열기…(⇧⌘O)로 에이전트의 폴더를 여세요. 새 파일은 약 1초 안에 파일 탭에 나타나고, git 체크아웃이라면 헤더에 브랜치나 워크트리 이름이 표시됩니다.
 - **줄 가리키기:** 편집 ▸ 참조 복사(⌥⌘C)는 현재 위치를 `docs/plan.md:42` 형식으로 복사하고, AI용으로 복사(⌃⌥⌘C)는 그 아래에 선택한 텍스트를 덧붙여 에이전트와의 채팅에 바로 붙여 넣을 수 있게 합니다.
 
@@ -33841,7 +34046,7 @@ plan.md:6: nothing about keeping old links working. Add a step for that, and a w
 
 ## 여기서 MarsDawn이 하는 일과 하지 않는 일
 
-MarsDawn에는 AI 모델이 들어 있지 않습니다. 이 계획의 문제를 찾아내지 않으며, 2단계도 3단계도 하지 않습니다. 작업하는 동안 파일을 읽기 쉽게 유지해 줄 뿐입니다. 1단계에는 개요를, 4단계에는 렌더링된 다이어그램을, 5단계에는 파일 탭을, 6단계에는 줄 참조를 제공합니다. 그리고 읽는 도중에 에이전트가 계획을 수정하면, 저장하지 않은 변경 사항이 없는 한 MarsDawn이 파일을 다시 불러오면서 읽던 위치를 유지합니다.
+MarsDawn에는 AI 모델이 들어 있지 않습니다. 이 계획의 문제를 찾아내지 않으며, 2단계도 3단계도 하지 않습니다. 작업하는 동안 파일을 읽기 쉽게 유지해 줄 뿐입니다. 1단계에는 개요를, 4단계에는 렌더링된 다이어그램을, 5단계에는 파일 탭을, 6단계에는 줄 참조를 제공합니다. 그리고 읽는 도중에 에이전트가 계획을 수정하면 MarsDawn이 파일을 다시 불러오고 바뀐 부분을 표시합니다. 저장하지 않은 변경 사항이 없으면 읽던 위치도 유지합니다.
 
 계획이 확정된 뒤 다른 사람도 봐야 한다면, [내보낸 PDF 공유하기](/ko/sharing-exported-pdfs/)와 [Markdown을 PDF로](/ko/markdown-to-pdf/)에서 PDF로 보내는 방법을 확인하세요.
 
@@ -34278,6 +34483,17 @@ Mac, iPhone, iPad용 MarsDawn 앱과 무료 marsdawn 명령줄 도구에서 버�
 앞으로 나올 기능은 [로드맵](/ko/roadmap/)에 있습니다.
 
 ## Mac용 MarsDawn
+
+### MarsDawn 1.2.5
+
+2026년 12월 19일
+
+- 에이전트나 다른 앱이 열려 있는 Markdown 문서를 변경하면 MarsDawn이 추가, 변경, 삭제된 부분을 표시합니다. 표시는 미리보기와 편집기 모두에서 볼 수 있습니다.
+- 보기 > ‘다음 변경 사항’(⌃⌘↓)과 ‘이전 변경 사항’(⌃⌘↑)으로 표시를 하나씩 따라가며 볼 수 있습니다. 표시를 클릭하거나 ‘이전 텍스트 보기’를 선택하면 변경 전의 텍스트를 볼 수 있습니다.
+- 표시는 ‘보기 > 변경 표시 지우기’를 선택하거나 윈도우를 닫을 때까지 남아 있습니다. 그 윈도우에서 직접 입력한 변경도 표시됩니다.
+- ‘파일’ 사이드바의 파일 트리 아래에 ‘감시 폴더’ 섹션이 새로 생겼습니다. 에이전트가 계획과 사양을 작성하는 폴더를 추가하면 최근 파일이 목록으로 표시됩니다. 마지막으로 연 이후에 업데이트된 파일에는 점이 표시됩니다. 보기 > ‘감시 폴더 가리기’로 이 섹션을 가릴 수 있습니다.
+- 파일 > ‘URL 열기…’를 사용하면 공개 https 링크(예: GitHub 파일, Gist, raw 링크)의 Markdown 파일을 새 무제 문서로 열 수 있습니다. 저장해야 비로소 파일이 됩니다.
+- 수정: 아주 긴 Markdown 줄에서 편집기가 멈출 수 있었습니다. 이제 아주 긴 줄이나 아주 큰 문서는 볼드체, 이탤릭체, 코드, 링크 같은 인라인 스타일 없이 열립니다. 텍스트는 그대로 있으며 계속 편집할 수 있습니다.
 
 ### MarsDawn 1.2.4
 

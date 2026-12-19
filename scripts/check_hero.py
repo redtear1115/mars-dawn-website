@@ -308,7 +308,7 @@ def main() -> int:
         print(f"::error::{p}")
     if problems:
         return 1
-    print(f"The homepage window matches hero_sources.json" + (f" and kit {src['kit']['tag']}." if kit else "."))
+    print("The homepage window matches hero_sources.json" + (f" and kit {src['kit']['tag']}." if kit else "."))
     if args.self_test:
         print("Planted drift:")
         missed = self_test(src, css, pages, lists, kit)

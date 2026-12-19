@@ -14,7 +14,7 @@
 
 agent 寫的檔案很長，會一直被改寫，裡面常常有表格和 Mermaid 圖表。挑的時候，看三件事：檔案被改了會不會自動更新、圖表畫不畫得出來、能不能從終端機直接打開。
 
-- **MarsDawn**：agent 存檔時，開著的視窗會自動「從磁碟更新」，而且可以撤銷。`marsdawn open plan.md` 從終端機打開，也有給 agent 用的 skill。
+- **MarsDawn**：agent 存檔時，開著的視窗會自動「從磁碟更新」，可以撤銷，並標出改了什麼。`marsdawn open plan.md` 從終端機打開，也有給 agent 用的 skill。
 - **ColaMD**：免費開源，agent 改檔時畫面也會即時更新，Windows 和 Linux 也能用。
 
 ### 在手機上看
@@ -73,7 +73,7 @@ Marked 3 是預覽器，用來看你在其他 App 寫的 Markdown。檔案一變
 
 ## MarsDawn
 
-原生 Mac App，原始碼與即時預覽左右並排，內建 Mermaid 與 KaTeX。AI 代理存檔時，開著的視窗會把變更收成一步可撤銷的「從磁碟更新」。`marsdawn open notes.md:120` 可開到指定行，另有給代理用的技能與 MCP 伺服器。快速查看不論試用與否都能用。「拷貝給 AI」與「拷貝引用」能把文字交給代理。除非你選擇，資料不會離開你的 Mac。
+原生 Mac App，原始碼與即時預覽左右並排，內建 Mermaid 與 KaTeX。AI 代理存檔時，開著的視窗會把變更收成一步可撤銷的「從磁碟更新」，並標出改了什麼。`marsdawn open notes.md:120` 可開到指定行，另有給代理用的技能與 MCP 伺服器。快速查看不論試用與否都能用。「拷貝給 AI」與「拷貝引用」能把文字交給代理。除非你選擇，資料不會離開你的 Mac。
 
 - 適合：審閱 AI 代理所寫 Markdown 的人。
 - 缺點：PDF 要用手冊或講義版面才有頁碼，預設的文件版面沒有。

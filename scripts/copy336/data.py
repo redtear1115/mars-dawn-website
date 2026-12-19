@@ -11,7 +11,7 @@ the old text, not Aria's:
   REMOVED  a sentence of Aria's that conflicts with what is shipped or that no official page backs: it is
            left out and not rewritten (now only R3; the PR lists it under 待決定);
   REPLACED a sentence of Aria's that Ray approved in another wording (R1, R2 and its opening-answer line, R4,
-           R5): the page has the new sentence word for word and not Aria's;
+           R5, R6): the page has the new sentence word for word and not Aria's;
   ADDED    text the ticket asks for that Aria's copy does not have: the source links of the two new tools;
   CORRECTIONS  (the sixth kind; C5 is a FAQ answer) a fact in the OLD text of two of the eight old tools that the official page no
            longer backs on CHECK_DATE (Marked 3's price is a limited-time one; QLMarkdown's page states no
@@ -49,7 +49,7 @@ SCENARIOS_HTML = """<h2 id="scenarios">依情境挑</h2>
 <h3>看 AI／agent 產出的計畫</h3>
 <p>agent 寫的檔案很長，會一直被改寫，裡面常常有表格和 Mermaid 圖表。挑的時候，看三件事：檔案被改了會不會自動更新、圖表畫不畫得出來、能不能從終端機直接打開。</p>
 <ul>
-  <li><strong>MarsDawn</strong>：agent 存檔時，開著的視窗會自動「從磁碟更新」，而且可以撤銷。<code>marsdawn open plan.md</code> 從終端機打開，也有給 agent 用的 skill。</li>
+  <li><strong>MarsDawn</strong>：agent 存檔時，開著的視窗會自動「從磁碟更新」，可以撤銷，並標出改了什麼。<code>marsdawn open plan.md</code> 從終端機打開，也有給 agent 用的 skill。</li>
   <li><strong>ColaMD</strong>：免費開源，agent 改檔時畫面也會即時更新，Windows 和 Linux 也能用。</li>
 </ul>
 <h3>在手機上看</h3>
@@ -215,6 +215,10 @@ REPLACED = [
      "only_after": "Chrome 的 Markdown Reader 擴充功能"},
     {"id": "R5", "where": "notfor", "old": "你只想在 Finder 預覽。QLMarkdown 免費。",
      "new": "你只想在 Finder 預覽。QLMarkdown 開源（GPL-3.0）。"},
+    {"id": "R6", "where": "scenarios",
+     "old": "MarsDawn：agent 存檔時，開著的視窗會自動「從磁碟更新」，而且可以撤銷。marsdawn open plan.md 從終端機打開，也有給 agent 用的 skill。",
+     "new": "MarsDawn：agent 存檔時，開著的視窗會自動「從磁碟更新」，可以撤銷，並標出改了什麼。marsdawn open plan.md 從終端機打開，也有給 agent 用的 skill。",
+     "probe": "可以撤銷，並標出改了什麼。"},
 ]
 
 # Text of Aria's that must not be on the page at all (the held FAQ question, and the old title it replaces).

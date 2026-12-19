@@ -15,7 +15,7 @@ public/zh-hant/best-markdown-viewer-mac/index.html and index.md, and fails unles
                   new value and not Aria's old one;
   4 removed       the sentences in REMOVED (now R3 only) are not on the page, and the rest of their line is (or
                   the whole line is gone when drop_line says so);
-  4b replaced     the lines in REPLACED (R1, R2 with its opening-answer line, R4, R5: what Ray approved in another
+  4b replaced     the lines in REPLACED (R1, R2 with its opening-answer line, R4, R5, R6: what Ray approved in another
                   wording) are on the page word for word, in place, in html, md and the zh-hant part of
                   llms-full.txt, and Aria's old line is in none of them (R4's old line also belongs to ColaMD, so
                   it is held to the Chrome section only);
@@ -482,11 +482,13 @@ def self_test(root: Path) -> int:
     plant("C3 bullet says 免費 again (md)", mm=sub(md, "價格：開源（GPL-3.0）。", "價格：免費（GPL-3.0）。"))
     plant("C4 table cell says 免費 again", hh=sub(h, "<td data-col=\"price\">開源（GPL-3.0）</td>", "<td data-col=\"price\">免費</td>"))
     plant("C4 table cell changed (md)", mm=sub(md, "| QLMarkdown | 開源（GPL-3.0） |", "| QLMarkdown | 開源 |"))
-    # REPLACED (R1, R2, R2-opening, R4, R5): the new line missing from one output, Aria's old line back, a word changed
+    # REPLACED (R1, R2, R2-opening, R4, R5, R6): the new line missing from one output, Aria's old line back, a word changed
     llms_marker = "\nSource: https://marsdawn.southern-light.dev/" + PAGE + "/\n"
 
     def probe(r, body):
         """The part of r's new line that is plain text in `body` (the opening's bold lead-in has marks around it)."""
+        if r.get("probe"):  # a line with inline code in it (R6): the plain-text part that is the same in every output
+            return r["probe"]
         return r["new"] if r["new"] in body else r["new"].split("：", 1)[1]
 
     for r in data.REPLACED:
@@ -556,7 +558,7 @@ def main() -> int:
         return 1
     print("ok: #336 copy on /zh-hant/best-markdown-viewer-mac/ (html and md): verbatim lines, filled placeholders, "
           f"{len(data.CELLS_DIFFER)} table cells that differ from Aria's, {len(data.REMOVED)} removed sentence(s), "
-          f"{len(data.REPLACED)} replaced lines (R1, R2, R4, R5), "
+          f"{len(data.REPLACED)} replaced lines (R1, R2, R4, R5, R6), "
           f"{len(data.CORRECTIONS)} old-text corrections (kind 5), other old text unchanged, held iPhone FAQ absent")
     return 0
 

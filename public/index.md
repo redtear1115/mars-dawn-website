@@ -60,7 +60,7 @@ On iPhone and iPad, MarsDawn is for reading only and doesn't edit. Editing stays
 
 Catch the step that's out of order, point at its line, and hand it back.
 
-1. See what changed: when the agent saves the plan, the open window updates from disk in one step you can undo.
+1. See what changed: when the agent saves the plan, the open window updates from disk and marks what changed. The update is one step you can undo.
 2. Jump to the line: marsdawn open plan-checkout-v2.md:10 lands the window on line 10 and flashes the matching block.
 3. Send it back: Copy Reference (⌥⌘C) copies plan-checkout-v2.md:10; paste it into the agent's chat with your note.
 
@@ -92,7 +92,7 @@ Know before you buy. [What MarsDawn doesn't do](/limits/)
 
 ## How the pieces fit
 
-What each part does today, as of MarsDawn 1.2.1, marsdawn 0.7.7 and marsdawn-mcp v0.2.4.
+What each part does today, as of MarsDawn 1.2.5, marsdawn 0.8.0 and marsdawn-mcp v0.2.4.
 
 | Capability | In the app | CLI | MCP / skill | Status |
 |---|---|---|---|---|
@@ -130,7 +130,7 @@ Off the network by default. Web images load only when you click Load Images or t
 
 More: [Privacy Policy](/privacy/#when-marsdawn-uses-the-internet)
 
-Leaves only when you choose. Copy for AI puts text on your clipboard for you to paste; a theme download, a document you run with View › Run This Document, and the agent you let read a file go out only on your say.
+Leaves only when you choose. Copy for AI puts text on your clipboard for you to paste; a theme download, a link you open with File › Open URL…, a document you run with View › Run This Document, and the agent you let read a file go out only on your say.
 
 More: [Privacy Policy](/privacy/#when-marsdawn-uses-the-internet)
 

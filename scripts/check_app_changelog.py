@@ -70,7 +70,6 @@ The roadmap's "Mac 1.2.2" under "Next" is a plan, not a release, and is not one 
 covers it too.
 """
 import copy as copylib
-import datetime
 import hashlib
 import html
 import importlib.util

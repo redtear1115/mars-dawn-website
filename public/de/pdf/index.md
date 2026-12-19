@@ -43,6 +43,8 @@ Auf iPhone und iPad kannst du ab Version 1.0.2 ein Markdown-Dokument drucken.
 
 Das kostenlose [Befehlszeilenprogramm marsdawn](/de/cli/) verwendet denselben Exporter, sodass Skripte und KI-Agenten dasselbe PDF erhalten.
 
+Hast du auf dem Mac ein PDF in MarsDawn geöffnet? Wenn dein Agent oder eine andere App die Datei neu schreibt, lädt MarsDawn sie neu. Du bleibst auf derselben Seite mit demselben Zoom, am Anfang dieser Seite.
+
 Formeln in deiner Datei? [Prüf die Schreibweise](/de/markdown-math-preview-mac/), bevor du exportierst.
 
 ## Mehr

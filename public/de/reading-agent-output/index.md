@@ -23,7 +23,7 @@ Die Datei ist lang, und der wichtige Teil steht selten oben. Sie enthält Mermai
 
 - **Lange Dateien:** Der Tab Gliederung in der Seitenleiste (⌃⌘S) listet die Überschriften. Klick auf eine, und beide Bereiche springen dorthin.
 - **Diagramme und Formeln:** Mermaid und KaTeX werden in der Vorschau neben dem Quelltext gezeichnet (⌘2), und beide Bereiche scrollen gemeinsam.
-- **Umgeschrieben, während du liest:** Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und behält deine Stelle, solange du keine eigenen ungesicherten Änderungen hast. Wenn du ungesicherte Änderungen hast, siehe den nächsten Abschnitt.
+- **Umgeschrieben, während du liest:** Wenn der Agent die Datei umschreibt, lädt MarsDawn sie neu und markiert, was sich geändert hat. Deine Stelle behält es, solange du keine eigenen ungesicherten Änderungen hast. Wenn du ungesicherte Änderungen hast, siehe den nächsten Abschnitt.
 - **Mehrere Dateien:** Öffne den Ordner des Agenten mit Ablage ▸ Ordner öffnen … (⇧⌘O). Neue Dateien erscheinen innerhalb etwa einer Sekunde im Tab Dateien, und bei einem Git-Checkout nennt die Kopfzeile den Branch oder Worktree.
 - **Genaues Feedback:** Bearbeiten ▸ Verweis kopieren (⌥⌘C) kopiert deine Stelle als `docs/plan.md:42`. [Für KI kopieren](/de/copy-for-ai/) (⌃⌥⌘C) fügt den ausgewählten Text darunter ein. Füge beides in den Chat mit dem Agenten ein.
 
@@ -38,6 +38,10 @@ Die Markdown-Datei ist schon offen. Du bittest Claude Code oder einen anderen Ag
 Stehen Quelltext und Vorschau nebeneinander, wechseln beide zum neuen Text. Wenn du die Datei seit dem Öffnen nicht selbst bearbeitet hast, zeigt MarsDawn weder einen Dialog noch ein Banner.
 
 Auch bei ungesicherten Änderungen gibt es weiterhin keinen Dialog. Die Ansicht wechselt zur Version auf dem Datenträger. Oben erscheint ein Banner: „Eine andere App oder ein Agent hat diese Datei geändert. Dein vorheriger Text wurde behalten.“ Auch wenn du zuerst ⌘S drückst, holt ⌘Z den bisherigen Text zurück auf den Bildschirm, einschließlich der Zeile, die du nicht gesichert hattest.
+
+MarsDawn markiert außerdem, was sich geändert hat: Hinzugefügtes, Geändertes und Entferntes, in der Vorschau und im Editor. Mit Darstellung ▸ Nächste Änderung (⌃⌘↓) und Vorherige Änderung (⌃⌘↑) gehst du die Markierungen der Reihe nach durch, und Vorherigen Text anzeigen zeigt, was vorher dort stand. Die Markierungen bleiben, bis du Änderungsmarkierungen löschen wählst. Sie funktionieren bei Markdown-Dokumenten auf dem Mac.
+
+PDF-, JSON- und YAML-Dateien, die du auf dem Mac geöffnet hast, werden ebenfalls neu geladen. Ein PDF bleibt auf derselben Seite mit demselben Zoom, springt aber an den Anfang dieser Seite. HTML-Dateien laden sich nicht von selbst neu.
 
 ## Einen Agentenplan in fünf Minuten prüfen
 

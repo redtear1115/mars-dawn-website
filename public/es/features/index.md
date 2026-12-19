@@ -21,9 +21,13 @@ Abre un archivo Markdown y lee la página renderizada junto a su código (⌘2),
 
 [Una app para Mac](/es/native/)
 
+### Mira qué cambió
+
+Cuando un agente u otra app modifica un documento Markdown que tienes abierto en el Mac, MarsDawn marca lo que se añadió, se modificó o se eliminó, en la vista previa y en el editor. Visualización ▸ Cambio siguiente (⌃⌘↓) recorre las marcas, y Mostrar texto anterior muestra lo que había antes.
+
 ### Esquema y archivos en la barra lateral
 
-La pestaña Esquema de la barra lateral enumera los encabezados de un documento; haz clic en uno para ir a él. Abre una carpeta y la pestaña Archivos muestra lo que contiene; los archivos nuevos aparecen solos mientras un agente escribe en ella. Si la carpeta es un repositorio git, la cabecera nombra la rama o el worktree.
+La pestaña Esquema de la barra lateral enumera los encabezados de un documento; haz clic en uno para ir a él. Abre una carpeta y la pestaña Archivos muestra lo que contiene; los archivos nuevos aparecen solos mientras un agente escribe en ella. Si la carpeta es un repositorio git, la cabecera nombra la rama o el worktree. Debajo del árbol de archivos, la sección Carpetas vigiladas muestra los archivos recientes de las carpetas que añades, por ejemplo donde tu agente escribe planes y especificaciones. Un punto marca un archivo que se ha actualizado desde la última vez que lo abriste.
 
 [Leer lo que te devuelve tu agente](/es/reading-agent-output/)
 
@@ -83,7 +87,7 @@ Acerca y aleja el código y la vista previa a la vez, del 50 % al 300 %. Junto
 
 ### Imágenes
 
-Guarda el documento y después arrastra o pega una imagen en el editor. MarsDawn la copia en una carpeta assets junto al documento y escribe el enlace. Las imágenes de la web siguen ocultas hasta que haces clic en Cargar imágenes, así que abrir un documento no le dice a ningún servidor que lo leíste.
+Guarda el documento y después arrastra o pega una imagen en el editor. MarsDawn la copia en una carpeta assets junto al documento y escribe el enlace. Las imágenes de la web siguen ocultas hasta que haces clic en Cargar imágenes, así que las imágenes de un documento no le dicen a ningún servidor que lo leíste.
 
 [Lo que escribes se queda en tu Mac](/es/yours/)
 
@@ -173,6 +177,10 @@ Selecciona un archivo Markdown en el Finder y presiona la barra espaciadora para
 ### Otros archivos
 
 MarsDawn también abre archivos de texto sin formato (`.txt`, `.log`, código fuente) y PDF. El texto UTF-8 se abre listo para editar, solo como código. Los PDF se abren en un visor con miniaturas de página, zoom y búsqueda. En el Mac, abre archivos JSON y YAML como documentos editables, con una vista previa en árbol que se actualiza mientras escribes. Vista Rápida en el Finder muestra el mismo árbol. En el iPhone y el iPad, JSON y YAML se abren en modo de solo lectura, con vista previa en árbol.
+
+### Abrir desde un enlace
+
+En el Mac, Archivo ▸ Abrir URL… abre un archivo Markdown desde un enlace https público (por ejemplo, un archivo de GitHub, un Gist o un enlace raw) como un documento nuevo sin título. No se convierte en un archivo hasta que lo guardas. Lo que envía está en la [política de privacidad](/es/privacy/#when-marsdawn-uses-the-internet).
 
 ### Tus archivos siguen siendo tuyos
 

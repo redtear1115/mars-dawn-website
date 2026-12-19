@@ -23,7 +23,7 @@ El archivo es largo, y la parte que importa rara vez está arriba. Tiene diagram
 
 - **Archivos largos:** la pestaña Esquema de la barra lateral (⌃⌘S) lista los títulos. Haz clic en uno y los dos paneles saltan ahí.
 - **Diagramas y fórmulas:** Mermaid y KaTeX se dibujan en la vista previa junto al código fuente (⌘2), y los dos paneles se desplazan juntos.
-- **Reescrito mientras lees:** cuando el agente reescribe el archivo, MarsDawn lo vuelve a cargar y conserva tu posición, siempre que no tengas cambios propios sin guardar. Si tienes cambios propios sin guardar, mira la sección siguiente.
+- **Reescrito mientras lees:** cuando el agente reescribe el archivo, MarsDawn lo vuelve a cargar y marca qué cambió. Conserva tu posición, siempre que no tengas cambios propios sin guardar. Si tienes cambios propios sin guardar, mira la sección siguiente.
 - **Varios archivos:** abre la carpeta del agente con Archivo ▸ Abrir carpeta… (⇧⌘O). Los archivos nuevos aparecen en la pestaña Archivos en aproximadamente un segundo y, en un checkout de git, el encabezado indica la rama o el worktree.
 - **Comentarios exactos:** Edición ▸ Copiar referencia (⌥⌘C) copia tu posición como `docs/plan.md:42`. [Copiar para IA](/es/copy-for-ai/) (⌃⌥⌘C) agrega el texto seleccionado debajo. Pega cualquiera de los dos en el chat con el agente.
 
@@ -38,6 +38,10 @@ El archivo Markdown ya está abierto. Le pides a Claude Code, o a otro agente, q
 Con el código fuente y la vista previa uno al lado del otro, ambos pasan al texto nuevo. Si no has editado el archivo desde que lo abriste, MarsDawn no muestra diálogo ni banner.
 
 Si tienes cambios propios sin guardar, sigue sin haber diálogo. La vista cambia a la versión en el disco. Arriba aparece un banner: «Otra app o un agente modificó este archivo. Se conservó tu texto anterior.» Aunque pulses ⌘S primero, ⌘Z devuelve a la pantalla el texto que tenías, incluida la línea que no habías guardado.
+
+MarsDawn también marca lo que cambió: lo añadido, lo modificado y lo eliminado, en la vista previa y en el editor. Visualización ▸ Cambio siguiente (⌃⌘↓) y Cambio anterior (⌃⌘↑) recorren las marcas, y Mostrar texto anterior muestra lo que había antes. Las marcas permanecen hasta que elijas Borrar marcas de cambios. Funcionan con documentos Markdown en el Mac.
+
+Los archivos PDF, JSON y YAML que tienes abiertos en el Mac también se vuelven a cargar. Un PDF se queda en la misma página con el mismo zoom, pero vuelve al principio de esa página. Los archivos HTML no se vuelven a cargar solos.
 
 ## Revisar el plan de un agente en cinco minutos
 
