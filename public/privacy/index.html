@@ -135,7 +135,7 @@ try {
 <div class="markdown-body">
 <h1>Privacy Policy</h1>
 <p>How MarsDawn, the Markdown app for Mac, iPhone and iPad, handles your information.</p>
-<p>Last updated 2026-12-09</p>
+<p>Last updated 2026-12-20</p>
 <blockquote>
 <p><strong>By default, the MarsDawn app collects no data about you.</strong> There is no account and no advertising. Optional usage statistics stay off until you choose <em>Share</em>, and your documents and settings stay on your devices.</p>
 </blockquote>
@@ -179,11 +179,15 @@ try {
 </li>
 </ul>
 <h2 id="optional-usage-statistics-in-the-app">Optional usage statistics in the app</h2>
-<p>By default, the MarsDawn app does not collect any usage data. In versions that offer optional <strong>Usage Statistics</strong> (introduced in iOS 1.1.0), collection stays off unless you choose <em>Share</em> on the consent prompt or turn on <em>Share usage statistics</em> in Settings. Choosing <em>Don't Share</em>, closing the prompt, or ignoring it leaves collection off and does not affect any feature.</p>
-<p>You can change your choice at any time in Settings (<em>MarsDawn › Settings › Privacy</em> on Mac, or the Settings button on the home screen on iPhone and iPad). Turning <em>Share usage statistics</em> off stops collection immediately, resets the app's analytics identifier and data on your device, and clears the local reading history stored for reopen counts.</p>
+<p>By default, the MarsDawn app does not collect any usage data. In versions that offer optional <strong>Usage Statistics</strong> (introduced in iOS 1.1.0 and Mac 1.2.4), collection stays off unless you choose <em>Share</em> on the consent prompt or turn on <em>Share usage statistics</em> in Settings. Choosing <em>Don't Share</em>, closing the prompt, or ignoring it leaves collection off and does not affect any feature.</p>
+<p>You can change your choice at any time in Settings (<em>MarsDawn › Settings › Privacy</em> on Mac, or the Settings button on the home screen on iPhone and iPad). Turning <em>Share usage statistics</em> off stops collection immediately, resets the app's analytics identifier and data on your device, and clears the local reading history stored for reopen counts. Data already sent is not deleted.</p>
 <p>When <em>Share usage statistics</em> is on, MarsDawn uses <strong>Google Analytics for Firebase</strong> to record:</p>
 <ul>
-<li><strong>Feature usage and document types.</strong> High-level events such as opening or reading a document (using broad active-time and scroll-depth ranges), using the outline, search or links, AI handoff actions (by action category only), exporting, printing, sharing, trial or purchase steps, and open errors, together with the document type (<code>md</code>, <code>pdf</code>, <code>html</code>, <code>json</code>, <code>yaml</code>, <code>txt</code>, <code>image</code> or <code>other</code>).
+<li><strong>Feature usage and document types.</strong> High-level events such as opening or reading a document (using broad active-time and scroll-depth ranges), using the outline, search or links, AI handoff actions (the kind of action, the assistant you picked and the number of lines as a range, never the text), exporting, printing, sharing, trial or purchase steps, and open errors, together with the document type (<code>md</code>, <code>pdf</code>, <code>html</code>, <code>json</code>, <code>yaml</code>, <code>txt</code>, <code>image</code> or <code>other</code>).
+</li>
+<li><strong>Signals worked out on your device.</strong> How a document was opened (for example from Finder, the sidebar or the command line); whether you had opened it before and whether it has changed since; how long ago it was last modified, as a range; whether it looks like agent output (it is in a <code>.claude/plans</code> folder, was opened with the <code>marsdawn</code> command, was modified less than a minute before, or was made with <em>New from Clipboard</em>); whether it changed while open and whether you then viewed the change; and, for agent output, a sign that you worked through it (for example you used <em>Copy for AI</em>, or jumped around it with the outline or search and kept reading), with the time since it was written as a range. Events from one reading share a random ID made for that reading. None of these includes the file's name, path or contents.
+</li>
+<li><strong>Firebase's own events.</strong> Firebase may also record some basic events by itself, such as first open, session start, and app or operating system updates.
 </li>
 <li><strong>App and device context.</strong> The app version, platform (<code>mac</code> or <code>ios</code>), device model and operating system version.
 </li>
@@ -193,11 +197,12 @@ try {
 </li>
 <li><strong>Purchase and license status.</strong> Your general license state (<code>trial</code>, <code>unlocked</code> or <code>expired</code>) and trial, purchase or restore events. Payment details stay with Apple.
 </li>
-<li><strong>What is never collected.</strong> MarsDawn never collects document contents, file names, file paths, clipboard text, or anything you type. It is not used for advertising, and there is no cross-app tracking. (To detect whether you reopened a file or whether it changed on disk, the app keeps a salted SHA-256 hash of opened file paths, sizes and modification dates locally on your device; that salt, those hashes and timestamps never leave your device.)
+<li><strong>What is never collected.</strong> MarsDawn never collects document contents, file names, file paths, clipboard text, or anything you type. It is not used for advertising, and there is no cross-app tracking.
 </li>
 <li><strong>Retention and processing.</strong> Google keeps this data for 14 months, then deletes it. Google Analytics for Firebase is operated by Google; data may be processed in the United States and other countries where Google operates.
 </li>
 </ul>
+<p><strong>Reading history on your device.</strong> While <em>Share usage statistics</em> is on, MarsDawn keeps a record for up to 500 files you open, so it can tell whether you reopened a file or whether it changed: a salted SHA-256 hash of the file's path, plus the file's size, its modification time and the time you last opened it. Only the path is hashed. MarsDawn does not send the salt, the hashes, the sizes or the exact times. Like other app settings, this record may be included in your device backups.</p>
 <h2 id="launch-survey">Launch survey</h2>
 <p>From 26 October to 8 November 2026, MarsDawn ran a short survey on Google Forms. Filling it in was up to you, and during the survey the app itself collected nothing.</p>
 <ul>
@@ -224,7 +229,7 @@ try {
 </li>
 </ul>
 <h2 id="when-marsdawn-uses-the-internet">When MarsDawn uses the internet</h2>
-<p>MarsDawn works fully offline. It connects to the internet only <strong>when you choose to</strong>: for a document that refers to the web, for a link you paste into <em>Open URL…</em>, or for the theme gallery. For documents:</p>
+<p>MarsDawn works fully offline. It connects to the internet only <strong>when you choose to</strong>: for a document that refers to the web, for a link you paste into <em>Open URL…</em>, for the theme gallery, or to send usage statistics if you turned them on. For documents:</p>
 <ul>
 <li><strong>Markdown documents.</strong> Web images are blocked by default. They load only after you click <em>Load Images</em> in the preview or choose <em>View › Load Web Images</em>, or if you turn on <em>Load remote images automatically</em> in Settings. Downloading them to the document's folder is a separate command, described below. Nothing else a Markdown document refers to is loaded from the web.
 </li>
