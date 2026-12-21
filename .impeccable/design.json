@@ -372,7 +372,7 @@
       "kind": "custom",
       "refersTo": "traits",
       "description": "Sister pages as a ruled list, not cards.",
-      "html": "<ul class=\"ds-traits\"><li><a href=\"#\">Pay once</a><span>USD 4.99, once. No subscription.</span></li><li><a href=\"#\">What MarsDawn doesn't do</a><span>Know before you buy.</span></li></ul>",
+      "html": "<ul class=\"ds-traits\"><li><a href=\"#\">Pay once</a><span>USD 9.99, once. No subscription.</span></li><li><a href=\"#\">What MarsDawn doesn't do</a><span>Know before you buy.</span></li></ul>",
       "css": ":host{--paper:#FFFDFB;--sand:#F6F0EC;--ink:#26211F;--dust:#6F6660;--hairline:#EADFD8;--ember:#C8471B;--link:#B03C0C;font:16px/1.7 -apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang TC',sans-serif;color:var(--ink)} .ds-traits{list-style:none;padding:0;margin:0} .ds-traits li{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--hairline)} .ds-traits a{color:var(--link);font-weight:600;text-underline-offset:0.18em} .ds-traits a:hover{text-decoration-thickness:2px} .ds-traits a:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:3px} .ds-traits span{color:var(--dust);font-size:0.95rem}"
     },
     {

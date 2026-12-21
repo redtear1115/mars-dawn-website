@@ -144,7 +144,7 @@ FAQ_FIRST = [
      "做法請看 <a href=\"/zh-hant/view-markdown-on-mac/\">Mac 怎麼開 md 檔</a>。"),
 ]
 
-MARSDAWN_PRICE = "價格：免費下載，試用 14 天，之後 USD 4.99 一次買斷。同一個 Apple 帳號，一次購買，Mac、iPhone、iPad 都能用。"
+MARSDAWN_PRICE = "價格：免費下載，試用 14 天，之後 USD 9.99 一次買斷。同一個 Apple 帳號，一次購買，Mac、iPhone、iPad 都能用。"
 
 # --- fifth kind: corrections to old text ------------------------------------------------------------------------
 # Each is a fixed old string that best228/data.py has for zh-hant and its replacement. merge() applies them (and

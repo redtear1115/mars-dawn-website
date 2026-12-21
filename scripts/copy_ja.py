@@ -259,7 +259,7 @@ FEATURES = {'title': '機能一覧：Mac 用 Markdown エディタを1ページ�
              'buy': '同じ Apple Account なら、1 回のトライアルと 1 回のロック解除で、Mac、iPhone、iPad の MarsDawn をすべて利用できます。',
              'limits': 'iPhone と iPad の MarsDawn は閲覧専用です。Markdown、テキスト、PDF、JSON、YAML を開けますが、編集はできません。ここで保存した PDF のリンクは機能しません。MarsDawn 自体にはクラウドサービスがありません。'},
  'cta': {'h2': 'Mac で試してみる',
-         'p1': 'MarsDawn は無料でダウンロードできます。14日間はすべての機能を試せて、その後は USD 4.99 '
+         'p1': 'MarsDawn は無料でダウンロードできます。14日間はすべての機能を試せて、その後は USD 9.99 '
                'で一度だけ購入します。サブスクリプションもアカウントも不要です。macOS 26 以降が必要です。',
          'trial': ['試用のしくみ：', 'pay-once'],
          'left': ['。あえて入れていないこと：', 'limits'],
@@ -269,6 +269,7 @@ FEATURES = {'title': '機能一覧：Mac 用 Markdown エディタを1ページ�
 # Approved Japanese rewrite of /view-markdown-on-mac/ (website #464).
 OPEN_MD = {
     "title": "Mac の md ファイルの開き方：スペースキーでサクッと見る（Markdown プレビュー） · MarsDawn",
+    "price_comment": "<!-- TODO(#451): Japanese yen price still shows the old amount; waiting for the new JPY price -->",
     "description": "生成AIが書いた .md をサクッと確認するなら、クイックルック（Quick Look、Finderでスペースキー）。Mac で Markdown をプレビューする 3 ステップと、QLMarkdown（無料）と MarsDawn の使い分けを紹介します。",
     "markdown": """# Mac の .md ファイルは、スペースキーでサクッと見る。
 
@@ -410,7 +411,7 @@ MERMAID = {'title': 'Mac で Mermaid をプレビュー、Markdown の隣で · 
          '- 書き出す：[プリントと PDF](/ja/pdf/)。スクリプトから書き出すなら[コマンドライン](/ja/cli/)。\n'
          '- ファイルの開き方がわからない？[Mac で .md ファイルを開く方法](/ja/view-markdown-on-mac/)をご覧ください。',
  'try_h2': 'Mac で試す',
- 'try': 'MarsDawn は無料でダウンロードできます。14 日間すべての機能を試したあと、USD 4.99 の一度きりの購入でロックを解除できます。サブスクリプションもアカウントもありません。macOS '
+ 'try': 'MarsDawn は無料でダウンロードできます。14 日間すべての機能を試したあと、USD 9.99 の一度きりの購入でロックを解除できます。サブスクリプションもアカウントもありません。macOS '
         '26 以降が必要です。\n'
         '\n'
         '[今すぐダウンロードして試す]({App Store 連結})'}
@@ -420,7 +421,7 @@ MERMAID = {'title': 'Mac で Mermaid をプレビュー、Markdown の隣で · 
 # build_pages.VS_MACMD. [S#] marks in a cell or sentence link to the sources list on the page.
 VS_MACMD = {'title': 'MacMD Viewer と MarsDawn：Markdown のビューアか、エディタか · MarsDawn',
  'description': 'MacMD Viewer は読み取り専用の Markdown ビューアで USD 19.99。MarsDawn は編集とプレビューを並べて表示し、14 日間無料、その後 USD '
-                '4.99 を一度だけ。項目ごとの比較、出典つき。',
+                '9.99 を一度だけ。項目ごとの比較、出典つき。',
  'h1': 'MacMD Viewer と MarsDawn。',
  'intro': ['どちらも、Markdown を整ったページとして読むための Mac アプリです。MacMD Viewer は `.md` '
            'ファイルを開いて表示します。設計上、読み取り専用で、ファイルへの変更は一切保存しません。MarsDawn '
@@ -466,7 +467,7 @@ VS_MACMD = {'title': 'MacMD Viewer と MarsDawn：Markdown のビューアか、
                       ['価格',
                        '使用中の Mac 1 台につき USD 19.99 を一度（別の Mac に移せる）。Family Pack は 3 キーで USD 39.99。10 キーは USD '
                        '129 [S2]',
-                       '無料ダウンロード、その後 USD 4.99 を一度'],
+                       '無料ダウンロード、その後 USD 9.99 を一度'],
                       ['購入前に試す', 'トライアルも無料版もなし。直接購入は 14 日以内なら全額返金 [S2]', '14 日間の無料トライアル。すべての機能が使える'],
                       ['返金', '14 日以内に、自社のサポート窓口を通じて [S2]', 'Apple 経由'],
                       ['アップデート',
@@ -499,7 +500,7 @@ VS_MACMD = {'title': 'MacMD Viewer と MarsDawn：Markdown のビューアか、
           '日間の返金があります [S2]。',
           '**MarsDawn を選ぶのは、**Markdown を読んだあとにもう一度手を入れる場合です。エージェントが書いた計画、README、仕様書は、たいてい 1 か所直す、1 文を言い換える、1 '
           '節を足す必要があり、MarsDawn なら読んでいるそのウインドウで直せます。数式（KaTeX）にも対応しており、MacMD Viewer は表示しないと述べています '
-          '[S7]。インターフェイスは 8 言語。無料の `marsdawn` コマンドラインでアプリなしに PDF を書き出せます。価格は、すべて使える 14 日間のトライアルのあと USD 4.99 '
+          '[S7]。インターフェイスは 8 言語。無料の `marsdawn` コマンドラインでアプリなしに PDF を書き出せます。価格は、すべて使える 14 日間のトライアルのあと USD 9.99 '
           'です。',
           '**どちらでもよいのは、**新しめの Mac で Markdown を読み、Mermaid の図をきちんと描画したく、Finder のクイックルックも使いたい場合です。どちらも対応しています。',
           '**両方使うこともできます。**両者は排他的ではありません。読むだけのファイルには読み取り専用のビューア、書くファイルにはエディタ、という使い分けも問題ありません。'],
@@ -515,7 +516,7 @@ VS_MACMD = {'title': 'MacMD Viewer と MarsDawn：Markdown のビューアか、
          ['macOS 14 や 15 の場合は？',
           'MacMD Viewer は macOS 14 以降で動きます [S1]。MarsDawn は macOS 26 以降が必要ですが、無料の `marsdawn` コマンドラインツールなら PDF '
           'の書き出しはできます。'],
-         ['なぜ片方は USD 19.99 で、もう片方は USD 4.99 なのですか？',
+         ['なぜ片方は USD 19.99 で、もう片方は USD 9.99 なのですか？',
           '得られるものと支払い方が違います。MacMD Viewer は一度きりの購入で、14 日間の返金があり、トライアルはありません [S2]。MarsDawn は無料でダウンロードでき、14 '
           '日間のトライアルのあと、一度きりのロック解除です。どちらもサブスクリプションではありません。']],
  'try_h2': '今すぐ無料で試す',
@@ -539,7 +540,7 @@ def build(k) -> dict:
     store_chip = 'Mac App Store で配信中'
     schema_notes = {'export': 'export 成功時', 'open': 'open 成功時、marsdawn 0.5.1 以降、サイドバーに表示するフォルダを含む', 'open_v2': 'open 成功時、marsdawn 0.3.0〜0.5.0', 'error': '失敗時、両方のコマンド共通、marsdawn 0.5.2 以降', 'open_v1': 'open 成功時、marsdawn 0.2.x（<code>opened</code> がパスのリストだった頃）', 'error_v1': '失敗時、両方のコマンド共通、marsdawn 0.5.1 以前'}
     example_plan = '# 計画：書き出しを高速化\n\nこの計画はエージェントが書きました。内容を確認してから、PDF にします。\n\n## ステップ\n\n| ステップ | 担当 | 状況 |\n|------|-------|--------|\n| 遅いページを計測する | エージェント | 完了 |\n| レンダリング済み図をキャッシュする | エージェント | レビュー中 |\n\n50 ページの文書で目標とするのは $t < 2\\,\\text{s}$：\n\n$$\nt_{\\text{total}} = \\sum_{i=1}^{n} t_i\n$$\n\n```mermaid\ngraph LR\n  ドラフト --> レビュー --> 公開\n```\n\n```swift\nlet pdf = try export("plan.md")\n```\n'
-    trait_link = {'features': ('機能一覧', 'MarsDawn でできることを、1ページで。'), 'yours': ('あなたの文章は Mac に残ります', 'アカウント不要、同期なし、クラウドなし。'), 'pay-once': ('無料で試して、一度だけ購入', '14日間無料、その後は一度だけ USD 4.99。サブスクリプションはありません。'), 'pdf': ('プリントと PDF', 'プレビューしてレイアウトを選び、プリントか保存。'), 'native': ('Mac アプリ', 'ネイティブのウインドウとタブ、自動保存、クイックルック。'), 'limits': ('MarsDawn ができないこと', '購入前に知っておくこと。')}
+    trait_link = {'features': ('機能一覧', 'MarsDawn でできることを、1ページで。'), 'yours': ('あなたの文章は Mac に残ります', 'アカウント不要、同期なし、クラウドなし。'), 'pay-once': ('無料で試して、一度だけ購入', '14日間無料、その後は一度だけ USD 9.99。サブスクリプションはありません。'), 'pdf': ('プリントと PDF', 'プレビューしてレイアウトを選び、プリントか保存。'), 'native': ('Mac アプリ', 'ネイティブのウインドウとタブ、自動保存、クイックルック。'), 'limits': ('MarsDawn ができないこと', '購入前に知っておくこと。')}
     trait_nav_heading = 'MarsDawn に期待できること'
     figure_list_label = 'このスクリーンショットの内容'
     figures = {
@@ -626,11 +627,11 @@ def build(k) -> dict:
     }
     pages['pay-once'] = {
         "title": '無料で試して、一度だけ購入 · MarsDawn',
-        "description": 'MarsDawn は無料でダウンロードできます。14日間すべての機能を試したあと、USD 4.99 の一度だけの購入でロックを解除できます。サブスクリプションもアカウントも不要です。',
+        "description": 'MarsDawn は無料でダウンロードできます。14日間すべての機能を試したあと、USD 9.99 の一度だけの購入でロックを解除できます。サブスクリプションもアカウントも不要です。',
         "intro": """
 <section class="intro">
   <h1>すべて試してから、一度だけ支払う。</h1>
-  <p>MarsDawn は無料でダウンロードできます。14日間のトライアルを始めればすべての機能が使えます。その後も使い続けるには、USD 4.99 の一度きりの購入でロックが解除されます。サブスクリプションもアカウントもありません。</p>
+  <p>MarsDawn は無料でダウンロードできます。14日間のトライアルを始めればすべての機能が使えます。その後も使い続けるには、USD 9.99 の一度きりの購入でロックが解除されます。サブスクリプションもアカウントもありません。</p>
 </section>
 """,
         "body": """
@@ -638,7 +639,7 @@ def build(k) -> dict:
 <ol class="loop-steps">
   <li><strong>無料でダウンロード。</strong> MarsDawn は Mac App Store から無料でダウンロードできます。</li>
   <li><strong>14 日間、すべて使える。</strong> トライアルを始めると、14日間は MarsDawn のすべての機能（すべてのテーマとレイアウト、PDF の書き出しとプリント、Siri とショートカットのアクション）が使えます。Finder のクイックルックは、トライアルの有無にかかわらず使えます。</li>
-  <li><strong>一度の購入で解除。</strong> その後も使い続けるには、USD 4.99 の一度きりの購入でロックを解除します。App 内課金であり、サブスクリプションではないので、自動更新もあとから請求されることもありません。</li>
+  <li><strong>一度の購入で解除。</strong> その後も使い続けるには、USD 9.99 の一度きりの購入でロックを解除します。App 内課金であり、サブスクリプションではないので、自動更新もあとから請求されることもありません。</li>
 </ol>
 <ul>
   <li>トライアル自体も課金されません。終了時、あなたがロック解除を選ばない限り何も購入されません。</li>

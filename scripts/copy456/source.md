@@ -111,7 +111,7 @@ $$
 
 ### 在你的 Mac 上試試
 
-MarsDawn 可以免費下載。先免費試用 14 天，之後花 USD 4.99 解鎖一次就好。沒有訂閱，也不需要帳號。需要 macOS 26 以上。
+MarsDawn 可以免費下載。先免費試用 14 天，之後花 USD 9.99 解鎖一次就好。沒有訂閱，也不需要帳號。需要 macOS 26 以上。
 
 [立刻下載試用](https://apps.apple.com/app/id6812925073)
 
@@ -217,7 +217,7 @@ A misspelled command shows in red, and when KaTeX can't parse a formula you see 
 
 ### Try it on your Mac
 
-MarsDawn is free to download. Try everything for 14 days, then unlock it once for USD 4.99. No subscription, no account. It needs macOS 26 or later.
+MarsDawn is free to download. Try everything for 14 days, then unlock it once for USD 9.99. No subscription, no account. It needs macOS 26 or later.
 
 [Download and try it free](https://apps.apple.com/app/id6812925073)
 

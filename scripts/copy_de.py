@@ -323,7 +323,7 @@ FEATURES = {'title': 'Funktionen: ein Markdown-Editor für den Mac, auf einer Se
              'limits': 'Auf iPhone und iPad ist MarsDawn nur zum Lesen da: Es öffnet Markdown, Text, PDF, JSON und YAML, bearbeitet aber nichts. Links in einem dort gesicherten PDF funktionieren nicht. Eine eigene Cloud hat MarsDawn nicht.'},
  'cta': {'h2': 'Probier es auf deinem Mac aus',
          'p1': 'MarsDawn ist kostenlos erhältlich. Teste alles 14 Tage lang und schalte es danach '
-               'einmalig für 4,99 USD frei. Kein Abo, kein Konto. Es braucht macOS 26 oder neuer.',
+               'einmalig für 9,99 USD frei. Kein Abo, kein Konto. Es braucht macOS 26 oder neuer.',
          'trial': ['So funktioniert die Testphase: ', 'pay-once'],
          'left': ['. Was bewusst fehlt: ', 'limits'],
          'tail': '.'}}
@@ -391,7 +391,7 @@ OPEN_MD = {'title': 'So öffnest du .md-Dateien auf dem Mac · MarsDawn',
                  'lesen, wie sie gemeint ist, muss sie jemand rendern.',
  'read_h2': 'In MarsDawn lesen',
  'read_p1_html': 'MarsDawn ist ein Markdown-Editor für den Mac. Du kannst es kostenlos aus dem Mac App Store '
-                 'laden: Teste alles 14 Tage lang und schalte es dann einmalig für 4,99 USD frei. Kein Abo, '
+                 'laden: Teste alles 14 Tage lang und schalte es dann einmalig für 9,99 USD frei. Kein Abo, '
                  'kein Konto. Es braucht macOS 26 oder neuer.',
  'download': 'MarsDawn kostenlos im Mac App Store laden',
  'read_mas_html': 'Lieber im Terminal? <a href="/de/cli/#mac-app">So installierst du MarsDawn mit Homebrew und mas</a>.',
@@ -474,7 +474,7 @@ MERMAID = {'title': 'Mermaid-Vorschau auf dem Mac, neben deinem Markdown · Mars
          '- Unsicher, wie du die Datei öffnest? [So öffnest du .md-Dateien auf dem '
          'Mac](/de/view-markdown-on-mac/).',
  'try_h2': 'Probiere es auf deinem Mac aus',
- 'try': 'MarsDawn ist kostenlos erhältlich. Teste alles 14 Tage lang und schalte es dann einmalig für 4,99 '
+ 'try': 'MarsDawn ist kostenlos erhältlich. Teste alles 14 Tage lang und schalte es dann einmalig für 9,99 '
         'USD frei. Kein Abo, kein Konto. Es braucht macOS 26 oder neuer.\n'
         '\n'
         '[Jetzt laden und testen]({App Store 連結})'}
@@ -485,7 +485,7 @@ MERMAID = {'title': 'Mermaid-Vorschau auf dem Mac, neben deinem Markdown · Mars
 VS_MACMD = {'title': 'MacMD Viewer oder MarsDawn: Markdown-Viewer oder Editor · MarsDawn',
  'description': 'MacMD Viewer ist ein Markdown-Viewer nur zum Lesen für 19,99 USD. MarsDawn '
                 'bearbeitet und zeigt die Vorschau daneben: 14 Tage kostenlos, dann einmalig '
-                '4,99 USD.',
+                '9,99 USD.',
  'h1': 'MacMD Viewer oder MarsDawn.',
  'intro': ['Beides sind Mac-Apps, um Markdown als fertige Seite zu lesen. MacMD Viewer öffnet eine '
            '`.md`-Datei und zeigt sie an; die App ist bewusst nur zum Lesen gedacht und speichert nie '
@@ -557,7 +557,7 @@ VS_MACMD = {'title': 'MacMD Viewer oder MarsDawn: Markdown-Viewer oder Editor ·
                       ['Preis',
                        'Einmalig 19,99 USD für einen aktiven Mac (auf einen anderen Mac übertragbar); Family '
                        'Pack 39,99 USD für 3; 10 Schlüssel 129 USD [S2]',
-                       'Kostenloser Download, dann einmalig 4,99 USD'],
+                       'Kostenloser Download, dann einmalig 9,99 USD'],
                       ['Vorher ausprobieren',
                        'Keine Testphase und keine kostenlose Stufe; 14 Tage volle Rückerstattung bei '
                        'Direktkauf [S2]',
@@ -602,7 +602,7 @@ VS_MACMD = {'title': 'MacMD Viewer oder MarsDawn: Markdown-Viewer oder Editor ·
           'einen neuen Abschnitt, und in MarsDawn machst du das in dem Fenster, in dem du ohnehin liest. Es '
           'deckt auch Mathematik (KaTeX) ab, die MacMD Viewer nach eigener Aussage nicht rendert [S7]; es '
           'hat acht Oberflächensprachen; es hat eine kostenlose `marsdawn`-Befehlszeile, die ein PDF ohne '
-          'die App exportiert; und der Preis liegt bei 4,99 USD nach einer 14-tägigen Testphase, in der '
+          'die App exportiert; und der Preis liegt bei 9,99 USD nach einer 14-tägigen Testphase, in der '
           'alles funktioniert.',
           '**Beides geht, wenn** du Markdown auf einem aktuellen Mac liest, Mermaid-Diagramme ordentlich '
           'gezeichnet haben willst und die Übersicht im Finder nutzen möchtest. Das können beide.',
@@ -622,7 +622,7 @@ VS_MACMD = {'title': 'MacMD Viewer oder MarsDawn: Markdown-Viewer oder Editor ·
          ['Was, wenn ich macOS 14 oder 15 nutze?',
           'MacMD Viewer läuft ab macOS 14 [S1]. MarsDawn braucht macOS 26 oder neuer, und das kostenlose '
           'Befehlszeilenwerkzeug `marsdawn` kann trotzdem ein PDF exportieren.'],
-         ['Warum kostet das eine 19,99 USD und das andere 4,99 USD?',
+         ['Warum kostet das eine 19,99 USD und das andere 9,99 USD?',
           'Sie unterscheiden sich darin, was du bekommst und wie du zahlst. MacMD Viewer ist ein Einmalkauf '
           'mit 14 Tagen Rückerstattung und ohne Testphase [S2]. MarsDawn ist ein kostenloser Download mit 14 '
           'Tagen Testphase, danach einmalig freischalten. Keines von beiden ist ein Abo.']],
@@ -690,11 +690,11 @@ def build(k) -> dict:
     }
     pages['pay-once'] = {
         "title": 'Kostenlos testen, dann einmal bezahlen · MarsDawn',
-        "description": 'MarsDawn ist kostenlos zum Herunterladen. Teste alles 14 Tage lang und schalte es dann einmalig für 4,99 USD frei. Kein Abo, kein Konto.',
+        "description": 'MarsDawn ist kostenlos zum Herunterladen. Teste alles 14 Tage lang und schalte es dann einmalig für 9,99 USD frei. Kein Abo, kein Konto.',
         "intro": """
 <section class="intro">
   <h1>Teste alles. Dann bezahl einmal.</h1>
-  <p>MarsDawn ist ein kostenloser Download. Starte den 14-tägigen Test, und alle Funktionen sind verfügbar. Wenn du es danach weiter nutzen möchtest, schaltet ein einmaliger Kauf für 4,99 USD es frei. Es gibt kein Abo und kein Konto.</p>
+  <p>MarsDawn ist ein kostenloser Download. Starte den 14-tägigen Test, und alle Funktionen sind verfügbar. Wenn du es danach weiter nutzen möchtest, schaltet ein einmaliger Kauf für 9,99 USD es frei. Es gibt kein Abo und kein Konto.</p>
 </section>
 """,
         "body": """
@@ -702,7 +702,7 @@ def build(k) -> dict:
 <ol class="loop-steps">
   <li><strong>Kostenlos laden.</strong> MarsDawn kannst du kostenlos aus dem Mac App Store laden.</li>
   <li><strong>14 Tage lang alles testen.</strong> Starte den Test, und alles in MarsDawn funktioniert 14 Tage lang: jedes Thema und jedes Layout, PDF-Export und Drucken sowie die Aktionen für Siri und Kurzbefehle. Die Übersicht im Finder funktioniert mit und ohne Test.</li>
-  <li><strong>Einmal freischalten.</strong> Wenn du es danach weiter nutzen möchtest, schalte es einmalig für 4,99 USD frei. Das ist ein In-App-Kauf, kein Abo: Nichts verlängert sich, und später wird dir nichts berechnet.</li>
+  <li><strong>Einmal freischalten.</strong> Wenn du es danach weiter nutzen möchtest, schalte es einmalig für 9,99 USD frei. Das ist ein In-App-Kauf, kein Abo: Nichts verlängert sich, und später wird dir nichts berechnet.</li>
 </ol>
 <ul>
   <li>Auch der Test kostet nichts. Wenn er endet, wird nichts gekauft, es sei denn, du entscheidest dich für die Freischaltung.</li>
@@ -2166,7 +2166,7 @@ Teilnehmende: _Namen_
     app_ui_languages = 'Englisch, traditionelles Chinesisch, vereinfachtes Chinesisch, Japanisch, Deutsch, Französisch, Spanisch und Koreanisch'
     ui = {'features': 'Funktionen', 'home': 'MarsDawn', 'privacy': 'Datenschutzrichtlinie', 'support': 'Support', 'cli': 'Befehlszeile', 'agents': 'marsdawn für Agenten', 'using_cli': 'Die CLI verwenden', 'markdown-to-pdf': 'Markdown zu PDF', 'skill': 'Agent-Skill', 'view-markdown-on-mac': 'So öffnest du .md-Dateien auf dem Mac', 'mermaid-preview-mac': 'Mermaid-Vorschau auf dem Mac', 'vs-macmd-viewer': 'MacMD Viewer vs. MarsDawn', 'updated': f'Zuletzt aktualisiert am {k.UPDATED}', 'tagline': 'Lies, was dein Agent geschrieben hat.', 'slogan': 'Ein neuer Morgen für Markdown.', 'footer_store': f'MarsDawn gibt es im <a href="{k.LISTING_URL}">Mac App Store</a>.', 'footer_nav': 'Website', 'more': 'Mehr', 'yours': 'Deine Texte bleiben auf deinem Mac', 'pay-once': 'Kostenlos testen, einmal bezahlen', 'pdf': 'Drucken und PDF', 'native': 'Eine Mac-App', 'limits': 'Was MarsDawn nicht kann', 'mcp': 'MCP-Server', 'token-efficient-review': 'Review mit wenigen Tokens', 'vs-markdown-preview-tools': 'Markdown anderswo ansehen vs. MarsDawn', 'themes': 'Themen', 'themes-new': 'Ein Thema erstellen', 'themes-agents': 'Mit deinem Agenten ein Thema erstellen', 'themes-gallery': 'Themen-Galerie', 'sharing-exported-pdfs': 'Exportierte PDFs teilen', 'reviewing-ai-output': 'Warum KI-Ergebnisse weiterhin einen menschlichen Leser brauchen', 'reading-agent-output': 'Lesen, was dein Agent zurückgibt', 'agent-transparency': 'Transparenz von Agenten', 'reviewing-agent-plans': 'Den Plan eines Agenten prüfen', 'agent-design-patterns': 'Entwurfsmuster für Agenten', 'how-we-test': 'So testen wir', 'changelog': 'Änderungsprotokoll', 'roadmap': 'Roadmap', 'reading-notes': 'Lektürenotizen der Redaktion', 'reading-notes-anthropic': 'Lektürenotizen: Anthropic', 'reading-notes-chip-huyen': 'Lektürenotizen: Chip Huyen', 'reading-notes-lilian-weng': 'Lektürenotizen: Lilian Weng', 'reading-notes-harrison-chase': 'Lektürenotizen: Harrison Chase', 'reading-notes-langchain': 'Lektürenotizen: LangChain (Jess Ou)', 'reading-notes-andrew-ng': 'Lektürenotizen: Andrew Ng', 'consent_text': 'Wir nutzen Analyse-Cookies. Sie bleiben aus, bis du zustimmst.', 'consent_accept': 'Akzeptieren', 'consent_decline': 'Ablehnen', 'consent_aria': 'Cookie-Einwilligung', 'cookie_settings': 'Cookie-Einstellungen', 'view_markdown_source': 'Markdown-Quelltext ansehen'}
     store_chip = 'Im Mac App Store'
-    trait_link = {'features': ('Funktionen', 'Alles, was MarsDawn kann, auf einer Seite.'), 'yours': ('Deine Texte bleiben auf deinem Mac', 'Kein Konto, keine Synchronisierung, keine Cloud.'), 'pay-once': ('Kostenlos testen, einmal bezahlen', '14 Tage kostenlos, danach einmalig 4,99 USD. Kein Abo.'), 'pdf': ('Drucken und PDF', 'Vorschau, Layout wählen, dann drucken oder sichern.'), 'native': ('Eine Mac-App', 'Native Fenster und Tabs, automatisches Sichern, Übersicht.'), 'limits': ('Was MarsDawn nicht kann', 'Gut zu wissen, bevor du kaufst.')}
+    trait_link = {'features': ('Funktionen', 'Alles, was MarsDawn kann, auf einer Seite.'), 'yours': ('Deine Texte bleiben auf deinem Mac', 'Kein Konto, keine Synchronisierung, keine Cloud.'), 'pay-once': ('Kostenlos testen, einmal bezahlen', '14 Tage kostenlos, danach einmalig 9,99 USD. Kein Abo.'), 'pdf': ('Drucken und PDF', 'Vorschau, Layout wählen, dann drucken oder sichern.'), 'native': ('Eine Mac-App', 'Native Fenster und Tabs, automatisches Sichern, Übersicht.'), 'limits': ('Was MarsDawn nicht kann', 'Gut zu wissen, bevor du kaufst.')}
     trait_nav_heading = 'Was du von MarsDawn erwarten kannst'
     figure_list_label = 'Auf diesem Bildschirmfoto'
 

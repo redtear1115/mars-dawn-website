@@ -265,7 +265,7 @@ FEATURES = {'title': '기능 한눈에 보기: 한 페이지로 보는 Mac용 Ma
              'buy': '같은 Apple 계정으로 한 번의 체험과 한 번의 잠금 해제가 Mac, iPhone, iPad의 MarsDawn을 모두 포함합니다.',
              'limits': 'iPhone과 iPad의 MarsDawn은 읽기 전용입니다. Markdown, 텍스트, PDF, JSON, YAML을 열 수 있지만 편집은 할 수 없습니다. 여기서 저장한 PDF의 링크는 작동하지 않습니다. MarsDawn 자체에는 클라우드 서비스가 없습니다.'},
  'cta': {'h2': 'Mac에서 사용해 보세요',
-         'p1': 'MarsDawn은 무료로 다운로드할 수 있습니다. 14일 동안 모든 기능을 체험한 뒤 USD 4.99에 한 번만 잠금 해제하면 됩니다. 구독도, '
+         'p1': 'MarsDawn은 무료로 다운로드할 수 있습니다. 14일 동안 모든 기능을 체험한 뒤 USD 9.99에 한 번만 잠금 해제하면 됩니다. 구독도, '
                '계정도 필요 없습니다. macOS 26 이상이 필요합니다.',
          'trial': ['체험 방식: ', 'pay-once'],
          'left': ['. 일부러 넣지 않은 것: ', 'limits'],
@@ -318,7 +318,7 @@ OPEN_MD = {'title': 'Mac에서 .md 파일 여는 방법 · MarsDawn',
                  '열면 이 기호들이 그대로 보입니다. 작성자가 의도한 대로 페이지를 읽으려면 무언가가 렌더링해 줘야 합니다.',
  'read_h2': 'MarsDawn에서 읽기',
  'read_p1_html': 'MarsDawn은 Mac용 Markdown 편집기입니다. Mac App Store에서 무료로 다운로드할 수 있습니다. 14일 동안 모든 기능을 체험한 뒤 USD '
-                 '4.99에 한 번만 잠금 해제하세요. 구독도, 계정도 없습니다. macOS 26 이상이 필요합니다.',
+                 '9.99에 한 번만 잠금 해제하세요. 구독도, 계정도 없습니다. macOS 26 이상이 필요합니다.',
  'download': 'Mac App Store에서 MarsDawn 무료로 다운로드',
  'read_mas_html': '터미널이 편하다면 <a href="/ko/cli/#mac-app">Homebrew와 mas로 설치하는 방법</a>도 있습니다.',
  'read_p2_html': '<code>.md</code> 파일을 열고 원본 옆에서 렌더링된 페이지를 읽으세요.',
@@ -380,7 +380,7 @@ MERMAID = {'title': 'Mac에서 Mermaid 미리보기, Markdown 바로 옆에서 �
          '- 내보내기: [프린트 및 PDF](/ko/pdf/). 스크립트에서 내보내려면 [명령줄](/ko/cli/).\n'
          '- 파일을 어떻게 여는지 모르겠다면? [Mac에서 .md 파일 여는 방법](/ko/view-markdown-on-mac/).',
  'try_h2': 'Mac에서 사용해 보세요',
- 'try': 'MarsDawn은 무료로 다운로드할 수 있습니다. 14일 동안 모든 기능을 체험한 뒤 USD 4.99에 한 번만 잠금 해제하세요. 구독도, 계정도 없습니다. macOS 26 '
+ 'try': 'MarsDawn은 무료로 다운로드할 수 있습니다. 14일 동안 모든 기능을 체험한 뒤 USD 9.99에 한 번만 잠금 해제하세요. 구독도, 계정도 없습니다. macOS 26 '
         '이상이 필요합니다.\n'
         '\n'
         '[지금 다운로드하고 체험하기]({App Store 連結})'}
@@ -390,7 +390,7 @@ MERMAID = {'title': 'Mac에서 Mermaid 미리보기, Markdown 바로 옆에서 �
 # build_pages.VS_MACMD. [S#] marks in a cell or sentence link to the sources list on the page.
 VS_MACMD = {'title': 'MacMD Viewer와 MarsDawn: Markdown 뷰어일까, 편집기일까 · MarsDawn',
  'description': 'MacMD Viewer는 읽기 전용 Markdown 뷰어로 USD 19.99입니다. MarsDawn은 편집과 미리보기를 나란히 보여 주며, 14일 무료 체험 후 '
-                'USD 4.99를 한 번만 내면 됩니다. 항목별 비교, 출처 포함.',
+                'USD 9.99를 한 번만 내면 됩니다. 항목별 비교, 출처 포함.',
  'h1': 'MacMD Viewer와 MarsDawn.',
  'intro': ['둘 다 Markdown을 완성된 페이지로 읽는 Mac 앱입니다. MacMD Viewer는 `.md` 파일을 열어 보여 줍니다. 설계상 읽기 전용이라 파일에 대한 변경 사항을 '
            '저장하지 않습니다. MarsDawn은 같은 종류의 렌더링된 미리보기 옆에 편집기를 두어, 한 창에서 쓰고 검토할 수 있게 합니다. 이 페이지는 둘을 항목별로 나란히 놓고, '
@@ -432,7 +432,7 @@ VS_MACMD = {'title': 'MacMD Viewer와 MarsDawn: Markdown 뷰어일까, 편집기
                       ['가격',
                        '사용 중인 Mac 1대당 USD 19.99 일회성(다른 Mac으로 옮길 수 있음). Family Pack은 3개 키에 USD 39.99, 키 10개는 '
                        'USD 129 [S2]',
-                       '무료 다운로드 후 USD 4.99 일회성'],
+                       '무료 다운로드 후 USD 9.99 일회성'],
                       ['먼저 사용해 보기', '체험판도 무료 버전도 없음. 직접 구입 시 14일 이내 전액 환불 [S2]', '14일 무료 체험, 모든 기능 사용 가능'],
                       ['환불', '14일 이내, 자체 지원을 통해 [S2]', 'Apple을 통해'],
                       ['업데이트',
@@ -466,7 +466,7 @@ VS_MACMD = {'title': 'MacMD Viewer와 MarsDawn: Markdown 뷰어일까, 편집기
           '**MarsDawn을 고르세요.** Markdown을 읽고 나서 한 번 더 손봐야 한다면 말입니다. 에이전트가 쓴 계획, README, 사양은 보통 한 곳을 고치거나, 한 '
           '줄을 다시 쓰거나, 한 절을 추가해야 하는데, MarsDawn에서는 이미 읽고 있는 창에서 바로 할 수 있습니다. 수식(KaTeX)도 지원하는데, MacMD Viewer는 '
           '렌더링하지 않는다고 밝히고 있습니다 [S7]. 인터페이스는 8개 언어이고, 앱 없이 PDF를 내보내는 무료 `marsdawn` 명령줄 도구가 있으며, 가격은 모든 기능을 쓸 '
-          '수 있는 14일 체험 후 USD 4.99입니다.',
+          '수 있는 14일 체험 후 USD 9.99입니다.',
           '**둘 다 괜찮습니다.** 비교적 최신 Mac에서 Markdown을 읽고, Mermaid 다이어그램이 제대로 그려지길 원하고, Finder 훑어보기를 쓰고 싶다면요. 둘 다 '
           '됩니다.',
           '**둘 다 쓸 수도 있습니다.** 서로 배타적이지 않습니다. 읽기만 하는 파일에는 읽기 전용 뷰어를, 쓰는 파일에는 편집기를 쓰는 데 아무 문제가 없습니다.'],
@@ -482,7 +482,7 @@ VS_MACMD = {'title': 'MacMD Viewer와 MarsDawn: Markdown 뷰어일까, 편집기
          ['macOS 14나 15를 쓰면요?',
           'MacMD Viewer는 macOS 14 이상에서 실행됩니다 [S1]. MarsDawn은 macOS 26 이상이 필요하지만, 무료 `marsdawn` 명령줄 도구로는 여전히 '
           'PDF를 내보낼 수 있습니다.'],
-         ['왜 하나는 USD 19.99이고 다른 하나는 USD 4.99인가요?',
+         ['왜 하나는 USD 19.99이고 다른 하나는 USD 9.99인가요?',
           '얻는 것과 결제 방식이 다릅니다. MacMD Viewer는 14일 환불이 있고 체험판이 없는 일회성 구입입니다 [S2]. MarsDawn은 무료로 다운로드해 14일 체험한 뒤 '
           '한 번 잠금을 해제합니다. 둘 다 구독이 아닙니다.']],
  'try_h2': '지금 무료로 사용해 보세요',
@@ -548,11 +548,11 @@ def build(k) -> dict:
     }
     pages['pay-once'] = {
         "title": '무료로 체험하고, 한 번만 구입하세요 · MarsDawn',
-        "description": 'MarsDawn은 무료로 다운로드할 수 있습니다. 14일 동안 모든 기능을 체험한 뒤 USD 4.99에 한 번만 잠금 해제하세요. 구독도, 계정도 없습니다.',
+        "description": 'MarsDawn은 무료로 다운로드할 수 있습니다. 14일 동안 모든 기능을 체험한 뒤 USD 9.99에 한 번만 잠금 해제하세요. 구독도, 계정도 없습니다.',
         "intro": """
 <section class="intro">
   <h1>전부 써 보세요. 그다음 한 번만 구입하세요.</h1>
-  <p>MarsDawn은 무료로 다운로드할 수 있습니다. 14일 체험을 시작하면 모든 기능을 쓸 수 있고, 그 후에도 계속 쓰려면 USD 4.99 한 번 구입으로 잠금 해제됩니다. 구독도, 계정도 없습니다.</p>
+  <p>MarsDawn은 무료로 다운로드할 수 있습니다. 14일 체험을 시작하면 모든 기능을 쓸 수 있고, 그 후에도 계속 쓰려면 USD 9.99 한 번 구입으로 잠금 해제됩니다. 구독도, 계정도 없습니다.</p>
 </section>
 """,
         "body": """
@@ -560,7 +560,7 @@ def build(k) -> dict:
 <ol class="loop-steps">
   <li><strong>무료로 다운로드하세요.</strong> MarsDawn은 Mac App Store에서 무료로 다운로드할 수 있습니다.</li>
   <li><strong>14일 동안 전부 체험하세요.</strong> 체험을 시작하면 14일 동안 MarsDawn의 모든 기능이 작동합니다. 모든 테마와 레이아웃, PDF 내보내기와 프린트, Siri 및 단축어 동작까지 포함됩니다. Finder의 훑어보기는 체험 여부와 관계없이 작동합니다.</li>
-  <li><strong>한 번만 잠금 해제하세요.</strong> 그 후에도 계속 쓰려면 USD 4.99에 한 번만 잠금 해제하세요. 구독이 아닌 앱 내 구입이므로, 갱신되는 것도 나중에 청구되는 것도 없습니다.</li>
+  <li><strong>한 번만 잠금 해제하세요.</strong> 그 후에도 계속 쓰려면 USD 9.99에 한 번만 잠금 해제하세요. 구독이 아닌 앱 내 구입이므로, 갱신되는 것도 나중에 청구되는 것도 없습니다.</li>
 </ol>
 <ul>
   <li>체험에도 요금이 청구되지 않습니다. 체험이 끝나도 잠금 해제를 선택하지 않는 한 아무것도 구입되지 않습니다.</li>
@@ -2023,7 +2023,7 @@ flowchart LR
     app_ui_languages = '영어, 중국어(번체), 중국어(간체), 일본어, 독일어, 프랑스어, 스페인어, 한국어'
     ui = {'features': '기능 한눈에 보기', 'home': 'MarsDawn', 'privacy': '개인정보 처리방침', 'support': '지원', 'cli': '명령줄', 'agents': '에이전트를 위한 marsdawn', 'using_cli': 'CLI 사용하기', 'markdown-to-pdf': 'Markdown을 PDF로', 'skill': '에이전트 스킬', 'view-markdown-on-mac': 'Mac에서 .md 파일 여는 방법', 'mermaid-preview-mac': 'Mac에서 Mermaid 미리보기', 'vs-macmd-viewer': 'MacMD Viewer와 MarsDawn 비교', 'updated': f'최종 업데이트: {k.UPDATED}', 'tagline': '에이전트가 쓴 글을 읽으세요.', 'slogan': 'Markdown의 새로운 새벽.', 'footer_store': f'MarsDawn은 <a href="{k.LISTING_URL}">Mac App Store</a>에서 구입할 수 있습니다.', 'footer_nav': '사이트', 'more': '더 보기', 'yours': '내 글은 내 Mac에', 'pay-once': '무료로 체험하고, 한 번만 구입', 'pdf': '프린트 및 PDF', 'native': 'Mac 앱', 'limits': 'MarsDawn이 하지 않는 일', 'mcp': 'MCP 서버', 'token-efficient-review': '토큰을 아끼는 검토', 'vs-markdown-preview-tools': '다른 도구로 Markdown 보기와 MarsDawn 비교', 'themes': '테마', 'themes-new': '테마 만들기', 'themes-agents': '에이전트와 함께 테마 만들기', 'themes-gallery': '테마 갤러리', 'sharing-exported-pdfs': '내보낸 PDF 공유하기', 'reviewing-ai-output': 'AI가 만든 결과물에 여전히 사람의 읽기가 필요한 이유', 'reading-agent-output': '에이전트가 돌려준 결과 읽기', 'agent-transparency': '에이전트의 투명성', 'reviewing-agent-plans': '에이전트의 계획 검토하기', 'agent-design-patterns': '에이전트 설계 패턴', 'how-we-test': '테스트하는 방법', 'changelog': '변경 내역', 'roadmap': '로드맵', 'reading-notes': '편집자의 독서 노트', 'reading-notes-anthropic': '독서 노트: Anthropic', 'reading-notes-chip-huyen': '독서 노트: Chip Huyen', 'reading-notes-lilian-weng': '독서 노트: Lilian Weng', 'reading-notes-harrison-chase': '독서 노트: Harrison Chase', 'reading-notes-langchain': '독서 노트: LangChain(Jess Ou)', 'reading-notes-andrew-ng': '독서 노트: Andrew Ng', 'consent_text': '분석 쿠키를 사용합니다. 수락하기 전에는 꺼져 있습니다.', 'consent_accept': '수락', 'consent_decline': '거부', 'consent_aria': '쿠키 동의', 'cookie_settings': '쿠키 설정', 'view_markdown_source': 'Markdown 소스 보기'}
     store_chip = 'Mac App Store에서 판매 중'
-    trait_link = {'features': ('기능 한눈에 보기', 'MarsDawn이 하는 모든 일을 한 페이지에.'), 'yours': ('내 글은 내 Mac에', '계정도, 동기화도, 클라우드도 없습니다.'), 'pay-once': ('무료로 체험하고, 한 번만 구입', '14일 무료, 이후 USD 4.99 1회 구입. 구독이 아닙니다.'), 'pdf': ('프린트 및 PDF', '미리 보고 레이아웃을 고른 뒤 프린트하거나 저장.'), 'native': ('Mac 앱', '네이티브 윈도우와 탭, 자동 저장, 훑어보기.'), 'limits': ('MarsDawn이 하지 않는 일', '구입 전에 알아 둘 점.')}
+    trait_link = {'features': ('기능 한눈에 보기', 'MarsDawn이 하는 모든 일을 한 페이지에.'), 'yours': ('내 글은 내 Mac에', '계정도, 동기화도, 클라우드도 없습니다.'), 'pay-once': ('무료로 체험하고, 한 번만 구입', '14일 무료, 이후 USD 9.99 1회 구입. 구독이 아닙니다.'), 'pdf': ('프린트 및 PDF', '미리 보고 레이아웃을 고른 뒤 프린트하거나 저장.'), 'native': ('Mac 앱', '네이티브 윈도우와 탭, 자동 저장, 훑어보기.'), 'limits': ('MarsDawn이 하지 않는 일', '구입 전에 알아 둘 점.')}
     trait_nav_heading = 'MarsDawn에서 기대할 수 있는 것'
     figure_list_label = '이 스크린샷의 내용'
 

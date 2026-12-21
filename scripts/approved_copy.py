@@ -158,7 +158,7 @@ MERMAID = {'en': {'title': 'Mermaid preview on Mac, next to your Markdown · Mar
                 '- Export it: [Print & PDF](/pdf/), or from a script, [Command Line](/cli/).\n'
                 '- Not sure how to open the file? [How to open .md files on Mac](/view-markdown-on-mac/).',
         'try_h2': 'Try it on your Mac',
-        'try': 'MarsDawn is free to download. Try everything for 14 days, then unlock it once for USD 4.99. '
+        'try': 'MarsDawn is free to download. Try everything for 14 days, then unlock it once for USD 9.99. '
                'No subscription, no account. It needs macOS 26 or later.\n'
                '\n'
                '[Download and try it free]({App Store 連結})'},
@@ -197,13 +197,13 @@ MERMAID = {'en': {'title': 'Mermaid preview on Mac, next to your Markdown · Mar
                      '- 輸出：[列印與 PDF](/zh-hant/pdf/)；從腳本輸出，請看[命令列工具](/zh-hant/cli/)。\n'
                      '- 不確定怎麼打開檔案？請看[Mac 怎麼開 md 檔](/zh-hant/view-markdown-on-mac/)。',
              'try_h2': '在你的 Mac 上試試',
-             'try': 'MarsDawn 可以免費下載。先免費試用 14 天，之後花 USD 4.99 解鎖一次就好。沒有訂閱，也不需要帳號。需要 macOS 26 以上。\n'
+             'try': 'MarsDawn 可以免費下載。先免費試用 14 天，之後花 USD 9.99 解鎖一次就好。沒有訂閱，也不需要帳號。需要 macOS 26 以上。\n'
                     '\n'
                     '[立刻下載試用]({App Store 連結})'}}
 
 VS_MACMD = {'en': {'title': 'MacMD Viewer vs. MarsDawn: a Markdown viewer or an editor · MarsDawn',
         'description': 'MacMD Viewer is a read-only Markdown viewer for USD 19.99. MarsDawn edits and '
-                       'previews side by side: free for 14 days, then USD 4.99 once.',
+                       'previews side by side: free for 14 days, then USD 9.99 once.',
         'h1': 'MacMD Viewer vs. MarsDawn.',
         'intro': ['Both are Mac apps for reading Markdown as a finished page. MacMD Viewer opens a `.md` '
                   'file and shows it; it is read-only by design and never saves changes to your file. '
@@ -267,7 +267,7 @@ VS_MACMD = {'en': {'title': 'MacMD Viewer vs. MarsDawn: a Markdown viewer or an 
                              ['Price',
                               'USD 19.99 once, for one active Mac (movable to another Mac); Family Pack USD '
                               '39.99 for 3; 10 keys USD 129 [S2]',
-                              'Free download, then USD 4.99 once'],
+                              'Free download, then USD 9.99 once'],
                              ['Trying it first',
                               'No trial or free tier; 14-day full refund on direct purchase [S2]',
                               '14-day free trial with everything on'],
@@ -297,7 +297,7 @@ VS_MACMD = {'en': {'title': 'MacMD Viewer vs. MarsDawn: a Markdown viewer or an 
                  'spec usually needs a fix, a reworded line or a new section, and in MarsDawn you do that in '
                  'the window where you are already reading. It also covers math (KaTeX), which MacMD Viewer '
                  "says it doesn't render [S7]; it ships in eight interface languages; it has a free "
-                 '`marsdawn` command line that exports a PDF without the app; and its price is USD 4.99 '
+                 '`marsdawn` command line that exports a PDF without the app; and its price is USD 9.99 '
                  'after a 14-day trial in which everything works.',
                  '**Either works if** you read Markdown on a recent Mac, want Mermaid diagrams drawn '
                  'properly and want Quick Look in Finder. Both do those.',
@@ -315,12 +315,12 @@ VS_MACMD = {'en': {'title': 'MacMD Viewer vs. MarsDawn: a Markdown viewer or an 
                 ["What if I'm on macOS 14 or 15?",
                  'MacMD Viewer runs on macOS 14 or later [S1]. MarsDawn needs macOS 26 or later, and the '
                  'free `marsdawn` command-line tool can still export a PDF.'],
-                ['Why is one USD 19.99 and the other USD 4.99?',
+                ['Why is one USD 19.99 and the other USD 9.99?',
                  'They differ in what you get and how you pay. MacMD Viewer is a one-time purchase with a '
                  '14-day refund and no trial [S2]. MarsDawn is a free download with a 14-day trial, then a '
                  'one-time unlock. Neither is a subscription.']]},
  'zh-hant': {'title': 'MacMD Viewer 對比 MarsDawn：Markdown 檢視器還是編輯器 · MarsDawn',
-             'description': 'MacMD Viewer 是唯讀的 Markdown 檢視器，USD 19.99。MarsDawn 邊編輯邊預覽，免費試用 14 天，之後 USD 4.99 '
+             'description': 'MacMD Viewer 是唯讀的 Markdown 檢視器，USD 19.99。MarsDawn 邊編輯邊預覽，免費試用 14 天，之後 USD 9.99 '
                             '解鎖一次。逐項比較，附來源。',
              'h1': 'MacMD Viewer 對比 MarsDawn。',
              'intro': ['兩者都是給 Mac 用的 app，都能把 Markdown 排版成完整的頁面來讀。MacMD Viewer 打開 `.md` '
@@ -362,7 +362,7 @@ VS_MACMD = {'en': {'title': 'MacMD Viewer vs. MarsDawn: a Markdown viewer or an 
                                   ['價格',
                                    '一台使用中的 Mac 一次 USD 19.99（可以移到另一台 Mac）；Family Pack 3 把 USD 39.99；10 把 USD '
                                    '129 [S2]',
-                                   '免費下載，之後一次 USD 4.99'],
+                                   '免費下載，之後一次 USD 9.99'],
                                   ['先試用', '沒有試用，也沒有免費版；直接購買 14 天內全額退款 [S2]', '14 天免費試用，所有功能都能用'],
                                   ['退款', '14 天內，透過它自己的支援信箱 [S2]', '透過 Apple'],
                                   ['更新', '同一主版本內的更新免費 [S2]；直接下載的版本用 Sparkle 自動更新 [S7]', '透過 Mac App Store'],
@@ -381,7 +381,7 @@ VS_MACMD = {'en': {'title': 'MacMD Viewer vs. MarsDawn: a Markdown viewer or an 
                       'PDF，而不是分頁的 PDF [S9]。它沒有試用，但有 14 天退款 [S2]。',
                       '**選 MarsDawn，如果** Markdown 讀完還要再改一輪。agent 寫的計畫、README 或規格，通常要修一個地方、改一句話或加一段，在 '
                       'MarsDawn 裡就在你正在讀的那個視窗裡改。它也支援數學式（KaTeX），MacMD Viewer 自己說不顯示 [S7]；介面有八種語言；有免費的 '
-                      '`marsdawn` 命令列工具，不需要 app 就能輸出 PDF；價格是 14 天全功能試用後 USD 4.99。',
+                      '`marsdawn` 命令列工具，不需要 app 就能輸出 PDF；價格是 14 天全功能試用後 USD 9.99。',
                       '**兩個都可以，如果**你在較新的 Mac 上讀 Markdown，想把 Mermaid 圖表畫好，也想在 Finder 用快速查看。兩者都做得到。',
                       '**也可以兩個都用。**兩者不互斥：只讀的檔案用唯讀檢視器，要寫的檔案用編輯器，並不衝突。'],
              'faq': [['MacMD Viewer 能編輯檔案嗎？',
@@ -393,7 +393,7 @@ VS_MACMD = {'en': {'title': 'MacMD Viewer vs. MarsDawn: a Markdown viewer or an 
                      ['我的 Mac 是 macOS 14 或 15 呢？',
                       'MacMD Viewer 在 macOS 14 以上都能跑 [S1]。MarsDawn 需要 macOS 26 以上，不過免費的 `marsdawn` '
                       '命令列工具仍然可以輸出 PDF。'],
-                     ['為什麼一個是 USD 19.99，一個是 USD 4.99？',
+                     ['為什麼一個是 USD 19.99，一個是 USD 9.99？',
                       '兩者拿到的東西和付費方式不同。MacMD Viewer 是一次買斷，有 14 天退款，沒有試用 [S2]。MarsDawn 免費下載，有 14 '
                       '天試用，之後一次解鎖。兩者都不是訂閱。']]}}
 

@@ -42,11 +42,11 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                             'the Info button next to Quick Look under Extensions, turn on MarsDawn Preview, then click Done.'],
                            ['Does Quick Look cost extra?',
                             'No. The Quick Look extension is part of MarsDawn, with no separate purchase. MarsDawn is a free download with a 14-day '
-                            'trial and a one-time USD 4.99 unlock, and Quick Look works with or without the trial.'],
+                            'trial and a one-time USD 9.99 unlock, and Quick Look works with or without the trial.'],
                            ['Which version of macOS does it need?', 'MarsDawn needs macOS 26 or later.']],
                 'pay_faq': [['How much does MarsDawn cost?',
                              'MarsDawn is a free download from the Mac App Store. You can use every feature for 14 days, and after that a one-time '
-                             'in-app purchase of USD 4.99 unlocks it.'],
+                             'in-app purchase of USD 9.99 unlocks it.'],
                             ['Is there a subscription?',
                              'No. The unlock is a single purchase, so nothing renews and nothing charges you later. Starting the trial costs nothing '
                              'either.'],
@@ -59,7 +59,7 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                             ['Do I need an account?', 'No. MarsDawn never asks you to create an account.']],
                 'home_faq': [['Is MarsDawn a subscription?',
                               'No. MarsDawn is a free download with a 14-day trial of every feature. After that, a single in-app purchase of USD '
-                              '4.99 unlocks it for good. Nothing renews, and there is no account.'],
+                              '9.99 unlocks it for good. Nothing renews, and there is no account.'],
                              ['Does MarsDawn work on iPhone or iPad?',
                               'Yes, for reading. On iPhone and iPad, MarsDawn opens Markdown, text, PDF, JSON and YAML, with Mermaid, math, code and '
                               'tables rendered. Files can be shared, printed or saved as PDFs, but not edited. It needs iOS 26 or iPadOS 26 or '
@@ -95,14 +95,14 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                                 ['14 天試用結束後，快速查看還能用嗎？', '能。快速查看不受試用期限制，試用中、試用結束後與解鎖之後都會繼續轉譯 Markdown 檔案。'],
                                 ['為什麼快速查看只顯示純文字？',
                                  '可能是快速查看擴充功能沒有打開。打開「系統設定」，前往「一般」▸「登入項目與延伸功能」，按一下「延伸功能」下「快速查看」旁的資訊按鈕，打開「MarsDawn Preview」，再按一下「完成」。'],
-                                ['快速查看要另外付費嗎？', '不用。快速查看擴充功能是 MarsDawn 的一部分，沒有另外的購買。MarsDawn 免費下載，14 天試用，之後一次 USD 4.99 解鎖；快速查看不論有沒有試用都能用。'],
+                                ['快速查看要另外付費嗎？', '不用。快速查看擴充功能是 MarsDawn 的一部分，沒有另外的購買。MarsDawn 免費下載，14 天試用，之後一次 USD 9.99 解鎖；快速查看不論有沒有試用都能用。'],
                                 ['需要哪個版本的 macOS？', 'MarsDawn 需要 macOS 26 或更新版本。']],
-                     'pay_faq': [['MarsDawn 要多少錢？', 'MarsDawn 可從 Mac App Store 免費下載，14 天內可使用所有功能，之後一次 USD 4.99 的 App 內購買即可解鎖。'],
+                     'pay_faq': [['MarsDawn 要多少錢？', 'MarsDawn 可從 Mac App Store 免費下載，14 天內可使用所有功能，之後一次 USD 9.99 的 App 內購買即可解鎖。'],
                                  ['有訂閱嗎？', '沒有。解鎖只買一次，不會續訂，之後也不會再扣款。開始試用同樣不用花錢。'],
                                  ['14 天試用結束後會怎樣？', '在你解鎖之前，無法在 MarsDawn 裡閱讀、編輯、輸出或列印文件：文件仍可開啟，但內容會被遮住。你的檔案維持你儲存時的樣子。'],
                                  ['試用結束後，快速查看還能用嗎？', '能。Finder 裡的快速查看不論有沒有試用都能用。免費的 marsdawn 命令列工具也會繼續把 Markdown 輸出成 PDF。'],
                                  ['需要帳號嗎？', '不需要。MarsDawn 不會要求你建立帳號。']],
-                     'home_faq': [['MarsDawn 要訂閱嗎？', '不用。MarsDawn 免費下載，14 天內所有功能都能試用；之後一次 USD 4.99 的 App 內購買就能永久解鎖。沒有任何續訂，也不需要帳號。'],
+                     'home_faq': [['MarsDawn 要訂閱嗎？', '不用。MarsDawn 免費下載，14 天內所有功能都能試用；之後一次 USD 9.99 的 App 內購買就能永久解鎖。沒有任何續訂，也不需要帳號。'],
                                   ['MarsDawn 有 iPhone 或 iPad 版嗎？',
                                    '有，用來閱讀。iPhone 和 iPad 上的 MarsDawn 能打開 Markdown、純文字、PDF、JSON 和 YAML 檔，排好 Mermaid 圖表、數學式、程式碼和表格。可以分享、列印檔案，或存成 '
                                    'PDF，但不能編輯。需要 iOS 26 或 iPadOS 26 以上。用同一個 Apple 帳號，一次試用、一次解鎖，就涵蓋 Mac、iPhone 和 iPad。'],
@@ -134,14 +134,14 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                      'ql_faq': [['怎么在访达预览 Markdown 文件？', '选取文件后按空格键。装了 MarsDawn，快速查看会显示排版后的页面，包含 Mermaid 图表、KaTeX 数学公式和代码高亮。'],
                                 ['14 天试用结束后，快速查看还能用吗？', '能。快速查看不受试用期限制，试用中、试用结束后与解锁之后都会继续渲染 Markdown 文件。'],
                                 ['为什么快速查看只显示纯文本？', '可能是快速查看扩展没有打开。打开“系统设置”，前往“通用”▸“登录项与扩展”，点按“扩展”下“快速查看”旁边的信息按钮，打开“MarsDawn Preview”，然后点按“完成”。'],
-                                ['快速查看要另外付费吗？', '不用。快速查看扩展是 MarsDawn 的一部分，没有另外的购买。MarsDawn 免费下载，14 天试用，之后一次 USD 4.99 解锁；快速查看不论有没有试用都能用。'],
+                                ['快速查看要另外付费吗？', '不用。快速查看扩展是 MarsDawn 的一部分，没有另外的购买。MarsDawn 免费下载，14 天试用，之后一次 USD 9.99 解锁；快速查看不论有没有试用都能用。'],
                                 ['需要哪个版本的 macOS？', 'MarsDawn 需要 macOS 26 或更新版本。']],
-                     'pay_faq': [['MarsDawn 要多少钱？', 'MarsDawn 可从 Mac App Store 免费下载，14 天内可使用所有功能，之后一次 USD 4.99 的 App 内购买即可解锁。'],
+                     'pay_faq': [['MarsDawn 要多少钱？', 'MarsDawn 可从 Mac App Store 免费下载，14 天内可使用所有功能，之后一次 USD 9.99 的 App 内购买即可解锁。'],
                                  ['有订阅吗？', '没有。解锁只买一次，不会续订，之后也不会再扣款。开始试用同样不用花钱。'],
                                  ['14 天试用结束后会怎样？', '在你解锁之前，无法在 MarsDawn 里阅读、编辑、导出或打印文档：文档仍可打开，但内容会被遮住。你的文件保持你保存时的样子。'],
                                  ['试用结束后，快速查看还能用吗？', '能。访达里的快速查看不论有没有试用都能用。免费的 marsdawn 命令行工具也会继续把 Markdown 导出成 PDF。'],
                                  ['需要账户吗？', '不需要。MarsDawn 不会要求你创建账户。']],
-                     'home_faq': [['MarsDawn 要订阅吗？', '不用。MarsDawn 免费下载，14 天内所有功能都能试用；之后一次 USD 4.99 的 App 内购买就能永久解锁。没有任何续订，也不需要账户。'],
+                     'home_faq': [['MarsDawn 要订阅吗？', '不用。MarsDawn 免费下载，14 天内所有功能都能试用；之后一次 USD 9.99 的 App 内购买就能永久解锁。没有任何续订，也不需要账户。'],
                                   ['MarsDawn 有 iPhone 或 iPad 版吗？',
                                    '有，用来阅读。iPhone 和 iPad 上的 MarsDawn 能打开 Markdown、纯文本、PDF、JSON 和 YAML 文件，排好 Mermaid 图表、数学公式、代码和表格。可以共享、打印文件，或存储为 '
                                    'PDF，但不能编辑。需要 iOS 26 或 iPadOS 26 以上。用同一个 Apple 账户，一次试用、一次解锁，就涵盖 Mac、iPhone 和 iPad。'],
@@ -179,18 +179,18 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                             'クイックルックの機能拡張がオフになっている可能性があります。「システム設定」を開き、「一般」▸「ログイン項目と機能拡張」に進んで、「機能拡張」の「クイックルック」の横にある情報ボタンをクリックし、「MarsDawn '
                             'Preview」をオンにして「完了」をクリックしてください。'],
                            ['クイックルックは別料金ですか？',
-                            'いいえ。クイックルックの機能拡張は MarsDawn の一部で、別の購入は不要です。MarsDawn は無料でダウンロードでき、14日間試せて、ロック解除は USD 4.99 '
+                            'いいえ。クイックルックの機能拡張は MarsDawn の一部で、別の購入は不要です。MarsDawn は無料でダウンロードでき、14日間試せて、ロック解除は USD 9.99 '
                             'の一度きりです。クイックルックはトライアルの有無にかかわらず使えます。'],
                            ['必要な macOS のバージョンは？', 'MarsDawn には macOS 26 以降が必要です。']],
                 'pay_faq': [['MarsDawn の料金はいくらですか？',
-                             'MarsDawn は Mac App Store から無料でダウンロードできます。14日間はすべての機能を使え、そのあとは USD 4.99 の一度きりのApp 内課金でロックを解除できます。'],
+                             'MarsDawn は Mac App Store から無料でダウンロードできます。14日間はすべての機能を使え、そのあとは USD 9.99 の一度きりのApp 内課金でロックを解除できます。'],
                             ['サブスクリプションはありますか？', 'いいえ。ロック解除は一度きりの購入なので、更新も、あとからの請求もありません。トライアルを始めるのにも費用はかかりません。'],
                             ['14日間のトライアルが終わるとどうなりますか？', 'ロックを解除するまでは、MarsDawn で書類を読む、編集する、書き出す、プリントすることはできません。書類は開きますが、内容は覆われます。ファイルは保存したときのままです。'],
                             ['トライアル期間が終わっても、クイックルックは使えますか？',
                              'はい。Finder のクイックルックはトライアルの有無にかかわらず使えます。無料の marsdawn コマンドラインツールも、Markdown を PDF に書き出し続けます。'],
                             ['アカウントは必要ですか？', 'いいえ。MarsDawn がアカウントの作成を求めることはありません。']],
                 'home_faq': [['MarsDawn はサブスクリプションですか？',
-                              'いいえ。MarsDawn は無料でダウンロードでき、14日間はすべての機能を試せます。そのあとは USD 4.99 のApp 内課金を一度行うだけで、ずっとロック解除されます。更新はなく、アカウントも不要です。'],
+                              'いいえ。MarsDawn は無料でダウンロードでき、14日間はすべての機能を試せます。そのあとは USD 9.99 のApp 内課金を一度行うだけで、ずっとロック解除されます。更新はなく、アカウントも不要です。'],
                              ['MarsDawn は iPhone や iPad で使えますか？',
                               'はい、閲覧用です。iPhone と iPad の MarsDawn は Markdown、テキスト、PDF、JSON、YAML を開き、Mermaid 図、数式、コード、表を整えて表示します。ファイルの共有、プリント、PDF '
                               'としての保存はできますが、編集はできません。iOS 26 または iPadOS 26 以降が必要です。同じ Apple Account なら、1回のトライアルと1回のロック解除で、Mac、iPhone、iPad '
@@ -239,12 +239,12 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                             '„MarsDawn Preview“ und klicke auf „Fertig“.'],
                            ['Kostet die Übersicht extra?',
                             'Nein. Die Erweiterung für die Übersicht gehört zu MarsDawn, ein separater Kauf ist nicht nötig. MarsDawn ist ein '
-                            'kostenloser Download mit 14 Tagen Test und einer einmaligen Freischaltung für 4,99 USD, und die Übersicht funktioniert '
+                            'kostenloser Download mit 14 Tagen Test und einer einmaligen Freischaltung für 9,99 USD, und die Übersicht funktioniert '
                             'mit und ohne Test.'],
                            ['Welche macOS-Version wird benötigt?', 'MarsDawn braucht macOS 26 oder neuer.']],
                 'pay_faq': [['Was kostet MarsDawn?',
                              'MarsDawn ist ein kostenloser Download aus dem Mac App Store. 14 Tage lang kannst du alle Funktionen nutzen, danach '
-                             'schaltet ein einmaliger In-App-Kauf für 4,99 USD die App frei.'],
+                             'schaltet ein einmaliger In-App-Kauf für 9,99 USD die App frei.'],
                             ['Gibt es ein Abo?',
                              'Nein. Die Freischaltung ist ein einzelner Kauf, nichts verlängert sich, und später wird nichts abgebucht. Auch der '
                              'Start des Tests kostet nichts.'],
@@ -257,7 +257,7 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                             ['Brauche ich ein Konto?', 'Nein. MarsDawn verlangt nie, dass du ein Konto erstellst.']],
                 'home_faq': [['Ist MarsDawn ein Abo?',
                               'Nein. MarsDawn ist ein kostenloser Download mit 14 Tagen Test aller Funktionen. Danach schaltet ein einmaliger '
-                              'In-App-Kauf für 4,99 USD die App dauerhaft frei. Nichts verlängert sich, und es gibt kein Konto.'],
+                              'In-App-Kauf für 9,99 USD die App dauerhaft frei. Nichts verlängert sich, und es gibt kein Konto.'],
                              ['Läuft MarsDawn auf dem iPhone oder iPad?',
                               'Ja, zum Lesen. Auf iPhone und iPad öffnet MarsDawn Markdown, Text, PDF, JSON und YAML und stellt Mermaid-Diagramme, '
                               'Formeln, Code und Tabellen dar. Du kannst eine Datei teilen, drucken oder als PDF sichern, aber nicht bearbeiten. Es '
@@ -309,11 +309,11 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                             'Preview\xa0», puis cliquez sur OK.'],
                            ['Coup d’œil est-il payant en plus\xa0?',
                             'Non. L’extension Coup d’œil fait partie de MarsDawn, sans achat séparé. MarsDawn se télécharge gratuitement, avec 14 '
-                            'jours d’essai et un déverrouillage unique à 4,99 USD, et Coup d’œil fonctionne avec ou sans l’essai.'],
+                            'jours d’essai et un déverrouillage unique à 9,99 USD, et Coup d’œil fonctionne avec ou sans l’essai.'],
                            ['Quelle version de macOS faut-il\xa0?', 'MarsDawn demande macOS 26 ou une version ultérieure.']],
                 'pay_faq': [['Combien coûte MarsDawn\xa0?',
                              'MarsDawn se télécharge gratuitement depuis le Mac App Store. Vous pouvez utiliser toutes les fonctions pendant 14 '
-                             'jours, puis un achat intégré unique de 4,99 USD le déverrouille.'],
+                             'jours, puis un achat intégré unique de 9,99 USD le déverrouille.'],
                             ['Y a-t-il un abonnement\xa0?',
                              'Non. Le déverrouillage est un achat unique\xa0: rien ne se renouvelle et rien ne vous est facturé plus tard. Lancer '
                              'l’essai ne coûte rien non plus.'],
@@ -327,7 +327,7 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                             ['Ai-je besoin d’un compte\xa0?', 'Non. MarsDawn ne vous demande jamais de créer un compte.']],
                 'home_faq': [['MarsDawn est-il un abonnement\xa0?',
                               'Non. MarsDawn se télécharge gratuitement, avec 14 jours d’essai de toutes les fonctions. Ensuite, un seul achat '
-                              'intégré de 4,99 USD le déverrouille pour de bon. Rien ne se renouvelle, et il n’y a pas de compte.'],
+                              'intégré de 9,99 USD le déverrouille pour de bon. Rien ne se renouvelle, et il n’y a pas de compte.'],
                              ['MarsDawn fonctionne-t-il sur iPhone ou iPad\xa0?',
                               'Oui, pour la lecture. Sur iPhone et iPad, MarsDawn ouvre les fichiers Markdown, texte, PDF, JSON et YAML et met en '
                               'forme les diagrammes Mermaid, les formules, le code et les tableaux. Vous pouvez partager un fichier, l’imprimer ou '
@@ -380,11 +380,11 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                             'clic en Aceptar.'],
                            ['¿Vista Rápida cuesta algo aparte?',
                             'No. La extensión de Vista Rápida forma parte de MarsDawn, sin compra aparte. MarsDawn se descarga gratis, con 14 días '
-                            'de prueba y un desbloqueo único de 4,99 USD, y Vista Rápida funciona con o sin la prueba.'],
+                            'de prueba y un desbloqueo único de 9,99 USD, y Vista Rápida funciona con o sin la prueba.'],
                            ['¿Qué versión de macOS necesita?', 'MarsDawn necesita macOS 26 o posterior.']],
                 'pay_faq': [['¿Cuánto cuesta MarsDawn?',
                              'MarsDawn se descarga gratis desde el Mac App Store. Puedes usar todas las funciones durante 14 días y después una '
-                             'compra única dentro de la app por 4,99 USD lo desbloquea.'],
+                             'compra única dentro de la app por 9,99 USD lo desbloquea.'],
                             ['¿Hay suscripción?',
                              'No. El desbloqueo es una sola compra: nada se renueva y no se te cobra más adelante. Empezar la prueba tampoco cuesta '
                              'nada.'],
@@ -397,7 +397,7 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                             ['¿Necesito una cuenta?', 'No. MarsDawn nunca te pide que crees una cuenta.']],
                 'home_faq': [['¿MarsDawn es una suscripción?',
                               'No. MarsDawn se descarga gratis y incluye 14 días de prueba de todas las funciones. Después, una sola compra dentro '
-                              'de la app por 4,99 USD lo desbloquea para siempre. Nada se renueva y no hay cuenta.'],
+                              'de la app por 9,99 USD lo desbloquea para siempre. Nada se renueva y no hay cuenta.'],
                              ['¿MarsDawn funciona en iPhone o iPad?',
                               'Sí, para leer. En iPhone y iPad, MarsDawn abre archivos Markdown, de texto, PDF, JSON y YAML y muestra con formato '
                               'diagramas de Mermaid, fórmulas, código y tablas. Puedes compartir un archivo, imprimirlo o guardarlo como PDF, pero '
@@ -438,18 +438,18 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                             '훑어보기 확장 프로그램이 꺼져 있을 수 있습니다. 시스템 설정을 열고 일반 ▸ 로그인 항목 및 확장 프로그램으로 이동한 다음, 확장 프로그램 아래 ‘훑어보기’ 옆의 정보 버튼을 클릭하고 ‘MarsDawn '
                             'Preview’를 켠 뒤 완료를 클릭하세요.'],
                            ['훑어보기는 따로 비용이 드나요?',
-                            '아니요. 훑어보기 확장 프로그램은 MarsDawn의 일부이며 별도 구입이 필요 없습니다. MarsDawn은 무료로 다운로드할 수 있고, 14일 체험 뒤 잠금 해제는 한 번만 USD 4.99이며, 훑어보기는 체험 '
+                            '아니요. 훑어보기 확장 프로그램은 MarsDawn의 일부이며 별도 구입이 필요 없습니다. MarsDawn은 무료로 다운로드할 수 있고, 14일 체험 뒤 잠금 해제는 한 번만 USD 9.99이며, 훑어보기는 체험 '
                             '여부와 관계없이 작동합니다.'],
                            ['어떤 버전의 macOS가 필요한가요?', 'MarsDawn에는 macOS 26 이상이 필요합니다.']],
                 'pay_faq': [['MarsDawn은 얼마인가요?',
-                             'MarsDawn은 Mac App Store에서 무료로 다운로드할 수 있습니다. 14일 동안 모든 기능을 쓸 수 있고, 그 뒤에는 USD 4.99의 일회성 앱 내 구입으로 잠금을 해제합니다.'],
+                             'MarsDawn은 Mac App Store에서 무료로 다운로드할 수 있습니다. 14일 동안 모든 기능을 쓸 수 있고, 그 뒤에는 USD 9.99의 일회성 앱 내 구입으로 잠금을 해제합니다.'],
                             ['구독이 있나요?', '아니요. 잠금 해제는 한 번의 구입이라 갱신되는 것이 없고, 나중에 결제되는 일도 없습니다. 체험을 시작하는 데도 비용이 들지 않습니다.'],
                             ['14일 체험이 끝나면 어떻게 되나요?',
                              'MarsDawn의 잠금을 해제하기 전까지는 그 안에서 문서를 읽거나 편집하거나 내보내거나 프린트할 수 없습니다. 문서는 열리지만 내용이 가려집니다. 파일은 저장한 그대로 남아 있습니다.'],
                             ['체험이 끝나도 훑어보기를 쓸 수 있나요?', '네. Finder의 훑어보기는 체험 여부와 관계없이 작동합니다. 무료 marsdawn 명령줄 도구도 Markdown을 계속 PDF로 내보냅니다.'],
                             ['계정이 필요한가요?', '아니요. MarsDawn은 계정을 만들라고 요구하지 않습니다.']],
                 'home_faq': [['MarsDawn은 구독인가요?',
-                              '아니요. MarsDawn은 무료로 다운로드할 수 있고, 14일 동안 모든 기능을 체험할 수 있습니다. 그 뒤에는 USD 4.99의 앱 내 구입 한 번으로 영구히 잠금 해제됩니다. 갱신되는 것은 없고, 계정도 '
+                              '아니요. MarsDawn은 무료로 다운로드할 수 있고, 14일 동안 모든 기능을 체험할 수 있습니다. 그 뒤에는 USD 9.99의 앱 내 구입 한 번으로 영구히 잠금 해제됩니다. 갱신되는 것은 없고, 계정도 '
                               '없습니다.'],
                              ['MarsDawn은 iPhone이나 iPad에서 쓸 수 있나요?',
                               '네, 읽기용으로 쓸 수 있습니다. iPhone과 iPad의 MarsDawn은 Markdown, 텍스트, PDF, JSON, YAML을 열고 Mermaid 다이어그램, 수식, 코드, 표를 렌더링합니다. 파일을 '
@@ -491,51 +491,51 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                    'yours': 'Lee el Markdown de tu agente, sin cuenta y sin nube · MarsDawn',
                    'vs/macmd-viewer': 'MacMD Viewer o MarsDawn: solo ver, o leer y editar · MarsDawn'}},
  'home': {'en': {'description': "Read and review your agent's Markdown, JSON and YAML natively on Mac: live preview, Mermaid, KaTeX, Quick Look, PDF "
-                                'export. Free to try, USD 4.99 once.',
+                                'export. Free to try, USD 9.99 once.',
                  'definition': 'MarsDawn is a native Mac app for reading and reviewing Markdown, with live split preview, Mermaid diagrams, KaTeX '
-                               'math, Quick Look and PDF export, free to try for 14 days and USD 4.99 once to unlock. On the Mac, it also opens JSON '
+                               'math, Quick Look and PDF export, free to try for 14 days and USD 9.99 once to unlock. On the Mac, it also opens JSON '
                                'and YAML with a tree preview.',
                  'vs_short': "Choosing between MarsDawn, VS Code's preview, Obsidian, QLMarkdown and LynxOffice? The comparison lists what each "
                              'vendor states, what MarsDawn lacks, and when you don\'t need it. <a href="/vs/">Compare</a>'},
-          'zh-hant': {'description': '檢查 agent 寫的 Markdown、JSON、YAML：Mac 原生 app，即時預覽、Mermaid、KaTeX、快速查看、PDF。免費試用，之後一次 USD 4.99。',
-                      'definition': 'MarsDawn 是讀、檢查 Markdown 的 Mac 原生 app，有分割即時預覽、Mermaid 圖表、KaTeX 數學式、快速查看與 PDF 輸出；可免費試用 14 天，一次付 USD 4.99 解鎖。在 Mac '
+          'zh-hant': {'description': '檢查 agent 寫的 Markdown、JSON、YAML：Mac 原生 app，即時預覽、Mermaid、KaTeX、快速查看、PDF。免費試用，之後一次 USD 9.99。',
+                      'definition': 'MarsDawn 是讀、檢查 Markdown 的 Mac 原生 app，有分割即時預覽、Mermaid 圖表、KaTeX 數學式、快速查看與 PDF 輸出；可免費試用 14 天，一次付 USD 9.99 解鎖。在 Mac '
                                     '上也能打開 JSON 和 YAML，附樹狀預覽。',
                       'vs_short': '在 MarsDawn、VS Code 預覽、Obsidian、QLMarkdown、LynxOffice 之間猶豫？比較頁列出各家自己的說法、MarsDawn 沒有的東西，以及什麼時候用不到它。<a '
                                   'href="/zh-hant/vs/">看比較</a>'},
-          'ja': {'description': 'エージェントが書いた Markdown・JSON・YAML を確かめる Mac ネイティブアプリ。ライブプレビュー、Mermaid、KaTeX、クイックルック、PDF。無料で試せて、一度だけ USD 4.99。',
+          'ja': {'description': 'エージェントが書いた Markdown・JSON・YAML を確かめる Mac ネイティブアプリ。ライブプレビュー、Mermaid、KaTeX、クイックルック、PDF。無料で試せて、一度だけ USD 9.99。',
                  'definition': 'MarsDawn は、Markdown を読んで確かめるための Mac ネイティブアプリです。分割ライブプレビュー、Mermaid の図、KaTeX の数式、クイックルック、PDF 書き出しに対応し、14 日間無料で試せて、一度だけ '
-                               'USD 4.99 で解除できます。Mac では JSON と YAML もツリープレビュー付きで開けます。',
+                               'USD 9.99 で解除できます。Mac では JSON と YAML もツリープレビュー付きで開けます。',
                  'vs_short': 'MarsDawn、VS Code のプレビュー、Obsidian、QLMarkdown、LynxOffice で迷っていますか。比較ページに、各社の記載、MarsDawn にないもの、MarsDawn がいらない場面をまとめました。<a '
                              'href="/ja/vs/">比較を見る</a>'},
-          'zh-hans': {'description': '检查代理写的 Markdown、JSON、YAML：Mac 原生 app，实时预览、Mermaid、KaTeX、快速查看、PDF。免费试用，之后一次 USD 4.99。',
-                      'definition': 'MarsDawn 是读、检查 Markdown 的 Mac 原生 app，有分栏实时预览、Mermaid 图表、KaTeX 数学公式、快速查看与 PDF 导出；可免费试用 14 天，一次付 USD 4.99 解锁。在 '
+          'zh-hans': {'description': '检查代理写的 Markdown、JSON、YAML：Mac 原生 app，实时预览、Mermaid、KaTeX、快速查看、PDF。免费试用，之后一次 USD 9.99。',
+                      'definition': 'MarsDawn 是读、检查 Markdown 的 Mac 原生 app，有分栏实时预览、Mermaid 图表、KaTeX 数学公式、快速查看与 PDF 导出；可免费试用 14 天，一次付 USD 9.99 解锁。在 '
                                     'Mac 上也能打开 JSON 和 YAML，附树状预览。',
                       'vs_short': '在 MarsDawn、VS Code 预览、Obsidian、QLMarkdown、LynxOffice 之间犹豫？对比页列出各家自己的说法、MarsDawn 没有的东西，以及什么时候用不到它。<a '
                                   'href="/zh-hans/vs/">看对比</a>'},
-          'ko': {'description': '에이전트가 쓴 Markdown, JSON, YAML을 검토하는 Mac 네이티브 앱. 실시간 미리보기, Mermaid, KaTeX, 훑어보기, PDF 내보내기. 무료 체험 후 한 번만 USD 4.99.',
+          'ko': {'description': '에이전트가 쓴 Markdown, JSON, YAML을 검토하는 Mac 네이티브 앱. 실시간 미리보기, Mermaid, KaTeX, 훑어보기, PDF 내보내기. 무료 체험 후 한 번만 USD 9.99.',
                  'definition': 'MarsDawn은 Markdown을 읽고 검토하는 Mac 네이티브 앱으로, 분할 실시간 미리보기, Mermaid 다이어그램, KaTeX 수식, 훑어보기, PDF 내보내기를 갖추고 있으며, 14일 동안 무료로 '
-                               '체험한 뒤 USD 4.99 한 번으로 잠금 해제할 수 있습니다. Mac에서는 JSON과 YAML도 트리 미리보기와 함께 열 수 있습니다.',
+                               '체험한 뒤 USD 9.99 한 번으로 잠금 해제할 수 있습니다. Mac에서는 JSON과 YAML도 트리 미리보기와 함께 열 수 있습니다.',
                  'vs_short': 'MarsDawn, VS Code 미리보기, Obsidian, QLMarkdown, LynxOffice 사이에서 고민 중인가요? 비교 페이지에 각 회사의 설명, MarsDawn에 없는 것, MarsDawn이 필요 '
                              '없는 경우를 정리했습니다. <a href="/ko/vs/">비교 보기</a>'},
           'de': {'description': 'Lies Markdown, JSON und YAML deines Agenten nativ auf dem Mac: Live-Vorschau, Mermaid, KaTeX, Übersicht, '
-                                'PDF-Export. Kostenlos testen, dann einmal 4,99 USD.',
+                                'PDF-Export. Kostenlos testen, dann einmal 9,99 USD.',
                  'definition': 'MarsDawn ist eine native macOS-App zum Lesen und Prüfen von Markdown, mit geteilter Live-Vorschau, '
-                               'Mermaid-Diagrammen, KaTeX-Formeln, Übersicht und PDF-Export, 14 Tage kostenlos testbar und einmalig für 4,99 USD '
+                               'Mermaid-Diagrammen, KaTeX-Formeln, Übersicht und PDF-Export, 14 Tage kostenlos testbar und einmalig für 9,99 USD '
                                'freigeschaltet. Auf dem Mac öffnet sie außerdem JSON und YAML mit Baumvorschau.',
                  'vs_short': 'Du schwankst zwischen MarsDawn, der VS-Code-Vorschau, Obsidian, QLMarkdown und LynxOffice? Der Vergleich zeigt, was '
                              'jeder Hersteller angibt, was MarsDawn fehlt und wann du es nicht brauchst. <a href="/de/vs/">Zum Vergleich</a>'},
           'fr': {'description': 'Relisez le Markdown, JSON et YAML de votre agent sur Mac\xa0: aperçu en direct, Mermaid, KaTeX, Coup d’œil, export '
-                                'PDF. Essai gratuit, puis 4,99 USD une fois.',
+                                'PDF. Essai gratuit, puis 9,99 USD une fois.',
                  'definition': 'MarsDawn est une app macOS native pour lire et relire du Markdown, avec aperçu partagé en direct, diagrammes '
-                               'Mermaid, formules KaTeX, Coup d’œil et export PDF, gratuite à l’essai pendant 14 jours et déverrouillée pour 4,99 '
+                               'Mermaid, formules KaTeX, Coup d’œil et export PDF, gratuite à l’essai pendant 14 jours et déverrouillée pour 9,99 '
                                'USD une seule fois. Sur Mac, elle ouvre aussi JSON et YAML avec un aperçu en arbre.',
                  'vs_short': 'Vous hésitez entre MarsDawn, l’aperçu de VS Code, Obsidian, QLMarkdown et LynxOffice\xa0? La comparaison indique ce '
                              'que chaque fournisseur précise, ce qui manque à MarsDawn et quand vous n’en avez pas besoin. <a '
                              'href="/fr/vs/">Comparer</a>'},
           'es': {'description': 'Revisa el Markdown, JSON y YAML de tu agente en tu Mac: vista previa en vivo, Mermaid, KaTeX, Vista Rápida y PDF. '
-                                'Pruébalo gratis y luego 4,99 USD una vez.',
+                                'Pruébalo gratis y luego 9,99 USD una vez.',
                  'definition': 'MarsDawn es una app nativa de macOS para leer y revisar Markdown, con vista previa dividida en vivo, diagramas '
-                               'Mermaid, fórmulas KaTeX, Vista Rápida y exportación a PDF; pruébala gratis 14 días y desbloquéala por 4,99 USD una '
+                               'Mermaid, fórmulas KaTeX, Vista Rápida y exportación a PDF; pruébala gratis 14 días y desbloquéala por 9,99 USD una '
                                'sola vez. En el Mac también abre JSON y YAML con vista previa en árbol.',
                  'vs_short': '¿Dudas entre MarsDawn, la vista previa de VS Code, Obsidian, QLMarkdown y LynxOffice? La comparación recoge lo que '
                              'indica cada fabricante, lo que le falta a MarsDawn y cuándo no lo necesitas. <a href="/es/vs/">Ver la '
@@ -625,7 +625,7 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                          'Not stated by the vendor [V22]',
                          'PDF "including tables"; breaks and numbers not stated [V3]'],
                         ['Price',
-                         'Free download; Unlock USD 4.99 once; 14-day trial [V1]',
+                         'Free download; Unlock USD 9.99 once; 14-day trial [V1]',
                          'Not stated by the vendor [V12, V13]',
                          'Personal: "Free without limits"; commercial licence optional [V15]',
                          'Free, GPL-3.0 [V22]',
@@ -693,7 +693,7 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                               '廠商未說明 [V22]',
                               'PDF "including tables"；分頁與頁碼未說明 [V3]'],
                              ['價格',
-                              '免費下載；解鎖一次 USD 4.99；試用 14 天 [V1]',
+                              '免費下載；解鎖一次 USD 9.99；試用 14 天 [V1]',
                               '廠商未說明 [V12、V13]',
                               '個人："Free without limits"；商用授權非必要 [V15]',
                               '免費，GPL-3.0 [V22]',
@@ -755,7 +755,7 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                               '厂商未说明 [V22]',
                               'PDF "including tables"；分页与页码未说明 [V3]'],
                              ['价格',
-                              '免费下载；解锁一次 USD 4.99；试用 14 天 [V1]',
+                              '免费下载；解锁一次 USD 9.99；试用 14 天 [V1]',
                               '厂商未说明 [V12, V13]',
                               '个人："Free without limits"；商用授权非必需 [V15]',
                               '免费，GPL-3.0 [V22]',
@@ -819,7 +819,7 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                          '記載なし [V22]',
                          'PDF "including tables"、改ページと番号は記載なし [V3]'],
                         ['価格',
-                         '無料ダウンロード、解除は一度だけ USD 4.99、14 日間の試用 [V1]',
+                         '無料ダウンロード、解除は一度だけ USD 9.99、14 日間の試用 [V1]',
                          '記載なし [V12、V13]',
                          '個人："Free without limits"、商用ライセンスは任意 [V15]',
                          '無料、GPL-3.0 [V22]',
@@ -891,7 +891,7 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                          'Vom Hersteller nicht angegeben [V22]',
                          'PDF "including tables"; Umbrüche und Zahlen nicht angegeben [V3]'],
                         ['Preis',
-                         'Kostenloser Download; Freischaltung einmal 4,99 USD; 14 Tage Test [V1]',
+                         'Kostenloser Download; Freischaltung einmal 9,99 USD; 14 Tage Test [V1]',
                          'Vom Hersteller nicht angegeben [V12, V13]',
                          'Privat: "Free without limits"; kommerzielle Lizenz optional [V15]',
                          'Kostenlos, GPL-3.0 [V22]',
@@ -971,7 +971,7 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                          'Non précisé par le fournisseur [V22]',
                          'PDF "including tables"\xa0; sauts et numéros non précisés [V3]'],
                         ['Prix',
-                         'Téléchargement gratuit\xa0; déverrouillage 4,99 USD une fois\xa0; essai de 14 jours [V1]',
+                         'Téléchargement gratuit\xa0; déverrouillage 9,99 USD une fois\xa0; essai de 14 jours [V1]',
                          'Non précisé par le fournisseur [V12, V13]',
                          'Personnel\xa0: "Free without limits"\xa0; licence commerciale facultative [V15]',
                          'Gratuit, GPL-3.0 [V22]',
@@ -1049,7 +1049,7 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                          'El fabricante no lo indica [V22]',
                          'PDF "including tables"; saltos y números no indicados [V3]'],
                         ['Precio',
-                         'Descarga gratis; desbloqueo 4,99 USD una vez; prueba de 14 días [V1]',
+                         'Descarga gratis; desbloqueo 9,99 USD una vez; prueba de 14 días [V1]',
                          'El fabricante no lo indica [V12, V13]',
                          'Personal: "Free without limits"; licencia comercial opcional [V15]',
                          'Gratis, GPL-3.0 [V22]',
@@ -1116,7 +1116,7 @@ DATA = {'seo': {'en': {'ql_title': 'Markdown Quick Look for Mac: preview .md fil
                          '공식 설명 없음 [V22]',
                          'PDF "including tables", 페이지 나누기와 번호는 설명 없음 [V3]'],
                         ['가격',
-                         '무료 다운로드, 잠금 해제 한 번 USD 4.99, 14일 체험 [V1]',
+                         '무료 다운로드, 잠금 해제 한 번 USD 9.99, 14일 체험 [V1]',
                          '공식 설명 없음 [V12, V13]',
                          '개인: "Free without limits", 상업용 라이선스는 선택 [V15]',
                          '무료, GPL-3.0 [V22]',

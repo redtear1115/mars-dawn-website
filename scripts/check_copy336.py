@@ -22,7 +22,7 @@ public/zh-hant/best-markdown-viewer-mac/index.html and index.md, and fails unles
   and: the held FAQ question (iPhone, waits for #337) and its link are not on the page; the two new tools
   link to their official pages and the Chrome extension's Web Store ID is stated; the eight old tools'
   paragraphs, bullets and table cells are the ones scripts/best228/data.py has, apart from the MarsDawn price
-  bullet (Aria's new one) and
+  bullet (Aria's wording with the current unlock price) and
   5 corrections the old-text facts of CORRECTIONS in copy336/data.py (Marked 3's limited-time price, in its
                   bullet and its table cell; QLMarkdown's price as 開源 in its bullet and its table cell; C5, the
                   FAQ answer about native Mac apps, which also has to be in the page's FAQPage JSON-LD and in
@@ -49,6 +49,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.dont_write_bytecode = True
+import price  # noqa: E402
 from best228 import data as best  # noqa: E402
 from copy336 import data  # noqa: E402
 
@@ -254,9 +255,9 @@ def page_problems(h: str, md: str, text: str, absent_extra=(), llms: str = "") -
         out.append(f"html: h1 is not Aria's: {vis(m.group(1)) if m else None}")
     if not md.startswith("# " + meta["h1"] + "\n"):
         out.append("md: first line is not Aria's h1")
-    price = "價格：" + meta["price"]
-    if not any(t == price for _, t in els):
-        out.append("html: MarsDawn's price bullet is not Aria's")
+    price_bullet = "價格：" + meta["price"].replace("USD 4.99", f"USD {price.current()}", 1)
+    if not any(t == price_bullet for _, t in els):
+        out.append("html: MarsDawn's price bullet differs from Aria's wording with the current unlock price")
     for need, where in (("Markdown 閱讀器推薦", meta["title"]), ("iPhone", meta["title"]),
                         ("Markdown 閱讀器推薦", meta["h1"]), ("iPhone", meta["h1"])):
         if need not in where:
@@ -464,13 +465,13 @@ def self_test(root: Path) -> int:
     plant("a removed sentence back (R3)", hh=sub(h, "才能讀本機檔案。", "才能讀本機檔案。iPhone 上的 Chrome 不能裝擴充功能。"))
     plant("a differing cell has Aria's value", hh=sub(h, "<td data-col=\"read-only\">未記載，官方稱是編輯器</td>", "<td data-col=\"read-only\">無，原始碼可以直接改</td>"))
     plant("a cell of the two new columns changed", hh=sub(h, "<td data-col=\"iphone-ipad\">有，只能讀</td>", "<td data-col=\"iphone-ipad\">有</td>"))
-    plant("an old cell changed", hh=sub(h, "<td data-col=\"price\">一次 USD 4.99</td>", "<td data-col=\"price\">一次 USD 5.99</td>"))
+    plant("an old cell changed", hh=sub(h, "<td data-col=\"price\">一次 USD 9.99</td>", "<td data-col=\"price\">一次 USD 5.99</td>"))
     plant("an old paragraph changed", hh=sub(h, "快速查看擴充功能：在 Finder", "快速查看擴充功能：在 Finder 裡"))
     plant("the held iPhone FAQ is on the page", hh=sub(h, "<h3>Mac 預設能開 .md 嗎？</h3>", "<h3>iPhone 怎麼看 .md 檔？</h3>\n<p>x</p>\n<h3>Mac 預設能開 .md 嗎？</h3>"))
     plant("a link to the #337 page", mm=md + "\n[x](/zh-hant/view-markdown-on-iphone/)\n")
     plant("the Chrome ID is gone", hh=h.replace(CHROME_ID, "xxxx"))
     plant("the ColaMD link is gone", hh=h.replace("https://github.com/marswaveai/ColaMD", "https://example.com"))
-    plant("MarsDawn's price is the old one", hh=sub(h, "價格：免費下載，試用 14 天，之後 USD 4.99 一次買斷。", "價格：免費下載，試用 14 天，之後一次 USD 4.99。"))
+    plant("MarsDawn's price wording is the old one", hh=sub(h, "價格：免費下載，試用 14 天，之後 USD 9.99 一次買斷。", "價格：免費下載，試用 14 天，之後一次 USD 9.99。"))
     plant("the title lost iPhone", hh=sub(h, "Mac、iPhone 只看不改", "Mac 只看不改"))
     # fifth kind: the old-text corrections
     plant("C1 old price wording is back (免費下載)", hh=sub(h, "Marked 3 免費試用", "Marked 3 免費下載"))

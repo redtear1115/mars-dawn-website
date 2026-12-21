@@ -125,7 +125,7 @@ $$
 
 ### 在你的 Mac 上试试
 
-MarsDawn 可以免费下载。先免费试用 14 天，之后花 USD 4.99 解锁一次就好。没有订阅，也不需要账户。需要 macOS 26 以上。
+MarsDawn 可以免费下载。先免费试用 14 天，之后花 USD 9.99 解锁一次就好。没有订阅，也不需要账户。需要 macOS 26 以上。
 
 [立即下载试用](https://apps.apple.com/app/id6812925073)
 
@@ -235,7 +235,7 @@ $$
 
 ### Mac で試す
 
-MarsDawn は無料でダウンロードできます。14 日間すべての機能を試したあと、USD 4.99 の一度きりの購入でロックを解除できます。サブスクリプションもアカウントもありません。macOS 26 以降が必要です。
+MarsDawn は無料でダウンロードできます。14 日間すべての機能を試したあと、USD 9.99 の一度きりの購入でロックを解除できます。サブスクリプションもアカウントもありません。macOS 26 以降が必要です。
 
 [今すぐダウンロードして試す](https://apps.apple.com/app/id6812925073)
 
@@ -345,7 +345,7 @@ $$
 
 ### Mac에서 사용해 보세요
 
-MarsDawn은 무료로 다운로드할 수 있습니다. 14일 동안 모든 기능을 체험한 뒤 USD 4.99에 한 번만 잠금 해제하세요. 구독도, 계정도 없습니다. macOS 26 이상이 필요합니다.
+MarsDawn은 무료로 다운로드할 수 있습니다. 14일 동안 모든 기능을 체험한 뒤 USD 9.99에 한 번만 잠금 해제하세요. 구독도, 계정도 없습니다. macOS 26 이상이 필요합니다.
 
 [지금 다운로드하고 체험하기](https://apps.apple.com/app/id6812925073)
 
@@ -455,7 +455,7 @@ Ein falsch geschriebener Befehl erscheint in Rot, und wenn KaTeX eine Formel nic
 
 ### Probiere es auf deinem Mac aus
 
-MarsDawn ist kostenlos erhältlich. Teste alles 14 Tage lang und schalte es dann einmalig für 4,99 USD frei. Kein Abo, kein Konto. Es braucht macOS 26 oder neuer.
+MarsDawn ist kostenlos erhältlich. Teste alles 14 Tage lang und schalte es dann einmalig für 9,99 USD frei. Kein Abo, kein Konto. Es braucht macOS 26 oder neuer.
 
 [Jetzt laden und testen](https://apps.apple.com/app/id6812925073)
 
@@ -565,7 +565,7 @@ Une commande mal orthographiée s’affiche en rouge, et quand KaTeX ne peut pas
 
 ### Essayez-le sur votre Mac
 
-MarsDawn se télécharge gratuitement. Essayez tout pendant 14 jours, puis déverrouillez-le une fois pour 4,99 USD. Sans abonnement, sans compte. macOS 26 ou version ultérieure est requis.
+MarsDawn se télécharge gratuitement. Essayez tout pendant 14 jours, puis déverrouillez-le une fois pour 9,99 USD. Sans abonnement, sans compte. macOS 26 ou version ultérieure est requis.
 
 [Télécharger et essayer](https://apps.apple.com/app/id6812925073)
 
@@ -675,7 +675,7 @@ Un comando mal escrito aparece en rojo, y cuando KaTeX no puede interpretar una 
 
 ### Pruébalo en tu Mac
 
-MarsDawn se descarga gratis. Prueba todo durante 14 días y desbloquéalo una sola vez por 4,99 USD. Sin suscripción y sin cuenta. Requiere macOS 26 o posterior.
+MarsDawn se descarga gratis. Prueba todo durante 14 días y desbloquéalo una sola vez por 9,99 USD. Sin suscripción y sin cuenta. Requiere macOS 26 o posterior.
 
 [Descárgala y pruébala](https://apps.apple.com/app/id6812925073)
 
