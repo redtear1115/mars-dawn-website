@@ -5049,7 +5049,6 @@ def open_md_page_ja(copy: dict) -> dict:
         elif block.startswith("|"):
             head, _, *rows = [list(map(rich_pages.md_inline, copy454_data.table_cells(line)))
                               for line in block.splitlines()]
-            html.append(copy["price_comment"])
             html.append(promo_table_html(head, rows, "compare"))
         else:
             html.append(rich_pages.md_blocks(block))

@@ -66,7 +66,6 @@ def page(table_html) -> dict:
     body = "\n".join([
         intro_html, quicklook_h, md_blocks(quicklook_body), cmp_h,
         _table(free_table, FREE_APPS, table_html, "comparison-free", True),
-        "<!-- TODO(#451): Japanese yen price still shows the old amount; waiting for the new JPY price -->",
         _table(paid_table, PAID_APPS, table_html, "comparison-paid", False),
         md_blocks(note), _app_group(free, FREE_APPS), _app_group(paid, PAID_APPS),
         agents_h, md_blocks(agents_body), not_for_h, md_blocks(not_for_body),
