@@ -83,6 +83,11 @@ jobs:
       # /go/app-store. --self-test plants a break of each kind first and fails if one is missed.
       - name: Every redirect goes where the phase allows, and nowhere else
         run: python3 scripts/check_redirects.py --self-test
+      # public/_headers: Markdown twins, llms.txt and llms-full.txt send X-Robots-Tag: noindex
+      # (issue #483); HTML pages do not. --self-test plants a break of each rule and fails
+      # unless that rule reports it.
+      - name: Markdown and llms text are noindex; HTML pages are not
+        run: python3 scripts/check_noindex.py --self-test && python3 scripts/check_noindex.py
       # Every on-page App Store link is the campaign form with its page's ct; JSON-LD, the Markdown
       # twins and the text files stay plain. --self-test plants a break of each rule first.
       - name: Every App Store link is in the form its file allows

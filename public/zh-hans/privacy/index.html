@@ -135,7 +135,7 @@ try {
 <div class="markdown-body">
 <h1>隐私政策</h1>
 <p>Mac、iPhone 和 iPad 上的 Markdown App MarsDawn 如何处理你的信息。</p>
-<p>最后更新：2026-12-09</p>
+<p>最后更新：2026-12-20</p>
 <blockquote>
 <p><strong>MarsDawn app 默认不收集任何关于你的数据</strong>。没有账户，也没有广告。可选的使用统计默认关闭，除非你选择“共享”才会开启；你的文稿与设置都留在你的设备上。</p>
 </blockquote>
@@ -179,11 +179,15 @@ try {
 </li>
 </ul>
 <h2 id="optional-usage-statistics-in-the-app">App 内可选的使用统计</h2>
-<p>MarsDawn app 默认不收集任何使用数据。在提供可选“使用统计”的版本中（自 iOS 1.1.0 起），除非你在同意提示中选择“共享”，或在设置中开启“共享使用统计”，否则收集一律保持关闭。选择“不共享”、关闭提示或忽略提示，都不会收集任何数据，也不影响任何功能。</p>
-<p>你随时可以在设置中更改选择（Mac 为“MarsDawn › 设置… › 隐私”，iPhone 与 iPad 为首页的“设置”按钮）。关闭“共享使用统计”后会立即停止收集，重置设备上的分析标识符与相关数据，并清除设备本地用来判断是否重新打开文稿的阅读记录。</p>
+<p>MarsDawn app 默认不收集任何使用数据。在提供可选“使用统计”的版本中（自 iOS 1.1.0 与 Mac 1.2.4 起），除非你在同意提示中选择“共享”，或在设置中开启“共享使用统计”，否则收集一律保持关闭。选择“不共享”、关闭提示或忽略提示，都不会收集任何数据，也不影响任何功能。</p>
+<p>你随时可以在设置中更改选择（Mac 为“MarsDawn › 设置… › 隐私”，iPhone 与 iPad 为首页的“设置”按钮）。关闭“共享使用统计”后会立即停止收集，重置设备上的分析标识符与相关数据，并清除设备本地用来判断是否重新打开文稿的阅读记录。已发送的数据不会因此删除。</p>
 <p>开启“共享使用统计”后，MarsDawn 会通过 <strong>Google Analytics for Firebase</strong> 记录：</p>
 <ul>
-<li><strong>功能使用与文稿类型</strong>。高层级事件，例如打开或阅读文稿（以大致的使用时间与滚动深度区间计算）、使用大纲、查找或链接、AI 交接操作（仅记录操作类别）、导出 PDF、打印、共享、试用或购买流程、打开失败，并记录文稿类型（<code>md</code>、<code>pdf</code>、<code>html</code>、<code>json</code>、<code>yaml</code>、<code>txt</code>、<code>image</code> 或 <code>other</code>）。
+<li><strong>功能使用与文稿类型</strong>。高层级事件，例如打开或阅读文稿（以大致的使用时间与滚动深度区间计算）、使用大纲、查找或链接、AI 交接操作（操作类别、所选的 AI 助手与行数区间，不含文字内容）、导出 PDF、打印、共享、试用或购买流程、打开失败，并记录文稿类型（<code>md</code>、<code>pdf</code>、<code>html</code>、<code>json</code>、<code>yaml</code>、<code>txt</code>、<code>image</code> 或 <code>other</code>）。
+</li>
+<li><strong>在设备上推算出的信号</strong>。文稿从哪里打开（例如访达、边栏或命令行）；之前是否打开过、之后有没有更改；距离上次修改多久（区间）；看起来是不是代理的产出（位于 <code>.claude/plans</code> 文件夹、由 <code>marsdawn</code> 命令行工具打开、打开前一分钟内刚修改过，或用“从剪贴板新建”创建）；打开期间是否被更改、你之后有没有查看；以及代理产出是否有你看过并处理过的迹象（例如用了“拷贝给 AI”，或用大纲、查找跳读后继续阅读），附上距离文件写入多久（区间）。同一次阅读的事件共用一个为那次阅读随机生成的 ID。这些都不含文件名、路径或内容。
+</li>
+<li><strong>Firebase 自动事件</strong>。Firebase 也可能自行记录一些基本事件，例如首次打开、会话开始，以及 App 或操作系统更新。
 </li>
 <li><strong>App 与设备环境</strong>。App 版本、平台（<code>mac</code> 或 <code>ios</code>）、设备型号与操作系统版本。
 </li>
@@ -193,11 +197,12 @@ try {
 </li>
 <li><strong>购买与授权状态</strong>。大致的授权状态（<code>trial</code>、<code>unlocked</code> 或 <code>expired</code>）以及试用、购买或恢复购买事件；付款信息只由 Apple 处理。
 </li>
-<li><strong>永远不会收集的</strong>。MarsDawn 永远不会收集文稿内容、文件名、文件路径、剪贴板文本，或你输入的任何文字；不用于广告，也不跨 App 追踪。（为了判断同一份文稿是否重新打开或曾在外部更改，App 只会在你的设备本地保留加盐的 SHA-256 路径哈希、文件大小与修改时间；这组盐值、哈希与时间戳永远不会离开你的设备。）
+<li><strong>永远不会收集的</strong>。MarsDawn 永远不会收集文稿内容、文件名、文件路径、剪贴板文本，或你输入的任何文字；不用于广告，也不跨 App 追踪。
 </li>
 <li><strong>保留期限与处理地点</strong>。Google 会保留这些数据 14 个月，之后删除。Google Analytics for Firebase 由 Google 运营；数据可能会在美国及 Google 运营所在的其他国家处理。
 </li>
 </ul>
+<p><strong>留在设备上的阅读记录</strong>。开启“共享使用统计”期间，为了判断同一份文稿是否重新打开或有没有更改，MarsDawn 会在设备上为最多 500 个打开过的文件保留记录：加盐的 SHA-256 路径哈希，以及文件大小、修改时间和你上次打开它的时间。只有路径会做哈希。MarsDawn 不会发送盐值、哈希、文件大小或确切时间。和其他 App 设置一样，这份记录可能包含在设备备份里。</p>
 <h2 id="launch-survey">上市问卷</h2>
 <p>2026 年 10 月 26 日到 11 月 8 日，MarsDawn 在 Google 表单上进行一份简短问卷。当时是否填写由你决定，问卷期间 App 本身不收集任何数据。</p>
 <ul>
@@ -224,7 +229,7 @@ try {
 </li>
 </ul>
 <h2 id="when-marsdawn-uses-the-internet">MarsDawn 什么时候会连上网络</h2>
-<p>MarsDawn 可以完全离线使用，只有在<strong>你自己选择时</strong>，才会为引用网络内容的文稿、你粘贴到“打开 URL…”的链接，或主题图库连网。文稿方面：</p>
+<p>MarsDawn 可以完全离线使用，只有在<strong>你自己选择时</strong>，才会为引用网络内容的文稿、你粘贴到“打开 URL…”的链接、主题图库，或在你开启使用统计后发送统计数据而连网。文稿方面：</p>
 <ul>
 <li><strong>Markdown 文稿</strong>。网络图片默认不加载，只有在你按下预览中的“载入图像”、选择“显示 › 载入网络图像”，或在设置中打开“自动载入网络图像”后才会加载。把图片下载到文稿文件夹是另一个命令，说明见下方。Markdown 文稿引用的其他网络内容一律不加载。
 </li>
