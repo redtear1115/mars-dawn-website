@@ -244,7 +244,7 @@ FEATURES = {'title': '功能一览：Mac 上的 Markdown 编辑器 · MarsDawn',
              'buy': '用同一个 Apple 账户，一次试用、一次解锁，就涵盖 Mac、iPhone 和 iPad 上的 MarsDawn。',
              'limits': '在 iPhone 和 iPad 上，MarsDawn 只能阅读：可以打开 Markdown、纯文本、PDF、JSON 和 YAML，但不能编辑。在这里存储的 PDF，里面的链接不能点按。MarsDawn 本身没有云端服务。'},
  'cta': {'h2': '在你的 Mac 上试试',
-         'p1': 'MarsDawn 可以免费下载。先免费试用 14 天，之后花 USD 4.99 解锁一次就好。没有订阅，也不需要账户。需要 macOS 26 以上。',
+         'p1': 'MarsDawn 可以免费下载。先免费试用 14 天，之后花 USD 9.99 解锁一次就好。没有订阅，也不需要账户。需要 macOS 26 以上。',
          'trial': ['试用怎么运作：', 'pay-once'],
          'left': ['。刻意不做的事：', 'limits'],
          'tail': '。'}}
@@ -287,7 +287,7 @@ OPEN_MD = {'title': 'Mac 上怎么打开 md 文件：双击、默认 App、快�
                  '包住粗体，直线符号画出表格，<code>mermaid</code> '
                  '代码块则是一张图。用纯文本编辑器打开，看到的就是这些记号。想照作者的意思读到排好的页面，就需要有东西把它排版出来。',
  'read_h2': '在 MarsDawn 里读',
- 'read_p1_html': 'MarsDawn 是为 Mac 做的 Markdown 编辑器，可以在 Mac App Store 免费下载：先免费试用全部功能 14 天，之后花 USD 4.99 '
+ 'read_p1_html': 'MarsDawn 是为 Mac 做的 Markdown 编辑器，可以在 Mac App Store 免费下载：先免费试用全部功能 14 天，之后花 USD 9.99 '
                  '解锁一次就好。没有订阅，也不需要账户。需要 macOS 26 以上。',
  'download': '到 Mac App Store 免费下载 MarsDawn',
  'read_mas_html': '习惯用终端？<a href="/zh-hans/cli/#mac-app">用 Homebrew 和 mas 安装</a>。',
@@ -342,7 +342,7 @@ MERMAID = {'title': '在 Mac 上预览 Mermaid 图表，就在 Markdown 旁边 �
          '- 导出：[打印与 PDF](/zh-hans/pdf/)；从脚本导出，请看[命令行工具](/zh-hans/cli/)。\n'
          '- 不确定怎么打开文件？请看[Mac 上怎么打开 md 文件](/zh-hans/view-markdown-on-mac/)。',
  'try_h2': '在你的 Mac 上试试',
- 'try': 'MarsDawn 可以免费下载。先免费试用 14 天，之后花 USD 4.99 解锁一次就好。没有订阅，也不需要账户。需要 macOS 26 以上。\n'
+ 'try': 'MarsDawn 可以免费下载。先免费试用 14 天，之后花 USD 9.99 解锁一次就好。没有订阅，也不需要账户。需要 macOS 26 以上。\n'
         '\n'
         '[立即下载试用]({App Store 連結})'}
 
@@ -350,7 +350,7 @@ MERMAID = {'title': '在 Mac 上预览 Mermaid 图表，就在 Markdown 旁边 �
 # Machine draft (needs-i18n; Grok reviews it): the revised /vs/macmd-viewer/, the same shape as
 # build_pages.VS_MACMD. [S#] marks in a cell or sentence link to the sources list on the page.
 VS_MACMD = {'title': 'MacMD Viewer 对比 MarsDawn：Markdown 查看器还是编辑器 · MarsDawn',
- 'description': 'MacMD Viewer 是只读的 Markdown 查看器，USD 19.99。MarsDawn 边编辑边预览，免费试用 14 天，之后 USD 4.99 '
+ 'description': 'MacMD Viewer 是只读的 Markdown 查看器，USD 19.99。MarsDawn 边编辑边预览，免费试用 14 天，之后 USD 9.99 '
                 '解锁一次。逐项比较，附来源。',
  'h1': 'MacMD Viewer 对比 MarsDawn。',
  'intro': ['两者都是给 Mac 用的 app，都能把 Markdown 排版成完整的页面来读。MacMD Viewer 打开 `.md` '
@@ -387,7 +387,7 @@ VS_MACMD = {'title': 'MacMD Viewer 对比 MarsDawn：Markdown 查看器还是编
              'rows': [['从哪里买', '自己的网站、Homebrew 或 Setapp；没有在 Mac App Store 上架 [S2, S7]', '只在 Mac App Store'],
                       ['价格',
                        '一台正在使用的 Mac 一次 USD 19.99（可以移到另一台 Mac）；Family Pack 3 把 USD 39.99；10 把 USD 129 [S2]',
-                       '免费下载，之后一次 USD 4.99'],
+                       '免费下载，之后一次 USD 9.99'],
                       ['先试用', '没有试用，也没有免费版；直接购买 14 天内全额退款 [S2]', '14 天免费试用，所有功能都能用'],
                       ['退款', '14 天内，通过它自己的支持邮箱 [S2]', '通过 Apple'],
                       ['更新', '同一主版本内的更新免费 [S2]；直接下载的版本用 Sparkle 自动更新 [S7]', '通过 Mac App Store'],
@@ -415,7 +415,7 @@ VS_MACMD = {'title': 'MacMD Viewer 对比 MarsDawn：Markdown 查看器还是编
           '[S9]。它没有试用，但有 14 天退款 [S2]。',
           '**选 MarsDawn，如果** Markdown 读完还要再改一轮。代理写的计划、README 或规格，通常要修一个地方、改一句话或加一段，'
           '在 MarsDawn 里就在你正在读的那个窗口里改。它也支持数学公式（KaTeX），MacMD Viewer 自己说不显示 [S7]；界面有八种语言；'
-          '有免费的 `marsdawn` 命令行工具，不需要 app 就能导出 PDF；价格是 14 天全功能试用后 USD 4.99。',
+          '有免费的 `marsdawn` 命令行工具，不需要 app 就能导出 PDF；价格是 14 天全功能试用后 USD 9.99。',
           '**两个都可以，如果**你在较新的 Mac 上读 Markdown，想把 Mermaid 图表画好，也想在访达用快速查看。两者都做得到。',
           '**也可以两个都用。**两者不互斥：只读的文件用只读查看器，要写的文件用编辑器，并不冲突。'],
  'faq_h2': '常见问题',
@@ -426,7 +426,7 @@ VS_MACMD = {'title': 'MacMD Viewer 对比 MarsDawn：Markdown 查看器还是编
          ['MarsDawn 能打开同样的文件吗？', '可以。它打开 `.md` 文件，也能打开纯文本文件和 PDF：UTF-8 的文本文件可直接编辑，PDF 以查看器打开。在 Mac 上也能把 JSON 和 YAML 作为文稿打开并编辑，并有树状预览。'],
          ['我的 Mac 是 macOS 14 或 15 呢？',
           'MacMD Viewer 在 macOS 14 以上都能跑 [S1]。MarsDawn 需要 macOS 26 以上，不过免费的 `marsdawn` 命令行工具仍然可以导出 PDF。'],
-         ['为什么一个是 USD 19.99，一个是 USD 4.99？',
+         ['为什么一个是 USD 19.99，一个是 USD 9.99？',
           '两者拿到的东西和付费方式不同。MacMD Viewer 是一次买断，有 14 天退款，没有试用 [S2]。MarsDawn 免费下载，有 14 天试用，之后一次解锁。两者都不是订阅。']],
  'try_h2': '现在就能免费试试看',
  'try_p_html': 'MarsDawn 已在 Mac App Store 上架。免费的 <code>marsdawn</code> 命令行工具也能把任何 Markdown 文件转成 PDF，Mermaid '
@@ -449,7 +449,7 @@ def build(k) -> dict:
     store_chip = '已在 Mac App Store 上架'
     schema_notes = {'export': 'export 成功', 'open': 'open 成功，marsdawn 0.5.1 以后，包括在侧边栏显示的文件夹', 'open_v2': 'open 成功，marsdawn 0.3.0 到 0.5.0', 'error': '两个命令的失败结果，marsdawn 0.5.2 以后', 'open_v1': 'open 成功，marsdawn 0.2.x，当时 <code>opened</code> 是路径清单', 'error_v1': '两个命令的失败结果，marsdawn 0.5.1 以前'}
     example_plan = '# 计划：让导出更快\n\n这份计划由 agent 撰写，你审阅后再把它转成 PDF。\n\n## 步骤\n\n| 步骤 | 负责 | 状态 |\n|------|------|------|\n| 找出慢的页面 | Agent | 完成 |\n| 缓存算好的图表 | Agent | 审阅中 |\n\n目标是 50 页的文稿在 $t < 2\\,\\text{s}$ 内完成：\n\n$$\nt_{\\text{total}} = \\sum_{i=1}^{n} t_i\n$$\n\n```mermaid\ngraph LR\n  草稿 --> 审阅 --> 发布\n```\n\n```swift\nlet pdf = try export("plan.md")\n```\n'
-    trait_link = {'features': ('功能一览', 'MarsDawn 能做的事，一页看完。'), 'yours': ('你写的内容留在你的 Mac 上', '不需要账户，没有同步，也没有云端。'), 'pay-once': ('免费试用，买一次就好', '免费试用 14 天，之后 USD 4.99 买一次，没有订阅。'), 'pdf': ('打印与 PDF', '先预览、选布局，再打印或存储。'), 'native': ('为 Mac 而做', '原生窗口、标签页、自动保存、快速查看。'), 'limits': ('MarsDawn 做不到的事', '购买前先知道。')}
+    trait_link = {'features': ('功能一览', 'MarsDawn 能做的事，一页看完。'), 'yours': ('你写的内容留在你的 Mac 上', '不需要账户，没有同步，也没有云端。'), 'pay-once': ('免费试用，买一次就好', '免费试用 14 天，之后 USD 9.99 买一次，没有订阅。'), 'pdf': ('打印与 PDF', '先预览、选布局，再打印或存储。'), 'native': ('为 Mac 而做', '原生窗口、标签页、自动保存、快速查看。'), 'limits': ('MarsDawn 做不到的事', '购买前先知道。')}
     trait_nav_heading = 'MarsDawn 是什么样的 app'
     figure_list_label = '这张截图里'
     figures = {
@@ -958,11 +958,11 @@ marsdawn --version</code></pre>
     }
     pages['pay-once'] = {
         "title": '免费试用，买一次就好 · MarsDawn',
-        "description": 'MarsDawn 免费下载。先免费试用 14 天，之后花 USD 4.99 解锁一次就好。没有订阅，也不需要账户。',
+        "description": 'MarsDawn 免费下载。先免费试用 14 天，之后花 USD 9.99 解锁一次就好。没有订阅，也不需要账户。',
         "intro": """
 <section class="intro">
   <h1>先全部试用，再买一次。</h1>
-  <p>MarsDawn 可以免费下载。开始 14 天试用后，所有功能都能使用；试用结束后想继续使用，花 USD 4.99 解锁一次就好。没有订阅，也不需要账户。</p>
+  <p>MarsDawn 可以免费下载。开始 14 天试用后，所有功能都能使用；试用结束后想继续使用，花 USD 9.99 解锁一次就好。没有订阅，也不需要账户。</p>
 </section>
 """,
         "body": """
@@ -970,7 +970,7 @@ marsdawn --version</code></pre>
 <ol class="loop-steps">
   <li><strong>免费下载。</strong> 在 Mac App Store 免费下载 MarsDawn。</li>
   <li><strong>14 天，全部都能用。</strong> 开始试用后，14 天内 MarsDawn 的所有功能都能使用：所有主题与布局、PDF 导出与打印，以及 Siri 和快捷指令操作。无论是否试用，访达中的“快速查看”都能使用。</li>
-  <li><strong>买一次就解锁。</strong> 试用结束后想继续使用，花 USD 4.99 解锁一次就好。这是 App 内购买，不是订阅，不会自动续费，之后也不会再扣款。</li>
+  <li><strong>买一次就解锁。</strong> 试用结束后想继续使用，花 USD 9.99 解锁一次就好。这是 App 内购买，不是订阅，不会自动续费，之后也不会再扣款。</li>
 </ol>
 <ul>
   <li>试用本身也不会扣款。试用结束时，除非你选择解锁，否则不会购买任何东西。</li>

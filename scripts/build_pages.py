@@ -2059,7 +2059,7 @@ EN_ONLY_PAGES = {
   <li><strong>Web images are blocked unless you allow them.</strong> Remote <code>https://</code> images show a placeholder instead of stalling export (pass <code>--allow-remote-images</code> in the CLI to include them). Plain <code>http://</code> images are never loaded.</li>
 </ul>
 <h2>Try it in the app or from the command line</h2>
-<p>MarsDawn is free to download on the Mac App Store: try everything for 14 days, then unlock it once for USD 4.99. No subscription, no account. It needs macOS 26 or later.</p>
+<p>MarsDawn is free to download on the Mac App Store: try everything for 14 days, then unlock it once for USD 9.99. No subscription, no account. It needs macOS 26 or later.</p>
 <p class="store-link"><a href="{LISTING_URL}">Download MarsDawn free on the Mac App Store</a></p>
 <p>Prefer Terminal, a script, or an agent check? Install the free <code>marsdawn</code> command-line tool (macOS 15 or later; needs no app installed):</p>
 <pre><code>brew install redtear1115/tap/marsdawn
@@ -2113,7 +2113,7 @@ def export_report(path: str) -&gt; str:
 </ul>
 <p>On iPhone and iPad, MarsDawn is read-only; you can print or save a PDF of a Markdown file from the share sheet, though links inside a PDF saved there do not work.</p>
 <h2>Export from MarsDawn or the free command line</h2>
-<p>MarsDawn is free to download on the Mac App Store: try everything for 14 days, then unlock it once for USD 4.99. No subscription, no account. It needs macOS 26 or later.</p>
+<p>MarsDawn is free to download on the Mac App Store: try everything for 14 days, then unlock it once for USD 9.99. No subscription, no account. It needs macOS 26 or later.</p>
 <p class="store-link"><a href="{LISTING_URL}">Download MarsDawn free on the Mac App Store</a></p>
 <p>Or run the same export from Terminal with the free <code>marsdawn</code> command-line tool (macOS 15 or later; needs no app installed):</p>
 <pre><code>brew install redtear1115/tap/marsdawn
@@ -4542,11 +4542,11 @@ TRAIT_PAGES = {
     ),
     ("en", "pay-once"): _trait_page(
         "Try it free, then pay once · MarsDawn",
-        "MarsDawn is free to download. Try everything for 14 days, then unlock it once for USD 4.99. No subscription, no account.",
+        "MarsDawn is free to download. Try everything for 14 days, then unlock it once for USD 9.99. No subscription, no account.",
         """
 <section class="intro">
   <h1>Try all of it. Then pay once.</h1>
-  <p>MarsDawn is a free download. Start the 14-day trial and every feature works; to keep using it after that, one purchase of USD 4.99 unlocks it. There is no subscription and no account.</p>
+  <p>MarsDawn is a free download. Start the 14-day trial and every feature works; to keep using it after that, one purchase of USD 9.99 unlocks it. There is no subscription and no account.</p>
 </section>
 """,
         """
@@ -4554,7 +4554,7 @@ TRAIT_PAGES = {
 <ol class="loop-steps">
   <li><strong>Download it free.</strong> MarsDawn is free to download from the Mac App Store.</li>
   <li><strong>Try all of it for 14 days.</strong> Start the trial and everything in MarsDawn works for 14 days: every theme and layout, PDF export and printing, and the Siri and Shortcuts actions. Quick Look in Finder works with or without the trial.</li>
-  <li><strong>Unlock it once.</strong> To keep using it after that, unlock it once for USD 4.99. It's an in-app purchase, not a subscription, so nothing renews and nothing charges you later.</li>
+  <li><strong>Unlock it once.</strong> To keep using it after that, unlock it once for USD 9.99. It's an in-app purchase, not a subscription, so nothing renews and nothing charges you later.</li>
 </ol>
 <ul>
   <li>The trial doesn't charge you either. When it ends, nothing is bought unless you choose to unlock.</li>
@@ -4576,11 +4576,11 @@ TRAIT_PAGES = {
     ),
     ("zh-hant", "pay-once"): _trait_page(
         "免費試用，買一次就好 · MarsDawn",
-        "MarsDawn 免費下載。先免費試用 14 天，之後花 USD 4.99 解鎖一次就好。沒有訂閱，也不需要帳號。",
+        "MarsDawn 免費下載。先免費試用 14 天，之後花 USD 9.99 解鎖一次就好。沒有訂閱，也不需要帳號。",
         """
 <section class="intro">
   <h1>先全部試用，再買一次。</h1>
-  <p>MarsDawn 可以免費下載。開始 14 天試用後，所有功能都能使用；試用結束後想繼續使用，花 USD 4.99 解鎖一次就好。沒有訂閱，也不需要帳號。</p>
+  <p>MarsDawn 可以免費下載。開始 14 天試用後，所有功能都能使用；試用結束後想繼續使用，花 USD 9.99 解鎖一次就好。沒有訂閱，也不需要帳號。</p>
 </section>
 """,
         """
@@ -4588,7 +4588,7 @@ TRAIT_PAGES = {
 <ol class="loop-steps">
   <li><strong>免費下載。</strong> 在 Mac App Store 免費下載 MarsDawn。</li>
   <li><strong>14 天，全部都能用。</strong> 開始試用後，14 天內 MarsDawn 的所有功能都能使用：所有主題與版面、PDF 輸出與列印，以及 Siri 和捷徑動作。Finder 的「快速查看」不論有沒有試用都能用。</li>
-  <li><strong>買一次就解鎖。</strong> 試用結束後想繼續使用，花 USD 4.99 解鎖一次就好。這是 App 內購買，不是訂閱，不會自動續費，之後也不會再扣款。</li>
+  <li><strong>買一次就解鎖。</strong> 試用結束後想繼續使用，花 USD 9.99 解鎖一次就好。這是 App 內購買，不是訂閱，不會自動續費，之後也不會再扣款。</li>
 </ol>
 <ul>
   <li>試用本身也不會扣款。試用結束時，除非你選擇解鎖，否則不會購買任何東西。</li>
@@ -4825,7 +4825,7 @@ TRAIT_PAGES = {
 TRAIT_LINK = {
     "en": {
         "yours": ("Your writing stays on your Mac", "No account, no sync, no cloud."),
-        "pay-once": ("Try free, pay once", "Free for 14 days, then USD 4.99 once. No subscription."),
+        "pay-once": ("Try free, pay once", "Free for 14 days, then USD 9.99 once. No subscription."),
         "pdf": ("Print & PDF", "Preview, pick a layout, then print or save."),
         "native": ("A Mac app", "Native windows, tabs, autosave, Quick Look."),
         "limits": ("What MarsDawn doesn't do", "Know before you buy."),
@@ -4833,7 +4833,7 @@ TRAIT_LINK = {
     },
     "zh-hant": {
         "yours": ("你寫的內容留在你的 Mac 上", "不需要帳號，沒有同步，也沒有雲端。"),
-        "pay-once": ("免費試用，買一次就好", "免費試用 14 天，之後 USD 4.99 買一次，沒有訂閱。"),
+        "pay-once": ("免費試用，買一次就好", "免費試用 14 天，之後 USD 9.99 買一次，沒有訂閱。"),
         "pdf": ("列印與 PDF", "先預覽、選版面，再列印或儲存。"),
         "native": ("為 Mac 而做", "原生視窗、分頁、自動儲存、快速查看。"),
         "limits": ("MarsDawn 做不到的事", "購買前先知道。"),
@@ -4921,7 +4921,7 @@ OPEN_MD_KEPT = {'en': {'opening_html': 'A <code>.md</code> file is plain text. T
                         'meant, something has to render it.',
         'read_h2': 'Read it in MarsDawn',
         'read_p1_html': 'MarsDawn is a Markdown editor for the Mac. It is free to download from the Mac App '
-                        'Store: try everything for 14 days, then unlock it once for USD 4.99. No '
+                        'Store: try everything for 14 days, then unlock it once for USD 9.99. No '
                         'subscription, no account. It needs macOS 26 or later.',
         'download': 'Download MarsDawn free on the Mac App Store',
         'read_mas_html': 'Prefer the terminal? <a href="/cli/#mac-app">Install it with Homebrew and mas</a>.',
@@ -4954,7 +4954,7 @@ OPEN_MD_KEPT = {'en': {'opening_html': 'A <code>.md</code> file is plain text. T
                              '程式碼區塊則是一張圖。用純文字編輯器打開，看到的就是這些記號。想照作者的意思讀到排好的頁面，就需要有東西把它排版出來。',
              'read_h2': '在 MarsDawn 裡讀',
              'read_p1_html': 'MarsDawn 是為 Mac 做的 Markdown 編輯器，可以在 Mac App Store 免費下載：先免費試用全部功能 14 天，之後花 USD '
-                             '4.99 解鎖一次就好。沒有訂閱，也不需要帳號。需要 macOS 26 以上。',
+                             '9.99 解鎖一次就好。沒有訂閱，也不需要帳號。需要 macOS 26 以上。',
              'download': '到 Mac App Store 免費下載 MarsDawn',
              'read_mas_html': '習慣用終端機？<a href="/zh-hant/cli/#mac-app">用 Homebrew 和 mas 安裝</a>。',
              'read_p2_html': '打開 <code>.md</code> 檔案，排好的頁面就在原始碼旁邊：',
@@ -5307,7 +5307,7 @@ FEATURES_COPY = {
                  'limits': "On iPhone and iPad, MarsDawn is for reading only: it opens Markdown, text, PDF, JSON and YAML but doesn't edit. Links in a PDF saved there don't work. MarsDawn has no cloud service of its own."},
      'cta': {'h2': 'Try it on your Mac',
              'p1': 'MarsDawn is free to download. Try everything for 14 days, then unlock it once for '
-                   'USD 4.99. No subscription, no account. It needs macOS 26 or later.',
+                   'USD 9.99. No subscription, no account. It needs macOS 26 or later.',
              'trial': ['How the trial works: ', 'pay-once'],
              'left': ['. What is left out on purpose: ', 'limits'],
              'tail': '.'}},
@@ -5464,7 +5464,7 @@ FEATURES_COPY = {
                  'buy': '用同一個 Apple 帳號，一次試用、一次解鎖，就涵蓋 Mac、iPhone 和 iPad 上的 MarsDawn。',
                  'limits': '在 iPhone 和 iPad 上，MarsDawn 只能閱讀：能開 Markdown、純文字、PDF、JSON 和 YAML，但不能編輯。在這裡存成的 PDF，裡面的連結不能點。MarsDawn 本身沒有雲端服務。'},
      'cta': {'h2': '在你的 Mac 上試試',
-             'p1': 'MarsDawn 可以免費下載。先免費試用 14 天，之後花 USD 4.99 解鎖一次就好。沒有訂閱，也不需要帳號。需要 macOS 26 以上。',
+             'p1': 'MarsDawn 可以免費下載。先免費試用 14 天，之後花 USD 9.99 解鎖一次就好。沒有訂閱，也不需要帳號。需要 macOS 26 以上。',
              'trial': ['試用怎麼運作：', 'pay-once'],
              'left': ['。刻意不做的事：', 'limits'],
              'tail': '。'}},
@@ -8417,7 +8417,7 @@ SAME_AS = [
 ]
 HOME_SCREENSHOT = "/assets/screens/01-split-1180.png"
 # The price facts (app repo PRODUCT.md, docs/free-trial-plan.md): a free download with a 14-day
-# trial, then a one-time $4.99 unlock. Machine-read text, so English in every locale. The number
+# trial, then a one-time $9.99 unlock. Machine-read text, so English in every locale. The number
 # comes from scripts/price.py, which also moves it to the sale price in the sale phase (app #103).
 PRICE_UNLOCK = price.current()
 # The essays and notes: (datePublished, dateModified), read from scripts/article_dates.json, which
@@ -8685,13 +8685,13 @@ def render(locale: str, slug: str, page: dict) -> str:
         anchor = '<section class="faq">'
         assert main_html.count(anchor) == 1, f"{locale}: home FAQ insertion point changed"
         card = price_card.html(locale, campaign_url("web-home"))
-        main_html = main_html.replace(anchor, card + "\n" + price.early_bird_html(locale) + anchor, 1)
+        main_html = main_html.replace(anchor, card + "\n" + anchor, 1)
     elif slug == "pay-once":
         anchor = intro_html.strip()
         assert main_html.startswith(anchor + "\n"), f"{locale}: pay-once intro insertion point changed"
         assert anchor.startswith('<section') and '</section>' in anchor, locale
         card = price_card.html(locale, campaign_url("web-pay-once"))
-        main_html = anchor + "\n" + card + "\n" + price.early_bird_html(locale) + main_html[len(anchor):]
+        main_html = anchor + "\n" + card + "\n" + main_html[len(anchor):]
     main_html = label_scroll_boxes(slug, main_html)
     main_html = label_code_boxes(main_html)
     if slug not in copy445_data.SLUGS:
@@ -8843,7 +8843,7 @@ MarsDawn is **not**:
 - **not Electron.** It is a native AppKit application, not a web page in a bundled browser.
 - **not a web app.** It runs locally as a macOS app; there is no server and no browser tab.
 - **not read-only on the Mac.** On the Mac it is a full Markdown editor: you write and edit the source, not just view rendered output (the iPhone and iPad app is a viewer).
-- **not a subscription.** It is a free download with a 14-day trial, then a USD 4.99 one-time in-app purchase to unlock it.
+- **not a subscription.** It is a free download with a 14-day trial, then a USD 9.99 one-time in-app purchase to unlock it.
 - **not cross-platform.** It runs only on Apple devices: the editor on the Mac, and since 28 October 2026 a read-only viewer on iPhone and iPad, covered by the same purchase. There is no Windows, Linux or Android build.
 - **not an AI product.** The app itself currently contains no AI. It is built for reviewing Markdown that an AI agent writes, and does not include an AI model of its own.
 
@@ -9274,22 +9274,13 @@ def main() -> None:
             price.localize(with_campaign_links(render(locale, slug, page), slug_campaign_token(slug))), encoding="utf-8")
         print(folder / "index.html")
         twin = price.sale_note_md(build_twin(pages, locale, slug), locale)
-        if slug in {"index", "pay-once"}:
-            early_bird_note = price.early_bird_note_md(locale)
-            if early_bird_note:
-                twin = price.insert_price_note(twin, early_bird_note)
         (folder / "index.md").write_text(price.localize(twin), encoding="utf-8")
         print(folder / "index.md")
 
-    early_bird_note = price.early_bird_note_md()
     llms_txt = price.sale_note_md(build_llms_txt(pages))
-    if early_bird_note:
-        llms_txt = price.insert_price_note(llms_txt, early_bird_note)
     (SITE / "llms.txt").write_text(price.localize(llms_txt), encoding="utf-8")
     print(SITE / "llms.txt")
     llms_full = price.sale_note_md(build_llms_full(pages))
-    if early_bird_note:
-        llms_full = price.insert_price_note(llms_full, early_bird_note)
     (SITE / "llms-full.txt").write_text(price.localize(llms_full), encoding="utf-8")
     print(SITE / "llms-full.txt")
     notices_path = SITE / "themes" / "third-party-notices.html"
@@ -9312,8 +9303,6 @@ def main() -> None:
     print(SITE / "_redirects")
     product_facts_path = SITE / PRODUCT_FACTS_PATH.lstrip("/")
     product_facts = price.sale_note_md(build_product_facts(pages))
-    if early_bird_note:
-        product_facts = price.insert_price_note(product_facts, early_bird_note)
     product_facts_path.write_text(price.localize(product_facts), encoding="utf-8")
     print(product_facts_path)
     (SITE / "sitemap.xml").write_text(

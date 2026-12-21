@@ -57,13 +57,13 @@ The site leads with one angle on top of them. MarsDawn is the careful-read step 
 ## Capabilities and Constraints
 
 **App facts, from the parent**
-- **Pricing**: a free download with a 14-day trial, then a USD 4.99 unlock. Both are In-App Purchases and both are one-time: no subscription and no account. With the same Apple Account, one trial and one unlock cover MarsDawn on Mac, iPhone and iPad. After day 14 without the unlock, documents still open but their content is covered in the app. The lock never changes files on disk, Quick Look keeps showing them, and the free `marsdawn export` CLI keeps exporting them.
+- **Pricing**: a free download with a 14-day trial, then a USD 9.99 unlock. Both are In-App Purchases and both are one-time: no subscription and no account. With the same Apple Account, one trial and one unlock cover MarsDawn on Mac, iPhone and iPad. After day 14 without the unlock, documents still open but their content is covered in the app. The lock never changes files on disk, Quick Look keeps showing them, and the free `marsdawn export` CLI keeps exporting them.
 - **Requirements**: the app needs macOS 26 (Tahoe) or later, on Apple silicon or Intel. The `marsdawn` CLI needs macOS 15 or later, and `marsdawn export` works without the app installed.
 - **Themes**: four preview themes, Dawn (the default), Classic (典雅), Modern (流行) and Vivid (活潑).
 - **iPhone and iPad**: MarsDawn is for reading only. It opens Markdown, text, PDF, JSON and YAML files, with Mermaid, math, code and tables rendered, an outline and themes. Files can be shared, printed or saved as PDFs, but not edited. It requires iOS 26 or iPadOS 26 or later. Editing stays on the Mac.
 - **Limits**: no cloud service of its own, no plugins and no accounts.
 
-**Pricing copy:** the site describes the model (free download, 14-day trial, USD 4.99 one-time unlock) as live, because the app is on the Mac App Store. Keep it in step with the parent if the model changes again.
+**Pricing copy:** the site describes the model (free download, 14-day trial, USD 9.99 one-time unlock) as live, because the app is on the Mac App Store. Keep it in step with the parent if the model changes again.
 
 **Site constraints**
 - The site ships in four languages: English, Traditional Chinese (`/zh-hant/`), Simplified Chinese (`/zh-hans/`) and Japanese (`/ja/`). English and Traditional Chinese are the primary editions. From 1.0.0 the app's interface ships in eight languages (these four plus German, French, Spanish and Korean); the site publishes in four, and states the app's languages only through `APP_UI_LANGUAGES` (see the UI-labels rule below).

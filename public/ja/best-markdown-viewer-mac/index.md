@@ -9,7 +9,7 @@ Mac には、アプリを開かずにファイルを確かめるクイックル�
 機能拡張の例として、QLMarkdown と MarsDawn の違いを紹介します。
 
 - **QLMarkdown**：クイックルック用の無料の機能拡張です。CSS で見た目を調整でき、macOS 12 以降で使えます。開発元は、単体のエディタやビューアとしての利用は想定していないと説明しています。
-- **MarsDawn**：クイックルックは無料で使えます。気になった箇所は MarsDawn のアプリで開いて直せますが、アプリを使い続けるには、14日間無料トライアルのあと ¥800（買い切り）の購入が必要です。macOS 26 以降で使えます。
+- **MarsDawn**：クイックルックは無料で使えます。気になった箇所は MarsDawn のアプリで開いて直せますが、アプリを使い続けるには、14日間無料トライアルのあと ¥1,500（買い切り）の購入が必要です。macOS 26 以降で使えます。
 
 ## 比較表
 
@@ -28,10 +28,10 @@ Mac には、アプリを開かずにファイルを確かめるクイックル�
 | アプリ | 価格 | クイックルック | Mermaid | 数式 | PDF | 自動再読み込み | 構成 |
 |---|---|---|---|---|---|---|---|
 | Marked 3 | サブスク：月額 ¥500／年額 ¥5,000。買い切り：¥11,000 | 別売りの Marked QL（¥1,500） | あり | MathJax、KaTeX | あり、ページ番号付き | あり | ネイティブ |
-| MarsDawn | 買い切り ¥800（14日間無料トライアル） | あり（無料） | あり | KaTeX | あり、ハンドブックと配布資料はページ番号付き | あり、取り消し可 | ネイティブ |
+| MarsDawn | 買い切り ¥1,500（14日間無料トライアル） | あり（無料） | あり | KaTeX | あり、ハンドブックと配布資料はページ番号付き | あり、取り消し可 | ネイティブ |
 | Typora | 買い切り USD 14.99（税別） | 記載なし | あり | MathJax | あり、ページ番号付き | 記載なし | ネイティブ |
 
-価格は2026年12月8日時点です。MarsDawn と Marked は App Store 日本の表示価格、Typora は公式ストアの米ドル価格です。Mermaid と数式の列は、各アプリで文書を表示するときの対応です（QLMarkdown はクイックルックの表示）。「記載なし」は、公式の資料で確認できなかった項目です。
+MarsDawn の価格は2027年1月13日からのもの、Marked と Typora の価格は2026年12月8日時点のものです。MarsDawn と Marked は App Store 日本の表示価格、Typora は公式ストアの米ドル価格です。Mermaid と数式の列は、各アプリで文書を表示するときの対応です（QLMarkdown はクイックルックの表示）。「記載なし」は、公式の資料で確認できなかった項目です。
 
 ## 無料で使えるビューア・エディタ
 
@@ -91,7 +91,7 @@ Marked 3 は、ほかのアプリで書いた Markdown を見るためのプレ�
 
 - 向いている人：生成AIの出力や README を読んで、気になる箇所をすぐ直したい人。
 - 欠点：macOS 26 以降が必要です。PDF にページ番号を付けるには、ハンドブックか配布資料のレイアウトを選びます（初期設定の書類レイアウトには付きません）。
-- 価格：Mac App Store から無料でダウンロードできます。14日間無料トライアルのあと、¥800 の買い切り（App Store 日本、2026年12月8日時点）。サブスクリプションではなく、アカウントも不要です。
+- 価格：Mac App Store から無料でダウンロードできます。14日間無料トライアルのあと、¥1,500 の買い切り（App Store 日本、2027年1月13日からの価格）。サブスクリプションではなく、アカウントも不要です。
 
 ### Typora
 
@@ -131,7 +131,7 @@ MacDown 3000、Obsidian、VS Code（1.121 以降）が内蔵しています。QL
 
 ### 有料のアプリは、買い切りとサブスクのどちら？
 
-MarsDawn（¥800）と Typora（USD 14.99）は買い切りです。Marked 3 は、サブスク（月額 ¥500／年額 ¥5,000）と買い切り（¥11,000）から選べます。
+MarsDawn（¥1,500）と Typora（USD 14.99）は買い切りです。Marked 3 は、サブスク（月額 ¥500／年額 ¥5,000）と買い切り（¥11,000）から選べます。
 
 ### ページ番号付きの PDF を書き出せるのは？
 
@@ -149,10 +149,10 @@ MarsDawn（`marsdawn open notes.md:120`）と VS Code（`code -g file:line`）�
 
 ## その他
 
-- [MarsDawn](https://marsdawn.southern-light.dev/ja/index.md): エージェントが書いた Markdown・JSON・YAML を確かめる Mac ネイティブアプリ。ライブプレビュー、Mermaid、KaTeX、クイックルック、PDF。無料で試せて、一度だけ USD 4.99。
+- [MarsDawn](https://marsdawn.southern-light.dev/ja/index.md): エージェントが書いた Markdown・JSON・YAML を確かめる Mac ネイティブアプリ。ライブプレビュー、Mermaid、KaTeX、クイックルック、PDF。無料で試せて、一度だけ USD 9.99。
 - [機能一覧](https://marsdawn.southern-light.dev/ja/features/index.md): Mac ネイティブの Markdown・JSON・YAML エディタ：リアルタイムプレビュー、Mermaid と数式、テーマ、会議や保管に使える PDF とプリントのページ。
 - [あなたの文章は Mac に残ります](https://marsdawn.southern-light.dev/ja/yours/index.md): MarsDawn にはアカウントも同期もクラウドもありません。Markdown 文書はあなたの Mac 上に、選んだファイルとフォルダの中に残ります。
-- [無料で試して、一度だけ購入](https://marsdawn.southern-light.dev/ja/pay-once/index.md): MarsDawn は無料でダウンロードできます。14日間すべての機能を試したあと、USD 4.99 の一度だけの購入でロックを解除できます。サブスクリプションもアカウントも不要です。
+- [無料で試して、一度だけ購入](https://marsdawn.southern-light.dev/ja/pay-once/index.md): MarsDawn は無料でダウンロードできます。14日間すべての機能を試したあと、USD 9.99 の一度だけの購入でロックを解除できます。サブスクリプションもアカウントも不要です。
 - [プリントと PDF](https://marsdawn.southern-light.dev/ja/pdf/index.md): Mac でプレビューしてから、Markdown をプリントまたは PDF として保存。書類・ハンドブック・配布資料の3つのレイアウトで、図やコードの色も保たれます。
 - [Mac アプリ](https://marsdawn.southern-light.dev/ja/native/index.md): 本物の Mac アプリである Markdown エディタ。ネイティブなウインドウとタブ、自動保存、バージョン履歴、Finder のクイックルック、Mac らしく動くテキストエディタ。
 - [MarsDawn ができないこと](https://marsdawn.southern-light.dev/ja/limits/index.md): 同期なし、iPhone・iPad では編集不可、プラグインなし、アカウントなし。テーマは変更できますが、カスタム CSS は使えません。購入前に知っておいてください。
@@ -165,8 +165,8 @@ MarsDawn（`marsdawn open notes.md:120`）と VS Code（`code -g file:line`）�
 - [AI 用にコピー](https://marsdawn.southern-light.dev/ja/copy-for-ai/index.md): 選択したテキストをファイルパスと行番号ごとコピーして、Claude Code やほかのエージェントに貼り付けます。Mac だけで完結し、IDE もプラグインも要りません。
 - [HackMD から Mac へ](https://marsdawn.southern-light.dev/ja/from-hackmd/index.md): HackMD のノートを .md でダウンロードして、Mac の MarsDawn で読む方法。全ノートのダウンロード、GitHub リポジトリからの移行、画像の扱いをまとめました。
 - [Markdown から PDF へ](https://marsdawn.southern-light.dev/ja/markdown-to-pdf/index.md): 無料の marsdawn コマンドラインツールで、Mac 上の Markdown を PDF に変換します。Homebrew でインストールしてコマンド1つで実行：表、数式、Mermaid、コードに対応。
-- [MarsDawn と比較：VS Code プレビュー、Obsidian、QLMarkdown、LynxOffice](https://marsdawn.southern-light.dev/ja/vs/index.md): Mac で Markdown を、多くはエージェントが書いたものを読んで確かめる方法を選ぶ人へ。表の各セルは、各社の公式ページか私たちの確認によるもので、いずれも 2026 年 10 月 16 日時点です（MarsDawn の PDF のセルは 2026 年 11 月 7 日に更新）。製品は変わるので、古くなることがあります。誤りに気づいたら、サポートのアドレスまでお知らせください。
-- [MacMD Viewer と MarsDawn](https://marsdawn.southern-light.dev/ja/vs/macmd-viewer/index.md): MacMD Viewer は読み取り専用の Markdown ビューアで USD 19.99。MarsDawn は編集とプレビューを並べて表示し、14 日間無料、その後 USD 4.99 を一度だけ。項目ごとの比較、出典つき。
+- [MarsDawn と比較：VS Code プレビュー、Obsidian、QLMarkdown、LynxOffice](https://marsdawn.southern-light.dev/ja/vs/index.md): Mac で Markdown を、多くはエージェントが書いたものを読んで確かめる方法を選ぶ人へ。表の各セルは、各社の公式ページか私たちの確認によるもので、いずれも 2026 年 10 月 16 日時点です（MarsDawn の PDF のセルは 2026 年 11 月 7 日に更新）。製品は変わるので、古くなることがあります。MarsDawn の価格は 2027 年 1 月 13 日からのものです。誤りに気づいたら、サポートのアドレスまでお知らせください。
+- [MacMD Viewer と MarsDawn](https://marsdawn.southern-light.dev/ja/vs/macmd-viewer/index.md): MacMD Viewer は読み取り専用の Markdown ビューアで USD 19.99。MarsDawn は編集とプレビューを並べて表示し、14 日間無料、その後 USD 9.99 を一度だけ。項目ごとの比較、出典つき。
 - [コマンドライン](https://marsdawn.southern-light.dev/ja/cli/index.md): 無料の marsdawn コマンドラインツールで、Mac のシェル、スクリプト、LLM エージェントから Markdown を PDF に書き出せます。JSON 出力にも対応。Homebrew でインストール。
 - [AI エージェント向け marsdawn](https://marsdawn.southern-light.dev/ja/cli/agents/index.md): marsdawn を呼び出して Markdown を PDF に変換する AI エージェントとスクリプトのためのリファレンス：コマンド、JSON 出力、スキーマ、終了コード、必要環境。
 - [エージェント用スキル](https://marsdawn.southern-light.dev/ja/cli/skill/index.md): コーディングエージェントが読み込む1つのファイルです。自分が書いた Markdown を MarsDawn で開いてあなたに確認してもらう方法と、marsdawn のインストール、Markdown の PDF への書き出し、JSON の結果の読み取りを教えます。

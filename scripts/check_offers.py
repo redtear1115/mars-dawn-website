@@ -7,7 +7,7 @@ has to be PreOrder; on launch day it becomes InStock, and after that this check 
 new page from quietly shipping an offer with no availability at all.
 
 It also holds each home page's SoftwareApplication to the price the product actually has: an
-AggregateOffer from 0 to the unlock price in scripts/price.py (4.99 USD, or the sale price in the
+AggregateOffer from 0 to the unlock price in scripts/price.py (9.99 USD, or the sale price in the
 sale phase; a free download with a 14-day trial, then a one-time unlock), two Offers inside it with
 exactly those prices, a priceValidUntil on the unlock Offer in the sale phase and none otherwise, and the rest of the block that makes it citable:
 a version number (the newest app version in vendor/app-release-notes), operating system, category, screenshot, publisher (the App Store seller, a Person) and sameAs list. A JSON-LD

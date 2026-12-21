@@ -769,7 +769,7 @@
    "locale": "en",
    "field": "app.marsdawn.bullet3",
    "source": "C1",
-   "text": "Price: free download with a 14-day trial, then USD 4.99 once. No account. Mac App Store only.",
+   "text": "Price: free download with a 14-day trial, then USD 9.99 once. No account. Mac App Store only.",
    "html": true
   },
   {
@@ -1182,7 +1182,7 @@
    "locale": "en",
    "field": "comparison.marsdawn.c1",
    "source": "C1",
-   "text": "USD 4.99 once",
+   "text": "USD 9.99 once",
    "html": true
   },
   {
@@ -1772,7 +1772,7 @@
    "locale": "zh-hant",
    "field": "app.marsdawn.bullet3",
    "source": "C1",
-   "text": "價格：免費下載，試用 14 天，之後一次 USD 4.99。不需帳號。僅在 Mac App Store 提供。",
+   "text": "價格：免費下載，試用 14 天，之後一次 USD 9.99。不需帳號。僅在 Mac App Store 提供。",
    "html": true
   },
   {
@@ -2185,7 +2185,7 @@
    "locale": "zh-hant",
    "field": "comparison.marsdawn.c1",
    "source": "C1",
-   "text": "一次 USD 4.99",
+   "text": "一次 USD 9.99",
    "html": true
   },
   {
@@ -2775,7 +2775,7 @@
    "locale": "zh-hans",
    "field": "app.marsdawn.bullet3",
    "source": "C4",
-   "text": "价格：免费下载，试用 14 天，之后一次性 USD 4.99。无需账户。仅在 Mac App Store 提供。",
+   "text": "价格：免费下载，试用 14 天，之后一次性 USD 9.99。无需账户。仅在 Mac App Store 提供。",
    "html": true
   },
   {
@@ -3188,7 +3188,7 @@
    "locale": "zh-hans",
    "field": "comparison.marsdawn.c1",
    "source": "C4",
-   "text": "一次性 USD 4.99",
+   "text": "一次性 USD 9.99",
    "html": true
   },
   {
@@ -3778,7 +3778,7 @@
    "locale": "ja",
    "field": "app.marsdawn.bullet3",
    "source": "C1",
-   "text": "価格：無料ダウンロードで14日間試用でき、その後はUSD 4.99の買い切り。アカウント不要。Mac App Storeのみ。",
+   "text": "価格：無料ダウンロードで14日間試用でき、その後はUSD 9.99の買い切り。アカウント不要。Mac App Storeのみ。",
    "html": true
   },
   {
@@ -4191,7 +4191,7 @@
    "locale": "ja",
    "field": "comparison.marsdawn.c1",
    "source": "C1",
-   "text": "USD 4.99買い切り",
+   "text": "USD 9.99買い切り",
    "html": true
   },
   {
@@ -4781,7 +4781,7 @@
    "locale": "de",
    "field": "app.marsdawn.bullet3",
    "source": "C4",
-   "text": "Preis: kostenloser Download mit 14 Tagen Test, danach einmalig 4,99 USD. Kein Konto. Nur im Mac App Store.",
+   "text": "Preis: kostenloser Download mit 14 Tagen Test, danach einmalig 9,99 USD. Kein Konto. Nur im Mac App Store.",
    "html": true
   },
   {
@@ -5194,7 +5194,7 @@
    "locale": "de",
    "field": "comparison.marsdawn.c1",
    "source": "C4",
-   "text": "Einmalig 4,99 USD",
+   "text": "Einmalig 9,99 USD",
    "html": true
   },
   {
@@ -5784,7 +5784,7 @@
    "locale": "fr",
    "field": "app.marsdawn.bullet3",
    "source": "C4",
-   "text": "Prix : téléchargement gratuit avec 14 jours d’essai, puis 4,99 USD une seule fois. Sans compte. Uniquement sur le Mac App Store.",
+   "text": "Prix : téléchargement gratuit avec 14 jours d’essai, puis 9,99 USD une seule fois. Sans compte. Uniquement sur le Mac App Store.",
    "html": true
   },
   {
@@ -6197,7 +6197,7 @@
    "locale": "fr",
    "field": "comparison.marsdawn.c1",
    "source": "C4",
-   "text": "4,99 USD une fois",
+   "text": "9,99 USD une fois",
    "html": true
   },
   {
@@ -6812,7 +6812,7 @@
    "locale": "es",
    "field": "app.marsdawn.bullet3",
    "source": "C4",
-   "text": "Precio: descarga gratis con 14 días de prueba y luego 4,99 USD una sola vez. Sin cuenta. Solo en la Mac App Store.",
+   "text": "Precio: descarga gratis con 14 días de prueba y luego 9,99 USD una sola vez. Sin cuenta. Solo en la Mac App Store.",
    "html": true
   },
   {
@@ -7235,7 +7235,7 @@
    "locale": "es",
    "field": "comparison.marsdawn.c1",
    "source": "C4",
-   "text": "4,99 USD una vez",
+   "text": "9,99 USD una vez",
    "html": true
   },
   {
@@ -7825,7 +7825,7 @@
    "locale": "ko",
    "field": "app.marsdawn.bullet3",
    "source": "C4",
-   "text": "가격: 무료 다운로드, 14일 체험 후 USD 4.99 한 번 결제. 계정 불필요. Mac App Store 전용.",
+   "text": "가격: 무료 다운로드, 14일 체험 후 USD 9.99 한 번 결제. 계정 불필요. Mac App Store 전용.",
    "html": true
   },
   {
@@ -8238,7 +8238,7 @@
    "locale": "ko",
    "field": "comparison.marsdawn.c1",
    "source": "C4",
-   "text": "USD 4.99 한 번",
+   "text": "USD 9.99 한 번",
    "html": true
   },
   {
