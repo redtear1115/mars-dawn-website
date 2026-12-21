@@ -31,9 +31,11 @@
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=300
+  X-Robots-Tag: noindex
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=300
+  X-Robots-Tag: noindex
 /robots.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=300
@@ -52,9 +54,16 @@
   Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=300
 
+# Search engines must not index the Markdown twins (issue #483). They stay
+# crawlable and readable by AI agents. Do not add per-file rules: Cloudflare
+# ignores rules past 100.
+/*.md
+  X-Robots-Tag: noindex
+
 # Markdown twins of every page. Cloudflare's _headers allows only one splat
-# per rule, so a suffix pattern like /*.md is not a reliable way to match
-# nested paths; these paths are listed explicitly instead.
+# per rule. A splat matches greedily, including slashes, so a suffix pattern
+# like /*.md does match nested paths; these paths are listed for Content-Type
+# and Cache-Control.
 /index.md
   Content-Type: text/markdown; charset=utf-8
   Cache-Control: public, max-age=300

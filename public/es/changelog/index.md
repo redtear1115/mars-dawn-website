@@ -6,6 +6,17 @@ Lo que viene después está en la [hoja de ruta](/es/roadmap/).
 
 ## MarsDawn para Mac
 
+### MarsDawn 1.2.5
+
+19 de diciembre de 2026
+
+- Cuando un agente u otra app modifica un documento Markdown que tienes abierto, MarsDawn marca lo que cambió: lo añadido, lo modificado o lo eliminado. Las marcas aparecen en la vista previa y en el editor.
+- Visualización > «Cambio siguiente» (⌃⌘↓) y «Cambio anterior» (⌃⌘↑) recorren las marcas. Haz clic en una marca, o elige «Mostrar texto anterior», para ver el texto de antes.
+- Las marcas permanecen hasta que elijas Visualización > «Borrar marcas de cambios» o cierres la ventana. Los cambios que escribes tú mismo en esa ventana también se marcan.
+- La barra lateral «Archivos» tiene una sección nueva, «Carpetas vigiladas», debajo del árbol de archivos. Añade las carpetas donde tu agente escribe planes y especificaciones, y la sección mostrará sus archivos recientes. Un punto marca un archivo que se ha actualizado desde la última vez que lo abriste. Visualización > «Ocultar carpetas vigiladas» oculta la sección.
+- Archivo > «Abrir URL…» abre un archivo Markdown desde un enlace https público (por ejemplo, un archivo de GitHub, un Gist o un enlace raw) como un documento nuevo sin título. No se convierte en un archivo hasta que lo guardas.
+- Corregido: el editor podía bloquearse con una línea de Markdown muy larga. Ahora, una línea muy larga o un documento muy grande se abre sin el formato dentro del texto, como negrita, cursiva, código y enlaces. El texto sigue ahí y puedes seguir editándolo.
+
 ### MarsDawn 1.2.4
 
 6 de diciembre de 2026

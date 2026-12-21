@@ -2,7 +2,7 @@
 
 Cómo trata tu información MarsDawn, la app de Markdown para Mac, iPhone y iPad.
 
-Última actualización: 2026-12-09
+Última actualización: 2026-12-20
 
 > **Por omisión, la app MarsDawn no recopila ningún dato sobre ti.** No hay cuenta ni publicidad. Las estadísticas de uso opcionales permanecen desactivadas hasta que elijas *Compartir*, y tus documentos y tus ajustes se quedan en tus dispositivos.
 
@@ -25,19 +25,23 @@ Una vez que aceptas, Google Analytics instala sus propias cookies (`_ga` y `_ga_
 
 ## Estadísticas de uso opcionales en la app
 
-Por omisión, la app MarsDawn no recopila ningún dato de uso. En las versiones que ofrecen **Estadísticas de uso** opcionales (introducidas en iOS 1.1.0), la recopilación permanece desactivada a menos que elijas *Compartir* en el aviso de consentimiento o actives *Compartir estadísticas de uso* en Ajustes. Elegir *No compartir*, cerrar el aviso o ignorarlo mantiene la recopilación desactivada y no afecta a ninguna función.
+Por omisión, la app MarsDawn no recopila ningún dato de uso. En las versiones que ofrecen **Estadísticas de uso** opcionales (introducidas en iOS 1.1.0 y Mac 1.2.4), la recopilación permanece desactivada a menos que elijas *Compartir* en el aviso de consentimiento o actives *Compartir estadísticas de uso* en Ajustes. Elegir *No compartir*, cerrar el aviso o ignorarlo mantiene la recopilación desactivada y no afecta a ninguna función.
 
-Puedes cambiar tu elección en cualquier momento en Ajustes (*MarsDawn › Ajustes… › Privacidad* en Mac, o el botón Ajustes en la pantalla de inicio en iPhone y iPad). Desactivar *Compartir estadísticas de uso* detiene la recopilación de inmediato, restablece el identificador y los datos de analítica de la app en tu dispositivo y borra el historial de lectura local guardado para contar las reaperturas.
+Puedes cambiar tu elección en cualquier momento en Ajustes (*MarsDawn › Ajustes… › Privacidad* en Mac, o el botón Ajustes en la pantalla de inicio en iPhone y iPad). Desactivar *Compartir estadísticas de uso* detiene la recopilación de inmediato, restablece el identificador y los datos de analítica de la app en tu dispositivo y borra el historial de lectura local guardado para contar las reaperturas. Los datos ya enviados no se eliminan.
 
 Cuando *Compartir estadísticas de uso* está activado, MarsDawn usa **Google Analytics for Firebase** para registrar:
 
-- **Uso de funciones y tipos de documento.** Eventos generales como abrir o leer un documento (usando intervalos amplios de tiempo activo y profundidad de desplazamiento), usar el esquema, la búsqueda o los enlaces, las acciones de envío a IA (solo por categoría de acción), exportar, imprimir, compartir, pasos de prueba o compra y errores al abrir, junto con el tipo de documento (`md`, `pdf`, `html`, `json`, `yaml`, `txt`, `image` u `other`).
+- **Uso de funciones y tipos de documento.** Eventos generales como abrir o leer un documento (usando intervalos amplios de tiempo activo y profundidad de desplazamiento), usar el esquema, la búsqueda o los enlaces, las acciones de envío a IA (el tipo de acción, el asistente que elegiste y el número de líneas como intervalo, nunca el texto), exportar, imprimir, compartir, pasos de prueba o compra y errores al abrir, junto con el tipo de documento (`md`, `pdf`, `html`, `json`, `yaml`, `txt`, `image` u `other`).
+- **Señales que se determinan en tu dispositivo.** Cómo se abrió un documento (por ejemplo, desde el Finder, la barra lateral o la línea de comandos); si ya lo habías abierto antes y si ha cambiado desde entonces; cuánto hace que se modificó por última vez, como intervalo; si parece el resultado de un agente (está en una carpeta `.claude/plans`, se abrió con el comando `marsdawn`, se modificó menos de un minuto antes o se creó con *Nuevo a partir del portapapeles*); si cambió mientras estaba abierto y si después viste el cambio; y, para el resultado de un agente, un indicio de que lo revisaste (por ejemplo, usaste *Copiar para IA*, o te moviste por él con el esquema o la búsqueda y seguiste leyendo), con el tiempo transcurrido desde que se escribió, como intervalo. Los eventos de una misma lectura comparten un identificador aleatorio creado para esa lectura. Ninguno de ellos incluye el nombre, la ruta ni el contenido del archivo.
+- **Eventos propios de Firebase.** Firebase también puede registrar por su cuenta algunos eventos básicos, como la primera apertura, el comienzo de una sesión y las actualizaciones de la app o del sistema operativo.
 - **Contexto de la app y del dispositivo.** La versión de la app, la plataforma (`mac` o `ios`), el modelo del dispositivo y la versión del sistema operativo.
 - **Identificador aleatorio de app.** Un identificador de instancia de app de Firebase generado aleatoriamente. No está vinculado a tu identidad ni a tu cuenta de Apple.
 - **Región aproximada.** Una región aproximada deducida de tu dirección IP. La recopilación de datos detallados de la ubicación y del dispositivo está desactivada en Google Analytics.
 - **Estado de compra y licencia.** Tu estado general de licencia (`trial`, `unlocked` o `expired`) y eventos de prueba, compra o restauración. Los datos de pago permanecen en Apple.
-- **Lo que nunca se recopila.** MarsDawn nunca recopila el contenido de los documentos, los nombres de archivo, las rutas de archivo, el texto del portapapeles ni nada de lo que escribes. No se usa para publicidad y no hay seguimiento entre apps. (Para detectar si volviste a abrir un archivo o si cambió en el disco, la app guarda localmente en tu dispositivo un hash SHA-256 con sal de las rutas de archivo abiertas, sus tamaños y fechas de modificación; esa sal, esos hashes y marcas de tiempo nunca salen de tu dispositivo.)
+- **Lo que nunca se recopila.** MarsDawn nunca recopila el contenido de los documentos, los nombres de archivo, las rutas de archivo, el texto del portapapeles ni nada de lo que escribes. No se usa para publicidad y no hay seguimiento entre apps.
 - **Conservación y tratamiento.** Google conserva estos datos durante 14 meses y después los elimina. Google Analytics for Firebase lo opera Google; los datos pueden tratarse en Estados Unidos y en otros países donde Google opera.
+
+**Historial de lectura en tu dispositivo.** Mientras *Compartir estadísticas de uso* está activado, MarsDawn guarda un registro de hasta 500 archivos que abres, para poder saber si volviste a abrir un archivo o si ha cambiado. El registro contiene un hash SHA-256 con sal de la ruta del archivo, además del tamaño del archivo, su fecha de modificación y la última vez que lo abriste. Solo se aplica el hash a la ruta. MarsDawn no envía la sal, los hashes, los tamaños ni las horas exactas. Como otros ajustes de la app, este registro puede incluirse en las copias de seguridad de tu dispositivo.
 
 ## Encuesta de lanzamiento
 
@@ -58,7 +62,7 @@ Del 26 de octubre al 8 de noviembre de 2026, MarsDawn realizó una breve encuest
 
 ## Cuándo usa MarsDawn internet
 
-MarsDawn funciona totalmente sin conexión. Solo se conecta a internet **cuando tú lo eliges**, para un documento que hace referencia a la web, para un enlace que pegas en *Abrir URL…* o para la galería de temas. Para los documentos:
+MarsDawn funciona totalmente sin conexión. Solo se conecta a internet **cuando tú lo eliges**, para un documento que hace referencia a la web, para un enlace que pegas en *Abrir URL…*, para la galería de temas o para enviar estadísticas de uso si las activaste. Para los documentos:
 
 - **Documentos Markdown.** Las imágenes web están bloqueadas por omisión. Solo se cargan después de que hagas clic en *Cargar imágenes* en la vista previa o elijas *Visualización › Cargar imágenes web*, o si activas *Cargar imágenes remotas automáticamente* en Ajustes. Descargarlas en la carpeta del documento es otro comando, descrito más abajo. Nada más de lo que menciona un documento Markdown se carga desde la web.
 - **Documentos HTML.** Un documento HTML se abre de forma estática: su código no se ejecuta y no se carga nada desde la web. Si un documento contiene código que podría ejecutarse, puedes elegir *Visualización › Ejecutar este documento* para ese documento. Su código se ejecuta entonces hasta que lo detengas, el documento se vuelva a cargar o cierres la ventana. Esa elección nunca se recuerda y no es un ajuste. Mientras se ejecuta, el documento puede enviar datos por la red y leer imágenes, hojas de estilo, tipos de letra y archivos multimedia de su carpeta y de las carpetas que contiene. El código que se ejecuta puede incluir código que el documento descarga de sitios https. Ese código no está en el archivo y puede cambiar en cualquier momento. Esos sitios ven la solicitud, como cualquier sitio web. El código de direcciones http no se ejecuta.
