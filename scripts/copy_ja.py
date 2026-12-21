@@ -1582,7 +1582,7 @@ plan.md:6: nothing about keeping old links working. Add a step for that, and a w
 
     pages['agent-design-patterns'] = {
         "title": "4 つのエージェント設計パターンと、それぞれが返す文書 · MarsDawn",
-        "description": "Andrew Ng が描いた reflection、tool use、planning、multi-agent collaboration という 4 つの設計パターン、それぞれがどんな文書を返してくる傍向があるか。",
+        "description": "Andrew Ng が描いた reflection、tool use、planning、multi-agent collaboration という 4 つの設計パターン、それぞれがどんな文書を返してくる傾向があるか。",
         "body": f"""
 <section class="intro">
   <h1>4 つのエージェント設計パターンと、それぞれが返す文書</h1>
