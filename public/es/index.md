@@ -92,7 +92,7 @@ Lo que conviene saber antes de comprar. [Lo que MarsDawn no hace](/es/limits/)
 
 ## Cómo encajan las piezas
 
-Lo que hace cada parte hoy, con MarsDawn 1.2.4, marsdawn 0.7.10 y marsdawn-mcp v0.2.4.
+Lo que hace cada parte hoy, con MarsDawn 1.2.5, marsdawn 0.8.0 y marsdawn-mcp v0.2.4.
 
 | Función | En la app | CLI | MCP / skill | Estado |
 |---|---|---|---|---|

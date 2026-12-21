@@ -6,6 +6,17 @@ Ce qui arrive ensuite figure dans la [feuille de route](/fr/roadmap/).
 
 ## MarsDawn pour Mac
 
+### MarsDawn 1.2.5
+
+19 décembre 2026
+
+- Quand un agent ou une autre app modifie un document Markdown que vous avez ouvert, MarsDawn marque ce qui a changé : ajouts, modifications ou suppressions. Les marques apparaissent dans l’aperçu et dans l’éditeur.
+- Présentation > « Modification suivante » (⌃⌘↓) et « Modification précédente » (⌃⌘↑) permettent de parcourir les marques. Cliquez sur une marque, ou choisissez « Afficher le texte précédent », pour voir le texte d’avant.
+- Les marques restent jusqu’à ce que vous choisissiez Présentation > « Effacer les marques de modification » ou que vous fermiez la fenêtre. Les modifications que vous tapez vous-même dans cette fenêtre sont marquées aussi.
+- La barre latérale « Fichiers » a une nouvelle section, « Dossiers surveillés », sous l’arborescence des fichiers. Ajoutez les dossiers où votre agent écrit ses plans et ses spécifications : la section affiche leurs fichiers récents. Un point signale un fichier mis à jour depuis la dernière fois que vous l’avez ouvert. Présentation > « Masquer les dossiers surveillés » masque la section.
+- Fichier > « Ouvrir une URL… » ouvre un fichier Markdown depuis un lien https public (un fichier GitHub, un Gist ou un lien raw, par exemple) dans un nouveau document sans titre. Il ne devient un fichier qu’une fois que vous l’enregistrez.
+- Correction : l’éditeur pouvait se bloquer sur une ligne de Markdown très longue. Désormais, une ligne très longue ou un document très volumineux s’ouvre sans la mise en forme dans le texte, comme le gras, l’italique, le code et les liens. Le texte est toujours là et vous pouvez toujours le modifier.
+
 ### MarsDawn 1.2.4
 
 6 décembre 2026
