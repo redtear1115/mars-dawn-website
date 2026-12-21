@@ -105,7 +105,7 @@ python3 scripts/gsc_generative_ai.py --site sc-domain:example.com --dimensions p
 
 預設查詢截至洛杉磯當天的 28 天，含首尾。可用 `--start` 和 `--end` 指定日期（`YYYY-MM-DD`）。預設按 `page` 分組，並用 `--data-state all` 納入最新資料。只要最終資料時，請用 `--data-state final`。
 
-生成式 AI 資料自 `2026-05-18` 起提供。`generativeAi` 不支援 `query` 維度，平均排名會顯示為 `null`。查詢整體成效可用 `--scope overall`，或用 `--scope none` 省略此欄位。參見 [Search Analytics API 文件](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)和 [Google 的生成式 AI 成效公告](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms)。
+腳本固定查 `type=web`，不含 `webMultimodal` 與 `discover` 的資料。生成式 AI 資料自 `2026-05-18` 起提供。`generativeAi` 不支援 `query` 維度，平均排名會顯示為 `null`。查詢整體成效可用 `--scope overall`，或用 `--scope none` 省略此欄位。參見 [Search Analytics API 文件](https://developers.google.com/webmaster-tools/v1/searchanalytics/query)和 [Google 的生成式 AI 成效公告](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms)。
 
 標準輸出是 JSON。表格和筆數會寫到標準錯誤。零筆資料也會正常結束。
 

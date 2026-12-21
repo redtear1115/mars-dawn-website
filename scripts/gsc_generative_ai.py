@@ -171,7 +171,7 @@ def query_rows(opener, site, params, token, secrets):
             keys = item.get("keys") if isinstance(item, dict) else None
             if not isinstance(keys, list) or len(keys) != len(dimensions):
                 raise GSCError("Search Analytics query returned a row with unexpected dimension keys.")
-            row = dict(zip(dimensions, keys))
+            row = {name: keys[index] for index, name in enumerate(dimensions)}
             row.update({metric: item.get(metric) for metric in METRICS})
             rows.append(row)
         if len(page) < ROW_LIMIT:
