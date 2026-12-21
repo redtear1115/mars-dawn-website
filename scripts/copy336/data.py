@@ -41,7 +41,7 @@ INTRO_HTML = f"""<p>只想讀 Markdown、不想改的話，先看你在哪裡讀
     <li><strong>在 iPhone 上看</strong>：MarsDawn 的 iPhone 版只能讀，不會誤改；Obsidian 能讀也能寫，但檔案要放在它的 vault 裡。</li>
     <li><strong>看完要交 PDF，而且要頁碼</strong>：用 Typora 或 Marked 3；MarsDawn 要選手冊或講義版面。</li>
   </ul>
-  <p>市面上的比較文多半在比「編輯器」，比的是寫起來順不順手。這篇只比「讀」：打開後看到的是不是排好的頁面、會不會一不小心就改到檔案、手機上能不能看。以下 10 款依字母排序，每款都寫出適合誰、一個老實的缺點和價格。價格和功能的查證日期是 {CHECK_DATE}。</p>"""
+  <p>市面上的比較文多半在比「編輯器」，比的是寫起來順不順手。這篇只比「讀」：打開後看到的是不是排好的頁面、會不會一不小心就改到檔案、手機上能不能看。以下 10 款依字母排序，每款都寫出適合誰、一個老實的缺點和價格。價格和功能的查證日期是 {CHECK_DATE}；MarsDawn 的價格是 2027-01-13 起的價格。</p>"""
 
 # The "依情境挑" block, before the per-app sections. Its closing line (a <p>, not a list item) is Aria's R1 in
 # the wording Ray approved (REPLACED).
