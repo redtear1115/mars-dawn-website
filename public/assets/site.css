@@ -54,6 +54,25 @@ p.early-bird-line {
   max-width: 40rem;
 }
 
+/* #444 feedback offer. Remove with scripts/feedback_entry.py. */
+.feedback-offer {
+  margin: 28px 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.feedback-offer p {
+  margin: 0;
+  max-width: 40rem;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.feedback-offer p + p { margin-top: 8px; }
+.feedback-offer a { font-weight: 650; }
+
 /* pricing.md (#274): one shared document card, with silent Markdown punctuation. */
 .price-card {
   margin: 36px 0;

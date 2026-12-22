@@ -32,6 +32,7 @@ import article_dates  # noqa: E402
 import locales  # noqa: E402
 import price  # noqa: E402
 import price_card  # noqa: E402
+import feedback_entry  # noqa: E402
 import release_versions  # noqa: E402
 import theme_agents  # noqa: E402
 from promo130 import data as promo_data  # noqa: E402
@@ -8648,13 +8649,13 @@ def render(locale: str, slug: str, page: dict) -> str:
         )
         # The FAQ is written with the page's body but belongs after the install block and the traits.
         home_body, home_faq = split_faq(page["body"])
-        main_html = "\n".join(part for part in (hero_html, home_steps_html(locale), brand_film.film_html(locale), home_body.strip(), home_cards_html(locale),
+        main_html = "\n".join(part for part in (hero_html, feedback_entry.html(locale), home_steps_html(locale), brand_film.film_html(locale), home_body.strip(), home_cards_html(locale),
                                                  *plan_loop_parts_with(locale), home_sections_html(locale), page.get("after", "").strip(), home_faq, closing_html)
                               if part)
     elif slug == "features":
         # The overview page: its two screenshots are the native and PDF pages', and it is the hub, so
         # no trait list under it.
-        main_html = "\n".join([page["intro"].strip(), figure_html(locale, FEATURES_TOP_FIGURE),
+        main_html = "\n".join([feedback_entry.insert_after_intro(locale, page["intro"].strip()), figure_html(locale, FEATURES_TOP_FIGURE),
                                features_body_html(locale, page["body"].strip())])
     elif has_intro:
         # /pay-once/ is where the price is explained, so the sale line (app #103) goes under its intro.
