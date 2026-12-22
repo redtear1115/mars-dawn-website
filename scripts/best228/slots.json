@@ -594,6 +594,225 @@
        ]
       }
      ]
+    },
+    {
+     "pr": 490,
+     "issue": 487,
+     "note": "MarkEdit drawback and Mermaid FAQ, 7 languages (not ja: the ja page is built from scripts/copy465/approved.md). Sentences are verbatim in comment 7914738191. Ray approved the en/zh-Hant direction on 2026-12-21 (decision 7914074271: 487 ok). fr 'Défaut :' keeps a normal space.",
+     "comments": [
+      {
+       "id": 7914738191,
+       "role": "8-language application tables for #487",
+       "updated_at": "2026-12-21T14:08:54Z",
+       "sha256": "4f73b11bfd358a48c433046ca52191b184294a7d47a520b2b638a4cbc4e0627c",
+       "chars": 15792
+      },
+      {
+       "id": 7914074271,
+       "role": "Ray decision: 487 ok",
+       "updated_at": "2026-12-21T13:45:48Z",
+       "sha256": "121dd6a3f5934b3290cccc2728cbb29e6ba8d2e23eb09956cc67f57f2c25c223",
+       "chars": 227
+      }
+     ],
+     "fields": [
+      {
+       "path": [
+        "en",
+        "apps",
+        2,
+        "bullets",
+        1
+       ],
+       "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+       "old_sha256": "b02e9dfc9be1c381c2c3011011ccf6105edb403cb2dad6bf69c59ba38c42074d",
+       "new_sha256": "5d87a685a08469842102e99ce7b8e07f23d8eab7be84a34950be08ec5853c37d",
+       "comments": [
+        7914738191
+       ]
+      },
+      {
+       "path": [
+        "en",
+        "faq",
+        0
+       ],
+       "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+       "old_sha256": "fe829e5a888883a2a70d415502cafd9c303c69e5c9b977e9fd22aa1762e6a147",
+       "new_sha256": "424e36ddf63551f17a97c21582af78e6b7884d241e80aea0db49685b558f57f0",
+       "comments": [
+        7914738191
+       ]
+      },
+      {
+       "path": [
+        "zh-hant",
+        "apps",
+        2,
+        "bullets",
+        1
+       ],
+       "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+       "old_sha256": "c92a83b495e7618d00061e49cbbbf530020f720fc1d300f3f710c50f24e34137",
+       "new_sha256": "a5d98c64e9b18d7cc786e7ae8eb6b371a5ad45d78a9d3e52745a83ee3595e7cf",
+       "comments": [
+        7914738191
+       ]
+      },
+      {
+       "path": [
+        "zh-hant",
+        "faq",
+        0
+       ],
+       "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+       "old_sha256": "a2ac77676e434806d737ac82b3f88d6a424c16592ab2bbb8f308711f21d613d5",
+       "new_sha256": "8e0497903e1fcb71d0699b588608effdd466af6a30fc8a863d0594bc4a755b5e",
+       "comments": [
+        7914738191
+       ]
+      },
+      {
+       "path": [
+        "zh-hans",
+        "apps",
+        2,
+        "bullets",
+        1
+       ],
+       "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+       "old_sha256": "63363af45549091c8bdf7409c902923c948224a77cf2a634fbc7082adf7aa4dc",
+       "new_sha256": "d17eb23fc5fa289ed66efc8d462e2c687092a0c844c2137a1a687a8abe5c15a3",
+       "comments": [
+        7914738191
+       ]
+      },
+      {
+       "path": [
+        "zh-hans",
+        "faq",
+        0
+       ],
+       "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+       "old_sha256": "64648a8ab38e9fe83e82b6734b342c7450aac69ada93cb039233eaccb2f6cbab",
+       "new_sha256": "dec1f782975a0c6a5e46f62231339c04dca9d4ef0e5a5d4b97bef25ed349175e",
+       "comments": [
+        7914738191
+       ]
+      },
+      {
+       "path": [
+        "ko",
+        "apps",
+        2,
+        "bullets",
+        1
+       ],
+       "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+       "old_sha256": "30834e992de475a6c5395904365cb649ccd992609f4d71b9e4e7f9836d3b0fc7",
+       "new_sha256": "83989fe94b0e471dd6a4e7ae29c3eb0bf4ac964cd02cfce78505c85e50df0cdb",
+       "comments": [
+        7914738191
+       ]
+      },
+      {
+       "path": [
+        "ko",
+        "faq",
+        0
+       ],
+       "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+       "old_sha256": "4e22793725aa483ee818a57727e528fcbb8d78ace0a7190c6f72b2a45935516d",
+       "new_sha256": "1c79d21268ea6d877899d7527ef868e31e687448b478ccfd6ff6719a8b730535",
+       "comments": [
+        7914738191
+       ]
+      },
+      {
+       "path": [
+        "de",
+        "apps",
+        2,
+        "bullets",
+        1
+       ],
+       "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+       "old_sha256": "5596aac37b5a8e939f835e6841f240f92b5d7676c359123332461c6b411d57d3",
+       "new_sha256": "add3f74e38b4b20436220f76c30d1df42782f28599057216fa977dc849ebd828",
+       "comments": [
+        7914738191
+       ]
+      },
+      {
+       "path": [
+        "de",
+        "faq",
+        0
+       ],
+       "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+       "old_sha256": "497a725ba9982db83b687a78ca3c9cadc9043f6cf93a379a320ffd1ddb80d1ff",
+       "new_sha256": "6f4a25290d0731dbce770a38b8e29f70a086732f1e38e519f3b0adb2987da96c",
+       "comments": [
+        7914738191
+       ]
+      },
+      {
+       "path": [
+        "fr",
+        "apps",
+        2,
+        "bullets",
+        1
+       ],
+       "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+       "old_sha256": "5d027c949d4c84cd20ffee631a8e1d2909c8d0ea940821e407357fdc122a8035",
+       "new_sha256": "007376c2af39f96fa87132269ac50697899a184874911cba4df0e95c897ceebe",
+       "comments": [
+        7914738191
+       ]
+      },
+      {
+       "path": [
+        "fr",
+        "faq",
+        0
+       ],
+       "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+       "old_sha256": "6fe4c56e5ec84160385da2d87a23efae5d5570ee853ac9d38f5f66796ad370c0",
+       "new_sha256": "8d852f8e229e60f59656fb8cec1c6ed12d017dcfc763081bec1c05931ab149b1",
+       "comments": [
+        7914738191
+       ]
+      },
+      {
+       "path": [
+        "es",
+        "apps",
+        2,
+        "bullets",
+        1
+       ],
+       "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+       "old_sha256": "05afd172dda0378d591403c162f40d2c4c5f7d7ea2a03a8c9180f9835e041f85",
+       "new_sha256": "07690948269da60d04d8ddb2dbb164dca54c969c7c0c257963364ff3fbdf62bc",
+       "comments": [
+        7914738191
+       ]
+      },
+      {
+       "path": [
+        "es",
+        "faq",
+        0
+       ],
+       "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+       "old_sha256": "ad9316832e4670f1cfec51872df9202e7405b421e012b2b14f97edb789446019",
+       "new_sha256": "da88fb4b37300ddf13d5e237cf4794d0899314c696ee2100368c5fef949a991d",
+       "comments": [
+        7914738191
+       ]
+      }
+     ]
     }
    ]
   }
@@ -722,8 +941,13 @@
    "locale": "en",
    "field": "app.markedit.bullet2",
    "source": "C1",
-   "text": "Drawback: Mermaid and math need the official extensions, and PDF export needs Pandoc.",
-   "html": true
+   "text": "Drawback: Mermaid and math need the official MarkEdit-preview extension, and PDF export needs Pandoc.",
+   "html": true,
+   "later": {
+    "pr": 490,
+    "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+    "kind": "comment"
+   }
   },
   {
    "locale": "en",
@@ -1552,8 +1776,13 @@
    "locale": "en",
    "field": "faq.a1",
    "source": "C1",
-   "text": "MacDown 3000, Obsidian and VS Code (1.121 and later) have it built in. QLMarkdown has it as an option, and MarkEdit through an extension.",
-   "html": true
+   "text": "MacDown 3000, Obsidian and VS Code (1.121 and later) have it built in. QLMarkdown has it as an option, and MarkEdit through its official MarkEdit-preview extension.",
+   "html": true,
+   "later": {
+    "pr": 490,
+    "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+    "kind": "comment"
+   }
   },
   {
    "locale": "en",
@@ -1725,8 +1954,13 @@
    "locale": "zh-hant",
    "field": "app.markedit.bullet2",
    "source": "C1",
-   "text": "缺點：Mermaid 與數學式要裝官方擴充功能，PDF 要靠 Pandoc。",
-   "html": true
+   "text": "缺點：Mermaid 與數學式要裝官方擴充功能 MarkEdit-preview，PDF 要靠 Pandoc。",
+   "html": true,
+   "later": {
+    "pr": 490,
+    "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+    "kind": "comment"
+   }
   },
   {
    "locale": "zh-hant",
@@ -2555,8 +2789,13 @@
    "locale": "zh-hant",
    "field": "faq.a1",
    "source": "C1",
-   "text": "MacDown 3000、Obsidian 與 VS Code（1.121 起）內建。QLMarkdown 可選擇開啟，MarkEdit 要透過擴充功能。",
-   "html": true
+   "text": "MacDown 3000、Obsidian 與 VS Code（1.121 起）內建。QLMarkdown 可選擇開啟，MarkEdit 要透過官方擴充功能 MarkEdit-preview。",
+   "html": true,
+   "later": {
+    "pr": 490,
+    "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+    "kind": "comment"
+   }
   },
   {
    "locale": "zh-hant",
@@ -2728,8 +2967,13 @@
    "locale": "zh-hans",
    "field": "app.markedit.bullet2",
    "source": "C4",
-   "text": "缺点：Mermaid 与数学公式要装官方扩展，PDF 要靠 Pandoc。",
-   "html": true
+   "text": "缺点：Mermaid 与数学公式要装官方扩展 MarkEdit-preview，PDF 要靠 Pandoc。",
+   "html": true,
+   "later": {
+    "pr": 490,
+    "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+    "kind": "comment"
+   }
   },
   {
    "locale": "zh-hans",
@@ -3558,8 +3802,13 @@
    "locale": "zh-hans",
    "field": "faq.a1",
    "source": "C4",
-   "text": "MacDown 3000、Obsidian 与 VS Code（1.121 起）内置。QLMarkdown 可选择开启，MarkEdit 要通过扩展。",
-   "html": true
+   "text": "MacDown 3000、Obsidian 与 VS Code（1.121 起）内置。QLMarkdown 可选择开启，MarkEdit 要通过官方扩展 MarkEdit-preview。",
+   "html": true,
+   "later": {
+    "pr": 490,
+    "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+    "kind": "comment"
+   }
   },
   {
    "locale": "zh-hans",
@@ -4734,8 +4983,13 @@
    "locale": "de",
    "field": "app.markedit.bullet2",
    "source": "C4",
-   "text": "Nachteil: Mermaid und Formeln brauchen die offiziellen Erweiterungen, PDF-Export braucht Pandoc.",
-   "html": true
+   "text": "Nachteil: Mermaid und Formeln brauchen die offizielle Erweiterung MarkEdit-preview, PDF-Export braucht Pandoc.",
+   "html": true,
+   "later": {
+    "pr": 490,
+    "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+    "kind": "comment"
+   }
   },
   {
    "locale": "de",
@@ -5564,8 +5818,13 @@
    "locale": "de",
    "field": "faq.a1",
    "source": "C4",
-   "text": "MacDown 3000, Obsidian und VS Code (ab 1.121) haben es eingebaut. QLMarkdown bietet es als Option, MarkEdit über eine Erweiterung.",
-   "html": true
+   "text": "MacDown 3000, Obsidian und VS Code (ab 1.121) haben es eingebaut. QLMarkdown bietet es als Option, MarkEdit über die offizielle Erweiterung MarkEdit-preview.",
+   "html": true,
+   "later": {
+    "pr": 490,
+    "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+    "kind": "comment"
+   }
   },
   {
    "locale": "de",
@@ -5737,8 +5996,13 @@
    "locale": "fr",
    "field": "app.markedit.bullet2",
    "source": "C4",
-   "text": "Défaut : Mermaid et les maths demandent les extensions officielles, et l’export PDF passe par Pandoc.",
-   "html": true
+   "text": "Défaut : Mermaid et les maths demandent l’extension officielle MarkEdit-preview, et l’export PDF passe par Pandoc.",
+   "html": true,
+   "later": {
+    "pr": 490,
+    "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+    "kind": "comment"
+   }
   },
   {
    "locale": "fr",
@@ -6567,8 +6831,13 @@
    "locale": "fr",
    "field": "faq.a1",
    "source": "C4",
-   "text": "MacDown 3000, Obsidian et VS Code (1.121 et ultérieur) l’intègrent. QLMarkdown le propose en option, MarkEdit via une extension.",
-   "html": true
+   "text": "MacDown 3000, Obsidian et VS Code (1.121 et ultérieur) l’intègrent. QLMarkdown le propose en option, MarkEdit via son extension officielle MarkEdit-preview.",
+   "html": true,
+   "later": {
+    "pr": 490,
+    "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+    "kind": "comment"
+   }
   },
   {
    "locale": "fr",
@@ -6760,8 +7029,13 @@
    "locale": "es",
    "field": "app.markedit.bullet2",
    "source": "C4",
-   "text": "Defecto: Mermaid y las fórmulas necesitan las extensiones oficiales, y el PDF necesita Pandoc.",
-   "html": true
+   "text": "Defecto: Mermaid y las fórmulas necesitan la extensión oficial MarkEdit-preview, y el PDF necesita Pandoc.",
+   "html": true,
+   "later": {
+    "pr": 490,
+    "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+    "kind": "comment"
+   }
   },
   {
    "locale": "es",
@@ -7605,8 +7879,13 @@
    "locale": "es",
    "field": "faq.a1",
    "source": "C4",
-   "text": "MacDown 3000, Obsidian y VS Code (1.121 y posteriores) lo traen integrado. QLMarkdown lo ofrece como opción y MarkEdit mediante una extensión.",
-   "html": true
+   "text": "MacDown 3000, Obsidian y VS Code (1.121 y posteriores) lo traen integrado. QLMarkdown lo ofrece como opción y MarkEdit mediante su extensión oficial MarkEdit-preview.",
+   "html": true,
+   "later": {
+    "pr": 490,
+    "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+    "kind": "comment"
+   }
   },
   {
    "locale": "es",
@@ -7778,8 +8057,13 @@
    "locale": "ko",
    "field": "app.markedit.bullet2",
    "source": "C4",
-   "text": "단점: Mermaid와 수식에는 공식 확장 프로그램이, PDF 내보내기에는 Pandoc이 필요합니다.",
-   "html": true
+   "text": "단점: Mermaid와 수식에는 공식 확장 프로그램 MarkEdit-preview가, PDF 내보내기에는 Pandoc이 필요합니다.",
+   "html": true,
+   "later": {
+    "pr": 490,
+    "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+    "kind": "comment"
+   }
   },
   {
    "locale": "ko",
@@ -8608,8 +8892,13 @@
    "locale": "ko",
    "field": "faq.a1",
    "source": "C4",
-   "text": "MacDown 3000, Obsidian, VS Code(1.121 이상)에 내장되어 있습니다. QLMarkdown은 선택 사항으로, MarkEdit은 확장 프로그램으로 지원합니다.",
-   "html": true
+   "text": "MacDown 3000, Obsidian, VS Code(1.121 이상)에 내장되어 있습니다. QLMarkdown은 선택 사항으로, MarkEdit은 공식 확장 프로그램 MarkEdit-preview로 지원합니다.",
+   "html": true,
+   "later": {
+    "pr": 490,
+    "commit": "44419b8e3466e5ec31cabb691bcd628410b3571f",
+    "kind": "comment"
+   }
   },
   {
    "locale": "ko",

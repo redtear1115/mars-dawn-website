@@ -343,8 +343,7 @@ OPEN_MD = {'title': 'Mac에서 .md 파일 여는 방법 · MarsDawn',
                      'HackMD에 보관 중인 노트: <a href="/ko/from-hackmd/">HackMD에서 Mac으로</a>.']}
 
 MERMAID = {'title': 'Mac에서 Mermaid 미리보기, Markdown 바로 옆에서 · MarsDawn',
- 'description': 'Mac에서 Mermaid 다이어그램을 Markdown 옆에 그려서 보세요: 실시간 미리보기, 훑어보기, PDF 내보내기. 다이어그램에 오류가 있으면 오류와 해당 '
-                '줄이 표시됩니다.',
+ 'description': 'Mac에서 Mermaid 다이어그램을 Markdown 옆에 그려서 보세요: 실시간 미리보기, 훑어보기, PDF 내보내기. 다이어그램에 오류가 있으면 그 다이어그램의 소스와 오류 메시지가 표시됩니다.',
  'h1': 'Mac에서 Mermaid 미리보기.',
  'intro': 'Mermaid를 쓰면 Markdown 파일 안에 다이어그램을 텍스트로 쓸 수 있습니다. 대부분의 편집기는 그 텍스트만 보여 줍니다. MarsDawn은 다이어그램을 그려 '
           '줍니다. 소스 옆의 미리보기에서, Finder의 훑어보기에서, 내보낸 PDF에서요.',

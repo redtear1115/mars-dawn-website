@@ -23,7 +23,7 @@ Marked 3 是预览器，用来看你在其他 App 里写的 Markdown。文件一
 轻巧免费的原生 App（在 web view 中使用 CodeMirror），支持快速查看。
 
 - 适合：想要快速、有 Mac 手感的纯文本工具的人。
-- 缺点：Mermaid 与数学公式要装官方扩展，PDF 要靠 Pandoc。
+- 缺点：Mermaid 与数学公式要装官方扩展 MarkEdit-preview，PDF 要靠 Pandoc。
 - 价格：免费。
 
 ## MarsDawn
@@ -89,7 +89,7 @@ Marked 3 是预览器，用来看你在其他 App 里写的 Markdown。文件一
 
 ### 哪些免费的 Mac Markdown 查看器支持 Mermaid？
 
-MacDown 3000、Obsidian 与 VS Code（1.121 起）内置。QLMarkdown 可选择开启，MarkEdit 要通过扩展。
+MacDown 3000、Obsidian 与 VS Code（1.121 起）内置。QLMarkdown 可选择开启，MarkEdit 要通过官方扩展 MarkEdit-preview。
 
 ### 哪些能导出带页码的 PDF？
 
@@ -117,7 +117,7 @@ MarsDawn（`marsdawn open notes.md:120`）与 VS Code（`code -g file:line`）�
 - [支持](https://marsdawn.southern-light.dev/zh-hans/support/index.md): MarsDawn（macOS Markdown 编辑器）的使用说明与联系方式。
 - [隐私政策](https://marsdawn.southern-light.dev/zh-hans/privacy/index.md): MarsDawn 默认不收集任何数据。可选的使用统计在同意前保持关闭，你的文稿与设置都留在你的设备上。
 - [Mac 上怎么打开 md 文件](https://marsdawn.southern-light.dev/zh-hans/view-markdown-on-mac/index.md): Mac 上怎么打开 md 文件：双击、设为默认 App、在访达用快速查看。AI 代理写出来的 .md，也可以用 MarsDawn 打开，读排好版的页面。
-- [在 Mac 上预览 Mermaid](https://marsdawn.southern-light.dev/zh-hans/mermaid-preview-mac/index.md): 在 Mac 上预览 Mermaid 图表：源代码旁边实时画出来，快速查看和导出 PDF 也看得到。图表写错时，会显示错误信息和出错的那一行。
+- [在 Mac 上预览 Mermaid](https://marsdawn.southern-light.dev/zh-hans/mermaid-preview-mac/index.md): 在 Mac 上预览 Mermaid 图表：源代码旁边实时画出来，快速查看和导出 PDF 也看得到。图表写错时，会显示那张图的源代码和错误信息。
 - [Markdown 数学公式](https://marsdawn.southern-light.dev/zh-hans/markdown-math-preview-mac/index.md): Markdown 里的数学公式用 $ 和 $$ 写，MarsDawn 在 Mac 上画出来。哪些写法可以、\(…\) 会显示成什么，附一段让代理改写的提示词。
 - [Markdown 快速查看](https://marsdawn.southern-light.dev/zh-hans/quicklook/index.md): MarsDawn 的快速查看让你在访达按空格键就能看到排版后的 Markdown，Mermaid 图表、KaTeX 数学公式和代码高亮都在。试用期结束后，快速查看照常可用。
 - [拷贝给 AI](https://marsdawn.southern-light.dev/zh-hans/copy-for-ai/index.md): 选中文本，连同文件路径和行号一起拷贝，粘贴到 Claude Code 或任何代理。在 Mac 上就能做，不用打开 IDE，也不用装插件。

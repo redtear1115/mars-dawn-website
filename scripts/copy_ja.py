@@ -373,7 +373,7 @@ Finder の「プレビュー」は、ファイルを選んでスペースキー�
 # Machine draft (needs-i18n; Grok reviews it) for /mermaid-preview-mac/ (website #227).
 # The example and menu names come from the app's Welcome guide and strings at tag 1.1.0.
 MERMAID = {'title': 'Mac で Mermaid をプレビュー、Markdown の隣で · MarsDawn',
- 'description': 'Mac で Mermaid の図を Markdown の隣に描画：リアルタイムプレビュー、クイックルック、PDF 書き出し。図に誤りがあると、エラーとその行が表示されます。',
+ 'description': 'Mac で Mermaid の図を Markdown の隣に描画：リアルタイムプレビュー、クイックルック、PDF 書き出し。図に誤りがあると、その図のソースとエラーメッセージが表示されます。',
  'h1': 'Mac で Mermaid をプレビューする。',
  'intro': 'Mermaid を使うと、Markdown ファイルの中に図をテキストで書けます。多くのエディタは、そのテキストを見せるだけです。MarsDawn '
           'は図を描画します。ソースの隣のプレビューで、Finder のクイックルックで、書き出した PDF の中で。',

@@ -18,7 +18,7 @@ Mac には、アプリを開かずにファイルを確かめるクイックル�
 | アプリ | 価格 | クイックルック | Mermaid | 数式 | PDF | 自動再読み込み | 構成 |
 |---|---|---|---|---|---|---|---|
 | MacDown 3000 | 無料 | あり | あり | MathJax | あり | あり | ネイティブ |
-| MarkEdit | 無料 | あり（ソースを装飾して表示） | ポップアップ表示（全体は拡張機能） | ポップアップ表示（全体は拡張機能） | Pandoc を使用 | 記載なし | ネイティブ（Web ビュー） |
+| MarkEdit | 無料 | あり（ソースを装飾して表示） | 拡張機能 | KaTeX（拡張機能） | Pandoc を使用 | 記載なし | ネイティブ（Web ビュー） |
 | Obsidian | 無料（一部の追加サービスはサブスク） | 記載なし | あり | MathJax | あり | あり | Electron |
 | QLMarkdown | 無料 | それ自体 | オプション | MathJax（オプション） | 記載なし | 該当なし | ネイティブ |
 | VS Code | 無料 | 記載なし | あり（1.121 以降） | KaTeX | 標準ではなし | 記載なし | Electron |
@@ -45,10 +45,10 @@ Mac には、アプリを開かずにファイルを確かめるクイックル�
 
 ### MarkEdit
 
-軽くて無料のネイティブアプリです（編集部分は Web ビュー内の CodeMirror）。表、数式、Mermaid はポップアップでその場を確かめられます。文書全体のプレビューは、公式拡張機能の MarkEdit-preview で追加します。
+軽くて無料のネイティブアプリです（編集部分は Web ビュー内の CodeMirror）。Mermaid、数式、文書全体のプレビューは、公式拡張機能の MarkEdit-preview で追加します。
 
 - 向いている人：Mac らしく速いプレーンテキストのツールが欲しい人。
-- 欠点：文書全体のプレビューには拡張機能が、PDF にするには Pandoc が必要です。
+- 欠点：Mermaid と数式には公式拡張機能の MarkEdit-preview が、PDF にするには Pandoc が必要です。
 - 価格：無料（MIT）。
 
 ### Obsidian
@@ -127,7 +127,7 @@ Finder でサクッと見るだけなら、QLMarkdown などのクイックル�
 
 ### Mermaid に対応した無料の Mac 向け Markdown ビューアは？
 
-MacDown 3000、Obsidian、VS Code（1.121 以降）が内蔵しています。QLMarkdown はオプションで対応します。MarkEdit は図のポップアップ表示ができ、文書全体のプレビューは拡張機能で追加します。
+MacDown 3000、Obsidian、VS Code（1.121 以降）が内蔵しています。QLMarkdown はオプションで対応します。MarkEdit は公式拡張機能の MarkEdit-preview で対応します。
 
 ### 有料のアプリは、買い切りとサブスクのどちら？
 
@@ -159,7 +159,7 @@ MarsDawn（`marsdawn open notes.md:120`）と VS Code（`code -g file:line`）�
 - [サポート](https://marsdawn.southern-light.dev/ja/support/index.md): macOS 向け Markdown エディタ MarsDawn のヘルプ。
 - [プライバシーポリシー](https://marsdawn.southern-light.dev/ja/privacy/index.md): MarsDawn はデフォルトでデータを収集しません。オプションの利用統計は同意するまでオフのままで、文書と設定はあなたのデバイス上に残ります。
 - [Mac で .md ファイルを開く方法](https://marsdawn.southern-light.dev/ja/view-markdown-on-mac/index.md): 生成AIが書いた .md をサクッと確認するなら、クイックルック（Quick Look、Finderでスペースキー）。Mac で Markdown をプレビューする 3 ステップと、QLMarkdown（無料）と MarsDawn の使い分けを紹介します。
-- [Mac で Mermaid をプレビューする](https://marsdawn.southern-light.dev/ja/mermaid-preview-mac/index.md): Mac で Mermaid の図を Markdown の隣に描画：リアルタイムプレビュー、クイックルック、PDF 書き出し。図に誤りがあると、エラーとその行が表示されます。
+- [Mac で Mermaid をプレビューする](https://marsdawn.southern-light.dev/ja/mermaid-preview-mac/index.md): Mac で Mermaid の図を Markdown の隣に描画：リアルタイムプレビュー、クイックルック、PDF 書き出し。図に誤りがあると、その図のソースとエラーメッセージが表示されます。
 - [Mac で Markdown の数式](https://marsdawn.southern-light.dev/ja/markdown-math-preview-mac/index.md): Markdown の数式を $ と $$ で書くと、Mac の MarsDawn が描画します。使える書き方、\(…\) の表示、エージェントに直してもらうプロンプトも紹介。
 - [Markdown のクイックルック](https://marsdawn.southern-light.dev/ja/quicklook/index.md): MarsDawn のクイックルックなら、Finder でスペースキーを押すだけで Markdown を描画して表示します。Mermaid 図、KaTeX 数式、ハイライトされたコードにも対応。トライアル終了後も使えます。
 - [AI 用にコピー](https://marsdawn.southern-light.dev/ja/copy-for-ai/index.md): 選択したテキストをファイルパスと行番号ごとコピーして、Claude Code やほかのエージェントに貼り付けます。Mac だけで完結し、IDE もプラグインも要りません。

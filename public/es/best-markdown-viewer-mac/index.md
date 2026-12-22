@@ -23,7 +23,7 @@ Marked 3 es una app de vista previa para el Markdown que escribes en otra app. R
 Una app nativa, ligera y gratis (CodeMirror en una web view), con Vista Rápida.
 
 - Para: quien quiere una herramienta de texto plano rápida que se sienta propia del Mac.
-- Defecto: Mermaid y las fórmulas necesitan las extensiones oficiales, y el PDF necesita Pandoc.
+- Defecto: Mermaid y las fórmulas necesitan la extensión oficial MarkEdit-preview, y el PDF necesita Pandoc.
 - Precio: gratis.
 
 ## MarsDawn
@@ -89,7 +89,7 @@ La vista previa de Markdown integrada, con Mermaid integrado desde la 1.121 y Ka
 
 ### ¿Qué visores de Markdown gratis para Mac tienen Mermaid?
 
-MacDown 3000, Obsidian y VS Code (1.121 y posteriores) lo traen integrado. QLMarkdown lo ofrece como opción y MarkEdit mediante una extensión.
+MacDown 3000, Obsidian y VS Code (1.121 y posteriores) lo traen integrado. QLMarkdown lo ofrece como opción y MarkEdit mediante su extensión oficial MarkEdit-preview.
 
 ### ¿Cuáles exportan PDF con números de página?
 
@@ -117,7 +117,7 @@ Todas menos Obsidian y VS Code. MarkEdit es nativa, con su zona de edición en u
 - [Soporte](https://marsdawn.southern-light.dev/es/support/index.md): Ayuda con MarsDawn, el editor de Markdown para macOS.
 - [Política de privacidad](https://marsdawn.southern-light.dev/es/privacy/index.md): MarsDawn no recopila datos por omisión. Las estadísticas de uso opcionales permanecen desactivadas hasta que des tu consentimiento, y tus documentos y tus ajustes se quedan en tus dispositivos.
 - [Cómo abrir archivos .md en Mac](https://marsdawn.southern-light.dev/es/view-markdown-on-mac/index.md): Cómo abrir un archivo .md en una Mac: doble clic, app predeterminada, Vista Rápida en el Finder. Lee en MarsDawn, ya renderizados, los .md de un agente de IA.
-- [Vista previa de Mermaid en Mac](https://marsdawn.southern-light.dev/es/mermaid-preview-mac/index.md): Diagramas Mermaid junto a tu Markdown en una Mac: vista previa en vivo, Vista Rápida y exportación a PDF. Un diagrama con errores muestra el error y la línea.
+- [Vista previa de Mermaid en Mac](https://marsdawn.southern-light.dev/es/mermaid-preview-mac/index.md): Diagramas Mermaid junto a tu Markdown en una Mac: vista previa en vivo, Vista Rápida y exportación a PDF. Un diagrama con errores muestra su código y el error.
 - [Fórmulas de Markdown en Mac](https://marsdawn.southern-light.dev/es/markdown-math-preview-mac/index.md): Escribe fórmulas en Markdown con $ y $$ y míralas dibujadas en tu Mac. Qué funciona, en qué se convierte \( \) y un prompt para tu agente.
 - [Vista Rápida para Markdown](https://marsdawn.southern-light.dev/es/quicklook/index.md): Con MarsDawn, Vista Rápida renderiza Markdown en el Finder con la barra espaciadora: Mermaid, KaTeX y código resaltado. Sigue funcionando tras la prueba.
 - [Copiar para IA](https://marsdawn.southern-light.dev/es/copy-for-ai/index.md): Copia el texto seleccionado con su ruta de archivo y números de línea, y pégalo en Claude Code o en cualquier agente. En tu Mac, sin IDE ni plugins.
