@@ -39,6 +39,8 @@ L’extension Coup d’œil est peut-être désactivée. Ouvrez Réglages Systè
 
 Non. L’extension Coup d’œil fait partie de MarsDawn, sans achat séparé. MarsDawn se télécharge gratuitement, avec 14 jours d’essai et un déverrouillage unique à 4,99 USD, et Coup d’œil fonctionne avec ou sans l’essai.
 
+Tarif de lancement : le déverrouillage unique coûte 4,99 USD (sans abonnement) jusqu’au 12 janvier 2027, puis 9,99 USD à partir du 13 janvier 2027. <!-- early-bird -->
+
 ### Quelle version de macOS faut-il ?
 
 MarsDawn demande macOS 26 ou une version ultérieure.

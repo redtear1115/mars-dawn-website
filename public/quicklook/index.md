@@ -39,6 +39,8 @@ The Quick Look extension may be switched off. Open System Settings, go to Genera
 
 No. The Quick Look extension is part of MarsDawn, with no separate purchase. MarsDawn is a free download with a 14-day trial and a one-time USD 4.99 unlock, and Quick Look works with or without the trial.
 
+Early-bird price: the one-time unlock is USD 4.99 (no subscription) through 12 January 2027, then USD 9.99 from 13 January 2027. <!-- early-bird -->
+
 ### Which version of macOS does it need?
 
 MarsDawn needs macOS 26 or later.

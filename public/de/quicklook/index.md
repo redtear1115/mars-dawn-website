@@ -39,6 +39,8 @@ Möglicherweise ist die Erweiterung für die Übersicht ausgeschaltet. Öffne di
 
 Nein. Die Erweiterung für die Übersicht gehört zu MarsDawn, ein separater Kauf ist nicht nötig. MarsDawn ist ein kostenloser Download mit 14 Tagen Test und einer einmaligen Freischaltung für 4,99 USD, und die Übersicht funktioniert mit und ohne Test.
 
+Einführungspreis: Die einmalige Freischaltung kostet 4,99 USD (kein Abo) bis zum 12. Januar 2027, ab dem 13. Januar 2027 dann 9,99 USD. <!-- early-bird -->
+
 ### Welche macOS-Version wird benötigt?
 
 MarsDawn braucht macOS 26 oder neuer.

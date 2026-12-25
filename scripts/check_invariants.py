@@ -82,6 +82,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True
 import chrome_parse  # noqa: E402  (reads the header's markup; does not import build_pages)
+import price  # noqa: E402
 BUILD_PAGES = ROOT / "scripts" / "build_pages.py"
 
 PREFIX = {"zh-hant/": "zh-hant", "zh-hans/": "zh-hans", "ja/": "ja", "de/": "de", "fr/": "fr", "es/": "es", "ko/": "ko"}
@@ -237,6 +238,21 @@ def plain(fragment):
     return html.unescape(re.sub(r"<[^>]+>", "", fragment))
 
 
+def visible_faq(section):
+    """(question, answer) pairs as shown. An early-bird paragraph right under an answer is part of it
+    (#492), joined as price.with_early_bird() joins it in the markup."""
+    locales = {sentence: locale for locale, sentence in price.EARLY_BIRD_LINES.items()}
+    pairs = []
+    for q, a, note in re.findall(
+            r'<h3>(.*?)</h3>\n<p>(.*?)</p>(?:\n<p class="early-bird-line" data-early-bird>(.*?)</p>)?', section, re.S):
+        answer = plain(a)
+        if note:
+            # An unapproved sentence has no join rule; keeping the tag makes the comparison fail.
+            answer = price.with_early_bird(answer, locales[note], "regular") if note in locales else answer + note
+        pairs.append((plain(q), answer))
+    return pairs
+
+
 def check_answer_copy(relative, slug, text, blocks, problems):
     """Visible FAQ == FAQPage markup, HowTo == its visible steps, and where each may appear."""
     section = FAQ_SECTION.search(text)
@@ -248,7 +264,7 @@ def check_answer_copy(relative, slug, text, blocks, problems):
     if slug not in FAQ_SLUGS and (section or faq_blocks):
         problems.append(f"{relative}: a FAQ on a page that shouldn't have one")
     if section:
-        visible = [(plain(q), plain(a)) for q, a in re.findall(r"<h3>(.*?)</h3>\n<p>(.*?)</p>", section.group(0), re.S)]
+        visible = visible_faq(section.group(0))
         if len(faq_blocks) != 1:
             problems.append(f"{relative}: {len(faq_blocks)} FAQPage blocks, want 1")
         else:

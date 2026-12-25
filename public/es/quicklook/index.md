@@ -39,6 +39,8 @@ Puede que la extensión de Vista Rápida esté desactivada. Abre Ajustes del Sis
 
 No. La extensión de Vista Rápida forma parte de MarsDawn, sin compra aparte. MarsDawn se descarga gratis, con 14 días de prueba y un desbloqueo único de 4,99 USD, y Vista Rápida funciona con o sin la prueba.
 
+Precio de lanzamiento: el desbloqueo único cuesta 4,99 USD (sin suscripción) hasta el 12 de enero de 2027; 9,99 USD a partir del 13 de enero de 2027. <!-- early-bird -->
+
 ### ¿Qué versión de macOS necesita?
 
 MarsDawn necesita macOS 26 o posterior.
