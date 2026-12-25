@@ -12,6 +12,8 @@ node_modules/
 !.claude/skills/verify/
 .claude/skills/verify/*
 !.claude/skills/verify/SKILL.md
+# The exception is for the root .claude/ only; nested ones stay ignored.
+*/**/.claude/
 
 # SwiftPM build output of tools/hero-render
 .build/
