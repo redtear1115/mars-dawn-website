@@ -33,6 +33,8 @@ python3 -m http.server 8765 --directory public   # http://localhost:8765/
 
 If `public/themes/v1/index.json` exists, CI also checks it's valid JSON.
 
+Verifying someone else's pull request: follow [the verify skill](.claude/skills/verify/SKILL.md) (in Traditional Chinese).
+
 UI labels quoted on the pages must match the app's strings in each language — check them by hand
 when either side changes; nothing automated catches a mismatch there.
 
