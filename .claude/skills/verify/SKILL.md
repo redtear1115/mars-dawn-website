@@ -141,7 +141,7 @@ sleep 2; ps -o pid=,comm= -p "$(paste -sd, pids-<s>.txt)"   # 沒有輸出＝沒
 
 - 有輸出＝有殘留。只能 kill 這份清單裡、自己開的程序。
 - daemon 先死掉時 `pgrep` 找不到它，清單做不出來；所以開完 session、走查前就先跑一次上面前兩行。
-- WebKit 的 `com.apple.WebKit.*` 子程序掛在 PID 1 下，不在清單裡；實測正常 `close` 後會跟著結束。
+- WebKit 的 `com.apple.WebKit.*` 子程序、Chromium 的 `chrome_crashpad_handler` 掛在 PID 1 下，不在清單裡；實測主程序結束後它們跟著結束。
 
 - 走查範圍：PR 改到的每一頁，每頁至少 `en`、`zh-hant`；改到版型或 CSS 時再加一個字串長的語系（`de`）和一個 CJK 語系（`ja`）。
 - 通過標準：390 輪 `innerWidth=390`、1280 輪 `innerWidth=1280`（390 輪印出 980 之類的值＝缺 viewport meta，不過）、`overflow=0`、console 0 error，而且截圖看過（不只是拍了）。
