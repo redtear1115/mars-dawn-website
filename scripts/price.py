@@ -143,6 +143,15 @@ def early_bird_note_md(locale: str = "en", phase: str = None) -> str:
     return f"{KEEP_OPEN}{EARLY_BIRD_LINES[locale]} {EARLY_BIRD_NOTE_MARK}{KEEP_CLOSE}\n"
 
 
+def with_early_bird(answer: str, locale: str, phase: str = None) -> str:
+    """Plain `answer` followed by the early-bird sentence in the regular phase (FAQPage JSON-LD)."""
+    phase = PHASE if phase is None else phase
+    if phase != "regular":
+        return answer
+    joiner = "" if locale in ("zh-hant", "zh-hans", "ja") else " "
+    return f"{answer}{joiner}{EARLY_BIRD_LINES[locale]}"
+
+
 def sale_note_md(text: str, locale: str = "en", phase: str = None, lines: dict = None) -> str:
     """Markdown or plain `text` with `locale`'s sale line after its H1, in the sale phase.
 

@@ -11,8 +11,8 @@ The Markdown twins and the llms and product-facts files carry the line as a line
 `<!-- sale-line -->` (price.sale_note_md()), skipped the same way. In the sale phase every .md or
 .txt file that states the sale price must carry one, so no agent quotes 2.49 with no end date.
 
-In the regular phase the early-bird notice must match the approved copy on the home and pay-once
-pages, their Markdown twins, and the llms and product-facts files. Outside the regular phase
+In the regular phase the early-bird notice must match the approved copy on the home, pay-once
+and quicklook pages, their Markdown twins, and the llms and product-facts files. Outside the regular phase
 those files must omit the approved sentences, and all built HTML, Markdown, and text files must
 omit the notice markers. JSON-LD Offer prices must match the current price and free download.
 
@@ -94,7 +94,7 @@ def early_bird_problems() -> list:
 
     for locale, sentence in EXPECTED_EARLY_BIRD_LINES.items():
         root = SITE if locale == "en" else SITE / locale
-        for folder in (root, root / "pay-once"):
+        for folder in (root, root / "pay-once", root / "quicklook"):
             page = folder / "index.html"
             paragraphs = price.EARLY_BIRD_LINE_RE.findall(built_text(page))
             if price.PHASE == "regular" and paragraphs != [sentence]:
