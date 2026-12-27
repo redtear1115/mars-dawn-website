@@ -23,7 +23,7 @@ Marked 3 is a previewer for Markdown you write in another app. It reloads whenev
 A light, free native editor (CodeMirror in a web view) with Quick Look.
 
 - Suits: people who want a fast plain-text editor that feels at home on the Mac.
-- Drawback: Mermaid and math need the official extensions, and PDF export needs Pandoc.
+- Drawback: Mermaid and math need the official MarkEdit-preview extension, and PDF export needs Pandoc.
 - Price: free.
 
 ## MarsDawn
@@ -89,7 +89,7 @@ The built-in Markdown preview, with Mermaid built in since 1.121 and KaTeX. `cod
 
 ### Which free Markdown viewers for Mac have Mermaid?
 
-MacDown 3000, Obsidian and VS Code (1.121 and later) have it built in. QLMarkdown has it as an option, and MarkEdit through an extension.
+MacDown 3000, Obsidian and VS Code (1.121 and later) have it built in. QLMarkdown has it as an option, and MarkEdit through its official MarkEdit-preview extension.
 
 ### Which ones export PDF with page numbers?
 
@@ -117,7 +117,7 @@ All of them except Obsidian and VS Code. MarkEdit is native with its editor in a
 - [Support](https://marsdawn.southern-light.dev/support/index.md): Get help with MarsDawn, the Markdown editor for macOS.
 - [Privacy Policy](https://marsdawn.southern-light.dev/privacy/index.md): MarsDawn collects no data by default. Optional usage statistics stay off until you consent, and your documents and settings stay on your devices.
 - [How to open .md files on Mac](https://marsdawn.southern-light.dev/view-markdown-on-mac/index.md): How to open a Markdown file: on a Mac, choose File > Open... in MarsDawn, or double-click the .md file. On iPhone, tap Open and pick the file.
-- [Mermaid preview on Mac](https://marsdawn.southern-light.dev/mermaid-preview-mac/index.md): See Mermaid diagrams drawn next to your Markdown on a Mac: live preview, Quick Look and PDF export. A broken diagram shows its error and the line.
+- [Mermaid preview on Mac](https://marsdawn.southern-light.dev/mermaid-preview-mac/index.md): See Mermaid diagrams drawn next to your Markdown on a Mac: live preview, Quick Look and PDF export. A broken diagram shows its source and error message.
 - [Markdown math on Mac](https://marsdawn.southern-light.dev/markdown-math-preview-mac/index.md): Write math in Markdown with $ and $$ and see it drawn on your Mac. What works, what \( \) turns into, and a prompt to fix your agent's file.
 - [Quick Look for Markdown](https://marsdawn.southern-light.dev/quicklook/index.md): MarsDawn's Quick Look renders Markdown in Finder when you press Space, with Mermaid, KaTeX and highlighted code. It keeps working after the trial ends.
 - [Copy for AI](https://marsdawn.southern-light.dev/copy-for-ai/index.md): Copy selected text with its file path and line numbers, then paste it into Claude Code or any agent. MarsDawn does this on your Mac, with no IDE or plugin.

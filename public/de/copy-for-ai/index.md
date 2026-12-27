@@ -30,7 +30,7 @@ Danach letzte gesicherte Kopie zeigen.
 
 ## So sieht der Pfad aus
 
-In einem Git-Checkout, auf den MarsDawn zugreifen kann, oder einem Ordner der Seitenleiste ist der Pfad relativ zum Projekt. Sonst ist es der volle Pfad, der deinen Benutzernamen zeigen kann. In einem Worktree zeigt der Fensteruntertitel den Branch, wenn MarsDawn das Haupt-Repository lesen kann.
+In einem Git-Checkout, auf den MarsDawn zugreifen kann, oder einem Ordner der Seitenleiste ist der Pfad relativ zum Projekt. Sonst ist es der volle Pfad, der deinen Benutzernamen zeigen kann. In einem Worktree zeigt der Fensteruntertitel den Branch, wenn MarsDawn das Haupt-Repository lesen kann. Hat das Projekt mehrere Worktrees und kann MarsDawn auf diesen Git-Checkout zugreifen, fügt Für KI kopieren außerdem eine Zeile mit dem vollständigen Pfad dieses Worktrees hinzu und bittet den Agenten, anzuhalten, wenn er in einem anderen arbeitet.
 
 ## Weiter
 
@@ -49,7 +49,7 @@ In einem Git-Checkout, auf den MarsDawn zugreifen kann, oder einem Ordner der Se
 - [Support](https://marsdawn.southern-light.dev/de/support/index.md): Hilfe zu MarsDawn, dem Markdown-Editor für macOS.
 - [Datenschutzrichtlinie](https://marsdawn.southern-light.dev/de/privacy/index.md): MarsDawn erhebt standardmäßig keine Daten. Optionale Nutzungsstatistiken bleiben deaktiviert, bis du zustimmst, und deine Dokumente und Einstellungen bleiben auf deinen Geräten.
 - [So öffnest du .md-Dateien auf dem Mac](https://marsdawn.southern-light.dev/de/view-markdown-on-mac/index.md): So öffnest du eine .md-Datei auf dem Mac: Doppelklick, Standard-App, Übersicht im Finder. Von einem KI-Agenten geschriebene .md liest du gerendert in MarsDawn.
-- [Mermaid-Vorschau auf dem Mac](https://marsdawn.southern-light.dev/de/mermaid-preview-mac/index.md): Mermaid-Diagramme auf dem Mac neben deinem Markdown: Live-Vorschau, Übersicht und PDF-Export. Ein fehlerhaftes Diagramm zeigt den Fehler und die Zeile.
+- [Mermaid-Vorschau auf dem Mac](https://marsdawn.southern-light.dev/de/mermaid-preview-mac/index.md): Mermaid-Diagramme auf dem Mac neben deinem Markdown: Live-Vorschau, Übersicht und PDF-Export. Ein fehlerhaftes Diagramm zeigt Quelltext und Fehlermeldung.
 - [Markdown-Formeln auf dem Mac](https://marsdawn.southern-light.dev/de/markdown-math-preview-mac/index.md): Schreib Formeln in Markdown mit $ und $$ und sieh sie auf dem Mac gezeichnet. Was geht, was aus \( \) wird, und ein Prompt für deinen Agenten.
 - [Übersicht für Markdown](https://marsdawn.southern-light.dev/de/quicklook/index.md): Mit MarsDawn zeigt die Übersicht Markdown im Finder per Leertaste gerendert: Mermaid, KaTeX, hervorgehobener Code. Sie funktioniert auch nach dem Test weiter.
 - [Von HackMD auf den Mac](https://marsdawn.southern-light.dev/de/from-hackmd/index.md): Lade deine HackMD-Notizen als .md herunter und lies sie in MarsDawn auf dem Mac. Alle Notizen herunterladen, ein GitHub-Repository nutzen und Bilder retten.

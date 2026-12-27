@@ -111,7 +111,7 @@ OPEN_MD = {'en': {'title': 'How to open .md files on Mac · MarsDawn',
 
 MERMAID = {'en': {'title': 'Mermaid preview on Mac, next to your Markdown · MarsDawn',
         'description': 'See Mermaid diagrams drawn next to your Markdown on a Mac: live preview, Quick Look '
-                       'and PDF export. A broken diagram shows its error and the line.',
+                       'and PDF export. A broken diagram shows its source and error message.',
         'h1': 'Mermaid preview on Mac.',
         'intro': 'Mermaid lets you write a diagram as text inside a Markdown file. Most editors show you the '
                  'text. MarsDawn draws the diagram: in the preview next to the source, in Quick Look in '
@@ -163,7 +163,7 @@ MERMAID = {'en': {'title': 'Mermaid preview on Mac, next to your Markdown · Mar
                '\n'
                '[Download and try it free]({App Store 連結})'},
  'zh-hant': {'title': '在 Mac 上預覽 Mermaid 圖表，就在 Markdown 旁邊 · MarsDawn',
-             'description': '在 Mac 上預覽 Mermaid 圖表：原始碼旁邊即時畫出來，快速查看和輸出 PDF 也看得到。圖表寫錯時，會顯示錯誤訊息和出錯的那一行。',
+             'description': '在 Mac 上預覽 Mermaid 圖表：原始碼旁邊即時畫出來，快速查看和輸出 PDF 也看得到。圖表寫錯時，會顯示那張圖的原始碼和錯誤訊息。',
              'h1': '在 Mac 上預覽 Mermaid。',
              'intro': 'Mermaid 讓你用文字在 Markdown 檔案裡寫一張圖。多數編輯器只給你看那段文字。MarsDawn 會把圖畫出來：在原始碼旁邊的預覽、在 Finder '
                       '的快速查看，也在你輸出的 PDF 裡。',

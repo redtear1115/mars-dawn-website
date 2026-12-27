@@ -5,7 +5,15 @@ node_modules/
 .DS_Store
 
 # Agent worktrees and session scratch
-.claude/
+.claude/*
+# Only the repo's verify skill is tracked; everything else under .claude/ stays local.
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/verify/
+.claude/skills/verify/*
+!.claude/skills/verify/SKILL.md
+# The exception is for the root .claude/ only; nested ones stay ignored.
+*/**/.claude/
 
 # SwiftPM build output of tools/hero-render
 .build/

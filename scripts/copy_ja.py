@@ -373,7 +373,7 @@ Finder の「プレビュー」は、ファイルを選んでスペースキー�
 # Machine draft (needs-i18n; Grok reviews it) for /mermaid-preview-mac/ (website #227).
 # The example and menu names come from the app's Welcome guide and strings at tag 1.1.0.
 MERMAID = {'title': 'Mac で Mermaid をプレビュー、Markdown の隣で · MarsDawn',
- 'description': 'Mac で Mermaid の図を Markdown の隣に描画：リアルタイムプレビュー、クイックルック、PDF 書き出し。図に誤りがあると、エラーとその行が表示されます。',
+ 'description': 'Mac で Mermaid の図を Markdown の隣に描画：リアルタイムプレビュー、クイックルック、PDF 書き出し。図に誤りがあると、その図のソースとエラーメッセージが表示されます。',
  'h1': 'Mac で Mermaid をプレビューする。',
  'intro': 'Mermaid を使うと、Markdown ファイルの中に図をテキストで書けます。多くのエディタは、そのテキストを見せるだけです。MarsDawn '
           'は図を描画します。ソースの隣のプレビューで、Finder のクイックルックで、書き出した PDF の中で。',
@@ -1582,7 +1582,7 @@ plan.md:6: nothing about keeping old links working. Add a step for that, and a w
 
     pages['agent-design-patterns'] = {
         "title": "4 つのエージェント設計パターンと、それぞれが返す文書 · MarsDawn",
-        "description": "Andrew Ng が描いた reflection、tool use、planning、multi-agent collaboration という 4 つの設計パターン、それぞれがどんな文書を返してくる傍向があるか。",
+        "description": "Andrew Ng が描いた reflection、tool use、planning、multi-agent collaboration という 4 つの設計パターン、それぞれがどんな文書を返してくる傾向があるか。",
         "body": f"""
 <section class="intro">
   <h1>4 つのエージェント設計パターンと、それぞれが返す文書</h1>

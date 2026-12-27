@@ -310,7 +310,7 @@ OPEN_MD = {'title': 'Mac 上怎么打开 md 文件：双击、默认 App、快�
                      '放在 HackMD 的笔记：<a href="/zh-hans/from-hackmd/">从 HackMD 搬到 Mac</a>。']}
 
 MERMAID = {'title': '在 Mac 上预览 Mermaid 图表，就在 Markdown 旁边 · MarsDawn',
- 'description': '在 Mac 上预览 Mermaid 图表：源代码旁边实时画出来，快速查看和导出 PDF 也看得到。图表写错时，会显示错误信息和出错的那一行。',
+ 'description': '在 Mac 上预览 Mermaid 图表：源代码旁边实时画出来，快速查看和导出 PDF 也看得到。图表写错时，会显示那张图的源代码和错误信息。',
  'h1': '在 Mac 上预览 Mermaid。',
  'intro': 'Mermaid 让你用文本在 Markdown 文件里写一张图。多数编辑器只给你看那段文本。MarsDawn 会把图画出来：在源代码旁边的预览、在访达的快速查看，也在你导出的 PDF 里。',
  'example_h2': '用文本写出图',

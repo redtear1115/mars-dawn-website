@@ -30,7 +30,7 @@ docs/plan.md:42-43
 
 ## 경로는 어떻게 보이나요
 
-MarsDawn이 접근할 수 있는 git 체크아웃이나 사이드바 폴더 안이면 경로는 프로젝트 기준 상대 경로입니다. 그 외에는 전체 경로이며 사용자 이름이 보일 수 있습니다. worktree에서는 MarsDawn이 기본 저장소를 읽을 수 있으면 윈도우 부제목에 브랜치가 표시됩니다.
+MarsDawn이 접근할 수 있는 git 체크아웃이나 사이드바 폴더 안이면 경로는 프로젝트 기준 상대 경로입니다. 그 외에는 전체 경로이며 사용자 이름이 보일 수 있습니다. worktree에서는 MarsDawn이 기본 저장소를 읽을 수 있으면 윈도우 부제목에 브랜치가 표시됩니다. 프로젝트에 worktree가 여러 개 있고 MarsDawn이 이 git 체크아웃에 접근할 수 있으면, AI용으로 복사는 현재 worktree의 전체 경로가 담긴 줄도 추가하고, 에이전트가 다른 worktree에서 작업 중이면 멈추고 알리도록 요청합니다.
 
 ## 다음으로
 
@@ -49,7 +49,7 @@ MarsDawn이 접근할 수 있는 git 체크아웃이나 사이드바 폴더 안�
 - [지원](https://marsdawn.southern-light.dev/ko/support/index.md): macOS용 Markdown 편집기 MarsDawn에 관한 도움말입니다.
 - [개인정보 처리방침](https://marsdawn.southern-light.dev/ko/privacy/index.md): MarsDawn은 기본적으로 데이터를 수집하지 않습니다. 선택적 사용 통계는 동의하기 전까지 꺼져 있으며, 문서와 설정은 사용자의 기기에 남습니다.
 - [Mac에서 .md 파일 여는 방법](https://marsdawn.southern-light.dev/ko/view-markdown-on-mac/index.md): Mac에서 .md 파일을 여는 방법: 더블 클릭, 기본 앱 지정, Finder 훑어보기. AI 에이전트가 쓴 .md 파일은 MarsDawn에서 렌더링된 모습으로 읽으세요.
-- [Mac에서 Mermaid 미리보기](https://marsdawn.southern-light.dev/ko/mermaid-preview-mac/index.md): Mac에서 Mermaid 다이어그램을 Markdown 옆에 그려서 보세요: 실시간 미리보기, 훑어보기, PDF 내보내기. 다이어그램에 오류가 있으면 오류와 해당 줄이 표시됩니다.
+- [Mac에서 Mermaid 미리보기](https://marsdawn.southern-light.dev/ko/mermaid-preview-mac/index.md): Mac에서 Mermaid 다이어그램을 Markdown 옆에 그려서 보세요: 실시간 미리보기, 훑어보기, PDF 내보내기. 다이어그램에 오류가 있으면 그 다이어그램의 소스와 오류 메시지가 표시됩니다.
 - [Mac에서 Markdown 수식](https://marsdawn.southern-light.dev/ko/markdown-math-preview-mac/index.md): Markdown 수식을 $와 $$로 쓰면 Mac의 MarsDawn이 그려 줍니다. 되는 표기와 \(…\)가 보이는 모습, 에이전트에게 고치게 하는 프롬프트까지 담았습니다.
 - [Markdown 훑어보기](https://marsdawn.southern-light.dev/ko/quicklook/index.md): MarsDawn의 훑어보기로 Finder에서 스페이스 바를 누르면 Markdown이 렌더링되어 보입니다. Mermaid, KaTeX, 강조된 코드도 표시됩니다. 체험이 끝난 뒤에도 계속 작동합니다.
 - [HackMD에서 Mac으로](https://marsdawn.southern-light.dev/ko/from-hackmd/index.md): HackMD 노트를 .md로 내려받아 Mac의 MarsDawn에서 읽는 방법입니다. 모든 노트 다운로드, GitHub 저장소에서 옮기기, 이미지 처리 방법을 정리했습니다.

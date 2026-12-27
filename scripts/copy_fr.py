@@ -427,8 +427,7 @@ OPEN_MD = {'title': 'Ouvrir un fichier .md sur Mac · MarsDawn',
 
 MERMAID = {'title': 'Aperçu Mermaid sur Mac, à côté de votre Markdown · MarsDawn',
  'description': 'Diagrammes Mermaid dessinés à côté de votre Markdown sur Mac\xa0: aperçu '
-                'en direct, Coup d’œil et export PDF. Un diagramme erroné affiche l’erreur '
-                'et la ligne.',
+                'en direct, Coup d’œil et export PDF. Un diagramme erroné affiche sa source et l’erreur.',
  'h1': 'Aperçu Mermaid sur Mac.',
  'intro': 'Mermaid permet d’écrire un diagramme sous forme de texte dans un fichier Markdown. La plupart des '
           'éditeurs vous montrent le texte. MarsDawn dessine le diagramme\xa0: dans l’aperçu à côté de la '

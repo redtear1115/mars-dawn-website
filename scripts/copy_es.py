@@ -423,8 +423,7 @@ OPEN_MD = {'title': 'Cómo abrir archivos .md en Mac · MarsDawn',
 
 MERMAID = {'title': 'Vista previa de Mermaid en Mac, junto a tu Markdown · MarsDawn',
  'description': 'Diagramas Mermaid junto a tu Markdown en una Mac: vista previa en vivo, '
-                'Vista Rápida y exportación a PDF. Un diagrama con errores muestra el error '
-                'y la línea.',
+                'Vista Rápida y exportación a PDF. Un diagrama con errores muestra su código y el error.',
  'h1': 'Vista previa de Mermaid en Mac.',
  'intro': 'Mermaid te permite escribir un diagrama como texto dentro de un archivo Markdown. La mayoría de '
           'los editores te muestran el texto. MarsDawn dibuja el diagrama: en la vista previa junto al '

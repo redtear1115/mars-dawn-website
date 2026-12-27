@@ -18,7 +18,7 @@ Mac には、アプリを開かずにファイルを確かめるクイックル�
 | アプリ | 価格 | クイックルック | Mermaid | 数式 | PDF | 自動再読み込み | 構成 |
 |---|---|---|---|---|---|---|---|
 | MacDown 3000 | 無料 | あり | あり | MathJax | あり | あり | ネイティブ |
-| MarkEdit | 無料 | あり（ソースを装飾して表示） | ポップアップ表示（全体は拡張機能） | ポップアップ表示（全体は拡張機能） | Pandoc を使用 | 記載なし | ネイティブ（Web ビュー） |
+| MarkEdit | 無料 | あり（ソースを装飾して表示） | 拡張機能 | KaTeX（拡張機能） | Pandoc を使用 | 記載なし | ネイティブ（Web ビュー） |
 | Obsidian | 無料（一部の追加サービスはサブスク） | 記載なし | あり | MathJax | あり | あり | Electron |
 | QLMarkdown | 無料 | それ自体 | オプション | MathJax（オプション） | 記載なし | 該当なし | ネイティブ |
 | VS Code | 無料 | 記載なし | あり（1.121 以降） | KaTeX | 標準ではなし | 記載なし | Electron |
@@ -45,10 +45,10 @@ Mac には、アプリを開かずにファイルを確かめるクイックル�
 
 ### MarkEdit
 
-軽くて無料のネイティブアプリです（編集部分は Web ビュー内の CodeMirror）。表、数式、Mermaid はポップアップでその場を確かめられます。文書全体のプレビューは、公式拡張機能の MarkEdit-preview で追加します。
+軽くて無料のネイティブアプリです（編集部分は Web ビュー内の CodeMirror）。Mermaid、数式、文書全体のプレビューは、公式拡張機能の MarkEdit-preview で追加します。
 
 - 向いている人：Mac らしく速いプレーンテキストのツールが欲しい人。
-- 欠点：文書全体のプレビューには拡張機能が、PDF にするには Pandoc が必要です。
+- 欠点：Mermaid と数式には公式拡張機能の MarkEdit-preview が、PDF にするには Pandoc が必要です。
 - 価格：無料（MIT）。
 
 ### Obsidian
@@ -127,7 +127,7 @@ Finder でサクッと見るだけなら、QLMarkdown などのクイックル�
 
 ### Mermaid に対応した無料の Mac 向け Markdown ビューアは？
 
-MacDown 3000、Obsidian、VS Code（1.121 以降）が内蔵しています。QLMarkdown はオプションで対応します。MarkEdit は図のポップアップ表示ができ、文書全体のプレビューは拡張機能で追加します。
+MacDown 3000、Obsidian、VS Code（1.121 以降）が内蔵しています。QLMarkdown はオプションで対応します。MarkEdit は公式拡張機能の MarkEdit-preview で対応します。
 
 ### 有料のアプリは、買い切りとサブスクのどちら？
 

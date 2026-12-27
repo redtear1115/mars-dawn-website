@@ -32,6 +32,7 @@ import article_dates  # noqa: E402
 import locales  # noqa: E402
 import price  # noqa: E402
 import price_card  # noqa: E402
+import feedback_entry  # noqa: E402
 import release_versions  # noqa: E402
 import theme_agents  # noqa: E402
 from promo130 import data as promo_data  # noqa: E402
@@ -7173,6 +7174,24 @@ def quicklook_page(locale: str, copy: dict) -> dict:
     return {"title": copy["ql_title"], "description": copy["ql_desc"], "body": body}
 
 
+def quicklook_cost_qa(locale: str) -> tuple:
+    """(question, answer) of /quicklook/'s "does it cost extra?": the one answer that states the price,
+    so the one the early-bird notice goes with (#492). HTML-ready text, as in promo_data."""
+    found = [(q, a) for q, a, *_ in promo_data.DATA["seo"][locale]["ql_faq"] if price.pattern(price.REGULAR).search(a)]
+    assert len(found) == 1, f"{locale}: {len(found)} /quicklook/ answers state the price, want 1"
+    return found[0]
+
+
+def with_quicklook_early_bird(twin: str, locale: str, slug: str) -> str:
+    """/quicklook/'s twin with the early-bird note under the cost question's answer (#492), in the
+    regular phase; any other text unchanged."""
+    if slug != "quicklook" or price.PHASE != "regular":
+        return twin
+    anchor = f"\n{_plain(quicklook_cost_qa(locale)[1])}\n"
+    assert twin.count(anchor) == 1, f"{locale}: /quicklook/ twin insertion point changed"
+    return twin.replace(anchor, anchor + "\n" + price.early_bird_note_md(locale), 1)
+
+
 def copy_for_ai_feature(locale: str) -> str:
     """The page's own name for the feature (the word in the table's head), as plain text."""
     return _plain(copy364_data.DATA[locale]["table"][0][1])
@@ -8480,10 +8499,14 @@ def faq_data_plain(page: dict) -> dict:
     }
 
 
-def faq_data(page: dict) -> list:
+def faq_data(page: dict, locale: str, slug: str) -> list:
     pairs = faq_pairs(page["body"])
     if not pairs:
         return []
+    if slug == "quicklook" and price.PHASE == "regular":
+        cost = _plain(quicklook_cost_qa(locale)[0])
+        assert [q for q, _ in pairs].count(cost) == 1, f"{locale}: /quicklook/ FAQ has no cost question"
+        pairs = [(q, price.with_early_bird(a, locale) if q == cost else a) for q, a in pairs]
     return [{
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -8533,8 +8556,8 @@ def structured_data(locale: str, slug: str, page: dict, canonical_url: str) -> l
             "sameAs": SAME_AS,
             "downloadUrl": LISTING_URL,
             "url": canonical_url,
-        }] + faq_data(page) + [brand_film.video_object(locale, BASE_URL)]
-    data = [breadcrumb_data(locale, slug, page)] + faq_data(page) + howto_data(page)
+        }] + faq_data(page, locale, slug) + [brand_film.video_object(locale, BASE_URL)]
+    data = [breadcrumb_data(locale, slug, page)] + faq_data(page, locale, slug) + howto_data(page)
     if slug in FAQ_PAGES:
         data.append(faq_data_plain(page))
     if brand_film_themes.MARK in page["body"]:
@@ -8648,13 +8671,13 @@ def render(locale: str, slug: str, page: dict) -> str:
         )
         # The FAQ is written with the page's body but belongs after the install block and the traits.
         home_body, home_faq = split_faq(page["body"])
-        main_html = "\n".join(part for part in (hero_html, home_steps_html(locale), brand_film.film_html(locale), home_body.strip(), home_cards_html(locale),
+        main_html = "\n".join(part for part in (hero_html, feedback_entry.html(locale), home_steps_html(locale), brand_film.film_html(locale), home_body.strip(), home_cards_html(locale),
                                                  *plan_loop_parts_with(locale), home_sections_html(locale), page.get("after", "").strip(), home_faq, closing_html)
                               if part)
     elif slug == "features":
         # The overview page: its two screenshots are the native and PDF pages', and it is the hub, so
         # no trait list under it.
-        main_html = "\n".join([page["intro"].strip(), figure_html(locale, FEATURES_TOP_FIGURE),
+        main_html = "\n".join([feedback_entry.insert_after_intro(locale, page["intro"].strip()), figure_html(locale, FEATURES_TOP_FIGURE),
                                features_body_html(locale, page["body"].strip())])
     elif has_intro:
         # /pay-once/ is where the price is explained, so the sale line (app #103) goes under its intro.
@@ -8692,6 +8715,10 @@ def render(locale: str, slug: str, page: dict) -> str:
         assert anchor.startswith('<section') and '</section>' in anchor, locale
         card = price_card.html(locale, campaign_url("web-pay-once"))
         main_html = anchor + "\n" + card + "\n" + price.early_bird_html(locale) + main_html[len(anchor):]
+    elif slug == "quicklook" and price.PHASE == "regular":
+        anchor = f"<p>{quicklook_cost_qa(locale)[1]}</p>\n"
+        assert main_html.count(anchor) == 1, f"{locale}: /quicklook/ FAQ insertion point changed"
+        main_html = main_html.replace(anchor, anchor + price.early_bird_html(locale), 1)
     main_html = label_scroll_boxes(slug, main_html)
     main_html = label_code_boxes(main_html)
     if slug not in copy445_data.SLUGS:
@@ -9278,6 +9305,7 @@ def main() -> None:
             early_bird_note = price.early_bird_note_md(locale)
             if early_bird_note:
                 twin = price.insert_price_note(twin, early_bird_note)
+        twin = with_quicklook_early_bird(twin, locale, slug)
         (folder / "index.md").write_text(price.localize(twin), encoding="utf-8")
         print(folder / "index.md")
 
